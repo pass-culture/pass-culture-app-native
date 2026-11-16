@@ -119,6 +119,7 @@ export const recommendationNatifModuleFixture: RecommendationContentModel = {
         newestOnly: false,
         isDuo: false,
         isRecoShuffled: false,
+        isQPI: false,
         bookTypes: bookTypesFixture,
         movieGenres: movieGenresFixture,
         musicTypes: musicTypesFixture,
