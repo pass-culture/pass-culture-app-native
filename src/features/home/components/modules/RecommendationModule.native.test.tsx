@@ -175,6 +175,7 @@ const renderRecommendationModule = (
         index={1}
         moduleId="abcd"
         homeEntryId="xyz"
+        recommendationParameters={undefined}
         displayParameters={additionalDisplayParams || displayParameters}
         recommendationParameters={recommendationParameters}
         trackingOrigin={trackingOrigin}
