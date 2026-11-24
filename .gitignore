@@ -44,6 +44,8 @@ npm-debug.log
 yarn-error.log
 **/.yarn/install-state.gz
 **/.yarn/versions
+# Created by postinstall (points into node_modules)
+public/font-faces.css
 
 # fastlane
 #
