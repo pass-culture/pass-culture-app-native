@@ -1,0 +1,36 @@
+name: 3 [CI] Lint and type checks
+
+on:
+  workflow_call:
+
+concurrency:
+  group: linter-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 'Lint checks'
+            command: yarn test:lint
+          - name: 'TypeScript checks'
+            command: yarn test:types
+          - name: 'Check dead code'
+            command: yarn test:deadcode
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-yarn
+      - run: $COMMAND
+        env:
+          COMMAND: ${{ matrix.command }}

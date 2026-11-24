@@ -18,7 +18,7 @@ La configuration est dans `.github/dependabot.yml`.
 
 ### 1. Vérifier la CI
 
-- [ ] Les jobs du workflow `2 [pull/pr] Initiate workflow` sont verts (lint, tsc, tests unitaires natifs et web, tests du proxy, deadcode).
+- [ ] Les jobs du workflow `1 [CI] PR checks` sont verts (lint, tsc, tests unitaires natifs et web, tests du proxy, deadcode).
 - [ ] Les jobs `Build iOS staging and upload to Maestro Cloud` et `Build Android staging and upload to Maestro Cloud` sont verts : l'app build sur iOS et Android.
 - [ ] Les checks Maestro (`… (IOS)` et `… (ANDROID)`) sont verts. S'ils sont rouges, ouvrir le rapport Maestro et vérifier que l'échec vient de la dépendance, et pas d'un test déjà rouge sur master (voir les derniers runs planifiés `dev_on_schedule_run_e2e_*`).
 
@@ -26,7 +26,7 @@ Points d'attention :
 
 - **Le check de titre `3 [on_pr] Check PR title format` échoue si le titre ne commence pas par `(Dependabot)`** : c'est le cas de certaines mises à jour de sécurité, et des PRs ouvertes avant l'ajout de ce préfixe (`(BSR)`). Corriger le titre à la main, par exemple `(Dependabot) chore(deps): bump …` (le titre devient le message du commit sur master).
 - **Les E2E ne tournent qu'à l'ajout du label `e2e`**, donc à la création de la PR. Après un `@dependabot rebase`, leurs résultats restent sur l'ancien commit. Pour les relancer, retirer puis remettre le label `e2e`.
-- **La CI des PRs ne build pas le web** (sauf avec le label `breaking change`). Pour une dépendance utilisée par le web, voir l'étape 4.
+- **La CI des PRs ne build pas le web.** Pour une dépendance utilisée par le web, voir l'étape 4.
 
 ### 2. Identifier le type de mise à jour
 

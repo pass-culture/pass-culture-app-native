@@ -2,11 +2,6 @@ name: '4 [on_workflow] Tester yaml'
 
 on:
   workflow_call:
-    inputs:
-      HAS_BREAKING_CHANGE_LABEL:
-        type: boolean
-        required: false
-        default: false
     secrets:
       PASSCULTURE_GITHUB_ACTION_APP_ID:
       PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY:
@@ -14,6 +9,8 @@ on:
 concurrency:
   group: tester-${{ github.ref }}
   cancel-in-progress: true
+
+permissions: {}
 
 env:
   JEST_JUNIT_OUTPUT_DIR: ./reports/junit/
@@ -23,6 +20,8 @@ jobs:
     name: 'Run Web unit tests'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -62,6 +61,8 @@ jobs:
     name: 'Run native unit tests'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -112,6 +113,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     needs: yarn_test_native
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation) for Sonar
     steps:
       - name: Enable Corepack
         run: corepack enable
@@ -150,50 +154,12 @@ jobs:
         with:
           projectBaseDir: .
 
-  build-web:
-    if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Enable Corepack
-        run: corepack enable
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e #v6.4.0
-        with:
-          node-version-file: '.nvmrc'
-      - name: Cache the node_modules
-        id: yarn-modules-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
-        with:
-          path: |
-            node_modules
-            ~/.cache/yarn
-          key: v1-yarn-dependency-cache-${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            v1-yarn-dependency-cache-${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
-      - name: Yarn install
-        run: yarn install
-      - name: 'Build web'
-        run: |
-          NODE_OPTIONS='--max-old-space-size=8192' yarn build
-
-  e2e-android:
-    if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
-    needs: build-web
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_android.yml
-    with:
-      upload_name_prefix: '[PR]'
-  e2e-ios:
-    if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
-    needs: build-web
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_ios.yml
-    with:
-      upload_name_prefix: '[PR]'
-
   yarn_test_proxy:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation) for Sonar
     steps:
       - name: Enable Corepack
         run: corepack enable

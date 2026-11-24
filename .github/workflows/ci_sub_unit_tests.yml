@@ -1,0 +1,127 @@
+name: 3 [CI] Unit tests
+
+on:
+  workflow_call:
+
+concurrency:
+  group: tester-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+env:
+  JEST_JUNIT_OUTPUT_DIR: ./reports/junit/
+
+jobs:
+  yarn_test_web:
+    name: 'Run Web unit tests'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-yarn
+      - uses: ./.github/actions/run-jest-shard
+        with:
+          command: yarn test:unit:web:ci
+          cache-key: web
+          shard: ${{ matrix.shard }}
+          total: ${{ strategy.job-total }}
+
+  yarn_test_native:
+    name: 'Run native unit tests'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-yarn
+      - uses: ./.github/actions/run-jest-shard
+        with:
+          command: yarn test:unit:ci
+          cache-key: native
+          shard: ${{ matrix.shard }}
+          total: ${{ strategy.job-total }}
+      - run: mv coverage/coverage-final.json "coverage/$SHARD.json"
+        env:
+          SHARD: ${{ matrix.shard }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: coverage-report-${{ matrix.shard }}
+          path: coverage/*.json
+          include-hidden-files: true
+          retention-days: 1
+
+  report-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    needs: yarn_test_native
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation) for Sonar
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e #v6.4.0
+        with:
+          node-version-file: '.nvmrc'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          path: coverage
+          pattern: coverage-report-*
+          merge-multiple: true
+      - name: Merge coverage reports
+        run: |
+          npx nyc merge coverage coverage/coverage-final.json
+          npx nyc report -t coverage --report-dir coverage --reporter=clover --reporter=lcov
+      - uses: ./.github/actions/sonar-scan
+        with:
+          project-base-dir: .
+          workload-identity-provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service-account: ${{ vars.NATIVE_CI_SERVICE_ACCOUNT }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+  yarn_test_proxy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation) for Sonar
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-yarn
+      - name: Install proxy dependencies
+        run: yarn
+      - name: Lint proxy
+        run: yarn test:lint
+      - name: Check proxy types
+        run: yarn test:types
+      - name: Run proxy unit tests
+        # webAppProxyMiddleware.test.ts sometimes fails when the backend does not respond
+        run: yarn test:unit:ci || yarn test:unit:ci || yarn test:unit:ci
+      - uses: ./.github/actions/sonar-scan
+        with:
+          project-base-dir: server
+          workload-identity-provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service-account: ${{ vars.NATIVE_CI_SERVICE_ACCOUNT }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
