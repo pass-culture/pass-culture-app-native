@@ -2,18 +2,17 @@ import { FlashList, FlashListRef } from '@shopify/flash-list'
 import { differenceInCalendarDays } from 'date-fns'
 import React, { Ref, useCallback } from 'react'
 import { LayoutChangeEvent, Platform, View } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
 import styled, { useTheme } from 'styled-components/native'
 
 import { MovieCalendarBottomBar } from 'features/offer/components/MovieCalendar/components/MovieCalendarBottomBar'
 import { MovieCalendarDay } from 'features/offer/components/MovieCalendar/components/MovieCalendarDay'
 import { getSpecialEventBannerLinks } from 'features/offer/helpers/getSpecialEventBannerLinks'
 import { AbsoluteRoundedButton } from 'ui/components/buttons/AbsoluteRoundedButton'
+import { FadeLeft, FadeRight } from 'ui/components/FadeComponent'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { BannerType } from 'ui/designSystem/Banner/enums'
 import { useHorizontalFlatListScroll } from 'ui/hooks/useHorizontalFlatListScroll'
 import { InfoPlain } from 'ui/svg/icons/InfoPlain'
-import { getSpacing } from 'ui/theme'
 
 import { handleMovieCalendarScroll } from '../MoviesScreeningCalendar/helpers/handleMovieCalendarScroll'
 
@@ -154,37 +153,6 @@ export const MovieCalendar: React.FC<Props> = ({
     </React.Fragment>
   )
 }
-
-const FadeComponent = styled(LinearGradient)(
-  ({ theme }) => `
-  position: absolute;
-  top: 0;
-  bottom: ${theme.designSystem.size.spacing.xs}px;
-  width: ${getSpacing(20)}px;
-`
-)
-
-const FadeLeft = styled(FadeComponent).attrs<{ colors?: string[] }>(({ theme }) => ({
-  colors: [
-    theme.designSystem.color.background.gradientMaximum,
-    theme.designSystem.color.background.gradientMinimum,
-  ],
-  start: { x: 0.2, y: 0.5 },
-  end: { x: 1, y: 0.5 },
-}))`
-  left: -1px;
-`
-
-const FadeRight = styled(FadeComponent).attrs<{ colors?: string[] }>(({ theme }) => ({
-  colors: [
-    theme.designSystem.color.background.gradientMinimum,
-    theme.designSystem.color.background.gradientMaximum,
-  ],
-  start: { x: 0, y: 0.5 },
-  end: { x: 0.8, y: 0.5 },
-}))`
-  right: -1px;
-`
 
 const SpecialEventBannerContainer = styled.View(({ theme }) => ({
   marginHorizontal: theme.contentPage.marginHorizontal,
