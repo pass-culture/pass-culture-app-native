@@ -1,3 +1,4 @@
+import { getRegistrationAdjustEvents } from 'features/auth/pages/signup/helpers/getRegistrationAdjustEvents'
 import { CookieNameEnum } from 'features/cookies/enums'
 import {
   selectHasAcceptedCookie,
@@ -6,7 +7,7 @@ import {
 import { Adjust } from 'libs/adjust/adjust'
 import { adjustSelectors, onceAdjustReady } from 'libs/adjust/store/adjustStore'
 import { storage } from 'libs/storage'
-import { AdjustEvents, AdjustEventsStorage } from 'shared/adjust/adjustEvents'
+import { AdjustEventsStorage } from 'shared/adjust/adjustEvents'
 
 export const logAdjustRegistrationEvents = (userAge?: number) => {
   if (adjustSelectors.selectIsReady()) {
@@ -28,28 +29,7 @@ const sendRegistrationEvents = (userAge?: number) => {
     // The consent may have been refused while waiting: disable() makes isReady false at once
     if (!isEnabled || !adjustSelectors.selectIsReady()) return
 
-    Adjust.logEvent(AdjustEvents.REGISTRATION)
-
-    if (userAge && [15, 16, 17].includes(userAge)) {
-      Adjust.logEvent(AdjustEvents.UNDERAGE_REGISTRATION)
-    }
-
-    if (userAge && [15, 16, 17, 18].includes(userAge)) {
-      Adjust.logEvent(AdjustEvents.REGISTRATION_1518)
-    }
-    if (userAge && userAge === 15) {
-      Adjust.logEvent(AdjustEvents.REGISTRATION_15)
-    }
-    if (userAge && userAge === 16) {
-      Adjust.logEvent(AdjustEvents.REGISTRATION_16)
-    }
-    if (userAge && userAge === 17) {
-      Adjust.logEvent(AdjustEvents.REGISTRATION_17)
-    }
-
-    if (userAge && userAge === 18) {
-      Adjust.logEvent(AdjustEvents.REGISTRATION_18)
-    }
+    getRegistrationAdjustEvents(userAge).forEach((event) => Adjust.logEvent(event))
 
     // Marked only once sent: the marker chooses NEW_BENEFICIARY_WITH_REGISTRATION (useAdjustBeneficiaryEvent)
     const adjustEventsStorage = await storage.readObject<AdjustEventsStorage>('adjust_events')
