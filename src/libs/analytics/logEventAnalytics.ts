@@ -409,8 +409,6 @@ export const logEventAnalytics = {
       { firebase: AnalyticsEvent.HAS_APPLIED_FAVORITES_SORTING },
       { type: sortBy }
     ),
-  logHasBookedCineScreeningOffer: (params: { offerId: number }) =>
-    analytics.logEvent({ firebase: AnalyticsEvent.HAS_BOOKED_CINE_SCREENING_OFFER }, params),
   logHasChangedPassword: ({
     from,
     reason,

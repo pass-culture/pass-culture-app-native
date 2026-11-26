@@ -82,7 +82,6 @@ export const logEventAnalytics: typeof actualLogEventAnalytics = {
   logHasActivateGeolocFromTutorial: jest.fn(),
   logHasAddedOfferToFavorites: jest.fn(),
   logHasAppliedFavoritesSorting: jest.fn(),
-  logHasBookedCineScreeningOffer: jest.fn(),
   logHasChangedPassword: jest.fn(),
   logHasChangedPhoneNumber: jest.fn(),
   logHasChosenPrice: jest.fn(),

@@ -5,7 +5,7 @@ import { useTheme } from 'styled-components/native'
 
 import { ApiError } from 'api/ApiError'
 import { isApiError } from 'api/apiHelpers'
-import { RecommendationApiParams, SubcategoryIdEnum } from 'api/gen'
+import { RecommendationApiParams } from 'api/gen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { BookingOfferModalFooter } from 'features/bookOffer/components/BookingOfferModalFooter'
 import { BookingOfferModalHeader } from 'features/bookOffer/components/BookingOfferModalHeader'
@@ -88,11 +88,6 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
       if (isFromSearch && algoliaOfferId) {
         const currentQueryID = algoliaAnalyticsSelectors.selectCurrentQueryID()
         void logOfferConversion({ objectID: algoliaOfferId, queryID: currentQueryID })
-      }
-      if (offer?.subcategoryId === SubcategoryIdEnum.SEANCE_CINE) {
-        void analytics.logHasBookedCineScreeningOffer({
-          offerId,
-        })
       }
       runAfterInteractionsMobile(() => {
         navigate('BookingConfirmation', { offerId, bookingId })

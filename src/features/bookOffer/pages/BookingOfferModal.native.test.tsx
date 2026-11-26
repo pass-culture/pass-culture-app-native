@@ -458,28 +458,6 @@ describe('<BookingOfferModalComponent />', () => {
       )
     })
 
-    describe('when booking comes from a movie screening', () => {
-      const bookingDataMovieScreening = {
-        date: new Date('2024-03-14T14:00:00.000Z'),
-        hour: 15,
-        stockId: 6177,
-      }
-
-      it('should log HAS_BOOKED_CINE_SCREENING_OFFER', async () => {
-        renderBookingOfferModal({ bookingDataMovieScreening })
-
-        await user.press(
-          await screen.findByRole('checkbox', {
-            name: 'J’ai lu et j’accepte les conditions générales d’utilisation - obligatoire',
-          })
-        )
-
-        await user.press(screen.getByText('Confirmer la réservation'))
-
-        expect(analytics.logHasBookedCineScreeningOffer).toHaveBeenCalledTimes(1)
-      })
-    })
-
     describe('qualtrics survey modal', () => {
       beforeEach(() => setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_QUALTRICS_SURVEY]))
 
