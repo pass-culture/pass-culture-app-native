@@ -1,6 +1,8 @@
 import { StockResponse } from 'api/gen'
 import { mockedBookingV2Api } from 'fixtures/booking'
+import { analytics } from 'libs/analytics/provider'
 import { Currency } from 'shared/currency/useGetCurrencyToDisplay'
+import { MovieScreeningOrigin } from 'shared/types'
 
 import { mapStockToCinemaScreeningCardProps } from './mapStockToCinemaScreeningCardProps'
 import { CinemaScreeningCardDisabledReason } from './types'
@@ -22,7 +24,13 @@ const screening: StockResponse = {
   },
 }
 
+const offerId = 42
+
 describe('mapStockToCinemaScreeningCardProps', () => {
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
   it('maps enriched stock information', () => {
     const result = mapStockToCinemaScreeningCardProps({
       screening,
@@ -30,6 +38,8 @@ describe('mapStockToCinemaScreeningCardProps', () => {
       onSelectScreening: jest.fn(),
       currency: Currency.EURO,
       euroToPacificFrancRate: 119.33,
+      offerId,
+      origin: 'offer',
     })
 
     expect(result).toEqual(
@@ -55,6 +65,8 @@ describe('mapStockToCinemaScreeningCardProps', () => {
       currency: Currency.EURO,
       euroToPacificFrancRate: 119.33,
       onPressOfferCTA,
+      offerId,
+      origin: 'offer',
     })
 
     expect(result?.disabledReason).toBe(CinemaScreeningCardDisabledReason.UNAVAILABLE)
@@ -63,6 +75,7 @@ describe('mapStockToCinemaScreeningCardProps', () => {
 
     expect(onSelectScreening).not.toHaveBeenCalled()
     expect(onPressOfferCTA).not.toHaveBeenCalled()
+    expect(analytics.logConsultStock).not.toHaveBeenCalled()
   })
 
   it('disables a related screening without hiding its information when the offer is already booked', () => {
@@ -76,6 +89,8 @@ describe('mapStockToCinemaScreeningCardProps', () => {
       euroToPacificFrancRate: 119.33,
       onPressOfferCTA,
       movieScreeningUserData: { bookings: mockedBookingV2Api, hasBookedOffer: true },
+      offerId,
+      origin: 'venue',
     })
 
     expect(result).toEqual(
@@ -94,5 +109,34 @@ describe('mapStockToCinemaScreeningCardProps', () => {
 
     expect(onSelectScreening).not.toHaveBeenCalled()
     expect(onPressOfferCTA).not.toHaveBeenCalled()
+    expect(analytics.logConsultStock).not.toHaveBeenCalled()
   })
+
+  it.each<MovieScreeningOrigin>(['offer', 'venue'])(
+    'logs ConsultStock with origin %s when a screening is selected',
+    (origin) => {
+      const onSelectScreening = jest.fn()
+      const onPressOfferCTA = jest.fn()
+      const result = mapStockToCinemaScreeningCardProps({
+        screening,
+        offerVenueId: 1,
+        onSelectScreening,
+        currency: Currency.EURO,
+        euroToPacificFrancRate: 119.33,
+        onPressOfferCTA,
+        offerId,
+        origin,
+      })
+
+      result?.onPress()
+
+      expect(analytics.logConsultStock).toHaveBeenCalledWith({
+        offerId,
+        stockId: screening.id,
+        origin,
+      })
+      expect(onSelectScreening).toHaveBeenCalledTimes(1)
+      expect(onPressOfferCTA).toHaveBeenCalledTimes(1)
+    }
+  )
 })

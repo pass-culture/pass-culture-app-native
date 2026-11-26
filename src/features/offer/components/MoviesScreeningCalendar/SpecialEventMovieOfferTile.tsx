@@ -35,10 +35,12 @@ export const SpecialEventMovieOfferTile: FC<SpecialEventMovieOfferTileProps> = (
 
   const subcategoriesMapping = useSubcategoriesMapping()
 
-  const { bookingData, selectedDateScreenings } = useSelectedDateSpecialEventScreening(
+  const { bookingData, selectedDateScreenings } = useSelectedDateSpecialEventScreening({
     selectedScreeningStock,
-    offer.isExternalBookingsDisabled
-  )
+    offerId: offer.id,
+    origin: 'venue',
+    isExternalBookingsDisabled: offer.isExternalBookingsDisabled,
+  })
 
   const {
     onPress: onPressOfferCTA,

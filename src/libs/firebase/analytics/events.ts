@@ -55,6 +55,7 @@ export enum AnalyticsEvent {
   CONSULT_ITINERARY = 'ConsultLocationItinerary',
   CONSULT_OFFER = 'ConsultOffer',
   CONSULT_PRACTICAL_INFORMATIONS = 'ConsultPracticalInformations',
+  CONSULT_STOCK = 'ConsultStock',
   CONSULT_SUBSCRIPTION_MODAL = 'ConsultSubscriptionModal',
   CONSULT_TUTORIAL = 'ConsultTutorial',
   CONSULT_VENUE = 'ConsultVenue',

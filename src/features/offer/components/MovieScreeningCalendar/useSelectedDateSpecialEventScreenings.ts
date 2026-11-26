@@ -10,14 +10,25 @@ import {
 import { convertToMinutes } from 'features/offer/helpers/convertToMinutes/convertToMinutes'
 import { usePacificFrancToEuroRate } from 'queries/settings/useSettings'
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
+import { MovieScreeningOrigin } from 'shared/types'
 
-export const useSelectedDateSpecialEventScreening = (
-  selectedScreeningStock: StockResponse[] | undefined,
-  isExternalBookingsDisabled = false
-) => {
+type Params = {
+  selectedScreeningStock: StockResponse[] | undefined
+  offerId: number
+  origin: MovieScreeningOrigin
+  isExternalBookingsDisabled?: boolean
+}
+
+export const useSelectedDateSpecialEventScreening = ({
+  selectedScreeningStock,
+  offerId,
+  origin,
+  isExternalBookingsDisabled = false,
+}: Params) => {
   const currency = useGetCurrencyToDisplay()
   const { data: euroToPacificFrancRate } = usePacificFrancToEuroRate()
   const [bookingData, setBookingData] = useState<MovieScreeningBookingData>()
+
   const selectedDateScreenings = useCallback(
     (
       offerVenueId: number,
@@ -39,6 +50,8 @@ export const useSelectedDateSpecialEventScreening = (
             onPressOfferCTA,
             movieScreeningUserData,
             isExternalBookingsDisabled,
+            offerId,
+            origin,
           })
         )
         .filter(
@@ -51,7 +64,14 @@ export const useSelectedDateSpecialEventScreening = (
           return convertToMinutes(a.time) - convertToMinutes(b.time)
         })
     },
-    [selectedScreeningStock, currency, euroToPacificFrancRate, isExternalBookingsDisabled]
+    [
+      selectedScreeningStock,
+      currency,
+      euroToPacificFrancRate,
+      isExternalBookingsDisabled,
+      offerId,
+      origin,
+    ]
   )
 
   return {

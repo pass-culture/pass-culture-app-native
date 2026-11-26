@@ -55,6 +55,7 @@ export const logEventAnalytics: typeof actualLogEventAnalytics = {
   logConsultItinerary: jest.fn(),
   logConsultOffer: jest.fn(),
   logConsultPracticalInformations: jest.fn(),
+  logConsultStock: jest.fn(),
   logConsultSubscriptionModal: jest.fn(),
   logConsultThematicHome: jest.fn(),
   logConsultTutorial: jest.fn(),

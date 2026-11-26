@@ -4,8 +4,10 @@ import {
   MovieScreeningBookingData,
   MovieScreeningUserData,
 } from 'features/offer/components/MovieScreeningCalendar/types'
+import { analytics } from 'libs/analytics/provider'
 import { formatCurrencyFromCents } from 'shared/currency/formatCurrencyFromCents'
 import { Currency } from 'shared/currency/useGetCurrencyToDisplay'
+import { MovieScreeningOrigin } from 'shared/types'
 
 import { getCinemaScreeningCardDisabledReason } from './getCinemaScreeningCardDisabledReason'
 import { getCinemaScreeningFeaturesProps } from './getCinemaScreeningFeaturesProps'
@@ -20,6 +22,8 @@ type Props = {
   onPressOfferCTA?: VoidFunction
   movieScreeningUserData?: MovieScreeningUserData
   isExternalBookingsDisabled?: boolean
+  offerId: number
+  origin: MovieScreeningOrigin
 }
 
 export const mapStockToCinemaScreeningCardProps = ({
@@ -31,6 +35,8 @@ export const mapStockToCinemaScreeningCardProps = ({
   onPressOfferCTA,
   movieScreeningUserData,
   isExternalBookingsDisabled,
+  offerId,
+  origin,
 }: Props): CinemaScreeningCardProps | undefined => {
   if (!screening.beginningDatetime) {
     return undefined
@@ -56,6 +62,12 @@ export const mapStockToCinemaScreeningCardProps = ({
       hour: beginningDate.getHours(),
       stockId: screening.id,
     })
+    void analytics.logConsultStock({
+      offerId: offerId,
+      stockId: screening.id,
+      origin,
+    })
+
     onPressOfferCTA?.()
   }
 
