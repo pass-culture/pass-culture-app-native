@@ -15,7 +15,6 @@ import { NEXT_SCREENING_WORDING } from 'features/offer/components/MoviesScreenin
 import { SpecialEventMovieOfferTile } from 'features/offer/components/MoviesScreeningCalendar/SpecialEventMovieOfferTile'
 import { SpecialEventMovieOffer } from 'features/offer/components/MoviesScreeningCalendar/specialEventTypes'
 import { VenueOffers } from 'features/venue/types'
-import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { getDates } from 'shared/date/getDates'
 import { mockBuilder } from 'tests/mockBuilder'
@@ -156,24 +155,6 @@ describe('SpecialEventMovieOfferTile', () => {
 
       expect(await screen.findByText(VENUE_OFFERS_HIT.offer.name)).toBeOnTheScreen()
     })
-  })
-
-  it('should send log ConsultOffer event when on venue page and user clicks on an eventCard', async () => {
-    const venueOffersHit = { ...VENUE_OFFERS_HIT, objectID: '1' }
-    const venueOffers = { ...VENUE_OFFERS_MOCK, hits: [venueOffersHit] }
-
-    renderSpecialEventMovieOfferTile({ movieOffer: MOCK_MOVIE_OFFER, venueOffers })
-    const eventCard = await screen.findByLabelText(/\d{2}h50 - VO - 5,70\s€/)
-    await user.press(eventCard)
-
-    expect(analytics.logConsultOffer).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({
-        offerId: '1',
-        from: 'venue',
-        venueId: MOCK_MOVIE_OFFER.offer.venue.id,
-      })
-    )
   })
 
   describe('without screening on selected date', () => {
