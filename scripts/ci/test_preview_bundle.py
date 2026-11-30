@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import cleanup_preview_channel
 import preview_channel
 import publish_preview_fingerprint
 import update_preview_qr_comment
@@ -45,6 +46,40 @@ class PreviewChannelTest(unittest.TestCase):
             )
             self.assertEqual(completed.returncode, 0, completed.stderr)
             self.assertEqual(output.read_text(encoding="utf-8"), "channel=PC-42\n")
+
+
+class CleanupPreviewChannelTest(unittest.TestCase):
+    def test_accepts_ticket_channels_only(self) -> None:
+        cleanup_preview_channel.assert_preview_channel("PC-39912")
+        with self.assertRaises(SystemExit):
+            cleanup_preview_channel.assert_preview_channel("production")
+        with self.assertRaises(SystemExit):
+            cleanup_preview_channel.assert_preview_channel("pc-1")
+
+    def test_parses_bundle_list_array(self) -> None:
+        bundles = cleanup_preview_channel.parse_bundle_list(
+            json.dumps([{"id": "bundle-a"}, {"id": "bundle-b"}, {"name": "skip"}])
+        )
+        self.assertEqual(
+            [cleanup_preview_channel.bundle_id(bundle) for bundle in bundles],
+            ["bundle-a", "bundle-b", None],
+        )
+
+    def test_parses_bundle_list_wrapped_data(self) -> None:
+        bundles = cleanup_preview_channel.parse_bundle_list(
+            json.dumps({"data": [{"bundleId": "wrapped-1"}]})
+        )
+        self.assertEqual(cleanup_preview_channel.bundle_id(bundles[0]), "wrapped-1")
+
+    def test_parses_empty_bundle_list(self) -> None:
+        self.assertEqual(cleanup_preview_channel.parse_bundle_list(""), [])
+        self.assertEqual(cleanup_preview_channel.parse_bundle_list("[]"), [])
+
+    def test_parses_json_after_cli_banner(self) -> None:
+        bundles = cleanup_preview_channel.parse_bundle_list(
+            "Hot Updater banner\n[{\"id\": \"from-banner\"}]\n"
+        )
+        self.assertEqual(cleanup_preview_channel.bundle_id(bundles[0]), "from-banner")
 
 
 class FingerprintLookupTest(unittest.TestCase):
