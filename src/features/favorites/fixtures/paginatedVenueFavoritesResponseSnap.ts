@@ -9,11 +9,27 @@ export const paginatedVenueFavoritesResponseSnap = toMutable({
   favorites: [
     {
       id: 480,
-      venue: { id: 5543, image: 'image1', name: 'Le Petit Rintintin 1' },
+      venue: {
+        address: {
+          street: '1 boulevard Poissonnière',
+          postalCode: '75000',
+          city: 'Paris',
+        },
+        id: 5543,
+        image: 'image1',
+        isOpenToPublic: true,
+        name: 'Le Petit Rintintin 1',
+      },
     },
     {
       id: 481,
-      venue: { id: 2, image: 'image2', name: 'Lieu 2' },
+      venue: {
+        address: null,
+        id: 2,
+        image: 'image2',
+        isOpenToPublic: false,
+        name: 'Lieu 2',
+      },
     },
   ],
 } as const satisfies ReadonlyDeep<PaginatedResponseFavoriteVenueResponse>)

@@ -9,6 +9,7 @@ import { WebShareModal } from 'features/share/pages/WebShareModal'
 import { analytics } from 'libs/analytics/provider'
 import { Image } from 'libs/resizing-image-on-demand/Image'
 import { useRemoveVenueFavoriteMutation } from 'queries/favorites/useRemoveFavoriteMutation'
+import { formatFullAddress } from 'shared/address/addressFormatter'
 import { useModal } from 'ui/components/modals/useModal'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 
@@ -53,6 +54,11 @@ export const FavoriteVenue: FunctionComponent<Props> = ({ favorite }) => {
       <FavoriteArtistVenue
         favorite={favorite}
         title={venue.name}
+        subtitle={
+          venue.isOpenToPublic && venue.address
+            ? formatFullAddress(venue.address.street, venue.address.postalCode, venue.address.city)
+            : undefined
+        }
         navigateTo={{ screen: 'Venue', params: { id: venue.id } }}
         isRemoving={isRemoving}
         onRemove={() => removeFavorite(favorite.id)}
