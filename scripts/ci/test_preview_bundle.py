@@ -81,6 +81,25 @@ class CleanupPreviewChannelTest(unittest.TestCase):
         )
         self.assertEqual(cleanup_preview_channel.bundle_id(bundles[0]), "from-banner")
 
+    def test_extracts_storage_uris_from_bundle(self) -> None:
+        uris = cleanup_preview_channel.storage_uris_from_bundle(
+            {
+                "id": "bundle-1",
+                "storageUri": "gs://pc-native-preview.firebasestorage.app/bundles/a/bundle.zip",
+                "manifestStorageUri": "gs://pc-native-preview.firebasestorage.app/bundles/a/manifest.json",
+                "assetBaseStorageUri": "not-a-gs-uri",
+                "patch_storage_uri": "gs://pc-native-preview.firebasestorage.app/bundles/a/patch",
+            }
+        )
+        self.assertEqual(
+            uris,
+            [
+                "gs://pc-native-preview.firebasestorage.app/bundles/a/bundle.zip",
+                "gs://pc-native-preview.firebasestorage.app/bundles/a/manifest.json",
+                "gs://pc-native-preview.firebasestorage.app/bundles/a/patch",
+            ],
+        )
+
 
 class FingerprintLookupTest(unittest.TestCase):
     def test_reads_the_testing_uri(self) -> None:
