@@ -94,6 +94,7 @@ export const FavoritesTabViewsProvider = ({ children }: PropsWithChildren) => {
   const [unviewedFavorites, setUnviewedFavorites] = useState(emptyUnviewedFavorites)
   const [isReady, setIsReady] = useState(false)
   const unviewedFavoritesRef = useRef(unviewedFavorites)
+  const isReadyRef = useRef(false)
   const pendingUpdatesRef = useRef<Partial<Record<FavoriteType, FavoriteUpdate[]>>>({})
 
   useEffect(function initializeUnviewedFavorites() {
@@ -115,8 +116,9 @@ export const FavoritesTabViewsProvider = ({ children }: PropsWithChildren) => {
           pendingUpdates[FavoriteType.ARTIST] ?? []
         ),
       }
-      pendingUpdatesRef.current = {}
       unviewedFavoritesRef.current = initialUnviewedFavorites
+      pendingUpdatesRef.current = {}
+      isReadyRef.current = true
       setUnviewedFavorites(initialUnviewedFavorites)
       setIsReady(true)
 
@@ -132,28 +134,25 @@ export const FavoritesTabViewsProvider = ({ children }: PropsWithChildren) => {
     }
   }, [])
 
-  const updateUnviewedFavorites = useCallback(
-    (type: FavoriteType, update: FavoriteUpdate) => {
-      const currentFavoriteIds = unviewedFavoritesRef.current[type]
-      const nextFavoriteIds = applyFavoriteUpdate(currentFavoriteIds, update)
-      const hasChanged = nextFavoriteIds !== currentFavoriteIds
-      const nextUnviewedFavorites = {
-        ...unviewedFavoritesRef.current,
-        [type]: nextFavoriteIds,
-      }
-      if (hasChanged) {
-        unviewedFavoritesRef.current = nextUnviewedFavorites
-        setUnviewedFavorites(nextUnviewedFavorites)
-      }
+  const updateUnviewedFavorites = useCallback((type: FavoriteType, update: FavoriteUpdate) => {
+    const currentFavoriteIds = unviewedFavoritesRef.current[type]
+    const nextFavoriteIds = applyFavoriteUpdate(currentFavoriteIds, update)
+    const hasChanged = nextFavoriteIds !== currentFavoriteIds
+    const nextUnviewedFavorites = {
+      ...unviewedFavoritesRef.current,
+      [type]: nextFavoriteIds,
+    }
+    if (hasChanged) {
+      unviewedFavoritesRef.current = nextUnviewedFavorites
+      setUnviewedFavorites(nextUnviewedFavorites)
+    }
 
-      if (isReady) {
-        if (hasChanged) void storage.saveObject(STORAGE_KEYS[type], nextUnviewedFavorites[type])
-      } else {
-        pendingUpdatesRef.current[type] = [...(pendingUpdatesRef.current[type] ?? []), update]
-      }
-    },
-    [isReady]
-  )
+    if (isReadyRef.current) {
+      if (hasChanged) void storage.saveObject(STORAGE_KEYS[type], nextUnviewedFavorites[type])
+    } else {
+      pendingUpdatesRef.current[type] = [...(pendingUpdatesRef.current[type] ?? []), update]
+    }
+  }, [])
 
   const markFavoritesViewed = useCallback(
     (type: FavoriteType) => updateUnviewedFavorites(type, { type: 'viewed' }),

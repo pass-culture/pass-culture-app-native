@@ -110,6 +110,19 @@ describe('TabLayout', () => {
     expect(screen.getByText('1')).toBeOnTheScreen()
   })
 
+  it('should keep a labeled chip visible on the active tab', () => {
+    render(
+      <TabLayout
+        tabPanels={tabPanels}
+        tabs={[{ key: Tab.OFFERS, chip: { label: '1', accessibilityLabel: '1 offre' } }]}
+        defaultTab={Tab.OFFERS}
+      />
+    )
+
+    expect(screen.getByTestId('chip')).toBeOnTheScreen()
+    expect(screen.getByText('1')).toBeOnTheScreen()
+  })
+
   it('should hide a chip from the active tab', () => {
     render(
       <TabLayout

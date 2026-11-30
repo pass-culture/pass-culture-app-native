@@ -56,14 +56,15 @@ export const InfoTab = <TabKeyType extends string>({
   const selectedLabel = isSelected ? 'sélectionné' : 'non sélectionné'
 
   // We recompute the accessibility label here to include the role in mobile
-  const hasChip = Boolean(chip) && !isSelected
+  const visibleChip = chip && (!!chip.label || !isSelected) ? chip : undefined
+  const chipLabel = visibleChip?.label
   const accessibilityLabel = isWeb
-    ? getComputedAccessibilityLabel(tab, hasChip ? chip?.accessibilityLabel : undefined)
+    ? getComputedAccessibilityLabel(tab, visibleChip?.accessibilityLabel)
     : getComputedAccessibilityLabel(
         `Onglet ${tabIndex}/${totalTabs}`,
         tab,
         selectedLabel,
-        hasChip ? chip?.accessibilityLabel : undefined
+        visibleChip?.accessibilityLabel
       )
 
   return (
@@ -80,15 +81,12 @@ export const InfoTab = <TabKeyType extends string>({
         <TabTitle isHover={isHover} isSelected={isSelected}>
           {tab}
         </TabTitle>
-        {hasChip &&
-          chip &&
-          (chip.label ? (
-            <ChipContainer accessibilityLabel={chip.accessibilityLabel} testID="chip">
-              <Counter>{chip.label}</Counter>
-            </ChipContainer>
-          ) : (
-            <ChipDot testID="chip" />
-          ))}
+        {chipLabel ? (
+          <ChipContainer accessibilityLabel={visibleChip.accessibilityLabel} testID="chip">
+            <Counter>{chipLabel}</Counter>
+          </ChipContainer>
+        ) : null}
+        {visibleChip && !chipLabel ? <ChipDot testID="chip" /> : null}
       </TabTitleContainer>
       <BarOfSelectedTab isSelected={isSelected} />
     </StyledTouchableTab>

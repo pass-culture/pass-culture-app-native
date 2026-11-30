@@ -86,4 +86,20 @@ describe('FavoritesTabViewsProvider', () => {
       expect(await storage.readObject('unviewed_favorite_artist_ids')).toEqual([10, 11])
     })
   })
+
+  it('should persist updates from callbacks created before storage is ready', async () => {
+    const { result } = renderHook(() => useFavoritesTabViews(), {
+      wrapper: FavoritesTabViewsProvider,
+    })
+    const markFavoriteUnviewed = result.current.markFavoriteUnviewed
+
+    await waitFor(() => expect(result.current.isReady).toBe(true))
+
+    act(() => markFavoriteUnviewed(FavoriteType.ARTIST, 12))
+
+    await waitFor(async () => {
+      expect(result.current.unviewedFavorites[FavoriteType.ARTIST]).toEqual([12])
+      expect(await storage.readObject('unviewed_favorite_artist_ids')).toEqual([12])
+    })
+  })
 })
