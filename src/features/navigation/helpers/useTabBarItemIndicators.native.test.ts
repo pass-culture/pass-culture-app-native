@@ -1,60 +1,80 @@
+import {
+  PaginatedResponseFavoriteArtistResponse,
+  PaginatedResponseFavoriteOfferResponseV2,
+  PaginatedResponseFavoriteVenueResponse,
+} from 'api/gen'
 import { availableReactionsSnap } from 'features/bookings/fixtures/availableReactionSnap'
+import { FavoriteType } from 'features/favorites/enum'
+import { paginatedArtistFavoritesResponseSnap } from 'features/favorites/fixtures/paginatedArtistFavoritesResponseSnap'
+import { paginatedOfferFavoritesResponseSnap } from 'features/favorites/fixtures/paginatedOfferFavoritesResponseSnap'
+import { paginatedVenueFavoritesResponseSnap } from 'features/favorites/fixtures/paginatedVenueFavoritesResponseSnap'
 import {
   favoritesTabViewsActions,
   useFavoritesTabViews,
 } from 'features/favorites/store/favoritesTabViewsStore'
 import { useTabBarItemIndicators } from 'features/navigation/helpers/useTabBarItemIndicators'
+import { beneficiaryUser } from 'fixtures/user'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { QueryKeys } from 'libs/queryKeys'
 import { storage } from 'libs/storage'
-import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { renderHook, waitFor } from 'tests/utils'
+import { mockAuthContextWithUser } from 'tests/AuthContextUtils'
+import { mockServer } from 'tests/mswServer'
+import { queryCache, reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
+import { act, renderHook, waitFor } from 'tests/utils'
 
-const mockAvailableReactionsSnap = availableReactionsSnap
-let mockOfferFavorites = { favorites: [{ id: 1 }] }
-let mockVenueFavorites = { favorites: [{ id: 2 }, { id: 3 }] }
-let mockArtistFavorites = { favorites: [] as { id: number }[] }
-let mockEnableFavoriteChip = true
+jest.mock('libs/jwt/jwt')
+jest.mock('libs/network/NetInfoWrapper')
+jest.mock('features/auth/context/AuthContext')
 
-jest.mock('features/reactions/queries/useAvailableReactionQuery', () => ({
-  useAvailableReactionQuery: jest.fn(() => ({
-    data: mockAvailableReactionsSnap,
-  })),
-}))
-
-jest.mock('features/auth/context/AuthContext', () => ({
-  ...jest.requireActual('features/auth/context/AuthContext'),
-  useAuthContext: () => ({ isLoggedIn: true }),
-}))
-
-jest.mock('queries/favorites/useFavoritesQuery', () => ({
-  useOfferFavoritesQuery: () => ({ data: mockOfferFavorites }),
-  useVenueFavoritesQuery: () => ({ data: mockVenueFavorites }),
-  useArtistFavoritesQuery: () => ({ data: mockArtistFavorites }),
-}))
-
-jest.mock('libs/firebase/firestore/featureFlags/useFeatureFlag', () => ({
-  useFeatureFlag: (flag: string) => (flag === 'enableFavoriteChip' ? mockEnableFavoriteChip : true),
-}))
+const waitForQuerySuccess = (...queryKeys: QueryKeys[]) =>
+  waitFor(() => {
+    queryKeys.forEach((queryKey) => {
+      expect(queryCache.find({ queryKey: [queryKey] })?.state.status).toBe('success')
+    })
+  })
 
 describe('useTabBarItemIndicators', () => {
   beforeEach(async () => {
-    mockOfferFavorites = { favorites: [{ id: 1 }] }
-    mockVenueFavorites = { favorites: [{ id: 2 }, { id: 3 }] }
-    mockArtistFavorites = { favorites: [] }
-    mockEnableFavoriteChip = true
+    mockAuthContextWithUser(beneficiaryUser, { persist: true })
+    setFeatureFlags([
+      RemoteStoreFeatureFlags.ENABLE_FAVORITE_CHIP,
+      RemoteStoreFeatureFlags.WIP_FAVORITES_HUB,
+    ])
+    mockServer.getApi('/v2/reaction/available', availableReactionsSnap)
+    mockServer.getApi<PaginatedResponseFavoriteOfferResponseV2>(
+      '/v2/me/favorites/offers',
+      paginatedOfferFavoritesResponseSnap
+    )
+    mockServer.getApi<PaginatedResponseFavoriteVenueResponse>(
+      '/v2/me/favorites/venues',
+      paginatedVenueFavoritesResponseSnap
+    )
+    mockServer.getApi<PaginatedResponseFavoriteArtistResponse>(
+      '/v2/me/favorites/artists',
+      paginatedArtistFavoritesResponseSnap
+    )
     await Promise.all([
       storage.clear('unviewed_favorite_offer_ids'),
       storage.clear('unviewed_favorite_venue_ids'),
       storage.clear('unviewed_favorite_artist_ids'),
     ])
     favoritesTabViewsActions.reset()
-    await storage.saveObject('unviewed_favorite_venue_ids', [2, 3])
+    await storage.saveObject('unviewed_favorite_venue_ids', [480, 481])
     await favoritesTabViewsActions.initialize()
   })
 
-  it('should return numeric badges by route without encoding the favorites chip as a number', () => {
+  it('should return numeric badges by route without encoding the favorites chip as a number', async () => {
     const { result } = renderHook(() => useTabBarItemIndicators(), {
       wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
+
+    await waitForQuerySuccess(
+      QueryKeys.AVAILABLE_REACTION,
+      QueryKeys.FAVORITES_OFFER,
+      QueryKeys.FAVORITES_VENUE,
+      QueryKeys.FAVORITES_ARTIST
+    )
 
     expect(result.current.badgeValues).toEqual({ Bookings: 2 })
   })
@@ -64,11 +84,18 @@ describe('useTabBarItemIndicators', () => {
       wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
 
-    await waitFor(() => expect(result.current.showFavoritesChip).toBe(true))
+    await waitForQuerySuccess(
+      QueryKeys.AVAILABLE_REACTION,
+      QueryKeys.FAVORITES_OFFER,
+      QueryKeys.FAVORITES_VENUE,
+      QueryKeys.FAVORITES_ARTIST
+    )
+
+    expect(result.current.showFavoritesChip).toBe(true)
   })
 
   it('should not show the favorites chip when its feature flag is disabled', async () => {
-    mockEnableFavoriteChip = false
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_FAVORITES_HUB])
     const { result } = renderHook(
       () => ({
         indicators: useTabBarItemIndicators(),
@@ -80,24 +107,30 @@ describe('useTabBarItemIndicators', () => {
     )
 
     await waitFor(() => expect(result.current.isReady).toBe(true))
+    await waitForQuerySuccess(QueryKeys.AVAILABLE_REACTION)
 
     expect(result.current.indicators.showFavoritesChip).toBe(false)
   })
 
   it('should keep the chip until all unviewed favorites are removed', async () => {
-    const { result, rerender } = renderHook(() => useTabBarItemIndicators(), {
+    const { result } = renderHook(() => useTabBarItemIndicators(), {
       wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
 
-    await waitFor(() => expect(result.current.showFavoritesChip).toBe(true))
-
-    mockVenueFavorites = { favorites: [{ id: 3 }] }
-    rerender(undefined)
+    await waitForQuerySuccess(
+      QueryKeys.AVAILABLE_REACTION,
+      QueryKeys.FAVORITES_OFFER,
+      QueryKeys.FAVORITES_VENUE,
+      QueryKeys.FAVORITES_ARTIST
+    )
 
     expect(result.current.showFavoritesChip).toBe(true)
 
-    mockVenueFavorites = { favorites: [] }
-    rerender(undefined)
+    act(() => favoritesTabViewsActions.removeUnviewedFavorite(FavoriteType.VENUE, 480))
+
+    expect(result.current.showFavoritesChip).toBe(true)
+
+    act(() => favoritesTabViewsActions.removeUnviewedFavorite(FavoriteType.VENUE, 481))
 
     await waitFor(() => expect(result.current.showFavoritesChip).toBe(false))
   })
