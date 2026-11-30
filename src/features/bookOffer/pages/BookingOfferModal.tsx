@@ -69,7 +69,7 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
     : undefined
   const playlistType = route.params?.playlistType
 
-  const { user: { id: userId = 0 } = {} } = useAuthContext()
+  const { user } = useAuthContext()
 
   const isQualtricsSurveyEnabled = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_QUALTRICS_SURVEY)
 
@@ -151,19 +151,6 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
     onLeftIconPress,
   } as ModalLeftIconProps
 
-  useEffect(() => {
-    dispatch({ type: 'SET_OFFER_ID', payload: offerId })
-    if (!bookingDataMovieScreening) {
-      return
-    }
-    dispatch({
-      type: 'SELECT_DATE',
-      payload: bookingDataMovieScreening.date,
-    })
-    dispatch({ type: 'CHANGE_STEP', payload: Step.DUO })
-    dispatch({ type: 'SELECT_STOCK', payload: bookingDataMovieScreening.stockId })
-  }, [offerId, dispatch, bookingDataMovieScreening])
-
   const {
     visible: qualtricsSurveyModalVisible,
     showModal: showQualtricsSurveyModal,
@@ -194,6 +181,8 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
     step,
   ])
 
+  if (!user) return null
+
   return visible ? (
     <AppModal
       testID="modalWithPricesByCategories"
@@ -217,7 +206,7 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
     </AppModal>
   ) : (
     <BookingCanceledSurveyModal
-      userId={userId}
+      userId={user.id}
       offerId={offerId}
       visible={isQualtricsSurveyEnabled && qualtricsSurveyModalVisible}
       hideModal={hideQualtricsSurveyModal}
@@ -228,7 +217,11 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
 export const BookingOfferModal: React.FC<
   BookingOfferModalComponentProps & { dismissModal: () => void }
 > = ({ dismissModal, ...props }) => (
-  <BookingWrapper dismissModal={dismissModal}>
+  <BookingWrapper
+    dismissModal={dismissModal}
+    offerId={props.offerId}
+    visible={props.visible}
+    bookingDataMovieScreening={props.bookingDataMovieScreening}>
     <BookingOfferModalComponent {...props} />
   </BookingWrapper>
 )

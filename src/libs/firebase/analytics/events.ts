@@ -73,6 +73,7 @@ export enum AnalyticsEvent {
   DISMISS_SHARE_APP = 'DismissShareApp',
   DISPLAY_ACHIEVEMENTS = 'DisplayAchievements',
   DISPLAY_FORCED_LOGIN_HELP_MESSAGE = 'DisplayForcedLoginHelpMessage',
+  DISPLAY_MODAL = 'DisplayModal',
   EXTEND_SEARCH_RADIUS_CLICKED = 'ExtendSearchRadiusClicked',
   GO_TO_PROFIL = 'GoToProfil',
   HAS_ACCEPTED_ALL_COOKIES = 'HasAcceptedAllCookies',

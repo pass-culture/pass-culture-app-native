@@ -373,6 +373,12 @@ export const logEventAnalytics = {
   }) => analytics.logEvent({ firebase: AnalyticsEvent.DISPLAY_ACHIEVEMENTS }, params),
   logDisplayForcedLoginHelpMessage: () =>
     analytics.logEvent({ firebase: AnalyticsEvent.DISPLAY_FORCED_LOGIN_HELP_MESSAGE }),
+  logDisplayModal: (params: {
+    funnel?: string
+    modalName: string
+    userId?: number
+    offerId?: number
+  }) => analytics.logEvent({ firebase: AnalyticsEvent.DISPLAY_MODAL }, params),
   logExtendSearchRadiusClicked: (searchId?: string) =>
     analytics.logEvent({ firebase: AnalyticsEvent.EXTEND_SEARCH_RADIUS_CLICKED }, { searchId }),
   logFeatureFeedbackClicked: (params: {

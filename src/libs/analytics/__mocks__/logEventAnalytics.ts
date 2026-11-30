@@ -74,6 +74,7 @@ export const logEventAnalytics: typeof actualLogEventAnalytics = {
   logDismissShareApp: jest.fn(),
   logDisplayAchievements: jest.fn(),
   logDisplayForcedLoginHelpMessage: jest.fn(),
+  logDisplayModal: jest.fn(),
   logExtendSearchRadiusClicked: jest.fn(),
   logFeatureFeedbackClicked: jest.fn(),
   logGoToProfil: jest.fn(),

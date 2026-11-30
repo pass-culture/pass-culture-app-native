@@ -1,6 +1,6 @@
 import mockdate from 'mockdate'
 
-import { initialBookingState, bookOfferReducer, Step } from './reducer'
+import { initialBookingState, bookOfferReducer, getInitialBookingState, Step } from './reducer'
 
 const Today = new Date(2020, 10, 1)
 
@@ -10,6 +10,41 @@ describe('Book Offer reducer', () => {
   })
 
   const state = initialBookingState
+
+  it('should handle INITIALIZE', () => {
+    const payload = { ...initialBookingState, offerId: 20, step: Step.DUO }
+    const newState = bookOfferReducer(
+      { ...state, quantity: 2 },
+      {
+        type: 'INITIALIZE',
+        payload,
+      }
+    )
+
+    expect(newState).toStrictEqual(payload)
+  })
+
+  it('should build initial state at date step without preselected stock', () => {
+    expect(getInitialBookingState({ offerId: 20 })).toStrictEqual({
+      ...initialBookingState,
+      offerId: 20,
+    })
+  })
+
+  it('should build initial state at duo step with a preselected stock', () => {
+    expect(
+      getInitialBookingState({
+        offerId: 20,
+        preselectedStock: { date: Today, stockId: 6177 },
+      })
+    ).toStrictEqual({
+      ...initialBookingState,
+      offerId: 20,
+      date: Today,
+      stockId: 6177,
+      step: Step.DUO,
+    })
+  })
 
   it('should handle SET_OFFER_ID', () => {
     const newState = bookOfferReducer(state, { type: 'SET_OFFER_ID', payload: 20 })

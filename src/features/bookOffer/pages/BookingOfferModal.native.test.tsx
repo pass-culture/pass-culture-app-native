@@ -144,10 +144,6 @@ describe('<BookingOfferModalComponent />', () => {
     await user.press(dismissModalButton)
 
     expect(mockDispatch).toHaveBeenCalledWith({ type: 'RESET' })
-    expect(mockDispatch).toHaveBeenNthCalledWith(1, {
-      type: 'SET_OFFER_ID',
-      payload: mockOffer.id,
-    })
     expect(mockDismissModal).toHaveBeenCalledTimes(1)
   })
 
@@ -158,7 +154,7 @@ describe('<BookingOfferModalComponent />', () => {
 
     await user.press(dismissModalButton)
 
-    expect(mockDispatch).toHaveBeenNthCalledWith(2, { type: 'SET_OFFER_ID', payload: 20 })
+    expect(mockDispatch).toHaveBeenNthCalledWith(1, { type: 'SET_OFFER_ID', payload: 20 })
   })
 
   it('should not log event ClickBookOffer when modal is not visible', () => {
@@ -468,23 +464,6 @@ describe('<BookingOfferModalComponent />', () => {
         hour: 15,
         stockId: 6177,
       }
-
-      it('should update bookingState when bookingDataMovieScreening props is received', async () => {
-        mockUseBookingContext.mockReturnValueOnce({
-          bookingState: {
-            offerId: mockOffer.id,
-            step: Step.DATE,
-          } as BookingState,
-          dismissModal: mockDismissModal,
-          dispatch: mockDispatch,
-        })
-        renderBookingOfferModal({ bookingDataMovieScreening })
-
-        expect(mockDispatch).toHaveBeenNthCalledWith(2, {
-          type: 'SELECT_DATE',
-          payload: bookingDataMovieScreening.date,
-        })
-      })
 
       it('should log HAS_BOOKED_CINE_SCREENING_OFFER', async () => {
         renderBookingOfferModal({ bookingDataMovieScreening })
