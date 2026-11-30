@@ -14,6 +14,7 @@ import { FavoriteType } from 'features/favorites/enum'
 import { favoriteArtistResponseSnap } from 'features/favorites/fixtures/favoriteArtistResponseSnap'
 import { favoriteVenueResponseSnap } from 'features/favorites/fixtures/favoriteVenueResponseSnap'
 import { paginatedOfferFavoritesResponseSnap } from 'features/favorites/fixtures/paginatedOfferFavoritesResponseSnap'
+import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
 import { UserProfile } from 'features/share/types'
 import { beneficiaryUser } from 'fixtures/user'
 import { analytics } from 'libs/analytics/provider'
@@ -161,6 +162,7 @@ describe('FavoritesResults component', () => {
       storage.clear('unviewed_favorite_venue_ids'),
       storage.clear('unviewed_favorite_artist_ids'),
     ])
+    favoritesTabViewsActions.reset()
   })
 
   it('should show no result message when list is empty', async () => {

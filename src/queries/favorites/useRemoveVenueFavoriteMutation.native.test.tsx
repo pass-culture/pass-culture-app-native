@@ -5,6 +5,7 @@ import { useFavoritesTabViews } from 'features/favorites/context/FavoritesTabVie
 import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { FavoriteType } from 'features/favorites/enum'
 import { paginatedVenueFavoritesResponseSnap } from 'features/favorites/fixtures/paginatedVenueFavoritesResponseSnap'
+import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
 import { simulateBackendForVenue } from 'features/favorites/tests/simulateBackendForVenue'
 import { storage } from 'libs/storage'
 import { useRemoveVenueFavoriteMutation } from 'queries/favorites/useRemoveFavoriteMutation'
@@ -17,6 +18,10 @@ jest.mock('libs/jwt/jwt')
 jest.unmock('@tanstack/react-query')
 
 describe('useRemoveVenueFavoriteMutation', () => {
+  beforeEach(() => {
+    favoritesTabViewsActions.reset()
+  })
+
   it('should remove favorite', async () => {
     const favorite = paginatedVenueFavoritesResponseSnap.favorites[0]
     const favoriteId = favorite.id

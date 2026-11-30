@@ -19,7 +19,10 @@ export type StoreConfig<
 > = {
   name: string
   defaultState: State
-  actions: (setState: StoreType<State>['setState']) => Actions
+  actions: (
+    setState: StoreType<State>['setState'],
+    getState: StoreType<State>['getState']
+  ) => Actions
   selectors?: Selectors
   options?: Options<State>
 }

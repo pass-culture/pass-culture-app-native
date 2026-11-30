@@ -48,7 +48,7 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
   const enableFavoriteChip = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_FAVORITE_CHIP)
   const enableFavoritesHub = useFeatureFlag(RemoteStoreFeatureFlags.WIP_FAVORITES_HUB)
   const { isLoggedIn, user } = useAuthContext()  
-const isFocused = useIsFocused()
+  const isFocused = useIsFocused()
   const { isReady, unviewedFavorites, markFavoritesViewed } = useFavoritesTabViews()
   const {
     data: offerFavorites,
@@ -220,7 +220,7 @@ const isFocused = useIsFocused()
           : undefined,
     },
   ]
-  const showSortButton = sortedFavorites.length > 0 && selectedTab === Tab.OFFERS
+  const showSortButton = isLoggedIn && sortedFavorites.length > 0 && selectedTab === Tab.OFFERS
 
   return (
     <React.Fragment>

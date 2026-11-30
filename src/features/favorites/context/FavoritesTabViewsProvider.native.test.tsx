@@ -1,4 +1,5 @@
 import { FavoriteType } from 'features/favorites/enum'
+import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
 import { storage } from 'libs/storage'
 import { act, renderHook, waitFor } from 'tests/utils'
 
@@ -11,6 +12,7 @@ describe('FavoritesTabViewsProvider', () => {
       storage.clear('unviewed_favorite_venue_ids'),
       storage.clear('unviewed_favorite_artist_ids'),
     ])
+    favoritesTabViewsActions.reset()
   })
 
   it('should restore unviewed favorite IDs from local storage', async () => {

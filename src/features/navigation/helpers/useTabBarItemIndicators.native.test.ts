@@ -5,6 +5,7 @@ import {
   FavoritesTabViewsProvider,
   useFavoritesTabViews,
 } from 'features/favorites/context/FavoritesTabViewsProvider'
+import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
 import { useTabBarItemIndicators } from 'features/navigation/helpers/useTabBarItemIndicators'
 import { storage } from 'libs/storage'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -48,6 +49,7 @@ describe('useTabBarItemIndicators', () => {
       storage.clear('unviewed_favorite_venue_ids'),
       storage.clear('unviewed_favorite_artist_ids'),
     ])
+    favoritesTabViewsActions.reset()
     await storage.saveObject('unviewed_favorite_venue_ids', [2, 3])
   })
 

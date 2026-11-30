@@ -8,6 +8,7 @@ import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { FavoriteType } from 'features/favorites/enum'
 import { favoriteArtistResponseSnap } from 'features/favorites/fixtures/favoriteArtistResponseSnap'
 import * as firstFavoriteModule from 'features/favorites/helpers/firstFavoriteSnackBar'
+import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
 import { simulateBackendForArtist } from 'features/favorites/tests/simulateBackendForArtist'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
@@ -29,8 +30,14 @@ const mockTriggerFirstFavoriteSnackBar = jest.spyOn(
 const artistId = mockArtist.id
 
 describe('useAddArtistMutation', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     setFeatureFlags()
+    favoritesTabViewsActions.reset()
+    await Promise.all([
+      storage.clear('unviewed_favorite_offer_ids'),
+      storage.clear('unviewed_favorite_venue_ids'),
+      storage.clear('unviewed_favorite_artist_ids'),
+    ])
   })
 
   it('should add favorite', async () => {
