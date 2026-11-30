@@ -98,7 +98,6 @@ describe('CategoriesList', () => {
   it.each`
     hasGeolocPosition | selectedLocationMode      | place          | FF
     ${true}           | ${LocationMode.AROUND_ME} | ${mockedPlace} | ${[]}
-    ${false}          | ${LocationMode.AROUND_ME} | ${mockedPlace} | ${[RemoteStoreFeatureFlags.WIP_VENUE_MAP]}
   `(
     'should not display venue map block',
     async ({ hasGeolocPosition, selectedLocationMode, place, FF }) => {

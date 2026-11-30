@@ -96,6 +96,41 @@ describe('syncLocation', () => {
       expect(locationSelectors.selectLocationMode()).toBe(LocationMode.EVERYWHERE)
     })
 
+    it('should fall back to EVERYWHERE when the user has chosen AROUND_ME but the device location is disabled', async () => {
+      locationActions.setLocationMode(LocationMode.AROUND_ME)
+      locationActions.setPermissionState(GeolocPermissionState.GRANTED)
+      mockGetGeolocPosition.mockRejectedValueOnce({
+        cause: { type: GeolocPositionError.SETTINGS_NOT_SATISFIED, message: 'error' },
+      })
+
+      await syncLocation()
+
+      expect(locationSelectors.selectLocationMode()).toBe(LocationMode.EVERYWHERE)
+      expect(locationSelectors.selectLocationLabel()).toBe('France entière')
+    })
+
+    it('should keep AROUND_PLACE when no position is found', async () => {
+      locationActions.setLocationMode(LocationMode.AROUND_PLACE)
+      locationActions.setPermissionState(GeolocPermissionState.GRANTED)
+      mockGetGeolocPosition.mockRejectedValueOnce({ cause: null })
+
+      await syncLocation()
+
+      expect(locationSelectors.selectLocationMode()).toBe(LocationMode.AROUND_PLACE)
+    })
+
+    it('should follow the position again once the device location is enabled again', async () => {
+      locationActions.setLocationMode(LocationMode.AROUND_ME)
+      locationActions.setPermissionState(GeolocPermissionState.GRANTED)
+      mockGetGeolocPosition.mockRejectedValueOnce({ cause: null })
+      await syncLocation()
+      mockGetGeolocPosition.mockResolvedValueOnce(position)
+
+      await syncLocation()
+
+      expect(locationSelectors.selectLocationMode()).toBe(LocationMode.AROUND_ME)
+    })
+
     it('should follow the position again once permission loss has forced EVERYWHERE', async () => {
       locationActions.setLocationMode(LocationMode.AROUND_ME)
       locationActions.setPermissionState(GeolocPermissionState.DENIED)
