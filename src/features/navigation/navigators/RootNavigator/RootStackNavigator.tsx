@@ -62,6 +62,7 @@ import { TabNavigationStateProvider } from 'features/navigation/TabBar/TabNaviga
 import { Offer } from 'features/offer/pages/Offer/Offer'
 import { OfferPreview } from 'features/offer/pages/OfferPreview/OfferPreview'
 import { OfferVideoPreview } from 'features/offer/pages/OfferVideoPreview/OfferVideoPreview'
+import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
 import { PreviewInstallModal } from 'features/preview/pages/PreviewInstallModal'
 import { ChangeEmailExpiredLink } from 'features/profile/pages/ChangeEmail/ChangeEmailExpiredLink'
 import { MandatoryUpdatePersonalData } from 'features/profile/pages/MandatoryUpdatePersonalData/MandatoryUpdatePersonalData'
@@ -503,16 +504,20 @@ const rootScreens: RouteConfig[] = [
       headerShown: false,
     },
   },
-  {
-    name: 'PreviewInstallModal',
-    component: PreviewInstallModal,
-    options: {
-      title: 'Installation preview',
-      presentation: Platform.OS === 'web' ? 'transparentModal' : 'modal',
-      animation: 'slide_from_bottom',
-      headerShown: false,
-    },
-  },
+  ...(isPreviewEnvironment()
+    ? [
+        {
+          name: 'PreviewInstallModal' as const,
+          component: PreviewInstallModal,
+          options: {
+            title: 'Installation preview',
+            presentation: Platform.OS === 'web' ? 'transparentModal' : 'modal',
+            animation: 'slide_from_bottom' as const,
+            headerShown: false,
+          },
+        },
+      ]
+    : []),
 ]
 
 // For some reason, inlining "withAsyncErrorBoundary" directly in the Screen's component prop causes unexpected behavior with a Youtube player when pressing fullscreen button

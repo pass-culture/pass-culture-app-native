@@ -14,6 +14,7 @@ import { ProfileStackNavigator } from 'features/navigation/navigators/ProfileSta
 import { RootStackParamList } from 'features/navigation/navigators/RootNavigator/types'
 import { SubscriptionStackNavigator } from 'features/navigation/navigators/SubscriptionStackNavigator/SubscriptionStackNavigator'
 import { BottomTabNavigator } from 'features/navigation/navigators/TabNavigator/TabStackNavigator'
+import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
 
 const rootStackNavigatorPathDefinition: PathConfigMap<RootStackParamList> = {
   // Account
@@ -205,10 +206,14 @@ const rootStackNavigatorPathDefinition: PathConfigMap<RootStackParamList> = {
   VenueMapLocationModal: {
     path: 'modale-de-localisation-carte',
   },
-  PreviewInstallModal: {
-    path: 'preview-install',
-    parse: screenParamsParser.PreviewInstallModal,
-  },
+  ...(isPreviewEnvironment()
+    ? {
+        PreviewInstallModal: {
+          path: 'preview-install',
+          parse: screenParamsParser.PreviewInstallModal,
+        },
+      }
+    : {}),
 }
 
 export const rootStackNavigatorPathConfig = {

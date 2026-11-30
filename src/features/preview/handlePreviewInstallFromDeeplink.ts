@@ -1,6 +1,7 @@
 import { HotUpdater } from '@hot-updater/react-native'
 
 import { isMatchingPreviewFingerprint } from 'features/preview/helpers/isMatchingPreviewFingerprint'
+import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
 import { loadPreviewChannel, PreviewChannelLoadResult } from 'features/preview/loadPreviewChannel'
 import { savePreviewInstall } from 'features/preview/previewInstallStorage'
 
@@ -19,6 +20,7 @@ export const handlePreviewInstallFromDeeplink = async ({
   fingerprint,
   downloadUrl,
 }: PreviewInstallDeeplinkParams): Promise<{ status: 'mismatch' } | PreviewChannelLoadResult> => {
+  if (!isPreviewEnvironment()) return { status: 'mismatch' }
   if (!channel || !fingerprint) return { status: 'mismatch' }
 
   await savePreviewInstall({
