@@ -15,4 +15,5 @@ export const buildArtistsQuery = ({ parameters }: BuildArtistsQueryArgs) => ({
   indexName: env.ALGOLIA_ARTISTS_INDEX_NAME,
   ...(parameters.query ? { facetFilters: [[`name:${parameters.query}`]] } : []),
   ...buildHitsPerPage(100),
+  clickAnalytics: true,
 })

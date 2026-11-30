@@ -11,5 +11,6 @@ export type FetchSearchArtistsResponse = {
         page: number
         nbPages: number
         userData: null
+        queryID?: string
       }
 } | null

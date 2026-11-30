@@ -8,7 +8,7 @@ import { ListHeaderComponent } from 'features/search/pages/SearchResults/v2/comp
 import { ANIMATION_DURATION } from 'features/search/pages/SearchResults/v2/components/SearchLists/searchLists.constants'
 import { SearchArtistItemWrapper } from 'features/search/pages/SearchResults/v2/components/SearchListsItems/SearchArtistItemWrapper'
 import { ArtistsListSkeleton } from 'features/search/pages/SearchResults/v2/components/SearchSkeletons/ArtistsListSkeleton'
-import { selectSearchArtists } from 'features/search/queries/useSearchArtists/selectors/selectSearchArtists'
+import { selectSearchArtistsWithQueryID } from 'features/search/queries/useSearchArtists/selectors/selectSearchArtistsWithQueryID'
 import { useSearchArtistsQuery } from 'features/search/queries/useSearchArtists/useSearchArtistsQuery'
 import { FetchSearchResultsArgs } from 'features/search/types'
 import { Artist } from 'features/venue/types'
@@ -19,8 +19,11 @@ import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
 import { Ul } from 'ui/components/Ul'
 
 export const ArtistsList: FC<{ searchFilters: FetchSearchResultsArgs }> = ({ searchFilters }) => {
-  const { data: artistsResponse = [], isLoading } = useSearchArtistsQuery(searchFilters, {
-    select: (data) => selectSearchArtists(data),
+  const {
+    data: { artists: artistsResponse = [], queryID } = { artists: [], queryID: undefined },
+    isLoading,
+  } = useSearchArtistsQuery(searchFilters, {
+    select: selectSearchArtistsWithQueryID,
   })
   const {
     searchState: { searchId },
@@ -57,7 +60,9 @@ export const ArtistsList: FC<{ searchFilters: FetchSearchResultsArgs }> = ({ sea
               <ListHeaderComponent title="Les artistes" nbItems={artistsResponse.length} />
             }
             ItemSeparatorComponent={LineSeparator}
-            renderItem={({ item }) => <SearchArtistItemWrapper item={item} />}
+            renderItem={({ item, index }) => (
+              <SearchArtistItemWrapper item={item} position={index} queryID={queryID} />
+            )}
             onViewableItemsChanged={handleViewableItemsChanged}
             viewabilityConfig={SEARCH_LIST_VIEWABILITY_CONFIG}
             contentContainerStyle={{
