@@ -7,7 +7,10 @@ import styled, { useTheme } from 'styled-components/native'
 
 import { MovieCalendarBottomBar } from 'features/offer/components/MovieCalendar/components/MovieCalendarBottomBar'
 import { MovieCalendarDay } from 'features/offer/components/MovieCalendar/components/MovieCalendarDay'
-import { SpecialEventBanner } from 'features/offer/components/OfferCine/SpecialEventBanner'
+import {
+  SpecialEventBanner,
+  SpecialEventBannerProps,
+} from 'features/offer/components/OfferCine/SpecialEventBanner'
 import { AbsoluteRoundedButton } from 'ui/components/buttons/AbsoluteRoundedButton'
 import { useHorizontalFlatListScroll } from 'ui/hooks/useHorizontalFlatListScroll'
 import { getSpacing } from 'ui/theme'
@@ -25,7 +28,7 @@ type Props = {
   itemWidth?: number
   onItemLayout?: (event: LayoutChangeEvent) => void
   shouldDisplaySpecialEventBanner?: boolean
-  specialEventBannerTitle?: string
+  specialEventBannerProps?: SpecialEventBannerProps
 }
 
 export const MovieCalendar: React.FC<Props> = ({
@@ -39,7 +42,7 @@ export const MovieCalendar: React.FC<Props> = ({
   onItemLayout,
   disabledDates,
   shouldDisplaySpecialEventBanner,
-  specialEventBannerTitle,
+  specialEventBannerProps,
 }) => {
   const isWeb = Platform.OS === 'web'
   const { designSystem } = useTheme()
@@ -88,9 +91,9 @@ export const MovieCalendar: React.FC<Props> = ({
 
   return (
     <React.Fragment>
-      {shouldDisplaySpecialEventBanner && !!specialEventBannerTitle ? (
+      {shouldDisplaySpecialEventBanner && specialEventBannerProps ? (
         <SpecialEventBannerContainer>
-          <SpecialEventBanner title={specialEventBannerTitle} />
+          <SpecialEventBanner {...specialEventBannerProps} />
         </SpecialEventBannerContainer>
       ) : null}
       <View onLayout={onContainerLayout}>
