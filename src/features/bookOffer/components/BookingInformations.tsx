@@ -36,7 +36,8 @@ export const BookingInformations = () => {
   const stock = useBookingStock()
   const { data: screeningStock } = useOfferStockScreeningFeaturesQuery(
     bookingState.offerId,
-    bookingState.stockId
+    bookingState.stockId,
+    offer?.subcategoryId
   )
   const mapping = useSubcategoriesMapping()
   const { quantity } = bookingState

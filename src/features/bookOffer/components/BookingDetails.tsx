@@ -71,11 +71,12 @@ export const BookingDetails = ({ stocks, onPressBookOffer, isLoading }: BookingD
   const { bookingState, dispatch } = useBookingContext()
   const { user } = useAuthContext()
   const selectedStock = useBookingStock()
+  const offer = useBookingOfferQuery()
   const { data: screeningStock } = useOfferStockScreeningFeaturesQuery(
     bookingState.offerId,
-    bookingState.stockId
+    bookingState.stockId,
+    offer?.subcategoryId
   )
-  const offer = useBookingOfferQuery()
   const currency = useGetCurrencyToDisplay()
   const { data: euroToPacificFrancRate } = usePacificFrancToEuroRate()
   const isUserUnderage = useIsUserUnderage()
