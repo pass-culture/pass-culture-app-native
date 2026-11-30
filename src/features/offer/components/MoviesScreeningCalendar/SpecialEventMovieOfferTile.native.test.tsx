@@ -15,6 +15,7 @@ import { NEXT_SCREENING_WORDING } from 'features/offer/components/MoviesScreenin
 import { SpecialEventMovieOfferTile } from 'features/offer/components/MoviesScreeningCalendar/SpecialEventMovieOfferTile'
 import { SpecialEventMovieOffer } from 'features/offer/components/MoviesScreeningCalendar/specialEventTypes'
 import { VenueOffers } from 'features/venue/types'
+import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { getDates } from 'shared/date/getDates'
 import { mockBuilder } from 'tests/mockBuilder'
@@ -209,6 +210,44 @@ describe('SpecialEventMovieOfferTile', () => {
       await user.press(nextScreeningButton)
 
       expect(mockGoToDate).toHaveBeenCalledWith(TODAY_PLUS_10_DAYS)
+    })
+
+    it('logs ConsultStock with the next screening stock', async () => {
+      const nextStockId = 91
+      const nextScreeningDate = TODAY_PLUS_10_DAYS
+      const stock = MOCK_MOVIE_OFFER.offer.stocks[0]
+      if (!stock) {
+        throw new Error('Missing screening stock')
+      }
+
+      const movieOffer = {
+        ...MOCK_MOVIE_OFFER,
+        offer: {
+          ...MOCK_MOVIE_OFFER.offer,
+          stocks: [
+            {
+              ...stock,
+              id: nextStockId,
+              beginningDatetime: nextScreeningDate.toISOString(),
+            },
+          ],
+        },
+      }
+
+      renderSpecialEventMovieOfferTile({
+        movieOffer,
+        venueOffers: VENUE_OFFERS_MOCK,
+        nextScreeningDate,
+      })
+
+      await user.press(await screen.findByText(NEXT_SCREENING_WORDING))
+
+      expect(analytics.logConsultStock).toHaveBeenCalledWith({
+        offerId: movieOffer.offer.id,
+        stockId: nextStockId,
+        origin: 'venue',
+      })
+      expect(mockGoToDate).toHaveBeenCalledWith(nextScreeningDate)
     })
   })
 })

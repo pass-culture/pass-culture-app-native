@@ -11,6 +11,7 @@ import {
   getDateString,
   getMovieScreenings,
 } from 'features/offer/helpers/getMovieScreenings/getMovieScreenings'
+import { getStockIdAtDate } from 'features/offer/helpers/getStockIdAtDate'
 import { VenueOffers } from 'features/venue/types'
 import { useSubcategoriesMapping } from 'libs/subcategories'
 
@@ -62,6 +63,9 @@ export const SpecialEventMovieOfferTile: FC<SpecialEventMovieOfferTileProps> = (
   const offerScreeningOnSelectedDates = venueOffers.hits.find(
     (item) => Number(item.objectID) === offer.id
   )
+  const nextStockId = nextScreeningDate
+    ? getStockIdAtDate(offer.stocks, nextScreeningDate)
+    : undefined
 
   return (
     <MovieOfferTileLayout
@@ -70,6 +74,9 @@ export const SpecialEventMovieOfferTile: FC<SpecialEventMovieOfferTileProps> = (
       nextScreeningDate={nextScreeningDate}
       onPressOfferCTA={onPressOfferCTA}
       goToDate={goToDate}
+      consultStock={
+        nextStockId ? { offerId: offer.id, stockId: nextStockId, origin: 'venue' } : undefined
+      }
       screeningList={<CinemaScreeningCardList screenings={eventCardData} />}
       CTAOfferModal={CTAOfferModal}
       isLast={isLast}

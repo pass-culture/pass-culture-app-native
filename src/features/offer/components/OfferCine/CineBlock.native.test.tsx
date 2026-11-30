@@ -5,6 +5,7 @@ import { CategoryIdEnum, NativeCategoryIdEnumv2, SubcategoryIdEnum } from 'api/g
 import * as MovieCalendarContext from 'features/offer/components/MoviesScreeningCalendar/MovieCalendarContext'
 import { NEXT_SCREENING_WORDING } from 'features/offer/components/MoviesScreeningCalendar/NextScreeningButton'
 import { useOfferCTAButton } from 'features/offer/components/OfferCTAButton/useOfferCTAButton'
+import { analytics } from 'libs/analytics/provider'
 import { computedTheme } from 'tests/computedTheme'
 import { mockBuilder } from 'tests/mockBuilder'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -123,6 +124,7 @@ describe('CineBlock', () => {
     await user.press(nextScreeningButton)
 
     expect(mockGoToDate).toHaveBeenCalledWith(nextDate)
+    expect(analytics.logConsultStock).not.toHaveBeenCalled()
   })
 
   it('should call onPressOfferCTA when NextScreeningButton is pressed and next screening is after 15 days', async () => {
@@ -137,6 +139,7 @@ describe('CineBlock', () => {
     await user.press(nextScreeningButton)
 
     expect(mockOnPressOfferCTA).toHaveBeenCalledWith()
+    expect(analytics.logConsultStock).not.toHaveBeenCalled()
   })
 
   it('should not display Divider if withDivider is false', () => {
