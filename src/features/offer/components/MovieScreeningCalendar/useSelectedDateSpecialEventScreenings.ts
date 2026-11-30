@@ -10,12 +10,12 @@ import {
 import { convertToMinutes } from 'features/offer/helpers/convertToMinutes/convertToMinutes'
 import { usePacificFrancToEuroRate } from 'queries/settings/useSettings'
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
-import { MovieScreeningOrigin } from 'shared/types'
+import { SpecialEventTrackingOrigin } from 'shared/types'
 
 type Params = {
   selectedScreeningStock: StockResponse[] | undefined
   offerId: number
-  origin: MovieScreeningOrigin
+  origin: SpecialEventTrackingOrigin
   isExternalBookingsDisabled?: boolean
 }
 

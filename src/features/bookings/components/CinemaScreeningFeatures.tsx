@@ -1,23 +1,41 @@
+import { useNavigation } from '@react-navigation/native'
 import React, { FunctionComponent } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
-import { ScreeningFeatures } from 'api/gen'
+import { BookingResponse } from 'api/gen'
 import { getDisplayedCinemaScreeningFeatures } from 'features/bookings/helpers/getDisplayedCinemaScreeningFeatures'
+import { TicketCinemaScreening } from 'features/bookings/helpers/getTicketCinemaScreening'
+import { BookingDetailsResponse } from 'features/bookings/queries/selectors/selectBookingDetails'
+import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
+import { analytics } from 'libs/analytics/provider'
 import { Button } from 'ui/designSystem/Button/Button'
 import { Tag } from 'ui/designSystem/Tag/Tag'
 import { TagVariant } from 'ui/designSystem/Tag/types'
 import { PlainMore } from 'ui/svg/icons/PlainMore'
 
 type Props = {
-  features: ScreeningFeatures
-  onPressDetails?: VoidFunction
+  cinemaScreening: TicketCinemaScreening
+  booking: BookingResponse | BookingDetailsResponse
 }
 
-export const CinemaScreeningFeatures: FunctionComponent<Props> = ({ features, onPressDetails }) => {
+export const CinemaScreeningFeatures: FunctionComponent<Props> = ({ cinemaScreening, booking }) => {
+  const { navigate } = useNavigation<UseNavigationType>()
   const { designSystem } = useTheme()
-  const { specialEvent, mediaTags, displayedAccessibility } =
-    getDisplayedCinemaScreeningFeatures(features)
+  const { specialEvent, mediaTags, displayedAccessibility } = getDisplayedCinemaScreeningFeatures(
+    cinemaScreening.features
+  )
   const hasTags = !!specialEvent || mediaTags.length > 0
+
+  const handlePressDetails = () => {
+    void analytics.logConsultDetails({
+      featureName: 'special_event',
+      origin: 'booking',
+      bookingId: booking.id,
+      stockId: booking.stock.id,
+      offerId: booking.stock.offer.id,
+    })
+    navigate('CinemaScreeningDetailsModal', { id: booking.id })
+  }
 
   return (
     <Container>
@@ -44,14 +62,14 @@ export const CinemaScreeningFeatures: FunctionComponent<Props> = ({ features, on
           ))}
         </AccessibilityIcons>
       ) : null}
-      {onPressDetails ? (
+      {cinemaScreening.hasDetails ? (
         <Button
           wording="Informations sur la séance"
           icon={PlainMore}
           variant="tertiary"
           color="neutral"
           size="small"
-          onPress={onPressDetails}
+          onPress={handlePressDetails}
         />
       ) : null}
     </Container>

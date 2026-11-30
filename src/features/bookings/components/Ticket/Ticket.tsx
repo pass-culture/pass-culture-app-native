@@ -65,9 +65,6 @@ export const Ticket = ({
 
   const { offer } = booking.stock
   const cinemaScreening = getTicketCinemaScreening(booking, enableSpecialEventScreenings)
-  const onPressCinemaScreeningDetails = cinemaScreening?.hasDetails
-    ? () => navigate('CinemaScreeningDetailsModal', { id: booking.id })
-    : undefined
   const labels = getTicketLabels(booking, properties, ticket)
 
   const shouldArchiveOnPartnerPress = offer.subcategoryId !== SubcategoryIdEnum.CINE_VENTE_DISTANCE
@@ -78,8 +75,8 @@ export const Ticket = ({
 
   const venueBlockAddress = getAddress(offer.address)
 
-  const handleOnSeeVenuePress = async () => {
-    await analytics.logConsultVenue({
+  const handleOnSeeVenuePress = () => {
+    void analytics.logConsultVenue({
       venueId: offer.venue.id.toString(),
       from: 'bookings',
     })
@@ -112,10 +109,7 @@ export const Ticket = ({
           withdrawLabel={labels.withdrawLabel}
           cinemaScreeningFeatures={
             cinemaScreening ? (
-              <CinemaScreeningFeatures
-                features={cinemaScreening.features}
-                onPressDetails={onPressCinemaScreeningDetails}
-              />
+              <CinemaScreeningFeatures cinemaScreening={cinemaScreening} booking={booking} />
             ) : undefined
           }
           venueInfo={

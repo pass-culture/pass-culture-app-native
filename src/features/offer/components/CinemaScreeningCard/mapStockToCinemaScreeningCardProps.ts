@@ -7,7 +7,7 @@ import {
 import { analytics } from 'libs/analytics/provider'
 import { formatCurrencyFromCents } from 'shared/currency/formatCurrencyFromCents'
 import { Currency } from 'shared/currency/useGetCurrencyToDisplay'
-import { MovieScreeningOrigin } from 'shared/types'
+import { SpecialEventTrackingOrigin } from 'shared/types'
 
 import { getCinemaScreeningCardDisabledReason } from './getCinemaScreeningCardDisabledReason'
 import { getCinemaScreeningFeaturesProps } from './getCinemaScreeningFeaturesProps'
@@ -23,7 +23,7 @@ type Props = {
   movieScreeningUserData?: MovieScreeningUserData
   isExternalBookingsDisabled?: boolean
   offerId: number
-  origin: MovieScreeningOrigin
+  origin: SpecialEventTrackingOrigin
 }
 
 export const mapStockToCinemaScreeningCardProps = ({

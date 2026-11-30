@@ -2,7 +2,7 @@ import { StockResponse } from 'api/gen'
 import { mockedBookingV2Api } from 'fixtures/booking'
 import { analytics } from 'libs/analytics/provider'
 import { Currency } from 'shared/currency/useGetCurrencyToDisplay'
-import { MovieScreeningOrigin } from 'shared/types'
+import { SpecialEventTrackingOrigin } from 'shared/types'
 
 import { mapStockToCinemaScreeningCardProps } from './mapStockToCinemaScreeningCardProps'
 import { CinemaScreeningCardDisabledReason } from './types'
@@ -112,7 +112,7 @@ describe('mapStockToCinemaScreeningCardProps', () => {
     expect(analytics.logConsultStock).not.toHaveBeenCalled()
   })
 
-  it.each<MovieScreeningOrigin>(['offer', 'venue'])(
+  it.each<SpecialEventTrackingOrigin>(['offer', 'venue'])(
     'logs ConsultStock with origin %s when a screening is selected',
     (origin) => {
       const onSelectScreening = jest.fn()

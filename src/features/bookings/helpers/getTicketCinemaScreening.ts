@@ -2,7 +2,7 @@ import { BookingResponse, ScreeningFeatures } from 'api/gen'
 import { hasCinemaScreeningFeatures } from 'features/bookings/helpers/hasCinemaScreeningFeatures'
 import { BookingDetailsResponse } from 'features/bookings/queries/selectors/selectBookingDetails'
 
-type TicketCinemaScreening = {
+export type TicketCinemaScreening = {
   features: ScreeningFeatures
   hasDetails: boolean
 }
