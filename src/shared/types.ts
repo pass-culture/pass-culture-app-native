@@ -3,4 +3,4 @@ export type ImageWithCredit = {
   credit?: string | null
 }
 
-export type MovieScreeningOrigin = 'venue' | 'offer'
+export type MovieScreeningOrigin = 'venue' | 'offer' | 'bookingDetails' | 'bookingConfirmation'

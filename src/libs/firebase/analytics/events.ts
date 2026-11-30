@@ -46,6 +46,7 @@ export enum AnalyticsEvent {
   CONSULT_ARTIST = 'ConsultArtist',
   CONSULT_AUTHENTICATION_MODAL = 'ConsultAuthenticationModal',
   CONSULT_AVAILABLE_DATES = 'ConsultAvailableDates',
+  CONSULT_DETAILS = 'ConsultDetails',
   CONSULT_DISCLAIMER_VALIDATION_MAIL = 'ConsultDisclaimerValidationMail',
   CONSULT_ERROR_APPLICATION_MODAL = 'ConsultErrorApplicationModal',
   CONSULT_FAKE_DOOR_SURVEY = 'ConsultFakeDoorSurvey',

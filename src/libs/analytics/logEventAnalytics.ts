@@ -303,6 +303,15 @@ export const logEventAnalytics = {
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_AUTHENTICATION_MODAL }, { offerId }),
   logConsultAvailableDates: (offerId: number) =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_AVAILABLE_DATES }, { offerId }),
+  logConsultDetails: (params: {
+    featureName: string
+    origin: MovieScreeningOrigin
+    offerId?: number
+    stockId?: number
+    venueId?: number
+    bookingId?: number
+    originDetail?: string
+  }) => analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_DETAILS }, params),
   logConsultDisclaimerValidationMail: () =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_DISCLAIMER_VALIDATION_MAIL }),
   logConsultErrorApplicationModal: (offerId: number) =>
