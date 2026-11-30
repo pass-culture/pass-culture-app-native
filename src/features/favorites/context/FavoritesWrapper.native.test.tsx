@@ -1,11 +1,13 @@
+import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { FavoriteType } from 'features/favorites/enum'
-import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
+import {
+  favoritesTabViewsActions,
+  useFavoritesTabViews,
+} from 'features/favorites/store/favoritesTabViewsStore'
 import { storage } from 'libs/storage'
 import { act, renderHook, waitFor } from 'tests/utils'
 
-import { FavoritesTabViewsProvider, useFavoritesTabViews } from './FavoritesTabViewsProvider'
-
-describe('FavoritesTabViewsProvider', () => {
+describe('FavoritesWrapper initializes favorites tab views', () => {
   beforeEach(async () => {
     await Promise.all([
       storage.clear('unviewed_favorite_offer_ids'),
@@ -19,9 +21,7 @@ describe('FavoritesTabViewsProvider', () => {
     await storage.saveObject('unviewed_favorite_offer_ids', [1, 2])
     await storage.saveObject('unviewed_favorite_venue_ids', [3])
 
-    const { result } = renderHook(() => useFavoritesTabViews(), {
-      wrapper: FavoritesTabViewsProvider,
-    })
+    const { result } = renderHook(() => useFavoritesTabViews(), { wrapper: FavoritesWrapper })
 
     await waitFor(() => expect(result.current.isReady).toBe(true))
 
@@ -35,9 +35,7 @@ describe('FavoritesTabViewsProvider', () => {
   it('should clear unviewed favorites when their tab is opened', async () => {
     await storage.saveObject('unviewed_favorite_offer_ids', [1, 2])
 
-    const { result } = renderHook(() => useFavoritesTabViews(), {
-      wrapper: FavoritesTabViewsProvider,
-    })
+    const { result } = renderHook(() => useFavoritesTabViews(), { wrapper: FavoritesWrapper })
 
     await waitFor(() => expect(result.current.isReady).toBe(true))
 
@@ -52,9 +50,7 @@ describe('FavoritesTabViewsProvider', () => {
   it('should add and remove only the matching unviewed favorite ID', async () => {
     await storage.saveObject('unviewed_favorite_artist_ids', [10, 11])
 
-    const { result } = renderHook(() => useFavoritesTabViews(), {
-      wrapper: FavoritesTabViewsProvider,
-    })
+    const { result } = renderHook(() => useFavoritesTabViews(), { wrapper: FavoritesWrapper })
 
     await waitFor(() => expect(result.current.isReady).toBe(true))
 
@@ -76,9 +72,7 @@ describe('FavoritesTabViewsProvider', () => {
   it('should apply updates made while storage is initializing', async () => {
     await storage.saveObject('unviewed_favorite_artist_ids', [10])
 
-    const { result } = renderHook(() => useFavoritesTabViews(), {
-      wrapper: FavoritesTabViewsProvider,
-    })
+    const { result } = renderHook(() => useFavoritesTabViews(), { wrapper: FavoritesWrapper })
 
     act(() => result.current.markFavoriteUnviewed(FavoriteType.ARTIST, 11))
 
@@ -90,9 +84,7 @@ describe('FavoritesTabViewsProvider', () => {
   })
 
   it('should persist updates from callbacks created before storage is ready', async () => {
-    const { result } = renderHook(() => useFavoritesTabViews(), {
-      wrapper: FavoritesTabViewsProvider,
-    })
+    const { result } = renderHook(() => useFavoritesTabViews(), { wrapper: FavoritesWrapper })
     const markFavoriteUnviewed = result.current.markFavoriteUnviewed
 
     await waitFor(() => expect(result.current.isReady).toBe(true))

@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
-import { useFavoritesTabViews } from 'features/favorites/context/FavoritesTabViewsProvider'
 import { FavoriteType } from 'features/favorites/enum'
+import { useFavoritesTabViews } from 'features/favorites/store/favoritesTabViewsStore'
 import { useAvailableReactionQuery } from 'features/reactions/queries/useAvailableReactionQuery'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'

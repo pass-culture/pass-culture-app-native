@@ -1,11 +1,11 @@
-import React, { memo, useMemo, useContext, useReducer } from 'react'
+import React, { memo, useContext, useEffect, useMemo, useReducer } from 'react'
 
-import { FavoritesTabViewsProvider } from 'features/favorites/context/FavoritesTabViewsProvider'
 import {
   initialFavoritesState,
   favoritesReducer,
   FavoritesContext as FavoritesContextType,
 } from 'features/favorites/context/reducer'
+import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
 
 const FavoritesContext = React.createContext<FavoritesContextType | null>(null)
 
@@ -14,6 +14,10 @@ export const FavoritesWrapper = memo<{ children: React.JSX.Element }>(function F
 }: {
   children: React.JSX.Element
 }) {
+  useEffect(function initializeFavoritesTabViews() {
+    void favoritesTabViewsActions.initialize()
+  }, [])
+
   const [contextValueWithoutDispatch, dispatch] = useReducer(
     favoritesReducer,
     initialFavoritesState
@@ -22,11 +26,7 @@ export const FavoritesWrapper = memo<{ children: React.JSX.Element }>(function F
     () => ({ ...contextValueWithoutDispatch, dispatch }),
     [contextValueWithoutDispatch, dispatch]
   )
-  return (
-    <FavoritesContext.Provider value={contextValue}>
-      <FavoritesTabViewsProvider>{children}</FavoritesTabViewsProvider>
-    </FavoritesContext.Provider>
-  )
+  return <FavoritesContext.Provider value={contextValue}>{children}</FavoritesContext.Provider>
 })
 
 export const useFavoritesState = (): FavoritesContextType => {

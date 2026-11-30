@@ -14,10 +14,10 @@ import {
   PaginatedResponseFavoriteVenueResponse,
   SubcategoryIdEnum,
 } from 'api/gen'
-import { useFavoritesTabViews } from 'features/favorites/context/FavoritesTabViewsProvider'
 import { FavoriteType } from 'features/favorites/enum'
 import { triggerFirstFavoriteSnackBar } from 'features/favorites/helpers/firstFavoriteSnackBar'
 import { handleFavoriteError } from 'features/favorites/helpers/handleFavoriteError'
+import { useFavoritesTabViews } from 'features/favorites/store/favoritesTabViewsStore'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { QueryKeys } from 'libs/queryKeys'

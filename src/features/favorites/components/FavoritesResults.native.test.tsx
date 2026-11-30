@@ -8,7 +8,6 @@ import {
   FavoriteVenueResponse,
   PaginatedResponseFavoriteOfferResponseV2,
 } from 'api/gen'
-import { FavoritesTabViewsProvider } from 'features/favorites/context/FavoritesTabViewsProvider'
 import { initialFavoritesState } from 'features/favorites/context/reducer'
 import { FavoriteType } from 'features/favorites/enum'
 import { favoriteArtistResponseSnap } from 'features/favorites/fixtures/favoriteArtistResponseSnap'
@@ -287,7 +286,8 @@ describe('FavoritesResults component', () => {
       ])
       mockArtists([favoriteArtistResponseSnap])
       await storage.saveObject('unviewed_favorite_artist_ids', [favoriteArtistResponseSnap.id])
-      renderFavoritesResults(true)
+      await favoritesTabViewsActions.initialize()
+      renderFavoritesResults()
 
       const artistsTab = await screen.findByLabelText(
         'Onglet 3/3 - Artistes - non sélectionné - nouveau'
@@ -304,7 +304,9 @@ describe('FavoritesResults component', () => {
 
     it('should not show new chips when the favorite chip feature flag is disabled', async () => {
       mockArtists([favoriteArtistResponseSnap])
-      renderFavoritesResults(true)
+      await storage.saveObject('unviewed_favorite_artist_ids', [favoriteArtistResponseSnap.id])
+      await favoritesTabViewsActions.initialize()
+      renderFavoritesResults()
 
       expect(
         await screen.findByLabelText('Onglet 3/3 - Artistes - non sélectionné')
@@ -459,14 +461,6 @@ describe('FavoritesResults component', () => {
   })
 })
 
-function renderFavoritesResults(withTabViewsProvider = false) {
-  const favoritesResults = withTabViewsProvider ? (
-    <FavoritesTabViewsProvider>
-      <FavoritesResults />
-    </FavoritesTabViewsProvider>
-  ) : (
-    <FavoritesResults />
-  )
-
-  return render(reactQueryProviderHOC(favoritesResults))
+function renderFavoritesResults() {
+  return render(reactQueryProviderHOC(<FavoritesResults />))
 }

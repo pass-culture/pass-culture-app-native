@@ -1,11 +1,13 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { useFavoritesTabViews } from 'features/favorites/context/FavoritesTabViewsProvider'
 import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { FavoriteType } from 'features/favorites/enum'
 import { paginatedVenueFavoritesResponseSnap } from 'features/favorites/fixtures/paginatedVenueFavoritesResponseSnap'
-import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
+import {
+  favoritesTabViewsActions,
+  useFavoritesTabViews,
+} from 'features/favorites/store/favoritesTabViewsStore'
 import { simulateBackendForVenue } from 'features/favorites/tests/simulateBackendForVenue'
 import { storage } from 'libs/storage'
 import { useRemoveVenueFavoriteMutation } from 'queries/favorites/useRemoveFavoriteMutation'

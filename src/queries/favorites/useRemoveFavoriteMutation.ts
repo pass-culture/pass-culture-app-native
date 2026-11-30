@@ -6,8 +6,8 @@ import {
   PaginatedResponseFavoriteOfferResponseV2,
   PaginatedResponseFavoriteVenueResponse,
 } from 'api/gen'
-import { useFavoritesTabViews } from 'features/favorites/context/FavoritesTabViewsProvider'
 import { FavoriteType } from 'features/favorites/enum'
+import { useFavoritesTabViews } from 'features/favorites/store/favoritesTabViewsStore'
 import { QueryKeys } from 'libs/queryKeys'
 
 type FavoritesList = { favorites: { id: number }[]; nbFavorites: number }

@@ -19,10 +19,10 @@ import { FavoriteVenue } from 'features/favorites/components/FavoriteVenue'
 import { NotConnectedFavorites } from 'features/favorites/components/NotConnectedFavorites'
 import { SortButton } from 'features/favorites/components/SortButton'
 import { FAVORITE_TYPE_BY_TAB } from 'features/favorites/constants'
-import { useFavoritesTabViews } from 'features/favorites/context/FavoritesTabViewsProvider'
 import { useFavoritesState } from 'features/favorites/context/FavoritesWrapper'
 import { FavoriteType } from 'features/favorites/enum'
 import { applySortBy } from 'features/favorites/helpers/applySortBy'
+import { useFavoritesTabViews } from 'features/favorites/store/favoritesTabViewsStore'
 import { Tab } from 'features/favorites/types'
 import { TabLayout } from 'features/venue/components/TabLayout/TabLayout'
 import { analytics } from 'libs/analytics/provider'
@@ -47,7 +47,7 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
   const { geolocation: position } = useLocationConfiguration(LocationMode.AROUND_ME)
   const enableFavoriteChip = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_FAVORITE_CHIP)
   const enableFavoritesHub = useFeatureFlag(RemoteStoreFeatureFlags.WIP_FAVORITES_HUB)
-  const { isLoggedIn, user } = useAuthContext()  
+  const { isLoggedIn, user } = useAuthContext()
   const isFocused = useIsFocused()
   const { isReady, unviewedFavorites, markFavoritesViewed } = useFavoritesTabViews()
   const {

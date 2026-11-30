@@ -160,4 +160,12 @@ const favoritesTabViewsStore = createStore({
 })
 
 export const favoritesTabViewsActions = favoritesTabViewsStore.actions
-export const { useIsReady, useUnviewedFavorites } = favoritesTabViewsStore.hooks
+const { useIsReady, useUnviewedFavorites } = favoritesTabViewsStore.hooks
+
+export const useFavoritesTabViews = () => ({
+  isReady: useIsReady(),
+  unviewedFavorites: useUnviewedFavorites(),
+  markFavoritesViewed: favoritesTabViewsActions.markFavoritesViewed,
+  markFavoriteUnviewed: favoritesTabViewsActions.markFavoriteUnviewed,
+  removeUnviewedFavorite: favoritesTabViewsActions.removeUnviewedFavorite,
+})

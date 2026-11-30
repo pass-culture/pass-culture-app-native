@@ -1,11 +1,8 @@
-import React from 'react'
-
 import { availableReactionsSnap } from 'features/bookings/fixtures/availableReactionSnap'
 import {
-  FavoritesTabViewsProvider,
+  favoritesTabViewsActions,
   useFavoritesTabViews,
-} from 'features/favorites/context/FavoritesTabViewsProvider'
-import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
+} from 'features/favorites/store/favoritesTabViewsStore'
 import { useTabBarItemIndicators } from 'features/navigation/helpers/useTabBarItemIndicators'
 import { storage } from 'libs/storage'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -51,6 +48,7 @@ describe('useTabBarItemIndicators', () => {
     ])
     favoritesTabViewsActions.reset()
     await storage.saveObject('unviewed_favorite_venue_ids', [2, 3])
+    await favoritesTabViewsActions.initialize()
   })
 
   it('should return numeric badges by route without encoding the favorites chip as a number', () => {
@@ -63,8 +61,7 @@ describe('useTabBarItemIndicators', () => {
 
   it('should show the favorites chip when any favorite type has unviewed items', async () => {
     const { result } = renderHook(() => useTabBarItemIndicators(), {
-      wrapper: ({ children }) =>
-        reactQueryProviderHOC(React.createElement(FavoritesTabViewsProvider, null, children)),
+      wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
 
     await waitFor(() => expect(result.current.showFavoritesChip).toBe(true))
@@ -78,8 +75,7 @@ describe('useTabBarItemIndicators', () => {
         isReady: useFavoritesTabViews().isReady,
       }),
       {
-        wrapper: ({ children }) =>
-          reactQueryProviderHOC(React.createElement(FavoritesTabViewsProvider, null, children)),
+        wrapper: ({ children }) => reactQueryProviderHOC(children),
       }
     )
 
@@ -90,8 +86,7 @@ describe('useTabBarItemIndicators', () => {
 
   it('should keep the chip until all unviewed favorites are removed', async () => {
     const { result, rerender } = renderHook(() => useTabBarItemIndicators(), {
-      wrapper: ({ children }) =>
-        reactQueryProviderHOC(React.createElement(FavoritesTabViewsProvider, null, children)),
+      wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
 
     await waitFor(() => expect(result.current.showFavoritesChip).toBe(true))

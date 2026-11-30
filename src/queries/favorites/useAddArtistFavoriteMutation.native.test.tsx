@@ -3,12 +3,14 @@ import { View } from 'react-native'
 
 import { FavoriteArtistResponse } from 'api/gen'
 import { mockArtist } from 'features/artist/fixtures/mockArtist'
-import { useFavoritesTabViews } from 'features/favorites/context/FavoritesTabViewsProvider'
 import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { FavoriteType } from 'features/favorites/enum'
 import { favoriteArtistResponseSnap } from 'features/favorites/fixtures/favoriteArtistResponseSnap'
 import * as firstFavoriteModule from 'features/favorites/helpers/firstFavoriteSnackBar'
-import { favoritesTabViewsActions } from 'features/favorites/store/favoritesTabViewsStore'
+import {
+  favoritesTabViewsActions,
+  useFavoritesTabViews,
+} from 'features/favorites/store/favoritesTabViewsStore'
 import { simulateBackendForArtist } from 'features/favorites/tests/simulateBackendForArtist'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
