@@ -11,19 +11,6 @@ describe('Book Offer reducer', () => {
 
   const state = initialBookingState
 
-  it('should handle INITIALIZE', () => {
-    const payload = { ...initialBookingState, offerId: 20, step: Step.DUO }
-    const newState = bookOfferReducer(
-      { ...state, quantity: 2 },
-      {
-        type: 'INITIALIZE',
-        payload,
-      }
-    )
-
-    expect(newState).toStrictEqual(payload)
-  })
-
   it('should build initial state at date step without preselected stock', () => {
     expect(getInitialBookingState({ offerId: 20 })).toStrictEqual({
       ...initialBookingState,
@@ -44,12 +31,6 @@ describe('Book Offer reducer', () => {
       stockId: 6177,
       step: Step.DUO,
     })
-  })
-
-  it('should handle SET_OFFER_ID', () => {
-    const newState = bookOfferReducer(state, { type: 'SET_OFFER_ID', payload: 20 })
-
-    expect(newState).toStrictEqual({ ...state, offerId: 20 })
   })
 
   it('should handle CHANGE_STEP', () => {

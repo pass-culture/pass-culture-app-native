@@ -28,10 +28,7 @@ const bookingDataMovieScreening: MovieScreeningBookingData = {
   stockId: 6177,
 }
 
-const renderBookingWrapper = (props: {
-  visible: boolean
-  bookingDataMovieScreening?: MovieScreeningBookingData
-}) => (
+const renderBookingWrapper = (props: { bookingDataMovieScreening?: MovieScreeningBookingData }) => (
   <BookingWrapper dismissModal={jest.fn()} offerId={20} {...props}>
     <Child />
   </BookingWrapper>
@@ -43,39 +40,24 @@ describe('<BookingWrapper />', () => {
   })
 
   it('should render children at date step without movie screening data', () => {
-    render(renderBookingWrapper({ visible: true }))
+    render(renderBookingWrapper({}))
 
     expect(getRenderedSteps()).toEqual([Step.DATE])
   })
 
   it('should render children directly at duo step with movie screening data', () => {
-    render(renderBookingWrapper({ visible: true, bookingDataMovieScreening }))
+    render(renderBookingWrapper({ bookingDataMovieScreening }))
 
     expect(getRenderedSteps()).toEqual([Step.DUO])
   })
 
-  it('should render children directly at duo step when modal reopens on a movie screening', () => {
-    const { rerender } = render(renderBookingWrapper({ visible: false }))
-    dispatchFromChild({ type: 'RESET' })
-    onChildRender.mockClear()
-
-    rerender(renderBookingWrapper({ visible: true, bookingDataMovieScreening }))
-
-    expect(getRenderedSteps()).toEqual([Step.DUO])
-  })
-
-  it('should keep the state when the modal stays open', () => {
-    const { rerender } = render(renderBookingWrapper({ visible: true, bookingDataMovieScreening }))
+  it('should keep the state when props are updated', () => {
+    const { rerender } = render(renderBookingWrapper({ bookingDataMovieScreening }))
     dispatchFromChild({ type: 'SELECT_QUANTITY', payload: 2 })
     dispatchFromChild({ type: 'VALIDATE_OPTIONS' })
     onChildRender.mockClear()
 
-    rerender(
-      renderBookingWrapper({
-        visible: true,
-        bookingDataMovieScreening: { ...bookingDataMovieScreening },
-      })
-    )
+    rerender(renderBookingWrapper({ bookingDataMovieScreening: { ...bookingDataMovieScreening } }))
 
     expect(getRenderedSteps()).toEqual([Step.CONFIRMATION])
   })

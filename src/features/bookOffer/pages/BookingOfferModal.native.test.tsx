@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ComponentProps } from 'react'
 
 import { navigate, useRoute } from '__mocks__/@react-navigation/native'
 import { ApiError } from 'api/ApiError'
@@ -22,7 +22,7 @@ import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent, waitFor } from 'tests/utils'
 
-import { BookingOfferModalComponent, BookingOfferModalComponentProps } from './BookingOfferModal'
+import { BookingOfferModal } from './BookingOfferModal'
 
 jest.mock('libs/firebase/analytics/analytics')
 
@@ -126,7 +126,7 @@ jest.mock('react-native/Libraries/Animated/createAnimatedComponent', () => {
 const user = userEvent.setup()
 jest.useFakeTimers()
 
-describe('<BookingOfferModalComponent />', () => {
+describe('<BookingOfferModal />', () => {
   beforeEach(() => {
     setFeatureFlags()
     void storage.clear('has_seen_qualtrics_survey')
@@ -136,25 +136,14 @@ describe('<BookingOfferModalComponent />', () => {
     )
   })
 
-  it('should dismiss modal when click on rightIconButton and reset state', async () => {
+  it('should dismiss modal when click on rightIconButton', async () => {
     renderBookingOfferModal({ offerId: mockOffer.id })
 
     const dismissModalButton = screen.getByTestId('Fermer la modale')
 
     await user.press(dismissModalButton)
 
-    expect(mockDispatch).toHaveBeenCalledWith({ type: 'RESET' })
     expect(mockDismissModal).toHaveBeenCalledTimes(1)
-  })
-
-  it('should set offer consulted when dismiss modal and an other venue has been selected', async () => {
-    renderBookingOfferModal({})
-
-    const dismissModalButton = screen.getByTestId('Fermer la modale')
-
-    await user.press(dismissModalButton)
-
-    expect(mockDispatch).toHaveBeenNthCalledWith(1, { type: 'SET_OFFER_ID', payload: 20 })
   })
 
   it('should not log event ClickBookOffer when modal is not visible', () => {
@@ -466,14 +455,7 @@ describe('<BookingOfferModalComponent />', () => {
 
         const dismissModalButton = screen.getByTestId('Fermer la modale')
         await user.press(dismissModalButton)
-        rerender(
-          <Component
-            isEndedUsedBooking={false}
-            visible={false}
-            offerId={20}
-            bookingDataMovieScreening={undefined}
-          />
-        )
+        rerender(<Component visible={false} offerId={20} />)
 
         expect(await screen.findByLabelText('Donner mon avis - Lien externe')).toBeOnTheScreen()
       })
@@ -485,14 +467,7 @@ describe('<BookingOfferModalComponent />', () => {
         const dismissModalButton = screen.getByTestId('Fermer la modale')
         await user.press(dismissModalButton)
         await storage.saveObject('has_seen_qualtrics_survey', { cancelled: 'true' })
-        rerender(
-          <Component
-            isEndedUsedBooking={false}
-            visible={false}
-            offerId={20}
-            bookingDataMovieScreening={undefined}
-          />
-        )
+        rerender(<Component visible={false} offerId={20} />)
 
         expect(screen.queryByTestId('Donner mon avis')).not.toBeOnTheScreen()
       })
@@ -505,7 +480,7 @@ const renderBookingOfferModal = ({
   bookingDataMovieScreening,
   visible = true,
   isEndedUsedBooking,
-}: Partial<BookingOfferModalComponentProps>) =>
+}: Partial<ComponentProps<typeof Component>>) =>
   render(
     <Component
       isEndedUsedBooking={isEndedUsedBooking}
@@ -515,8 +490,8 @@ const renderBookingOfferModal = ({
     />
   )
 
-const Component = (props: BookingOfferModalComponentProps) =>
-  reactQueryProviderHOC(<BookingOfferModalComponent {...props} />)
+const Component = (props: Omit<ComponentProps<typeof BookingOfferModal>, 'dismissModal'>) =>
+  reactQueryProviderHOC(<BookingOfferModal {...props} dismissModal={mockDismissModal} />)
 
 const offersStocksResponse = (stockId: number): OffersStocksResponse =>
   ({
