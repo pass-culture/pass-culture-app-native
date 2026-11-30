@@ -74,7 +74,10 @@ const applyFavoriteUpdate = (favoriteIds: number[], update: FavoriteUpdate): num
 }
 
 const applyFavoriteUpdates = (favoriteIds: number[], updates: FavoriteUpdate[]): number[] =>
-  updates.reduce(applyFavoriteUpdate, favoriteIds)
+  updates.reduce(
+    (currentFavoriteIds, update) => applyFavoriteUpdate(currentFavoriteIds, update),
+    favoriteIds
+  )
 
 const favoritesTabViewsStore = createStore({
   name: 'favorites-tab-views',
