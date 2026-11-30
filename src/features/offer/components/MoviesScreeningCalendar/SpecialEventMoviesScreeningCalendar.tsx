@@ -16,7 +16,7 @@ export const SpecialEventMoviesScreeningCalendar: FunctionComponent<Props> = ({ 
   const next15Dates = getDates(new Date(), 15)
   const onBeforeNavigate = () => {
     void analytics.logConsultDetails({
-      featureName: 'special_event',
+      featureName: 'SpecialMovieScreening',
       origin: 'venue',
       venueId: venueOffers.hits[0]?.venue.id,
     })

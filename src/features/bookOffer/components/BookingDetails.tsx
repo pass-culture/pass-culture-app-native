@@ -231,7 +231,7 @@ export const BookingDetails = ({ stocks, onPressBookOffer, isLoading }: BookingD
           titleComponent={Typo.BodyAccentXs}
           onOpen={() =>
             analytics.logConsultDetails({
-              featureName: 'special_event',
+              featureName: 'SpecialMovieScreening',
               origin: 'bookingDetails',
               offerId: offer?.id,
               stockId: selectedStock.id,

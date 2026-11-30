@@ -420,7 +420,7 @@ describe('<BookingDetailsContent />', () => {
     await user.press(screen.getByText('Informations sur la séance'))
 
     expect(analytics.logConsultDetails).toHaveBeenCalledWith({
-      featureName: 'special_event',
+      featureName: 'SpecialMovieScreening',
       origin: 'booking',
       bookingId: bookingWithScreeningFeatures.id,
       stockId: bookingWithScreeningFeatures.stock.id,

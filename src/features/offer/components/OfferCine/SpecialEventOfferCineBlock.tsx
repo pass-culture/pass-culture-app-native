@@ -49,7 +49,7 @@ export const SpecialEventOfferCineBlock: FC<Props> = ({ title, onSeeVenuePress, 
 
   const onBeforeNavigate = () => {
     void analytics.logConsultDetails({
-      featureName: 'special_event',
+      featureName: 'SpecialMovieScreening',
       origin: 'offer',
       offerId: offer.id,
     })

@@ -28,7 +28,7 @@ export const CinemaScreeningFeatures: FunctionComponent<Props> = ({ cinemaScreen
 
   const handlePressDetails = () => {
     void analytics.logConsultDetails({
-      featureName: 'special_event',
+      featureName: 'SpecialMovieScreening',
       origin: 'booking',
       bookingId: booking.id,
       stockId: booking.stock.id,

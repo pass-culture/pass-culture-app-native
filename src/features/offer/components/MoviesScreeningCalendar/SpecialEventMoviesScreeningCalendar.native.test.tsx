@@ -200,7 +200,7 @@ describe('SpecialEventMoviesScreeningCalendar', () => {
     await user.press(await screen.findByText(/Qu’est-ce qu’une séance spéciale/))
 
     expect(analytics.logConsultDetails).toHaveBeenCalledWith({
-      featureName: 'special_event',
+      featureName: 'SpecialMovieScreening',
       origin: 'venue',
       venueId: 42,
     })
