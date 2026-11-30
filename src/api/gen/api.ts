@@ -2687,9 +2687,35 @@ export interface FavoriteResponse {
 }
 /**
  * @export
+ * @interface FavoriteVenueAddress
+ */
+export interface FavoriteVenueAddress {
+  /**
+   * @type {string}
+   * @memberof FavoriteVenueAddress
+   */
+  city: string
+  /**
+   * @type {string}
+   * @memberof FavoriteVenueAddress
+   */
+  postalCode: string
+  /**
+   * @type {string}
+   * @memberof FavoriteVenueAddress
+   */
+  street: string
+}
+/**
+ * @export
  * @interface FavoriteVenueDataResponse
  */
 export interface FavoriteVenueDataResponse {
+  /**
+   * @type {FavoriteVenueAddress | null}
+   * @memberof FavoriteVenueDataResponse
+   */
+  address: FavoriteVenueAddress | null
   /**
    * @type {number}
    * @memberof FavoriteVenueDataResponse
@@ -2700,6 +2726,11 @@ export interface FavoriteVenueDataResponse {
    * @memberof FavoriteVenueDataResponse
    */
   image: string | null
+  /**
+   * @type {boolean}
+   * @memberof FavoriteVenueDataResponse
+   */
+  isOpenToPublic: boolean
   /**
    * @type {string}
    * @memberof FavoriteVenueDataResponse
