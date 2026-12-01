@@ -702,55 +702,65 @@ exports[`<LoginMethods/> should render correctly 1`] = `
                   </View>
                 </View>
                 <View
+                  role="presentation"
                   style={
                     {
                       "alignItems": "center",
                       "flexDirection": "row",
-                      "paddingHorizontal": 4,
+                      "gap": 16,
+                      "width": "100%",
                     }
                   }
                 >
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#cbcdd2",
+                        "backgroundColor": "#90949d",
                         "flexBasis": 0,
                         "flexGrow": 1,
                         "flexShrink": 1,
                         "height": 1,
-                        "marginRight": 16,
-                        "width": "100%",
+                        "minWidth": 16,
                       }
                     }
-                    type="left"
+                    testID="separator-segment"
+                    weight="thin"
                   />
                   <Text
                     accessibilityLevel="p"
                     accessibilityRole="text"
                     style={
                       {
-                        "color": "#161617",
-                        "fontFamily": "Montserrat-SemiBold",
+                        "color": "#696a6f",
+                        "flexShrink": 1,
+                        "fontFamily": "Montserrat-Medium",
                         "fontSize": 14,
                         "lineHeight": 22.4,
+                        "textAlign": "center",
                       }
                     }
                   >
                     ou
                   </Text>
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#cbcdd2",
+                        "backgroundColor": "#90949d",
                         "flexBasis": 0,
                         "flexGrow": 1,
                         "flexShrink": 1,
                         "height": 1,
-                        "marginLeft": 16,
-                        "width": "100%",
+                        "minWidth": 16,
                       }
                     }
-                    type="right"
+                    testID="separator-segment"
+                    weight="thin"
                   />
                 </View>
                 <View
