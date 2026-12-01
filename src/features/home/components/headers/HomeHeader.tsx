@@ -29,7 +29,7 @@ export const HomeHeader: FunctionComponent = function () {
 
   const Header = useMemo(() => {
     const welcomeTitle =
-      user?.firstName && isLoggedIn ? `Bonjour ${user.firstName}` : 'Bienvenue\u00a0!'
+      user?.firstName && isLoggedIn ? `Bonjour ${user.firstName}` : 'POC Shift left\u00a0!'
 
     const shouldDisplayActivationFlow = user && getShouldDisplayActivationFlow(user)
 

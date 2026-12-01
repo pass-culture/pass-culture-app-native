@@ -51,11 +51,11 @@ def assert_preview_channel(channel: str) -> None:
         )
 
 
-def run_hot_updater(args: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
+def run_hot_updater(
+    args: list[str], *, check: bool = True
+) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env.setdefault("NODE_ENV", "preview")
-    # Same invocation as deploy workflows. Avoid `yarn --silent hot-updater`:
-    # Yarn 4 treats that as an unknown built-in command.
     command = ["yarn", "hot-updater", *args]
     print("+", " ".join(command), flush=True)
     completed = subprocess.run(
@@ -180,7 +180,9 @@ def delete_bundles(bundle_ids: list[str], *, dry_run: bool) -> None:
     if not bundle_ids:
         return
     if dry_run:
-        print(f"Dry run: would delete {len(bundle_ids)} bundle(s): {', '.join(bundle_ids)}")
+        print(
+            f"Dry run: would delete {len(bundle_ids)} bundle(s): {', '.join(bundle_ids)}"
+        )
         return
     completed = run_hot_updater(["bundle", "delete", *bundle_ids, "--yes"])
     if completed.stdout.strip():
