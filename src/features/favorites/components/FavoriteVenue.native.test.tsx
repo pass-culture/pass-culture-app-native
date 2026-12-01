@@ -51,6 +51,40 @@ describe('<FavoriteVenue /> component', () => {
     expect(screen.getByText(favoriteVenueResponseSnap.venue.name)).toBeOnTheScreen()
   })
 
+  it('should display the full address when the venue is open to the public', () => {
+    renderFavoriteVenue()
+
+    expect(screen.getByText('1 boulevard Poissonnière, 75000 Paris')).toBeOnTheScreen()
+  })
+
+  it('should not display the address when the venue is not open to the public', () => {
+    renderFavoriteVenue({
+      favorite: {
+        ...favoriteVenueResponseSnap,
+        venue: {
+          ...favoriteVenueResponseSnap.venue,
+          isOpenToPublic: false,
+        },
+      },
+    })
+
+    expect(screen.queryByText('1 boulevard Poissonnière, 75000 Paris')).not.toBeOnTheScreen()
+  })
+
+  it('should not display the address when the venue has no address', () => {
+    renderFavoriteVenue({
+      favorite: {
+        ...favoriteVenueResponseSnap,
+        venue: {
+          ...favoriteVenueResponseSnap.venue,
+          address: null,
+        },
+      },
+    })
+
+    expect(screen.queryByTestId('subtitleWithTitle')).not.toBeOnTheScreen()
+  })
+
   it('should display venue image when image url is provided', () => {
     renderFavoriteVenue()
 
