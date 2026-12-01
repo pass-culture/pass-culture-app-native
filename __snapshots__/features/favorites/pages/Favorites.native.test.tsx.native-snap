@@ -73,143 +73,6 @@ exports[`<Favorites/> should render correctly 1`] = `
     <View
       style={
         {
-          "alignSelf": "center",
-          "bottom": 88,
-          "position": "absolute",
-          "zIndex": 1,
-        }
-      }
-    >
-      <View
-        accessibilityLabel="Trier"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": false,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        style={
-          [
-            [
-              {
-                "userSelect": "auto",
-              },
-              {
-                "alignItems": "center",
-                "backgroundColor": "#ffffff",
-                "borderBottomLeftRadius": 8,
-                "borderBottomRightRadius": 8,
-                "borderColor": "#6123df",
-                "borderStyle": "solid",
-                "borderTopLeftRadius": 8,
-                "borderTopRightRadius": 8,
-                "borderWidth": 1,
-                "flexDirection": "row",
-                "justifyContent": "center",
-                "paddingBottom": 8,
-                "paddingLeft": 12,
-                "paddingRight": 12,
-                "paddingTop": 8,
-                "width": "auto",
-              },
-            ],
-            {
-              "opacity": 1,
-            },
-          ]
-        }
-        testID="Trier"
-      >
-        <View
-          gap={8}
-          hasIcon={true}
-          isMultiline={false}
-          style={
-            {
-              "alignItems": "center",
-              "columnGap": 8,
-              "flexDirection": "row",
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "flexShrink": 0,
-              }
-            }
-          >
-            <View
-              fill="#6123df"
-              height={22}
-              width={22}
-            >
-              <Text>
-                undefined-SVG-Mock
-              </Text>
-            </View>
-          </View>
-          <Text
-            accessibilityLevel="p"
-            accessibilityRole="text"
-            style={
-              [
-                {
-                  "color": "#161617",
-                  "fontFamily": "Montserrat-SemiBold",
-                  "fontSize": 16,
-                  "lineHeight": 22,
-                },
-                {
-                  "color": "#6123df",
-                  "flexBasis": undefined,
-                  "flexGrow": undefined,
-                  "flexShrink": 1,
-                  "maxWidth": "100%",
-                  "minWidth": 0,
-                  "textAlign": undefined,
-                },
-              ]
-            }
-          >
-            Trier
-          </Text>
-        </View>
-      </View>
-      <View
-        customHeight={8}
-        enable={true}
-        style={
-          {
-            "height": 8,
-          }
-        }
-      />
-    </View>
-    <View
-      style={
-        {
           "flexBasis": 0,
           "flexGrow": 1,
           "flexShrink": 1,
@@ -234,7 +97,11 @@ exports[`<Favorites/> should render correctly 1`] = `
             "target": [Function],
           }
         }
-        ListHeaderComponent={<NumberOfResultsPlaceholder />}
+        ListHeaderComponent={
+          <NumberOfResultsPlaceholder
+            marginTop={8}
+          />
+        }
         contentContainerStyle={
           {
             "flexGrow": 1,
@@ -298,11 +165,12 @@ exports[`<Favorites/> should render correctly 1`] = `
             onLayout={[Function]}
           >
             <View
+              marginTop={8}
               style={
                 {
                   "marginBottom": 24,
                   "marginHorizontal": 24,
-                  "marginTop": 4,
+                  "marginTop": 8,
                 }
               }
             >
@@ -377,6 +245,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -709,152 +578,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -887,6 +790,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -1219,152 +1123,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -1397,6 +1335,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -1729,152 +1668,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -1907,6 +1880,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -2239,152 +2213,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -2417,6 +2425,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -2749,152 +2758,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -2927,6 +2970,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -3259,152 +3303,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -3437,6 +3515,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -3769,152 +3848,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -3947,6 +4060,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -4279,152 +4393,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -4457,6 +4605,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -4789,152 +4938,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
@@ -4967,6 +5150,7 @@ exports[`<Favorites/> should render correctly 1`] = `
                   "gap": 16,
                 }
               }
+              testID="FavoriteOfferPlaceholder"
             >
               <View
                 gap={4}
@@ -5299,152 +5483,186 @@ exports[`<Favorites/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                gap={4}
+                gap={2}
                 style={
                   {
                     "flexDirection": "row",
                     "flexWrap": "wrap",
-                    "gap": 16,
+                    "gap": 8,
                     "marginHorizontal": 24,
                   }
                 }
               >
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "marginRight": 24,
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 144,
                     }
                   }
+                  width={144}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -180,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
-                      }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
-                      }
-                    />
-                  </View>
+                    }
+                  />
                 </View>
                 <View
+                  borderRadius={8}
+                  height={40}
                   style={
                     {
-                      "maxWidth": 280,
-                      "minWidth": 120,
-                      "width": "47%",
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
                     }
                   }
+                  width={40}
                 >
-                  <View
-                    borderRadius={24}
-                    fullWidth={true}
-                    height={48}
-                    style={
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
                       {
-                        "backgroundColor": "#cbcdd2",
-                        "borderBottomLeftRadius": 24,
-                        "borderBottomRightRadius": 24,
-                        "borderTopLeftRadius": 24,
-                        "borderTopRightRadius": 24,
-                        "height": 48,
-                        "overflow": "hidden",
-                        "width": "100%",
+                        "x": 1,
+                        "y": 0,
                       }
                     }
-                    width={160}
-                  >
-                    <BVLinearGradient
-                      collapsable={false}
-                      colors={
-                        [
-                          4291546578,
-                          4294046196,
-                          4294046196,
-                          4291546578,
-                        ]
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                      endPoint={
-                        {
-                          "x": 1,
-                          "y": 0,
-                        }
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
                       }
-                      locations={null}
-                      startPoint={
-                        {
-                          "x": 0,
-                          "y": 0,
-                        }
+                    }
+                  />
+                </View>
+                <View
+                  borderRadius={8}
+                  height={40}
+                  style={
+                    {
+                      "backgroundColor": "#cbcdd2",
+                      "borderBottomLeftRadius": 8,
+                      "borderBottomRightRadius": 8,
+                      "borderTopLeftRadius": 8,
+                      "borderTopRightRadius": 8,
+                      "height": 40,
+                      "overflow": "hidden",
+                      "width": 40,
+                    }
+                  }
+                  width={40}
+                >
+                  <BVLinearGradient
+                    collapsable={false}
+                    colors={
+                      [
+                        4291546578,
+                        4294046196,
+                        4294046196,
+                        4291546578,
+                      ]
+                    }
+                    endPoint={
+                      {
+                        "x": 1,
+                        "y": 0,
                       }
-                      style={
-                        {
-                          "borderRadius": 24,
-                          "bottom": 0,
-                          "left": 0,
-                          "position": "absolute",
-                          "right": 0,
-                          "top": 0,
-                          "transform": [
-                            {
-                              "translateX": -200,
-                            },
-                          ],
-                        }
+                    }
+                    locations={null}
+                    startPoint={
+                      {
+                        "x": 0,
+                        "y": 0,
                       }
-                    />
-                  </View>
+                    }
+                    style={
+                      {
+                        "borderRadius": 8,
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                        "transform": [
+                          {
+                            "translateX": -50,
+                          },
+                        ],
+                      }
+                    }
+                  />
                 </View>
               </View>
             </View>
