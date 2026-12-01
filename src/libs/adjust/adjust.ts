@@ -12,10 +12,13 @@ import { env } from 'libs/environment/env'
 import { AdjustEvents } from 'shared/adjust/adjustEvents'
 
 let hasAlreadyBeenInitialized = false
+// Last consent choice for Adjust in this launch: the delayed disable() must not run after an acceptance
+let isConsentGiven = false
 
 // This method is only for tests, to be able to test the initOrEnable method multiple times in the same test suite
 export const resetHasAlreadyBeenInitializedForTests = () => {
   hasAlreadyBeenInitialized = false
+  isConsentGiven = false
 }
 
 const requestAppTrackingAuthorizationIfNeeded = () => {
@@ -44,11 +47,23 @@ const disableThirdPartySharing = () => {
 const initOrEnable = (calledBecauseOfNewConsents = false) => {
   if (!process.env.JEST && __DEV__) return
 
+  isConsentGiven = true
   enableThirdPartySharing()
 
-  if (hasAlreadyBeenInitialized) {
-    RNAdjust.enable()
-  } else {
+  // Called before initSdk too: the SDK keeps a disable() received before init and saves the disabled state on disk,
+  // so without enable() a user who refused then accepted would stay disabled at every launch.
+  RNAdjust.enable()
+
+  if (calledBecauseOfNewConsents) {
+    // This method allows the user's consent to be recorded by the Adjust server, which then sets a timestamp for the consents in order to calculate data usage periods related to the GDPR.
+    // The SDK doesn't need this method at each startup.
+    // Therefore, this method must called each time the user accepts the consents, but not at every startup, otherwise a new consents timestamp will be created on server.
+    // Called before initSdk: the SDK replays the consents saved before init then sends the session, which the server
+    // rejects ("measurement consent required") if a refusal saved at this launch is the last consent sent.
+    RNAdjust.trackMeasurementConsent(true)
+  }
+
+  if (!hasAlreadyBeenInitialized) {
     const adjustConfig = new AdjustConfig(
       env.ADJUST_APP_TOKEN,
       env.ENV === 'production'
@@ -75,18 +90,12 @@ const initOrEnable = (calledBecauseOfNewConsents = false) => {
     // eslint-disable-next-line @typescript-eslint/no-floating-promises
     analytics.logCampaignTrackerEnabled()
   }
-
-  if (calledBecauseOfNewConsents) {
-    // This method allows the user's consent to be recorded by the Adjust server, which then sets a timestamp for the consents in order to calculate data usage periods related to the GDPR.
-    // The SDK doesn't need this method at each startup.
-    // Therefore, this method must called each time the user accepts the consents, but not at every startup, otherwise a new consents timestamp will be created on server.
-    RNAdjust.trackMeasurementConsent(true)
-  }
 }
 
 const disable = () => {
   if (!process.env.JEST && __DEV__) return
 
+  isConsentGiven = false
   RNAdjust.isEnabled((isEnabled) => {
     if (isEnabled) {
       // Remove consent from Adjust server
@@ -95,6 +104,7 @@ const disable = () => {
 
       // we use settimeout as a compromise to try to allow time for the above calls to complete while still ensuring we disable quickly
       setTimeout(() => {
+        if (isConsentGiven) return
         RNAdjust.disable()
       }, 1000)
     }
