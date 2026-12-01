@@ -7,9 +7,14 @@ import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { FavoriteType } from 'features/favorites/enum'
 import { favoriteArtistResponseSnap } from 'features/favorites/fixtures/favoriteArtistResponseSnap'
 import * as firstFavoriteModule from 'features/favorites/helpers/firstFavoriteSnackBar'
+import {
+  favoritesTabViewsActions,
+  useFavoritesTabViews,
+} from 'features/favorites/store/favoritesTabViewsStore'
 import { simulateBackendForArtist } from 'features/favorites/tests/simulateBackendForArtist'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { storage } from 'libs/storage'
 import { useAddArtistFavoriteMutation } from 'queries/favorites/useAddFavoriteMutation'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { DefaultWrapper, renderHook, waitFor } from 'tests/utils'
@@ -27,8 +32,14 @@ const mockTriggerFirstFavoriteSnackBar = jest.spyOn(
 const artistId = mockArtist.id
 
 describe('useAddArtistMutation', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     setFeatureFlags()
+    favoritesTabViewsActions.reset()
+    await Promise.all([
+      storage.clear('unviewed_favorite_offer_ids'),
+      storage.clear('unviewed_favorite_venue_ids'),
+      storage.clear('unviewed_favorite_artist_ids'),
+    ])
   })
 
   it('should add favorite', async () => {
@@ -48,6 +59,45 @@ describe('useAddArtistMutation', () => {
     await waitFor(() => {
       expect(onSuccess).toHaveBeenCalledWith(favoriteArtistResponseSnap)
     })
+  })
+
+  it('should show the favorites badge again after a favorite is added', async () => {
+    await storage.saveObject('unviewed_favorite_artist_ids', [])
+    simulateBackendForArtist({
+      id: artistId,
+      hasAddFavoriteError: false,
+      hasRemoveFavoriteError: false,
+    })
+
+    const { result } = renderHook(
+      () => ({
+        mutation: useAddArtistFavoriteMutation({ type: FavoriteType.ARTIST }),
+        favoritesTabViews: useFavoritesTabViews(),
+      }),
+      {
+        wrapper: (props) =>
+          reactQueryProviderHOC(
+            <DefaultWrapper>
+              <FavoritesWrapper>
+                <View>{props.children}</View>
+              </FavoritesWrapper>
+            </DefaultWrapper>
+          ),
+      }
+    )
+
+    await waitFor(() => expect(result.current.favoritesTabViews.isReady).toBe(true))
+
+    result.current.mutation.mutate({ artistId })
+
+    await waitFor(() => expect(result.current.mutation.isSuccess).toBe(true))
+
+    expect(result.current.favoritesTabViews.unviewedFavorites[FavoriteType.ARTIST]).toEqual([
+      favoriteArtistResponseSnap.id,
+    ])
+    expect(await storage.readObject('unviewed_favorite_artist_ids')).toEqual([
+      favoriteArtistResponseSnap.id,
+    ])
   })
 
   it('should trigger first favorite snack bar function when wipFavoritesHub FF activated', async () => {

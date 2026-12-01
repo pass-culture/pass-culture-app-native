@@ -41,7 +41,7 @@ export function createStore<
     )
   )
 
-  const actions = createActions(store.setState)
+  const actions = createActions(store.setState, store.getState)
 
   const selectorsWithState = Object.entries(selectors).reduce(
     (acc, [key, selector]) => ({
