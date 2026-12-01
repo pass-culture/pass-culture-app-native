@@ -366,7 +366,7 @@ ton crédit
                   Pour terminer ton inscription et obtenir ton crédit, va sur ton profil.
                 </Text>
                 <View
-                  accessibilityLabel="Aller vers la section profil"
+                  accessibilityLabel="Aller sur mon profil"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -425,7 +425,7 @@ ton crédit
                       },
                     ]
                   }
-                  testID="Aller vers la section profil"
+                  testID="Aller sur mon profil"
                 >
                   <View
                     fullWidth={true}

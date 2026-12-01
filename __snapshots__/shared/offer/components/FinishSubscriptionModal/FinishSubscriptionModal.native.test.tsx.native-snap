@@ -396,7 +396,7 @@ pour réserver cette offre
                   et réserver cette offre.
                 </Text>
                 <View
-                  accessibilityLabel="Aller vers la section profil"
+                  accessibilityLabel="Vérifier mon identité"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -455,7 +455,7 @@ pour réserver cette offre
                       },
                     ]
                   }
-                  testID="Aller vers la section profil"
+                  testID="Vérifier mon identité"
                 >
                   <View
                     fullWidth={true}
@@ -905,7 +905,7 @@ pour réserver cette offre
                   et réserver cette offre.
                 </Text>
                 <View
-                  accessibilityLabel="Aller vers la section profil"
+                  accessibilityLabel="Confirmer mes informations"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -964,7 +964,7 @@ pour réserver cette offre
                       },
                     ]
                   }
-                  testID="Aller vers la section profil"
+                  testID="Confirmer mes informations"
                 >
                   <View
                     fullWidth={true}
@@ -1383,7 +1383,7 @@ pour réserver cette offre
                   et réserver cette offre.
                 </Text>
                 <View
-                  accessibilityLabel="Aller vers la section profil"
+                  accessibilityLabel="Confirmer mes informations"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -1442,7 +1442,7 @@ pour réserver cette offre
                       },
                     ]
                   }
-                  testID="Aller vers la section profil"
+                  testID="Confirmer mes informations"
                 >
                   <View
                     fullWidth={true}

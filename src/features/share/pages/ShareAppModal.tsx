@@ -10,6 +10,8 @@ import { Share } from 'ui/svg/icons/Share'
 import { Typo } from 'ui/theme'
 import { LINE_BREAK } from 'ui/theme/constants'
 
+const DISMISS_WORDING = 'Non merci'
+
 type Props = {
   visible: boolean
   close: () => void
@@ -37,8 +39,8 @@ export const ShareAppModal: FunctionComponent<Props> = ({ visible, close, share 
             fullWidth
             variant="tertiary"
             color="neutral"
-            wording="Non merci"
-            accessibilityLabel="Fermer la modale"
+            wording={DISMISS_WORDING}
+            accessibilityLabel={`${DISMISS_WORDING}, fermer la modale`}
             icon={Invalidate}
             onPress={close}
           />

@@ -105,7 +105,7 @@ describe('PersonalData', () => {
 
     render(reactQueryProviderHOC(<PersonalData />))
 
-    await user.press(screen.getByTestId('Modifier l’e-mail'))
+    await user.press(screen.getByTestId('Modifier Adresse e-mail'))
 
     expect(push).toHaveBeenCalledWith('ProfileStackNavigator', {
       params: undefined,
@@ -121,7 +121,7 @@ describe('PersonalData', () => {
 
     render(reactQueryProviderHOC(<PersonalData />))
 
-    await user.press(screen.getByTestId('Modifier le mot de passe'))
+    await user.press(screen.getByTestId('Modifier Mot de passe'))
 
     expect(push).toHaveBeenCalledWith('ProfileStackNavigator', {
       params: undefined,
@@ -140,7 +140,7 @@ describe('PersonalData', () => {
 
     render(reactQueryProviderHOC(<PersonalData />))
 
-    await user.press(screen.getByTestId('Modifier le statut'))
+    await user.press(screen.getByTestId('Modifier Statut'))
 
     expect(push).toHaveBeenCalledWith('ProfileStackNavigator', {
       params: undefined,
@@ -157,7 +157,7 @@ describe('PersonalData', () => {
 
     render(reactQueryProviderHOC(<PersonalData />))
 
-    await user.press(screen.getByTestId('Modifier l’adresse de résidence'))
+    await user.press(screen.getByTestId('Modifier Adresse de résidence'))
 
     expect(push).toHaveBeenCalledWith('ProfileStackNavigator', {
       params: { type: PersonalDataTypes.PROFIL_PERSONAL_DATA },
@@ -212,7 +212,7 @@ describe('PersonalData', () => {
 
     render(reactQueryProviderHOC(<PersonalData />))
 
-    await user.press(screen.getByTestId('Modifier l’e-mail'))
+    await user.press(screen.getByTestId('Modifier Adresse e-mail'))
 
     expect(analytics.logModifyMail).toHaveBeenCalledTimes(1)
   })

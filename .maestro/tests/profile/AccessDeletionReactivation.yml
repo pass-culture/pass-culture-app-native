@@ -36,7 +36,7 @@ onFlowStart:
 - assertVisible: 'Modifie ton adresse e-mail sur ce compte'
 - tapOn: 'J’ai compris'
 - assertVisible: 'Modifier mon e-mail'
-- assertVisible: 'Valider la demande de modification de mon e-mail'
+- assertVisible: 'Envoyer la demande de modification de mon e-mail'
 - tapOn: 'Revenir en arrière'
 
 - tapOn: 'Je n’utilise plus l’application'

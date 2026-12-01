@@ -60,7 +60,7 @@ describe('OnboardingSubscription', () => {
   it('should go back when user presses "Non merci"', async () => {
     render(reactQueryProviderHOC(<OnboardingSubscription />))
 
-    await user.press(await screen.findByLabelText('Ne pas suivre de thème'))
+    await user.press(await screen.findByLabelText('Non merci, ne pas suivre de thème'))
 
     expect(mockGoBack).toHaveBeenCalledTimes(1)
   })

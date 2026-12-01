@@ -40,7 +40,7 @@ describe('<ChangeEmail/>', () => {
     await renderChangeEmail()
 
     const validationButton = await screen.findByTestId(
-      'Valider la demande de modification de mon e-mail'
+      'Envoyer la demande de modification de mon e-mail'
     )
 
     expect(validationButton).toBeOnTheScreen()

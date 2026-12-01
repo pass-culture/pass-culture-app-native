@@ -1657,7 +1657,7 @@ exports[`OnboardingSubscription should render correctly 1`] = `
               </View>
             </View>
             <View
-              accessibilityLabel="Ne pas suivre de thème"
+              accessibilityLabel="Non merci, ne pas suivre de thème"
               accessibilityRole="button"
               accessibilityState={
                 {
@@ -1709,7 +1709,7 @@ exports[`OnboardingSubscription should render correctly 1`] = `
                   },
                 ]
               }
-              testID="Ne pas suivre de thème"
+              testID="Non merci, ne pas suivre de thème"
             >
               <View
                 gap={8}

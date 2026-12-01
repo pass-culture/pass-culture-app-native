@@ -373,7 +373,7 @@ exports[`ShareAppModal should match snapshot 1`] = `
                   </View>
                 </View>
                 <View
-                  accessibilityLabel="Fermer la modale"
+                  accessibilityLabel="Non merci, fermer la modale"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -426,7 +426,7 @@ exports[`ShareAppModal should match snapshot 1`] = `
                       },
                     ]
                   }
-                  testID="Fermer la modale"
+                  testID="Non merci, fermer la modale"
                 >
                   <View
                     fullWidth={true}

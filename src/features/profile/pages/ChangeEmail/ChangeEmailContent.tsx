@@ -12,6 +12,8 @@ import { EmailInput } from 'ui/components/inputs/EmailInput/EmailInput'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { Button } from 'ui/designSystem/Button/Button'
 
+const SUBMIT_WORDING = 'Envoyer la demande'
+
 export function ChangeEmailContent({
   hasCurrentEmailChange,
   user,
@@ -53,8 +55,8 @@ export function ChangeEmailContent({
           <ButtonContainer paddingBottom={bottom}>
             <Button
               fullWidth
-              wording="Envoyer la demande"
-              accessibilityLabel="Valider la demande de modification de mon e-mail"
+              wording={SUBMIT_WORDING}
+              accessibilityLabel={`${SUBMIT_WORDING} de modification de mon e-mail`}
               onPress={submitEmailChange}
               disabled={isSubmitButtonDisabled}
             />

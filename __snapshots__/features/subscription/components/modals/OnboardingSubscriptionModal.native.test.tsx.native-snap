@@ -473,7 +473,7 @@ exports[`<OnboardingSubscriptionModal /> should display correctly 1`] = `
                     </View>
                   </View>
                   <View
-                    accessibilityLabel="Fermer la modale"
+                    accessibilityLabel="Non merci, fermer la modale"
                     accessibilityRole="button"
                     accessibilityState={
                       {
@@ -525,7 +525,7 @@ exports[`<OnboardingSubscriptionModal /> should display correctly 1`] = `
                         },
                       ]
                     }
-                    testID="Fermer la modale"
+                    testID="Non merci, fermer la modale"
                   >
                     <View
                       gap={8}

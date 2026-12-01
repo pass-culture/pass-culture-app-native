@@ -93,7 +93,7 @@ onFlowStart:
 
 - tapOn: "J'en profite"
 
-- tapOn: 'Fermer la modale' # Pop up "Fais tourner le bon plan"
+- tapOn: 'Non merci, fermer la modale' # Pop up "Fais tourner le bon plan"
 
 - assertVisible: '.*150 €.*'
 

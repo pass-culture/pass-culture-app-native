@@ -15,6 +15,8 @@ type Props = {
   dismissModal: () => void
 }
 
+const DISMISS_WORDING = 'Non merci'
+
 export const OnboardingSubscriptionModal = ({ visible, dismissModal }: Props) => {
   return (
     <AppModalWithIllustration
@@ -41,10 +43,10 @@ export const OnboardingSubscriptionModal = ({ visible, dismissModal }: Props) =>
         <StyledButton
           variant="tertiary"
           color="neutral"
-          wording="Non merci"
+          wording={DISMISS_WORDING}
           icon={Invalidate}
           onPress={dismissModal}
-          accessibilityLabel="Fermer la modale"
+          accessibilityLabel={`${DISMISS_WORDING}, fermer la modale`}
         />
       </ViewGap>
     </AppModalWithIllustration>

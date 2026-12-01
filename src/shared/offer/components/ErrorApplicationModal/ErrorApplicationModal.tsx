@@ -60,12 +60,7 @@ export const ErrorApplicationModal: FunctionComponent<Props> = ({
         {DOUBLE_LINE_BREAK}
         Pour terminer ton inscription et obtenir ton crédit, va sur ton profil.
       </StyledBody>
-      <Button
-        wording="Aller sur mon profil"
-        accessibilityLabel="Aller vers la section profil"
-        onPress={navigateToProfile}
-        fullWidth
-      />
+      <Button wording="Aller sur mon profil" onPress={navigateToProfile} fullWidth />
       <AddToFavoritesButton
         offerId={offerId}
         onFavoriteAdditionnalPress={hideModal}

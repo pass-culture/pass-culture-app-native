@@ -66,7 +66,6 @@ export function PersonalData() {
             value={user?.email}
             navigateTo={updateEmailRoute}
             onBeforeNavigate={onEmailChangeClick}
-            accessibilityLabel="Modifier l’e-mail"
             withPush
           />
           {user?.phoneNumber ? (
@@ -74,7 +73,6 @@ export function PersonalData() {
               label="Numéro de téléphone"
               value={user?.phoneNumber}
               navigateTo="ChangePhoneNumber"
-              accessibilityLabel="Modifier le numéro de téléphone"
               withPush
             />
           ) : null}
@@ -83,7 +81,6 @@ export function PersonalData() {
               label="Mot de passe"
               value={'*'.repeat(12)}
               navigateTo="ChangePassword"
-              accessibilityLabel="Modifier le mot de passe"
               withPush
             />
           ) : null}
@@ -91,7 +88,6 @@ export function PersonalData() {
             label="Statut"
             value={getActivityLabel(user?.activityId)}
             navigateTo="ChangeStatus"
-            accessibilityLabel="Modifier le statut"
             withPush
           />
           <EditableField
@@ -99,7 +95,6 @@ export function PersonalData() {
             value={city}
             navigateTo="ChangeCity"
             navigateParams={{ type: PersonalDataTypes.PROFIL_PERSONAL_DATA }}
-            accessibilityLabel="Modifier l’adresse de résidence"
             withPush
           />
           {enableSuspendProfile ? (

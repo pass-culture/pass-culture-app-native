@@ -24,6 +24,8 @@ import { showErrorSnackBar, showSuccessSnackBar } from 'ui/designSystem/Snackbar
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { Invalidate } from 'ui/svg/icons/Invalidate'
 
+const DISMISS_WORDING = 'Non merci'
+
 export const OnboardingSubscription = () => {
   const { replace } = useNavigation<UseNavigationType>()
   const { goBack } = useGoBack(...homeNavigationConfig)
@@ -146,8 +148,8 @@ export const OnboardingSubscription = () => {
           <Button
             variant="tertiary"
             color="neutral"
-            wording="Non merci"
-            accessibilityLabel="Ne pas suivre de thème"
+            wording={DISMISS_WORDING}
+            accessibilityLabel={`${DISMISS_WORDING}, ne pas suivre de thème`}
             icon={Invalidate}
             onPress={goBack}
           />

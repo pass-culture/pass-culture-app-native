@@ -62,12 +62,7 @@ export const FinishSubscriptionModal: FunctionComponent<Props> = ({ visible, hid
           offre.
         </StyledBody>
       )}
-      <Button
-        wording={buttonLabel}
-        accessibilityLabel="Aller vers la section profil"
-        onPress={navigateToStepper}
-        fullWidth
-      />
+      <Button wording={buttonLabel} onPress={navigateToStepper} fullWidth />
     </AppModalWithIllustration>
   )
 }
