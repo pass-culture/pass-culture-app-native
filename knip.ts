@@ -20,6 +20,7 @@ const defaultConfig: KnipConfig = {
     // temporary ignore
     'src/**/*.stories.old.tsx', // TODO(PC-35376): should delete this line
     'src/ui/designSystem/RadioButton/**', // TODO(PC-37009): remove
+    'src/ui/designSystem/Separator/**', // TODO(PC-44749): remove once used in the app
   ],
   ignoreDependencies: ['@sentry/vite-plugin'],
   rules: {
