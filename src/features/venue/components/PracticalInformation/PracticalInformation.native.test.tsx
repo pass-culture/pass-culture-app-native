@@ -2,6 +2,9 @@ import React from 'react'
 
 import { PracticalInformation } from 'features/venue/components/PracticalInformation/PracticalInformation'
 import { venueDataTest } from 'features/venue/fixtures/venueDataTest'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen } from 'tests/utils'
 
@@ -44,6 +47,46 @@ describe('PracticalInformation', () => {
     expect(
       screen.getByText('Les infos pratiques ne sont pas encore renseignées pour ce lieu')
     ).toBeOnTheScreen()
+  })
+
+  describe('No practical information placeholder illustration', () => {
+    const venueWithoutPracticalInformation = {
+      ...venueOpenToPublic,
+      withdrawalDetails: undefined,
+      description: undefined,
+      contact: undefined,
+      externalAccessibilityUrl: undefined,
+      externalAccessibilityData: undefined,
+      openingHours: undefined,
+      accessibilityData: {
+        audioDisability: null,
+        mentalDisability: null,
+        motorDisability: null,
+        visualDisability: null,
+      },
+    }
+
+    it('should display hourglass remote illustration when WIP_NEW_VISION_UI FF is enabled', () => {
+      setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_VISION_UI])
+
+      render(
+        reactQueryProviderHOC(<PracticalInformation venue={venueWithoutPracticalInformation} />)
+      )
+
+      expect(screen.getByTestId('remote-illustration').props.source.uri).toBe(
+        remoteIllustrationUrls.hourglass
+      )
+    })
+
+    it('should not display remote illustration when WIP_NEW_VISION_UI FF is disabled', () => {
+      setFeatureFlags()
+
+      render(
+        reactQueryProviderHOC(<PracticalInformation venue={venueWithoutPracticalInformation} />)
+      )
+
+      expect(screen.queryByTestId('remote-illustration')).not.toBeOnTheScreen()
+    })
   })
 
   it('should display specific wording placeholder when no practical information provided and venue is not open to public', async () => {
