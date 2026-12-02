@@ -12,6 +12,7 @@ import { offerStockResponseSnap } from 'features/offer/fixtures/offerStockRespon
 import * as UnderageUserAPI from 'features/profile/helpers/useIsUserUnderage'
 import { beneficiaryUser } from 'fixtures/user'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { LocationMode } from 'libs/location/types'
 import {
   defaultLocationState,
@@ -756,6 +757,13 @@ describe('<BookingDetails />', () => {
     } as BookingState
 
     beforeEach(() => {
+      setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_SPECIAL_EVENT_SCREENINGS])
+      mockUseBookingOffer.mockReturnValue({
+        ...mockOffer,
+        isDuo: false,
+        subcategoryId: SubcategoryIdEnum.SEANCE_CINE,
+      })
+      mockUseSubcategoriesMapping.mockReturnValue({ SEANCE_CINE: { isEvent: true } })
       mockUseBookingContext.mockReturnValue({
         bookingState: screeningBookingState,
         dismissModal: mockDismissModal,
@@ -769,6 +777,24 @@ describe('<BookingDetails />', () => {
         dismissModal: mockDismissModal,
         dispatch: mockDispatch,
       })
+    })
+
+    it('should not fetch screening details when the special event screenings feature flag is disabled', async () => {
+      setFeatureFlags()
+      mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+
+      renderBookingDetails({ stocks: mockStocks, onPressBookOffer: mockOnPressBookOffer })
+
+      await screen.findByText('Confirmer la réservation')
+
+      const screeningQuery = queryCache
+        .getAll()
+        .find((cachedQuery) => cachedQuery.queryKey[0] === QueryKeys.OFFER_STOCKS_SPECIAL_EVENT)
+
+      expect(screeningQuery?.state).toMatchObject({ status: 'pending', fetchStatus: 'idle' })
+      expect(
+        screen.queryByText('Voir le détail des informations de la séance')
+      ).not.toBeOnTheScreen()
     })
 
     it('should display the screening details accordion when the stock has screening features', async () => {

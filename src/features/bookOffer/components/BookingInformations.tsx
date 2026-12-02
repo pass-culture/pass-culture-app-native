@@ -1,6 +1,7 @@
 import React from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
+import { SubcategoryIdEnum } from 'api/gen'
 import { Item } from 'features/bookings/components/BookingItemWithIcon'
 import { CinemaScreeningDetail } from 'features/bookings/components/CinemaScreeningDetailsModal/types'
 import { PriceLine } from 'features/bookOffer/components/PriceLine'
@@ -9,6 +10,8 @@ import { getScreeningDetails } from 'features/bookOffer/helpers/getScreeningDeta
 import { useBookingStock } from 'features/bookOffer/helpers/useBookingStock'
 import { CINEMA_SCREENING_ACCESSIBILITY_ENTRIES } from 'features/offer/components/CinemaScreeningCard/constants'
 import { formatDuration } from 'features/offer/helpers/formatDuration/formatDuration'
+import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { formatToCompleteFrenchDateTime, formatToFrenchDate } from 'libs/parsers/formatDates'
 import { useSubcategoriesMapping } from 'libs/subcategories'
 import { useBookingOfferQuery } from 'queries/offer/useBookingOfferQuery'
@@ -34,9 +37,16 @@ export const BookingInformations = () => {
   const { bookingState } = useBookingContext()
   const offer = useBookingOfferQuery()
   const stock = useBookingStock()
+  const enableSpecialEventScreenings = useFeatureFlag(
+    RemoteStoreFeatureFlags.ENABLE_SPECIAL_EVENT_SCREENINGS
+  )
   const { data: screeningStock } = useOfferStockScreeningFeaturesQuery(
     bookingState.offerId,
-    bookingState.stockId
+    bookingState.stockId,
+    {
+      enabled:
+        enableSpecialEventScreenings && offer?.subcategoryId === SubcategoryIdEnum.SEANCE_CINE,
+    }
   )
   const mapping = useSubcategoriesMapping()
   const { quantity } = bookingState

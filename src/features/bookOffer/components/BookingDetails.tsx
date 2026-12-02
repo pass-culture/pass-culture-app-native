@@ -24,6 +24,8 @@ import { getVenueSectionTitle } from 'features/offer/helpers/getVenueSectionTitl
 import { getVenueSelectionHeaderMessage } from 'features/offer/helpers/getVenueSelectionHeaderMessage'
 import { EditButton } from 'features/profile/components/Buttons/EditButton/EditButton'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
+import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useIsFalseWithDelay } from 'libs/hooks/useIsFalseWithDelay'
 import { usePlace, useLocationMode, useUserLocation } from 'libs/locationV2/location.store'
 import { useSubcategoriesMapping } from 'libs/subcategories'
@@ -71,11 +73,18 @@ export const BookingDetails = ({ stocks, onPressBookOffer, isLoading }: BookingD
   const { bookingState, dispatch } = useBookingContext()
   const { user } = useAuthContext()
   const selectedStock = useBookingStock()
+  const offer = useBookingOfferQuery()
+  const enableSpecialEventScreenings = useFeatureFlag(
+    RemoteStoreFeatureFlags.ENABLE_SPECIAL_EVENT_SCREENINGS
+  )
   const { data: screeningStock } = useOfferStockScreeningFeaturesQuery(
     bookingState.offerId,
-    bookingState.stockId
+    bookingState.stockId,
+    {
+      enabled:
+        enableSpecialEventScreenings && offer?.subcategoryId === SubcategoryIdEnum.SEANCE_CINE,
+    }
   )
-  const offer = useBookingOfferQuery()
   const currency = useGetCurrencyToDisplay()
   const { data: euroToPacificFrancRate } = usePacificFrancToEuroRate()
   const isUserUnderage = useIsUserUnderage()
