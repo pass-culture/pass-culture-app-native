@@ -4,9 +4,13 @@ import RECORDED from './adjustGoldenTable.recorded.json'
 
 // Golden table of the commands the app gives the Adjust SDK, from the cookies consent to the events and the storage
 // markers. Driven by adjustGoldenTable.native.test.tsx through the real chain (useCookies, libs/adjust, the event
-// emitters). The outputs are in adjustGoldenTable.recorded.json, written by `GOLDEN_RECORD=1 yarn jest
-// src/libs/adjust/adjustGoldenTable` and never by hand. A changed output is a behaviour change: say in the PR whether
+// emitters). The outputs are in adjustGoldenTable.recorded.json, written by `GOLDEN_RECORD=1 TZ=UTC JEST=true yarn
+// jest src/libs/adjust/adjustGoldenTable` and never by hand (without JEST=true, libs/adjust does nothing in dev and
+// the outputs are recorded empty). A changed output is a behaviour change: say in the PR whether
 // it is a regression, a fix or wanted, and update `change`.
+//
+// What is recorded: the commands to the SDK (init configuration, ATT, consents with their options, events, deep links)
+// and the Firebase log of the init; not the isEnabled reads.
 //
 // What is simulated: react-native-adjust is a fake that keeps the SDK state like the real one (read in the 5.5.0 code):
 // before initSdk, isEnabled reads the state saved on disk and enable()/disable() are kept for the init; after it,
@@ -16,20 +20,45 @@ import RECORDED from './adjustGoldenTable.recorded.json'
 // forgotten user disabled by the server answer, and what the Adjust server receives: the `device` column says when it
 // was seen on a device.
 //
+// Not covered here, left to the unit tests and to the device checks: the screens that call the emitters (booking,
+// account deletion, signup screens), the order of real network answers (the API answers at once), a new SDK version,
+// the production environment (the table runs in sandbox; see adjust.native.test.ts).
+//
+// When a PR changes rows on purpose: re-record only those rows, with an anchored filter, then run the whole table
+// without GOLDEN_RECORD (recording asserts nothing) and read the diff of the recorded file. A full re-record also
+// records the regressions, for instance guards lost while solving a merge conflict. PC-44558 (#10330) is expected to
+// change E12 and E19 to E22 only (REGISTRATION_15/16/17, NEW_FREE_BENEFICIARY_15/16):
+//   GOLDEN_RECORD=1 TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable \
+//     -t "^Adjust golden table (E12|E19|E20|E21|E22) "
+//   TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable
+//
 // To compare with another version: restore its production files (src, outside the tests and these fixtures), run with
-// GOLDEN_RECORD=<new file> (an existing file keeps the outputs of the rows that fail), restore this version. The `?.`
-// calls of the test let it run before PC-44427 added the resets; remove them once PC-44471 and PC-44427 are merged.
+// GOLDEN_RECORD=<new file> TZ=UTC JEST=true (an existing file keeps the outputs of the rows that fail), restore this
+// version. The `?.` calls of the test let it run before PC-44427 added the resets; remove them once PC-44471 and
+// PC-44427 are merged.
 
 export type GoldenStoredConsent = 'none' | 'accepted' | 'refused' | 'expired'
+
+export type GoldenLink = 'campaign' | 'passwordReset'
 
 export type GoldenStep =
   | { do: 'answerIsEnabled'; count?: number } // the SDK answers the oldest pending isEnabled calls (all by default)
   | { do: 'accept' } // all cookies accepted in the cookies modal or the privacy settings
   | { do: 'refuse' } // all cookies refused
   | { do: 'wait'; ms: number }
-  // profile received by AuthWrapper; beneficiaryAgain: the same beneficiary in a new object (fresh after cached)
-  | { do: 'loadProfile'; profile: 'beneficiary' | 'beneficiaryAgain' | 'notBeneficiary' }
+  // profile received by AuthWrapper; beneficiaryAgain: the same beneficiary in a new object (fresh after cached);
+  // freeBeneficiary15/16: beneficiary of the free credit at 15/16
+  | {
+      do: 'loadProfile'
+      profile:
+        | 'beneficiary'
+        | 'beneficiaryAgain'
+        | 'freeBeneficiary15'
+        | 'freeBeneficiary16'
+        | 'notBeneficiary'
+    }
   | { do: 'signup'; age: number }
+  | { do: 'receiveLink'; link: GoldenLink } // link received while the app runs
   | { do: 'book' }
   | { do: 'forgetMe' } // account deletion or suspension
 
@@ -50,6 +79,7 @@ export type GoldenRow = {
     isEnabledAnswers: 'auto' | 'manual'
     storedMarkers?: AdjustEventsStorage
     spectacleVivantHome?: boolean
+    openedByLink?: GoldenLink // the app is opened by this link
   }
   steps: GoldenStep[]
   expected: GoldenOutput | undefined
@@ -299,7 +329,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'PC-44427',
     { ...ACCEPTED_AND_ENABLED, isEnabledAnswers: 'manual' },
     [{ do: 'signup', age: 16 }, { do: 'answerIsEnabled' }, { do: 'answerIsEnabled' }],
-    'PC-44471, wanted (launch order); same events on all versions'
+    'PC-44471, wanted (launch order); same events on all versions. PC-44558 adds REGISTRATION_16'
   ),
   row(
     'E13',
@@ -375,7 +405,64 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     ],
     'PC-44427, fix: the beneficiary events are sent once (twice on master and PC-44471 alone)'
   ),
+  row(
+    'E19',
+    'Signup at 15 with an accepted consent',
+    'existing',
+    ACCEPTED_AND_ENABLED,
+    [{ do: 'signup', age: 15 }],
+    'PC-44471, wanted (launch order); PC-44558 adds REGISTRATION_15'
+  ),
+  row(
+    'E20',
+    'Signup at 17 with an accepted consent',
+    'existing',
+    ACCEPTED_AND_ENABLED,
+    [{ do: 'signup', age: 17 }],
+    'PC-44471, wanted (launch order); PC-44558 adds REGISTRATION_17'
+  ),
+  row(
+    'E21',
+    'New free credit beneficiary at 15, accepted consent',
+    'existing',
+    { ...ACCEPTED_AND_ENABLED, storedMarkers: { alreadySeenAsNotBeneficiary: true } },
+    [{ do: 'loadProfile', profile: 'freeBeneficiary15' }],
+    'PC-44471, wanted (launch order); PC-44558 adds NEW_FREE_BENEFICIARY_15'
+  ),
+  row(
+    'E22',
+    'New free credit beneficiary at 16, accepted consent',
+    'existing',
+    { ...ACCEPTED_AND_ENABLED, storedMarkers: { alreadySeenAsNotBeneficiary: true } },
+    [{ do: 'loadProfile', profile: 'freeBeneficiary16' }],
+    'PC-44471, wanted (launch order); PC-44558 adds NEW_FREE_BENEFICIARY_16'
+  ),
+  // Deep links (useAdjustDeeplinkAttribution)
+  row(
+    'D1',
+    'First launch opened by an Adjust campaign link, then cookies accepted',
+    'existing',
+    { storedConsent: 'none', openedByLink: 'campaign' },
+    [{ do: 'accept' }],
+    'PC-44471, wanted (init order): the link is kept by the SDK, sent once initialized'
+  ),
+  row(
+    'D2',
+    'First launch opened by an Adjust campaign link, then cookies refused',
+    'existing',
+    { storedConsent: 'none', openedByLink: 'campaign' },
+    [{ do: 'refuse' }, { do: 'wait', ms: 1000 }],
+    'unchanged: the link is kept by the SDK, not initialized at this launch, so not sent (iOS saves it and sends it at a later init, after an acceptance)'
+  ),
+  row(
+    'D3',
+    'Password reset link received while the app runs, accepted consent',
+    'existing',
+    ACCEPTED_AND_ENABLED,
+    [{ do: 'receiveLink', link: 'passwordReset' }],
+    'PC-44471, wanted (launch order); the link carries a token: never passed to Adjust'
+  ),
 ]
 
-// Mutation probes on the production code (02/12/2026): 14 of 15 make a row fail. Not seen by this table, covered by a
+// Mutation probes on the production code (02/12/2026): 19 of 20 make a row fail. Not seen by this table, covered by a
 // unit test: isReady set before initSdk (only a synchronous listener would log before the init).

@@ -1,11 +1,13 @@
 import {
   Adjust as AdjustMock,
+  AdjustConfig as AdjustConfigMock,
   addGranularOptionMock,
   disableDeferredDeeplinkOpeningMock,
 } from '__mocks__/react-native-adjust'
 import { Adjust, resetHasAlreadyBeenInitializedForTests } from 'libs/adjust/adjust'
 import { adjustSelectors, onceAdjustReady } from 'libs/adjust/store/adjustStore'
 import { analytics } from 'libs/analytics/provider'
+import { env } from 'libs/environment/env'
 
 jest.useFakeTimers()
 
@@ -53,6 +55,20 @@ describe('Adjust', () => {
 
       expect(AdjustMock.initSdk).toHaveBeenCalledTimes(1)
       expect(AdjustMock.enable).toHaveBeenCalledTimes(2)
+    })
+
+    it('inits the sdk in the production environment only in production', () => {
+      const testingEnvironment = env.ENV
+      env.ENV = 'production'
+      Adjust.initOrEnable(true)
+      resetHasAlreadyBeenInitializedForTests()
+      env.ENV = testingEnvironment
+      Adjust.initOrEnable(true)
+
+      expect(AdjustConfigMock.mock.calls.map(([, environment]) => environment)).toEqual([
+        'production',
+        'sandbox',
+      ])
     })
 
     it('Try to ask for ATT consent when Adjust sdk is init', async () => {
