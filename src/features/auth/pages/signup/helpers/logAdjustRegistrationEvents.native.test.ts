@@ -97,6 +97,21 @@ describe('logAdjustRegistrationEvents', () => {
     expect(adjustEventsStorage?.adjustRegistrationEventAlreadySent).toBe(true)
   })
 
+  // The consent can be refused while the SDK answers isEnabled: disable() makes isReady false at once
+  it('should neither log nor mark the registration events when Adjust stops being ready during the run', async () => {
+    let answerIsEnabled: ((enabled: boolean) => Promise<void>) | undefined
+    AdjustMock.isEnabled.mockImplementationOnce((callback) => {
+      answerIsEnabled = callback as (enabled: boolean) => Promise<void>
+    })
+
+    logAdjustRegistrationEvents(18)
+    adjustActions.setIsReady(false)
+    await answerIsEnabled?.(true)
+
+    expect(Adjust.logEvent).not.toHaveBeenCalled()
+    expect(await storage.readObject('adjust_events')).toBeNull()
+  })
+
   // The SDK drops the events received before its init
   describe('while Adjust is not ready', () => {
     const setAdjustCookiesChoice = (accepted: CookieNameEnum[]) =>

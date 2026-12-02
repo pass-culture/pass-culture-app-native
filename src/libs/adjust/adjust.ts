@@ -60,7 +60,8 @@ const initOrEnable = (calledBecauseOfNewConsents = false) => {
   // the last consent known by the Adjust server is a refusal and it would reject the sessions. The consent is sent
   // before initSdk so that it precedes the session, and not at the next launches since the SDK is then enabled on disk
   // (except for a user forgotten for GDPR: the SDK stays disabled and keeps the consent without sending it).
-  // Waiting for isEnabled delays initSdk: the callers wait for isReady (store/adjustStore.ts) before logging events.
+  // Waiting for isEnabled delays initSdk: the callers that must not lose an event wait for isReady
+  // (store/adjustStore.ts); the booking does not, it happens long after the init.
   RNAdjust.isEnabled((isEnabled) => {
     // The user may have refused before the SDK answered
     if (!isConsentGiven) return
@@ -112,7 +113,7 @@ const enableAndInit = (shouldTrackMeasurementConsent: boolean) => {
     analytics.logCampaignTrackerEnabled()
   }
 
-  // Only now can the SDK receive events: never after an enable() received before initSdk
+  // Set after initSdk: the SDK drops the events received before it
   adjustActions.setIsReady(true)
 }
 

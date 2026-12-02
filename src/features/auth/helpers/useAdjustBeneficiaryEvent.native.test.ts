@@ -302,6 +302,38 @@ describe('useAdjustBeneficiaryEvent', () => {
       expect(await storage.readObject('adjust_events')).toBeNull()
     })
 
+    // Criterion: a new beneficiary whose profile is loaded before Adjust is ready gets their events once
+    it('should log the new beneficiary events once when Adjust becomes ready', async () => {
+      await storage.saveObject('adjust_events', { alreadySeenAsNotBeneficiary: true })
+      const { rerender } = renderHook(useAdjustBeneficiaryEvent, {
+        initialProps: beneficiaryUserV2,
+      })
+      await act(async () => {
+        await callbackPromise
+      })
+
+      expect(Adjust.logEvent).not.toHaveBeenCalled()
+
+      act(() => adjustActions.setIsReady(true))
+      await act(async () => {
+        await callbackPromise
+      })
+
+      expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY)
+
+      rerender({ ...beneficiaryUserV2 })
+      await act(async () => {
+        await callbackPromise
+      })
+
+      const loggedEvents = AdjustMock.logEvent.mock.calls.map(([event]) => event)
+
+      expect(loggedEvents.filter((event) => event === AdjustEvents.NEW_BENEFICIARY)).toHaveLength(1)
+      expect(
+        loggedEvents.filter((event) => event === AdjustEvents.COMPLETE_BENEFICIARY)
+      ).toHaveLength(1)
+    })
+
     it('should log the beneficiary events once Adjust becomes ready', async () => {
       renderHook(useAdjustBeneficiaryEvent, { initialProps: beneficiaryUserV2 })
       await act(async () => {
@@ -356,5 +388,20 @@ describe('useAdjustBeneficiaryEvent', () => {
     }
 
     expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY)
+  })
+
+  // The consent can be refused while the SDK answers isEnabled: disable() makes isReady false at once
+  it('should neither log nor mark the beneficiary events when Adjust stops being ready during the run', async () => {
+    let answerIsEnabled: ((enabled: boolean) => Promise<void>) | undefined
+    AdjustMock.isEnabled.mockImplementationOnce((callback) => {
+      answerIsEnabled = callback as (enabled: boolean) => Promise<void>
+    })
+
+    logAdjustBeneficiaryEvent(beneficiaryUserV2)
+    adjustActions.setIsReady(false)
+    await answerIsEnabled?.(true)
+
+    expect(Adjust.logEvent).not.toHaveBeenCalled()
+    expect(await storage.readObject('adjust_events')).toBeNull()
   })
 })
