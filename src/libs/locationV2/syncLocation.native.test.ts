@@ -131,6 +131,18 @@ describe('syncLocation', () => {
       expect(locationSelectors.selectLocationMode()).toBe(LocationMode.AROUND_ME)
     })
 
+    it('should keep EVERYWHERE chosen by the user once the device location is enabled again', async () => {
+      locationActions.setLocationMode(LocationMode.EVERYWHERE)
+      locationActions.setPermissionState(GeolocPermissionState.GRANTED)
+      mockGetGeolocPosition.mockRejectedValueOnce({ cause: null })
+      await syncLocation()
+      mockGetGeolocPosition.mockResolvedValueOnce(position)
+
+      await syncLocation()
+
+      expect(locationSelectors.selectLocationMode()).toBe(LocationMode.EVERYWHERE)
+    })
+
     it('should follow the position again once permission loss has forced EVERYWHERE', async () => {
       locationActions.setLocationMode(LocationMode.AROUND_ME)
       locationActions.setPermissionState(GeolocPermissionState.DENIED)
