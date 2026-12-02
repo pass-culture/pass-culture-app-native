@@ -2,17 +2,29 @@ import fs from 'fs'
 import path from 'path'
 
 import React from 'react'
+import { Linking } from 'react-native'
 
 import {
   Adjust as RNAdjustMock,
+  AdjustConfig as AdjustConfigMock,
   AdjustEvent as AdjustEventMock,
+  AdjustThirdPartySharing as AdjustThirdPartySharingMock,
+  disableDeferredDeeplinkOpeningMock,
+  setAttConsentWaitingIntervalMock,
 } from '__mocks__/react-native-adjust'
+import { UserCreditType } from 'features/auth/helpers/getCreditType'
+import { UserStatusType } from 'features/auth/helpers/getStatusType'
 import * as BeneficiaryEvent from 'features/auth/helpers/useAdjustBeneficiaryEvent'
 import { logAdjustRegistrationEvents } from 'features/auth/pages/signup/helpers/logAdjustRegistrationEvents'
 import { ALL_OPTIONAL_COOKIES, COOKIES_BY_CATEGORY } from 'features/cookies/CookiesPolicy'
 import { resetHasLoggedAppThemeStatusForTests } from 'features/cookies/helpers/startTrackingAcceptedCookies'
 import { useCookies } from 'features/cookies/helpers/useCookies'
+import { useAdjustDeeplinkAttribution } from 'features/deeplinks/helpers/useAdjustDeeplinkAttribution'
 import { useSpectacleVivantAdjustEvents } from 'features/home/pages/helpers/useSpectacleVivantAdjustEvents'
+import {
+  ADJUST_LINK_PREFIX,
+  PASS_CULTURE_PREFIX_URL,
+} from 'features/navigation/navigators/RootNavigator/linking/linking'
 import { UserProfile } from 'features/share/types'
 import { beneficiaryUserV2, nonBeneficiaryUserV2 } from 'fixtures/user'
 import { Adjust, resetHasAlreadyBeenInitializedForTests } from 'libs/adjust/adjust'
@@ -24,6 +36,7 @@ import {
 } from 'libs/adjust/fixtures/adjustGoldenTable'
 import RECORDED from 'libs/adjust/fixtures/adjustGoldenTable.recorded.json'
 import * as AdjustStore from 'libs/adjust/store/adjustStore'
+import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { getDeviceId } from 'libs/react-native-device-info/getDeviceId'
 import { storage } from 'libs/storage'
@@ -81,8 +94,56 @@ let sdk: {
 
 const sdkIsEnabled = () => (sdk.initialized ? sdk.enabled : sdk.onDisk !== 'disabled')
 
+// In this table, the iOS tracking authorization (ATT) is never determined yet: the app asks for it at the init
+const ATT_NOT_DETERMINED = 0
+
 const fakeSdk = () => {
   AdjustEventMock.mockImplementation((token: string) => ({ token }))
+  AdjustConfigMock.mockImplementation((appToken: string, environment: string) => {
+    sdk.calls.push(`config(${appToken ? 'appToken' : 'no appToken'}, ${environment})`)
+    return {
+      setAttConsentWaitingInterval: setAttConsentWaitingIntervalMock,
+      disableDeferredDeeplinkOpening: disableDeferredDeeplinkOpeningMock,
+    }
+  })
+  setAttConsentWaitingIntervalMock.mockImplementation((seconds: number) =>
+    sdk.calls.push(`attConsentWaitingInterval(${seconds})`)
+  )
+  disableDeferredDeeplinkOpeningMock.mockImplementation(() =>
+    sdk.calls.push('disableDeferredDeeplinkOpening')
+  )
+  AdjustThirdPartySharingMock.mockImplementation((isEnabled: boolean) => {
+    const options: string[] = []
+    return {
+      isEnabled,
+      options,
+      addGranularOption: (partner: string, key: string, value: string) =>
+        options.push(`${partner}.${key}=${value}`),
+    }
+  })
+  RNAdjustMock.getAppTrackingAuthorizationStatus.mockImplementation(
+    (callback: (status: number) => void) => {
+      sdk.calls.push('attStatus?')
+      callback(ATT_NOT_DETERMINED)
+    }
+  )
+  RNAdjustMock.requestAppTrackingAuthorization.mockImplementation(() =>
+    sdk.calls.push('attRequest')
+  )
+  // Before the init, the SDK keeps the link and sends it once initialized
+  RNAdjustMock.processDeeplink.mockImplementation((link: { deeplink: string }) =>
+    sdk.calls.push(
+      `processDeeplink(${linkName(link.deeplink)}${sdk.initialized ? '' : ', kept until init'})`
+    )
+  )
+  jest.mocked(Linking.addEventListener).mockImplementation((_type, handler) => {
+    receiveLink = handler as (event: { url: string }) => void
+    return { remove: jest.fn() } as unknown as ReturnType<typeof Linking.addEventListener>
+  })
+  // Logged to Firebase by libs/adjust when the SDK is initialized
+  jest.mocked(analytics.logCampaignTrackerEnabled).mockImplementation(async () => {
+    sdk.calls.push('firebase(campaignTrackerEnabled)')
+  })
   RNAdjustMock.initSdk.mockImplementation(() => {
     sdk.calls.push('initSdk')
     sdk.initialized = true
@@ -105,8 +166,11 @@ const fakeSdk = () => {
   RNAdjustMock.trackMeasurementConsent.mockImplementation((consent: boolean) =>
     sdk.calls.push(`measurementConsent(${consent})`)
   )
-  RNAdjustMock.trackThirdPartySharing.mockImplementation((sharing: { isEnabled: boolean }) =>
-    sdk.calls.push(`thirdPartySharing(${sharing.isEnabled})`)
+  RNAdjustMock.trackThirdPartySharing.mockImplementation(
+    (sharing: { isEnabled: boolean; options: string[] }) =>
+      sdk.calls.push(
+        `thirdPartySharing(${[String(sharing.isEnabled), ...sharing.options].join(', ')})`
+      )
   )
   RNAdjustMock.trackEvent.mockImplementation((event: { token: string }) => {
     const isDropped = !sdk.initialized || !sdk.enabled || sdk.forgotten
@@ -136,6 +200,24 @@ const storeConsent = async (storedConsent: GoldenStoredConsent) => {
   })
 }
 
+// Beneficiary of the free credit (15 and 16 years old), born on birthDate (NOW is 2026-12-02)
+const freeBeneficiary = (birthDate: string): UserProfile => ({
+  ...beneficiaryUserV2,
+  birthDate,
+  creditType: UserCreditType.CREDIT_V3_FREE,
+  statusType: UserStatusType.ELIGIBLE_AND_FREE_BENEFICIARY,
+})
+
+// A campaign link carries the Adjust tracker; a password reset link carries a token and must never reach Adjust
+const LINKS = {
+  campaign: `${ADJUST_LINK_PREFIX}/accueil?adj_t=abc123`,
+  passwordReset: `${PASS_CULTURE_PREFIX_URL}mot-de-passe-perdu?token=secret&email=jeune%40example.com`,
+}
+const linkName = (url: string) =>
+  Object.entries(LINKS).find(([, value]) => value === url)?.[0] ?? 'unknown link'
+
+let receiveLink: ((event: { url: string }) => void) | undefined
+
 type Cookies = ReturnType<typeof useCookies>
 
 const App = ({
@@ -148,6 +230,7 @@ const App = ({
   onCookies: (cookies: Cookies) => void
 }) => {
   onCookies(useCookies())
+  useAdjustDeeplinkAttribution()
   useSpectacleVivantAdjustEvents(homeId)
   BeneficiaryEvent.useAdjustBeneficiaryEvent(user)
   return null
@@ -171,6 +254,9 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
   }
   const autoAnswer = given.isEnabledAnswers === 'auto'
   await storeConsent(given.storedConsent)
+  jest
+    .mocked(Linking.getInitialURL)
+    .mockResolvedValue(given.openedByLink ? LINKS[given.openedByLink] : null)
   if (given.storedMarkers) await storage.saveObject('adjust_events', given.storedMarkers)
 
   let cookies: Cookies | undefined
@@ -206,6 +292,8 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
         const user = {
           beneficiary: beneficiaryUserV2,
           beneficiaryAgain: { ...beneficiaryUserV2 },
+          freeBeneficiary15: freeBeneficiary('2011-06-01'),
+          freeBeneficiary16: freeBeneficiary('2010-06-01'),
           notBeneficiary: nonBeneficiaryUserV2,
         }[step.profile]
         rerender(reactQueryProviderHOC(<App homeId={homeId} user={user} onCookies={onCookies} />))
@@ -213,6 +301,9 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
       }
       case 'signup':
         act(() => logAdjustRegistrationEvents(step.age))
+        break
+      case 'receiveLink':
+        act(() => receiveLink?.({ url: LINKS[step.link] }))
         break
       case 'book':
         act(() => Adjust.logEvent(AdjustEvents.BOOK_OFFER))
