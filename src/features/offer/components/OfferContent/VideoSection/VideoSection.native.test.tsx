@@ -76,6 +76,19 @@ describe('<VideoSection />', () => {
     ).toBeOnTheScreen()
   })
 
+  it('should send log ConsultVideo when user accepts video cookies', async () => {
+    const onVideoConsentPress = jest.fn()
+    renderVideoSection({ onVideoConsentPress })
+
+    await user.press(screen.getByText('Voir la vidéo'))
+
+    expect(onVideoConsentPress).toHaveBeenCalledTimes(1)
+    expect(analytics.logConsultVideo).toHaveBeenCalledWith({
+      from: 'offer',
+      offerId: '123',
+    })
+  })
+
   it('should size the placeholder in 16/9 for a landscape video', () => {
     renderVideoSection()
 

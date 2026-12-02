@@ -102,8 +102,8 @@ export const VideoSection = ({
 
   const handleConsentAndPlay = useCallback(() => {
     onVideoConsentPress()
-    setPlayVideo(true)
-  }, [onVideoConsentPress])
+    handleOnPlayPress()
+  }, [handleOnPlayPress, onVideoConsentPress])
 
   const renderGatedVideoSection = useCallback(() => {
     return (
