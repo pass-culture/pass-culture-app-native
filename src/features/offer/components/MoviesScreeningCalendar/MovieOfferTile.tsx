@@ -12,6 +12,7 @@ import {
   getMovieScreenings,
 } from 'features/offer/helpers/getMovieScreenings/getMovieScreenings'
 import { VenueOffers } from 'features/venue/types'
+import { triggerConsultOfferLog } from 'libs/analytics/helpers/triggerLogConsultOffer/triggerConsultOfferLog'
 import { useSubcategoriesMapping } from 'libs/subcategories'
 import { EventCardList } from 'ui/components/eventCard/EventCardList'
 
@@ -50,6 +51,11 @@ export const MovieOfferTile: FC<MovieOfferTileProps> = ({
     offer.venue.id,
     () => {
       onPressOfferCTA()
+      triggerConsultOfferLog({
+        offerId: Number(offerScreeningOnSelectedDates?.objectID),
+        from: 'venue',
+        venueId: offer.venue.id,
+      })
     },
     movieScreeningUserData
   )
