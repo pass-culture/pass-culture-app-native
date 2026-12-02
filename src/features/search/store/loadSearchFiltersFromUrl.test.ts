@@ -5,6 +5,7 @@ import { WEBAPP_V2_URL } from 'libs/environment/useWebAppUrl'
 import { LocationMode } from 'libs/location/types'
 import { locationActions, locationSelectors } from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
+import { BatchPush } from 'libs/react-native-batch'
 import * as snackBarStoreModule from 'ui/designSystem/Snackbar/snackBar.store'
 
 import {
@@ -136,5 +137,21 @@ describe('loadSearchFiltersFromUrl', () => {
     })
     expect(locationSelectors.selectLocationMode()).toBe(LocationMode.EVERYWHERE)
     expect(mockShowSuccessSnackBar).not.toHaveBeenCalled()
+  })
+
+  it('should switch to everywhere when the app is opened from a Batch push notification', async () => {
+    locationActions.setLocationMode(LocationMode.AROUND_ME)
+    const locationFilter = { locationType: LocationMode.EVERYWHERE }
+    mockGetInitialURL.mockResolvedValueOnce(null)
+    jest
+      .mocked(BatchPush.getInitialURL)
+      .mockResolvedValueOnce(
+        `passculture:///recherche/resultats?locationFilter=${encodeURIComponent(JSON.stringify(locationFilter))}`
+      )
+
+    await loadSearchFiltersFromUrl(dispatch)
+
+    expect(locationSelectors.selectLocationMode()).toBe(LocationMode.EVERYWHERE)
+    expect(mockShowSuccessSnackBar).toHaveBeenCalledWith(LOCATION_CHANGED_BY_DEEPLINK_MESSAGE)
   })
 })
