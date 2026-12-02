@@ -6,6 +6,7 @@ import {
   AdjustDeeplink,
 } from 'react-native-adjust'
 
+import { adjustActions } from 'libs/adjust/store/adjustStore'
 import { Adjust as AdjustType } from 'libs/adjust/types'
 import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
@@ -62,7 +63,7 @@ const initOrEnable = (calledBecauseOfNewConsents = false) => {
   // ("measurement consent required"), so the acceptance must precede the session. At launch with an accepted consent,
   // this is a user blocked by a previous version (except for a user forgotten for GDPR: the SDK stays disabled and keeps
   // the consent without sending it).
-  // Waiting for isEnabled delays initSdk: an event logged meanwhile is dropped by the SDK (handled by PC-44427).
+  // Waiting for isEnabled delays initSdk: the callers wait for isReady (store/adjustStore.ts) before logging events.
   RNAdjust.isEnabled((isEnabled) => {
     // The user may have refused before the SDK answered
     if (!isConsentGiven) return
@@ -132,12 +133,17 @@ const enableAndInit = (measurementConsentTiming: MeasurementConsentTiming) => {
   }
 
   if (measurementConsentTiming === 'afterInit') trackMeasurementConsent()
+
+  // Only now can the SDK receive events: never after an enable() received before initSdk
+  adjustActions.setIsReady(true)
 }
 
 const disable = () => {
   if (!process.env.JEST && __DEV__) return
 
   isConsentGiven = false
+  // Set at once: the events logged during the delay below would be sent without consent
+  adjustActions.setIsReady(false)
   RNAdjust.isEnabled((isEnabled) => {
     // The user may have accepted before the SDK answered
     if (isEnabled && !isConsentGiven) {
@@ -162,6 +168,12 @@ const logEvent = (event: AdjustEvents) => {
   RNAdjust.trackEvent(adjustEvent)
 }
 
+// The SDK drops the events as soon as it is called, but disables itself only once the server answers
+const gdprForgetMe = () => {
+  adjustActions.setIsReady(false)
+  RNAdjust.gdprForgetMe()
+}
+
 // Before Adjust is initialized, the SDK keeps the link and sends it once initialized, i.e. when the user accepts the Adjust cookies
 const processDeeplink = (url: string) => {
   if (!process.env.JEST && __DEV__) return
@@ -173,7 +185,7 @@ export const Adjust: AdjustType = {
   initOrEnable,
   isEnabled: RNAdjust.isEnabled,
   disable,
-  gdprForgetMe: RNAdjust.gdprForgetMe,
+  gdprForgetMe,
   logEvent,
   processDeeplink,
 }
