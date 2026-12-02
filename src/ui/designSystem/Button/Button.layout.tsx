@@ -55,19 +55,20 @@ export const getTypographyForSize = (size: ButtonSize) => (size === 'small' ? 'B
 export const getContentPadding = ({
   variant,
   theme,
+  iconButton,
 }: {
   variant: ButtonVariant
   theme: DefaultTheme
+  iconButton: boolean
 }) => {
+  // Tertiary button has no padding
+  if (variant === 'tertiary') return { vertical: 0, horizontal: 0 }
+
+  const { spacing } = theme.designSystem.size
   return {
-    vertical:
-      variant === 'tertiary'
-        ? theme.designSystem.size.spacing['2xs']
-        : theme.designSystem.size.spacing.s,
-    horizontal:
-      variant === 'tertiary'
-        ? theme.designSystem.size.spacing['2xs']
-        : theme.designSystem.size.spacing.m,
+    vertical: spacing.s,
+    // paddings (vertical and horizontal) should be equal for icon buttons, but not for text buttons
+    horizontal: iconButton ? spacing.s : spacing.m,
   }
 }
 
