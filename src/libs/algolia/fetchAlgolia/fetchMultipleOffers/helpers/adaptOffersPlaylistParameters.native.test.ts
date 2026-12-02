@@ -54,7 +54,7 @@ describe('adaptOffersPlaylistParameters', () => {
 
   it('should return parsed algolia parameters with mapped categories when provided', () => {
     const parameters = {
-      categories: ['Arts & loisirs créatifs', 'Cartes jeunes'],
+      categories: ['Arts et loisirs créatifs', 'Cartes jeunes'],
     } as OffersModuleParameters
 
     const { result } = renderHook(() => useAdaptOffersPlaylistParameters())
