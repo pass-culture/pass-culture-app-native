@@ -4,6 +4,7 @@ import {
   disableDeferredDeeplinkOpeningMock,
 } from '__mocks__/react-native-adjust'
 import { Adjust, resetHasAlreadyBeenInitializedForTests } from 'libs/adjust/adjust'
+import { adjustSelectors } from 'libs/adjust/store/adjustStore'
 import { analytics } from 'libs/analytics/provider'
 
 jest.useFakeTimers()
@@ -216,6 +217,61 @@ describe('Adjust', () => {
       jest.advanceTimersByTime(1000)
 
       expect(AdjustMock.disable).not.toHaveBeenCalled()
+    })
+  })
+
+  // The SDK drops the events received before initSdk or while disabled: the callers wait for isReady
+  describe('isReady', () => {
+    it('is false before Adjust is initialized', () => {
+      expect(adjustSelectors.selectIsReady()).toBe(false)
+    })
+
+    it('is true once the sdk is initialized after a new consent', () => {
+      Adjust.initOrEnable(true)
+
+      expect(adjustSelectors.selectIsReady()).toBe(true)
+    })
+
+    it('stays false at launch while the sdk has not answered isEnabled, then becomes true', () => {
+      const pendingIsEnabledCallbacks: ((isEnabled: boolean) => void)[] = []
+      AdjustMock.isEnabled.mockImplementationOnce((callback) => {
+        pendingIsEnabledCallbacks.push(callback)
+      })
+
+      Adjust.initOrEnable(false)
+
+      expect(adjustSelectors.selectIsReady()).toBe(false)
+
+      pendingIsEnabledCallbacks.forEach((answerIsEnabled) => answerIsEnabled(true))
+
+      expect(adjustSelectors.selectIsReady()).toBe(true)
+    })
+
+    it('becomes false as soon as the consent is refused, before the delayed disable', () => {
+      Adjust.initOrEnable(true)
+
+      Adjust.disable()
+
+      expect(adjustSelectors.selectIsReady()).toBe(false)
+    })
+
+    it('is true again when the user accepts within the disable delay', () => {
+      Adjust.initOrEnable(true)
+      Adjust.disable()
+
+      Adjust.initOrEnable(true)
+      jest.advanceTimersByTime(1000)
+
+      expect(adjustSelectors.selectIsReady()).toBe(true)
+    })
+
+    it('becomes false when the user asks to be forgotten, and the sdk forgets them', () => {
+      Adjust.initOrEnable(true)
+
+      Adjust.gdprForgetMe()
+
+      expect(adjustSelectors.selectIsReady()).toBe(false)
+      expect(AdjustMock.gdprForgetMe).toHaveBeenCalledTimes(1)
     })
   })
 
