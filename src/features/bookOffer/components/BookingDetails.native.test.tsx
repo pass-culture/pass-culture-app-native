@@ -11,6 +11,7 @@ import { offerResponseSnap } from 'features/offer/fixtures/offerResponse'
 import { offerStockResponseSnap } from 'features/offer/fixtures/offerStockResponse'
 import * as UnderageUserAPI from 'features/profile/helpers/useIsUserUnderage'
 import { beneficiaryUser } from 'fixtures/user'
+import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { LocationMode } from 'libs/location/types'
@@ -814,6 +815,21 @@ describe('<BookingDetails />', () => {
       expect(
         screen.getByText('Le film est projeté avant sa sortie officielle en salles.')
       ).toBeOnTheScreen()
+    })
+
+    it('should log ConsultDetails when opening the screening details accordion', async () => {
+      mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+
+      renderBookingDetails({ stocks: mockStocks, onPressBookOffer: mockOnPressBookOffer })
+
+      await user.press(await screen.findByText('Voir le détail des informations de la séance'))
+
+      expect(analytics.logConsultDetails).toHaveBeenCalledWith({
+        featureName: 'special_event',
+        origin: 'bookingDetails',
+        offerId: mockOffer.id,
+        stockId: screeningStockId,
+      })
     })
 
     it('should not display the screening details accordion when the stock has none', async () => {
