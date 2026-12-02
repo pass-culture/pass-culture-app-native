@@ -69,14 +69,7 @@ describe('useTabBarItemIndicators', () => {
       wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
 
-    await waitForQuerySuccess(
-      QueryKeys.AVAILABLE_REACTION,
-      QueryKeys.FAVORITES_OFFER,
-      QueryKeys.FAVORITES_VENUE,
-      QueryKeys.FAVORITES_ARTIST
-    )
-
-    expect(result.current.badgeValues).toEqual({ Bookings: 2 })
+    await waitFor(() => expect(result.current.badgeValues).toEqual({ Bookings: 2 }))
   })
 
   it('should show the favorites chip when any favorite type has unviewed items', async () => {
