@@ -45,14 +45,6 @@ describe('VenuesModule component', () => {
     expect(screen.queryByTestId('offersModuleList')).toBeNull()
   })
 
-  it('should not display new tag when wipEnableVolunteerNewTag FF deactivated and playlist has exclusively volunteering venues', () => {
-    renderVenuesModule({
-      displayParameters: { ...props.displayParameters, isExclusiveVolunteering: true },
-    })
-
-    expect(screen.queryByText('Nouveau')).not.toBeOnTheScreen()
-  })
-
   it('should trigger ConsultVenue log with originDetails set to volunteeringPlaylist when pressing on a venue when playlist has exclusively volunteering venues', async () => {
     renderVenuesModule({
       displayParameters: { ...props.displayParameters, isExclusiveVolunteering: true },
