@@ -14,7 +14,6 @@ type EditableFieldProps = {
   navigateParams?: ProfileNavigateParams[1]
   withPush?: boolean
   onBeforeNavigate?: () => void
-  accessibilityLabel?: string
 }
 
 export function EditableField({
@@ -24,11 +23,12 @@ export function EditableField({
   navigateParams,
   withPush,
   onBeforeNavigate,
-  accessibilityLabel,
 }: EditableFieldProps) {
   const displayValue = value?.trim()
   const isCompleted = !!displayValue
   const showButton = !!navigateTo
+  const buttonWording = isCompleted ? 'Modifier' : 'Compléter'
+  const buttonAccessibilityLabel = `${buttonWording} ${label}`
 
   if (!displayValue && !navigateTo) return null
 
@@ -48,8 +48,8 @@ export function EditableField({
             <EditButton
               navigateTo={{ ...getProfilePropConfig(navigateTo, navigateParams), withPush }}
               onPress={onBeforeNavigate}
-              wording={isCompleted ? 'Modifier' : 'Compléter'}
-              accessibilityLabel={accessibilityLabel}
+              wording={buttonWording}
+              accessibilityLabel={buttonAccessibilityLabel}
             />
           </ButtonContainer>
         ) : null}

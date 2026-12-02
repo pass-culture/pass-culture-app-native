@@ -40,7 +40,7 @@ export const Accessibility = ({ onClose }: Props) => {
       />
       <AccessibilityFiltersModal
         title="Accessibilité"
-        accessibilityLabel="Ne pas filtrer sur les dates et heures puis retourner aux résultats"
+        accessibilityLabel="Ne pas filtrer sur l’accessibilité et retourner aux résultats"
         isVisible={visible}
         hideModal={hideModal}
         filterBehaviour={FilterBehaviour.APPLY_WITHOUT_SEARCHING}

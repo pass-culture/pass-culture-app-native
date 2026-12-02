@@ -377,7 +377,7 @@ exports[`PersonalData should render personal data success 1`] = `
                 }
               >
                 <View
-                  accessibilityLabel="Modifier l’e-mail"
+                  accessibilityLabel="Modifier Adresse e-mail"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -429,7 +429,7 @@ exports[`PersonalData should render personal data success 1`] = `
                       },
                     ]
                   }
-                  testID="Modifier l’e-mail"
+                  testID="Modifier Adresse e-mail"
                 >
                   <View
                     gap={8}
@@ -558,7 +558,7 @@ exports[`PersonalData should render personal data success 1`] = `
                 }
               >
                 <View
-                  accessibilityLabel="Modifier le numéro de téléphone"
+                  accessibilityLabel="Modifier Numéro de téléphone"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -610,7 +610,7 @@ exports[`PersonalData should render personal data success 1`] = `
                       },
                     ]
                   }
-                  testID="Modifier le numéro de téléphone"
+                  testID="Modifier Numéro de téléphone"
                 >
                   <View
                     gap={8}
@@ -739,7 +739,7 @@ exports[`PersonalData should render personal data success 1`] = `
                 }
               >
                 <View
-                  accessibilityLabel="Modifier le mot de passe"
+                  accessibilityLabel="Modifier Mot de passe"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -791,7 +791,7 @@ exports[`PersonalData should render personal data success 1`] = `
                       },
                     ]
                   }
-                  testID="Modifier le mot de passe"
+                  testID="Modifier Mot de passe"
                 >
                   <View
                     gap={8}
@@ -920,7 +920,7 @@ exports[`PersonalData should render personal data success 1`] = `
                 }
               >
                 <View
-                  accessibilityLabel="Modifier le statut"
+                  accessibilityLabel="Modifier Statut"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -972,7 +972,7 @@ exports[`PersonalData should render personal data success 1`] = `
                       },
                     ]
                   }
-                  testID="Modifier le statut"
+                  testID="Modifier Statut"
                 >
                   <View
                     gap={8}
@@ -1101,7 +1101,7 @@ exports[`PersonalData should render personal data success 1`] = `
                 }
               >
                 <View
-                  accessibilityLabel="Modifier l’adresse de résidence"
+                  accessibilityLabel="Modifier Adresse de résidence"
                   accessibilityRole="button"
                   accessibilityState={
                     {
@@ -1153,7 +1153,7 @@ exports[`PersonalData should render personal data success 1`] = `
                       },
                     ]
                   }
-                  testID="Modifier l’adresse de résidence"
+                  testID="Modifier Adresse de résidence"
                 >
                   <View
                     gap={8}

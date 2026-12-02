@@ -531,7 +531,7 @@ exports[`<ChangeEmail/> should render correctly 1`] = `
                     }
                   >
                     <View
-                      accessibilityLabel="Valider la demande de modification de mon e-mail"
+                      accessibilityLabel="Envoyer la demande de modification de mon e-mail"
                       accessibilityRole="button"
                       accessibilityState={
                         {
@@ -590,7 +590,7 @@ exports[`<ChangeEmail/> should render correctly 1`] = `
                           },
                         ]
                       }
-                      testID="Valider la demande de modification de mon e-mail"
+                      testID="Envoyer la demande de modification de mon e-mail"
                     >
                       <View
                         fullWidth={true}

@@ -26,7 +26,6 @@ export const ThematicSubscriptionBlock = ({
   const { title, subtitle } = mapSubscriptionThematicToBlockTitles[thematic]
   const { iconAnimatedStyle, trigger } = useIconWiggle()
   const subscribeButtonWording = isSubscribeButtonActive ? 'Thème suivi' : 'Suivre le thème'
-  const subscribeButtonA11yLabel = isSubscribeButtonActive ? 'Thème déjà suivi' : 'Suivre le thème'
 
   const onSubscribeButtonPress = () => {
     if (!isSubscribeButtonActive) trigger()
@@ -47,7 +46,6 @@ export const ThematicSubscriptionBlock = ({
             size="small"
             variant="secondary"
             color="neutral"
-            accessibilityLabel={subscribeButtonA11yLabel}
             iconAnimatedStyle={iconAnimatedStyle}
           />
         </ButtonContainerFlexStart>

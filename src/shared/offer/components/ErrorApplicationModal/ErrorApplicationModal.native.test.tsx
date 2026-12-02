@@ -38,19 +38,19 @@ describe('<ErrorApplicationModal />', () => {
     expect(screen).toMatchSnapshot()
   })
 
-  it('should close modal and navigate to profile when pressing "Aller vers la section profil" button', async () => {
+  it('should close modal and navigate to profile when pressing "Aller sur mon profil" button', async () => {
     renderErrorApplicationModal()
 
-    await user.press(screen.getByLabelText('Aller vers la section profil'))
+    await user.press(screen.getByLabelText('Aller sur mon profil'))
 
     expect(hideModal).toHaveBeenCalledTimes(1)
     expect(navigate).toHaveBeenCalledWith('TabNavigator', { screen: 'Profile' })
   })
 
-  it('should log analytics when clicking on close button with label "Aller vers la section profil', async () => {
+  it('should log analytics when clicking on close button with label "Aller sur mon profil', async () => {
     renderErrorApplicationModal()
 
-    await user.press(screen.getByLabelText('Aller vers la section profil'))
+    await user.press(screen.getByLabelText('Aller sur mon profil'))
 
     expect(analytics.logGoToProfil).toHaveBeenNthCalledWith(1, {
       from: 'ErrorApplicationModal',

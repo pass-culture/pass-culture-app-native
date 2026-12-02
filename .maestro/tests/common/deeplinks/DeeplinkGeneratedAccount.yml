@@ -23,7 +23,7 @@ appId: ${MAESTRO_APP_ID}
     when:
       visible: 'Partager l’appli'
     commands:
-      - tapOn: 'Fermer la modale'
+      - tapOn: 'Non merci, fermer la modale'
 
 - runFlow: # Ouvertures suivantes de l'application
     when:
