@@ -3,9 +3,17 @@ name: '1 [on_dispatch][Jira] Create/Push ehp deploy tags'
 on:
   workflow_dispatch:
     inputs:
-      commitHash:
-        description: 'Hash du commit à déployer (ex: cadd172232c80206107e2f0122542adf19fb42af)'
+      versionType:
+        description: 'minor : MES staging (tag vX.Y.Z sur commitHash) + testing ; patch : hard deploy testing uniquement'
         required: true
+        default: 'minor'
+        type: choice
+        options:
+          - minor
+          - patch
+      commitHash:
+        description: 'Hash du commit à déployer en staging, requis si versionType = minor (ex: cadd172232c80206107e2f0122542adf19fb42af)'
+        required: false
         type: string
 
 permissions:
@@ -16,9 +24,15 @@ permissions:
 jobs:
   create_and_push_staging_tag:
     name: 'Create and push staging tag'
+    if: inputs.versionType == 'minor'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
+      - name: 'Check commit hash'
+        if: inputs.commitHash == ''
+        run: |
+          echo "::error::commitHash is required when versionType is minor"
+          exit 1
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
         with:
           persist-credentials: false
@@ -111,7 +125,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           target-branch: 'master'
-          version-type: 'minor'
+          version-type: ${{ inputs.versionType }}
           skip-commit: 'true'
           skip-tag: 'true'
           skip-push: 'true'
@@ -122,7 +136,7 @@ jobs:
           PACKAGEJSON_DIR: 'server'
         with:
           target-branch: 'master'
-          version-type: 'minor'
+          version-type: ${{ inputs.versionType }}
           skip-commit: 'true'
           skip-tag: 'true'
           skip-push: 'true'
