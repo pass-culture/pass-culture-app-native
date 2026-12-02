@@ -40,6 +40,8 @@ export const logAdjustBeneficiaryEvent = (user?: UserProfile) => {
 
 const logBeneficiaryEvents = async (user: UserProfile) => {
   const adjustEventsStorage = await storage.readObject<AdjustEventsStorage>('adjust_events')
+  // The consent may have been refused while waiting: disable() makes isReady false at once
+  if (!adjustSelectors.selectIsReady()) return
 
   if (!isCurrentBeneficiary(user)) {
     // We use alreadySeenAsNotBeneficiary to know if the user has just become a beneficiary,

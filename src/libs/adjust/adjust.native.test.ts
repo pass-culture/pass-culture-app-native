@@ -4,7 +4,7 @@ import {
   disableDeferredDeeplinkOpeningMock,
 } from '__mocks__/react-native-adjust'
 import { Adjust, resetHasAlreadyBeenInitializedForTests } from 'libs/adjust/adjust'
-import { adjustSelectors } from 'libs/adjust/store/adjustStore'
+import { adjustSelectors, onceAdjustReady } from 'libs/adjust/store/adjustStore'
 import { analytics } from 'libs/analytics/provider'
 
 jest.useFakeTimers()
@@ -213,6 +213,7 @@ describe('Adjust', () => {
       expect(AdjustMock.trackMeasurementConsent).not.toHaveBeenCalledWith(true)
       expect(AdjustMock.enable).not.toHaveBeenCalled()
       expect(AdjustMock.initSdk).not.toHaveBeenCalled()
+      expect(adjustSelectors.selectIsReady()).toBe(false)
     })
 
     it('does not track the measurement consent at launch when the sdk was already enabled', () => {
@@ -273,6 +274,18 @@ describe('Adjust', () => {
       pendingIsEnabledCallbacks.forEach((answerIsEnabled) => answerIsEnabled(true))
 
       expect(adjustSelectors.selectIsReady()).toBe(true)
+    })
+
+    // A caller that logs an event as soon as isReady becomes true must find the SDK initialized
+    it('becomes true only once the sdk is initialized', () => {
+      let wasInitializedWhenReady: boolean | undefined
+      onceAdjustReady(() => {
+        wasInitializedWhenReady = AdjustMock.initSdk.mock.calls.length > 0
+      })
+
+      Adjust.initOrEnable(true)
+
+      expect(wasInitializedWhenReady).toBe(true)
     })
 
     it('becomes false as soon as the consent is refused, before the delayed disable', () => {

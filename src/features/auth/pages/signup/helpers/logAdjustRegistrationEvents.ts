@@ -25,7 +25,8 @@ export const logAdjustRegistrationEvents = (userAge?: number) => {
 
 const sendRegistrationEvents = (userAge?: number) => {
   Adjust.isEnabled(async (isEnabled) => {
-    if (!isEnabled) return
+    // The consent may have been refused while waiting: disable() makes isReady false at once
+    if (!isEnabled || !adjustSelectors.selectIsReady()) return
 
     Adjust.logEvent(AdjustEvents.REGISTRATION)
 
