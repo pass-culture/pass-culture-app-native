@@ -350,6 +350,7 @@ export interface RecommendationParametersFields {
   priceMax?: number
   isDuo?: boolean
   isRecoShuffled?: boolean
+  isQPI?: boolean
   modelEndpoint?: string
   bookTypes?: BookTypes
   movieGenres?: MovieGenres
