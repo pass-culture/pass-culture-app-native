@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       versionType:
-        description: 'minor : MES staging (tag vX.Y.Z sur commitHash) + testing ; patch : hard deploy testing uniquement'
+        description: 'minor: staging release (tag vX.Y.Z on commitHash) + testing; patch: testing hard deploy only'
         required: true
         default: 'minor'
         type: choice
@@ -12,7 +12,7 @@ on:
           - minor
           - patch
       commitHash:
-        description: 'Hash du commit à déployer en staging, requis si versionType = minor (ex: cadd172232c80206107e2f0122542adf19fb42af)'
+        description: 'Hash of the commit to deploy to staging, required if versionType = minor (e.g. cadd172232c80206107e2f0122542adf19fb42af)'
         required: false
         type: string
 
