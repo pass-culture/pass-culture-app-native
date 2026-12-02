@@ -14,6 +14,13 @@ import { getAge } from 'shared/user/getAge'
 let isLogging = false
 let userReceivedWhileLogging: UserProfile | undefined
 
+// This method is only for tests, to start each test without a run in progress (a run left waiting for the SDK answer
+// would skip the profiles of the next test)
+export const resetBeneficiaryEventLockForTests = () => {
+  isLogging = false
+  userReceivedWhileLogging = undefined
+}
+
 export const logAdjustBeneficiaryEvent = (user?: UserProfile) => {
   if (!user) return
   // The SDK drops the events received before its init: neither send nor mark them as sent, the hook re-runs once ready.
