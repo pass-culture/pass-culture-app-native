@@ -5,6 +5,7 @@ import styled from 'styled-components/native'
 import { ErrorTrigger } from 'features/identityCheck/components/ErrorTrigger'
 import { EduConnectErrorBoundary } from 'features/identityCheck/pages/identification/errors/eduConnect/EduConnectErrorBoundary'
 import { useEduConnectLoginMutation } from 'features/identityCheck/queries/useEduConnectLoginMutation'
+import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { Button } from 'ui/designSystem/Button/Button'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
@@ -30,10 +31,10 @@ export const EduConnectForm = () => {
         shouldLimitWidth
         title="Mon identité"
         scrollChildren={
-          <Container>
-            <Center>
+          <Container gap={5}>
+            <IllustrationContainer>
               <IdCardWithMagnifyingGlass />
-            </Center>
+            </IllustrationContainer>
             <StyledButtonText>Identification</StyledButtonText>
             <StyledBody>
               Pour t’identifier, nous allons te demander de te connecter à EduConnect. Munis-toi de
@@ -56,26 +57,23 @@ export const EduConnectForm = () => {
   )
 }
 
-const Container = styled.View(({ theme }) => ({
+const Container = styled(ViewGap)(({ theme }) => ({
+  marginTop: theme.designSystem.size.spacing.xl,
   marginBottom: theme.designSystem.size.spacing['2xl'],
 }))
+
+const IllustrationContainer = styled.View({
+  alignItems: 'center',
+})
 const IdCardWithMagnifyingGlass = styled(InitialIdCardWithMagnifyingGlass).attrs(({ theme }) => ({
   size: theme.illustrations.sizes.fullPage,
   color: theme.designSystem.color.icon.brandPrimary,
 }))``
 
-const Center = styled.View(({ theme }) => ({
-  alignSelf: 'center',
-  padding: theme.designSystem.size.spacing['2xl'],
-}))
-
-const StyledBody = styled(Typo.Body)(({ theme }) => ({
-  marginVertical: theme.designSystem.size.spacing.l,
+const StyledBody = styled(Typo.Body)({
   textAlign: 'center',
-  color: theme.designSystem.color.text.subtle,
-}))
+})
 
-const StyledButtonText = styled(Typo.BodyAccent)(({ theme }) => ({
+const StyledButtonText = styled(Typo.BodyAccent)({
   textAlign: 'center',
-  color: theme.designSystem.color.text.subtle,
-}))
+})

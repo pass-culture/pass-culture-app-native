@@ -189,10 +189,10 @@ exports[`<EduConnectForm /> should render EduConnectForm 1`] = `
               style="flex-grow: 1; flex-direction: column; padding: 65px 24px 24px 24px;"
             >
               <div
-                class="css-view-g5y9jx r-marginBottom-zd98yo"
+                class="css-view-g5y9jx r-gap-16pcm1t r-marginBottom-zd98yo r-marginTop-11c0sde"
               >
                 <div
-                  class="css-view-g5y9jx r-alignSelf-1kihuf0 r-paddingBottom-11rk87y r-paddingLeft-gu0qjt r-paddingRight-85oauj r-paddingTop-fd4yh7"
+                  class="css-view-g5y9jx r-alignItems-1awozwy"
                 >
                   <div
                     class="css-view-g5y9jx"
@@ -207,13 +207,13 @@ exports[`<EduConnectForm /> should render EduConnectForm 1`] = `
                 </div>
                 <p
                   class="c2"
-                  style="text-align: center; color: rgb(105, 106, 111);"
+                  style="text-align: center;"
                 >
                   Identification
                 </p>
                 <p
                   class="c3"
-                  style="text-align: center; color: rgb(105, 106, 111);"
+                  style="text-align: center;"
                 >
                   Pour t’identifier, nous allons te demander de te connecter à EduConnect. Munis-toi de ton identifiant et ton mot de passe EduConnect ! Si tu ne les as pas, contacte ton établissement pour les récupérer.
                 </p>
