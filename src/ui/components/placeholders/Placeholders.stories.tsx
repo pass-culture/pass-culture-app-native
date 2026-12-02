@@ -3,7 +3,9 @@ import React from 'react'
 import { HomeBodyPlaceholder } from 'features/home/components/HomeBodyPlaceholder'
 import {
   BookingHitPlaceholder,
-  FavoriteHitPlaceholder,
+  FavoriteArtistHitPlaceholder,
+  FavoriteOfferHitPlaceholder,
+  FavoriteVenueHitPlaceholder,
   HitPlaceholder,
   NumberOfBookingsPlaceholder,
   NumberOfResultsPlaceholder,
@@ -20,8 +22,16 @@ export const Template = {
     <React.Fragment>
       <VariantsTemplate variants={[{ label: 'HitPlaceholder' }]} Component={HitPlaceholder} />
       <VariantsTemplate
-        variants={[{ label: 'FavoriteHitPlaceholder' }]}
-        Component={FavoriteHitPlaceholder}
+        variants={[{ label: 'FavoriteOfferHitPlaceholder' }]}
+        Component={FavoriteOfferHitPlaceholder}
+      />
+      <VariantsTemplate
+        variants={[{ label: 'FavoriteVenueHitPlaceholder' }]}
+        Component={FavoriteVenueHitPlaceholder}
+      />
+      <VariantsTemplate
+        variants={[{ label: 'FavoriteArtistHitPlaceholder' }]}
+        Component={FavoriteArtistHitPlaceholder}
       />
       <VariantsTemplate
         variants={[{ label: 'BookingHitPlaceholder' }]}

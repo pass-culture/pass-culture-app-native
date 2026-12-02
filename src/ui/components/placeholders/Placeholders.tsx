@@ -16,7 +16,7 @@ const bookingImageHeight = getSpacing(28)
 
 const BasePlaceholder = (props: {
   height: number
-  width: number
+  width?: number
   radius?: number
   fullWidth?: boolean
 }) => {
@@ -25,7 +25,7 @@ const BasePlaceholder = (props: {
     <SkeletonTile
       borderRadius={props.radius ?? designSystem.size.borderRadius.s}
       height={props.height}
-      width={props.width}
+      width={props.width ?? 0}
       fullWidth={props.fullWidth}
     />
   )
@@ -35,10 +35,12 @@ export const TextPlaceholder = ({
   width,
   height,
   marginBottom,
+  fullWidth,
 }: {
-  width: number
+  width?: number
   height?: number
   marginBottom?: number
+  fullWidth?: boolean
 }) => {
   const { designSystem } = useTheme()
   return (
@@ -46,7 +48,8 @@ export const TextPlaceholder = ({
       <SkeletonTile
         borderRadius={designSystem.size.borderRadius.s}
         height={height ?? designSystem.size.spacing.m}
-        width={width}
+        width={width ?? 0}
+        fullWidth={fullWidth}
       />
     </TextPlaceholderContainer>
   )
@@ -64,10 +67,10 @@ export const HeaderSearchResultsPlaceholder: FC = () => {
   )
 }
 
-export const NumberOfResultsPlaceholder = () => {
+export const NumberOfResultsPlaceholder = ({ marginTop }: { marginTop?: number } = {}) => {
   const { designSystem } = useTheme()
   return (
-    <Container>
+    <Container marginTop={marginTop}>
       <SkeletonTile
         width={getSpacing(20)}
         height={designSystem.size.spacing.m}
@@ -120,10 +123,10 @@ export const BookingHitPlaceholder = () => {
   )
 }
 
-export const FavoriteHitPlaceholder = () => {
+export const FavoriteOfferHitPlaceholder = () => {
   const { designSystem } = useTheme()
   return (
-    <ViewGap gap={4}>
+    <ViewGap gap={4} testID="FavoriteOfferPlaceholder">
       <Row gap={4}>
         <BasePlaceholder height={imageHeight} width={imageWidth} />
         <View>
@@ -133,25 +136,87 @@ export const FavoriteHitPlaceholder = () => {
           <TextPlaceholder width={designSystem.size.spacing['2xl']} />
         </View>
       </Row>
-      <FavoriteActionsContainer gap={4}>
-        <FirstButtonContainer>
-          <BasePlaceholder
-            radius={designSystem.size.borderRadius.xl}
-            height={designSystem.size.spacing['4xl']}
-            width={getSpacing(40)}
-            fullWidth
-          />
-        </FirstButtonContainer>
-        <ButtonContainer>
-          <BasePlaceholder
-            radius={designSystem.size.borderRadius.xl}
-            height={designSystem.size.spacing['4xl']}
-            width={getSpacing(40)}
-            fullWidth
-          />
-        </ButtonContainer>
-      </FavoriteActionsContainer>
+      <OfferFavoriteActionsPlaceholder />
     </ViewGap>
+  )
+}
+
+const OfferFavoriteActionsPlaceholder = () => {
+  const { designSystem } = useTheme()
+  return (
+    <FavoriteActionsContainer gap={2}>
+      <BasePlaceholder
+        radius={designSystem.size.borderRadius.m}
+        height={designSystem.size.spacing['3xl']}
+        width={getSpacing(36)}
+      />
+      <IconActionPlaceholder />
+      <IconActionPlaceholder />
+    </FavoriteActionsContainer>
+  )
+}
+
+const CompactFavoriteActionsPlaceholder = () => (
+  <FavoriteActionsContainer gap={2}>
+    <IconActionPlaceholder />
+    <IconActionPlaceholder />
+  </FavoriteActionsContainer>
+)
+
+const IconActionPlaceholder = () => {
+  const { designSystem } = useTheme()
+  return (
+    <BasePlaceholder
+      radius={designSystem.size.borderRadius.m}
+      height={designSystem.size.spacing['3xl']}
+      width={designSystem.size.spacing['3xl']}
+    />
+  )
+}
+
+export const FavoriteVenueHitPlaceholder = () => {
+  const { designSystem } = useTheme()
+  return (
+    <ViewGap gap={4} testID="FavoriteVenuePlaceholder">
+      <Row gap={2}>
+        <BasePlaceholder
+          height={designSystem.size.image['2xs']}
+          width={designSystem.size.image['2xs']}
+        />
+        <FavoriteArtistVenueTextPlaceholder />
+      </Row>
+      <CompactFavoriteActionsPlaceholder />
+    </ViewGap>
+  )
+}
+
+export const FavoriteArtistHitPlaceholder = () => {
+  const { designSystem } = useTheme()
+  return (
+    <ViewGap gap={4} testID="FavoriteArtistPlaceholder">
+      <Row gap={2}>
+        <BasePlaceholder
+          height={designSystem.size.image['2xs']}
+          width={designSystem.size.image['2xs']}
+          radius={designSystem.size.image['2xs'] * 0.5}
+        />
+        <FavoriteArtistVenueTextPlaceholder />
+      </Row>
+      <CompactFavoriteActionsPlaceholder />
+    </ViewGap>
+  )
+}
+
+const FavoriteArtistVenueTextPlaceholder = () => {
+  const { designSystem, isDesktopViewport, isTabletViewport } = useTheme()
+  const isDesktopOrTablet = !!isDesktopViewport || !!isTabletViewport
+  const textWidth = isDesktopOrTablet ? getSpacing(74) : undefined
+  const textHeight = designSystem.size.spacing['3xl']
+
+  return (
+    <FavoriteArtistVenueTextContainer isDesktopOrTablet={isDesktopOrTablet}>
+      <TextPlaceholder width={textWidth} height={textHeight} fullWidth={!isDesktopOrTablet} />
+    </FavoriteArtistVenueTextContainer>
   )
 }
 
@@ -179,10 +244,10 @@ export const ArtistHitPlaceholder = () => {
   )
 }
 
-const Container = styled.View(({ theme }) => ({
+const Container = styled.View<{ marginTop?: number }>(({ theme, marginTop }) => ({
   marginHorizontal: theme.designSystem.size.spacing.xl,
   marginBottom: theme.designSystem.size.spacing.xl,
-  marginTop: theme.designSystem.size.spacing.xs,
+  marginTop: marginTop ?? theme.designSystem.size.spacing.xs,
 }))
 
 const Row = styled(ViewGap)(({ theme }) => ({
@@ -191,14 +256,12 @@ const Row = styled(ViewGap)(({ theme }) => ({
   marginHorizontal: theme.designSystem.size.spacing.xl,
 }))
 
-const ButtonContainer = styled.View({
-  minWidth: getSpacing(30),
-  maxWidth: getSpacing(70),
-  width: '47%',
-})
-const FirstButtonContainer = styled(ButtonContainer)(({ theme }) => ({
-  marginRight: theme.designSystem.size.spacing.xl,
-}))
+const FavoriteArtistVenueTextContainer = styled.View<{ isDesktopOrTablet: boolean }>(
+  ({ isDesktopOrTablet }) => ({
+    flex: isDesktopOrTablet ? undefined : 1,
+    width: isDesktopOrTablet ? getSpacing(74) : undefined,
+  })
+)
 
 const TextPlaceholderContainer = styled.View<{ marginBottom?: number }>(({ marginBottom }) => ({
   marginBottom: marginBottom ? getSpacing(marginBottom) : undefined,

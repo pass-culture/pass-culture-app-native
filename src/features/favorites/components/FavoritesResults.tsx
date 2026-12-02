@@ -37,7 +37,7 @@ import {
   useVenueFavoritesQuery,
 } from 'queries/favorites/useFavoritesQuery'
 import { getAvailableCredit } from 'shared/user/getAvailableCredit'
-import { FavoriteHitPlaceholder } from 'ui/components/placeholders/Placeholders'
+import { FavoriteOfferHitPlaceholder } from 'ui/components/placeholders/Placeholders'
 
 const ANIMATION_DURATION = 700
 
@@ -116,7 +116,7 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
 
   const renderOffer = useCallback<ListRenderItem<FavoriteOfferResponseV2>>(
     ({ item }) => {
-      if (!user || !credit) return <FavoriteHitPlaceholder />
+      if (!user || !credit) return <FavoriteOfferHitPlaceholder />
       return <FavoriteOffer favorite={item} user={user} onInAppBooking={setOfferToBook} />
     },
     [user, credit]
@@ -140,9 +140,9 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
     [selectedTab]
   )
 
-  const renderTabPanel = (isLoading: boolean, content: React.ReactElement) => {
+  const renderTabPanel = (isLoading: boolean, content: React.ReactElement, tab: Tab) => {
     if (!isLoggedIn) return <NotConnectedFavorites />
-    if (isLoading) return <FavoritesResultsPlaceholder />
+    if (isLoading) return <FavoritesResultsPlaceholder selectedTab={tab} />
     return content
   }
 
@@ -157,7 +157,8 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
         onRefresh={refetchOfferFavorites}
         selectedTab={selectedTab}
         enableFavoritesHub={enableFavoritesHub}
-      />
+      />,
+      Tab.OFFERS
     ),
     [Tab.VENUES]: renderTabPanel(
       showVenuesSkeleton,
@@ -168,7 +169,8 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
         onRefresh={refetchVenueFavorites}
         selectedTab={selectedTab}
         enableFavoritesHub={enableFavoritesHub}
-      />
+      />,
+      Tab.VENUES
     ),
     [Tab.ARTISTS]: renderTabPanel(
       showArtistsSkeleton,
@@ -179,7 +181,8 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
         onRefresh={refetchArtistFavorites}
         selectedTab={selectedTab}
         enableFavoritesHub={enableFavoritesHub}
-      />
+      />,
+      Tab.ARTISTS
     ),
   }
 
@@ -220,7 +223,8 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
           : undefined,
     },
   ]
-  const showSortButton = isLoggedIn && sortedFavorites.length > 0 && selectedTab === Tab.OFFERS
+  const showSortButton =
+    isLoggedIn && sortedFavorites.length > 0 && selectedTab === Tab.OFFERS && !showOffersSkeleton
 
   return (
     <React.Fragment>
