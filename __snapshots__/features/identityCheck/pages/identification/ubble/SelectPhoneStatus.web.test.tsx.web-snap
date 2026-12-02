@@ -42,10 +42,10 @@ exports[`SelectPhoneStatus should render correctly 1`] = `
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-  padding-left: 2px;
-  padding-right: 2px;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
   width: auto;
   max-width: 500px;
   border-width: 0;
@@ -53,7 +53,6 @@ exports[`SelectPhoneStatus should render correctly 1`] = `
   cursor: pointer;
   outline: none;
   display: inline-flex;
-  overflow: hidden;
   text-decoration: none;
   box-sizing: border-box;
 }
