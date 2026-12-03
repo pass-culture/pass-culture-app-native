@@ -147,7 +147,8 @@ const profileStackNavigatorPathDefinition = {
     },
     SuspendAccountConfirmation: {
       screen: SuspendAccountConfirmation,
-      linking: { path: 'profil/suspension-compte/confirmation' },
+      // ⚠️ Do not change: path sent by the backend in emails (pass-culture-main EmailChangeAction.CANCELLATION)
+      linking: { path: 'suspension-compte/confirmation' },
       options: { title: 'Suspension du profil - Confirmation' },
     },
     ChangeStatus: {
@@ -203,6 +204,7 @@ const profileStackNavigatorPathDefinition = {
     },
     ValidateEmailChange: {
       screen: ValidateEmailChange,
+      // ⚠️ Do not change: path sent by the backend in emails (pass-culture-main EmailChangeAction.VALIDATION)
       linking: { path: 'changement-email/validation' },
       options: { title: 'Validation du changement d’email' },
     },
@@ -229,6 +231,7 @@ const profileStackNavigatorPathDefinition = {
     },
     ConfirmChangeEmail: {
       screen: ConfirmChangeEmail,
+      // ⚠️ Do not change: path sent by the backend in emails (pass-culture-main EmailChangeAction.CONFIRMATION)
       linking: { path: 'changement-email/confirmation' },
       options: { title: 'Confirmation du changement d’email' },
     },

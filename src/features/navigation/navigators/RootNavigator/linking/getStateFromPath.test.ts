@@ -1,4 +1,5 @@
 import { COOKIES_BY_CATEGORY } from 'features/cookies/CookiesPolicy'
+import { getNestedNavigationFromState } from 'features/navigation/navigators/RootNavigator/linking/getNestedNavigationFromState'
 import { customGetStateFromPath } from 'features/navigation/navigators/RootNavigator/linking/getStateFromPath'
 import { linking } from 'features/navigation/navigators/RootNavigator/linking/linking'
 // eslint-disable-next-line no-restricted-imports
@@ -37,6 +38,18 @@ describe('getStateFromPath()', () => {
     const expectedState = { routes: [{ name: 'Offer', params: { id: 777 }, path }] }
 
     expect(state).toEqual(expectedState)
+  })
+
+  // These paths are sent by the backend in emails (pass-culture-main EmailChangeAction)
+  it.each`
+    path                                | screen
+    ${'changement-email/confirmation'}  | ${'ConfirmChangeEmail'}
+    ${'changement-email/validation'}    | ${'ValidateEmailChange'}
+    ${'suspension-compte/confirmation'} | ${'SuspendAccountConfirmation'}
+  `('should open $screen for backend email path $path', ({ path, screen }) => {
+    const state = customGetStateFromPath(`${path}?token=fake-token`, linking.config)
+
+    expect(getNestedNavigationFromState(state)[0]).toEqual(screen)
   })
 
   describe('utm params', () => {

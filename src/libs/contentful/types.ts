@@ -232,12 +232,13 @@ export interface AlgoliaFields {
   recommendationParameters?: RecommendationParameters
 }
 
-interface ArtistEditorialFields {
+export interface ArtistEditorialFields {
   title: string
   artistId: string
   color: Color
   illustration: CategoryButtonIllustrationName
   algoliaParameters: AlgoliaParameters
+  additionalAlgoliaParameters?: AlgoliaParameters[]
 }
 
 interface ArtistHighlightingFields {
@@ -350,6 +351,7 @@ export interface RecommendationParametersFields {
   priceMax?: number
   isDuo?: boolean
   isRecoShuffled?: boolean
+  isQPI?: boolean
   modelEndpoint?: string
   bookTypes?: BookTypes
   movieGenres?: MovieGenres
