@@ -239,6 +239,7 @@ const StyledHorizontalOfferTile = styled(HorizontalOfferTile)({
 
 const Description = styled(Typo.BodyAccentXs)(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xl,
-  marginHorizontal: theme.designSystem.size.spacing.xl,
+  marginLeft: theme.designSystem.size.spacing.xl,
+  marginRight: theme.designSystem.size.spacing.xl,
   color: theme.designSystem.color.text.subtle,
 }))
