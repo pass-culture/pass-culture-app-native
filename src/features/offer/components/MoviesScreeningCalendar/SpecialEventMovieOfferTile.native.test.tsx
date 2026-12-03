@@ -158,24 +158,6 @@ describe('SpecialEventMovieOfferTile', () => {
     })
   })
 
-  it('should send log ConsultOffer event when on venue page and user clicks on an eventCard', async () => {
-    const venueOffersHit = { ...VENUE_OFFERS_HIT, objectID: '1' }
-    const venueOffers = { ...VENUE_OFFERS_MOCK, hits: [venueOffersHit] }
-
-    renderSpecialEventMovieOfferTile({ movieOffer: MOCK_MOVIE_OFFER, venueOffers })
-    const eventCard = await screen.findByLabelText(/\d{2}h50 - VO - 5,70\s€/)
-    await user.press(eventCard)
-
-    expect(analytics.logConsultOffer).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({
-        offerId: '1',
-        from: 'venue',
-        venueId: MOCK_MOVIE_OFFER.offer.venue.id,
-      })
-    )
-  })
-
   describe('without screening on selected date', () => {
     const ID = '4321'
     const venueOffersHit = { ...VENUE_OFFERS_HIT, objectID: ID }
@@ -228,6 +210,44 @@ describe('SpecialEventMovieOfferTile', () => {
       await user.press(nextScreeningButton)
 
       expect(mockGoToDate).toHaveBeenCalledWith(TODAY_PLUS_10_DAYS)
+    })
+
+    it('logs ConsultStock with the next screening stock', async () => {
+      const nextStockId = 91
+      const nextScreeningDate = TODAY_PLUS_10_DAYS
+      const stock = MOCK_MOVIE_OFFER.offer.stocks[0]
+      if (!stock) {
+        throw new Error('Missing screening stock')
+      }
+
+      const movieOffer = {
+        ...MOCK_MOVIE_OFFER,
+        offer: {
+          ...MOCK_MOVIE_OFFER.offer,
+          stocks: [
+            {
+              ...stock,
+              id: nextStockId,
+              beginningDatetime: nextScreeningDate.toISOString(),
+            },
+          ],
+        },
+      }
+
+      renderSpecialEventMovieOfferTile({
+        movieOffer,
+        venueOffers: VENUE_OFFERS_MOCK,
+        nextScreeningDate,
+      })
+
+      await user.press(await screen.findByText(NEXT_SCREENING_WORDING))
+
+      expect(analytics.logConsultStock).toHaveBeenCalledWith({
+        offerId: movieOffer.offer.id,
+        stockId: nextStockId,
+        origin: 'venue',
+      })
+      expect(mockGoToDate).toHaveBeenCalledWith(nextScreeningDate)
     })
   })
 })

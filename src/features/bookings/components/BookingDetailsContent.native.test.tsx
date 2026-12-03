@@ -182,9 +182,6 @@ describe('<BookingDetailsContent />', () => {
   })
 
   it('should not display seeItineraryButton when offer is neither physical neither digital and offer address is defined', async () => {
-    const booking: BookingResponse = {
-      ...bookingsSnapV2.ongoingBookings[0],
-    }
     await renderBookingDetailsContent({
       booking,
       properties: { ...mockProperties, isEvent: false, isDigital: false, isPhysical: false },
@@ -412,6 +409,25 @@ describe('<BookingDetailsContent />', () => {
     })
   })
 
+  it('should logConsultDetails when pressing the cinema screening details button', async () => {
+    setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_SPECIAL_EVENT_SCREENINGS])
+
+    await renderBookingDetailsContent({
+      booking: bookingWithScreeningFeatures,
+      properties: mockProperties,
+    })
+
+    await user.press(screen.getByText('Informations sur la séance'))
+
+    expect(analytics.logConsultDetails).toHaveBeenCalledWith({
+      featureName: 'SpecialMovieScreening',
+      origin: 'booking',
+      bookingId: bookingWithScreeningFeatures.id,
+      stockId: bookingWithScreeningFeatures.stock.id,
+      offerId: bookingWithScreeningFeatures.stock.offer.id,
+    })
+  })
+
   it('should display the cinema screening accessibility without details button when no feature has a description', async () => {
     setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_SPECIAL_EVENT_SCREENINGS])
 
@@ -445,7 +461,7 @@ describe('<BookingDetailsContent />', () => {
 
 const renderBookingDetailsContent = ({
   properties,
-  booking,
+  booking: renderedBooking,
 }: {
   properties: BookingProperties
   booking: BookingResponse | ReturnType<typeof selectBookingDetails>
@@ -455,7 +471,7 @@ const renderBookingDetailsContent = ({
       <BookingDetailsContent
         user={beneficiaryUser}
         properties={properties}
-        booking={booking}
+        booking={renderedBooking}
         mapping={subcategoriesMappingSnap as SubcategoriesMapping}
       />
     )

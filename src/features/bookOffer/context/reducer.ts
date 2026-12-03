@@ -32,8 +32,30 @@ export const initialBookingState: BookingState = {
   hour: undefined,
 }
 
+type PreselectedStock = {
+  stockId: number
+  date: Date
+}
+
+export const getInitialBookingState = ({
+  offerId,
+  preselectedStock,
+}: {
+  offerId: number
+  preselectedStock?: PreselectedStock
+}): BookingState => {
+  if (!preselectedStock) return { ...initialBookingState, offerId }
+
+  return {
+    ...initialBookingState,
+    offerId,
+    date: preselectedStock.date,
+    stockId: preselectedStock.stockId,
+    step: Step.DUO,
+  }
+}
+
 export type Action =
-  | { type: 'SET_OFFER_ID'; payload: number }
   | { type: 'VALIDATE_OPTIONS' }
   | { type: 'CHANGE_STEP'; payload: Step }
   | { type: 'CHANGE_OFFER'; payload: number }
@@ -41,17 +63,12 @@ export type Action =
   | { type: 'SELECT_HOUR'; payload: string }
   | { type: 'SELECT_STOCK'; payload: number }
   | { type: 'SELECT_QUANTITY'; payload: 1 | 2 }
-  | { type: 'RESET' }
   | { type: 'RESET_HOUR' }
   | { type: 'RESET_STOCK' }
   | { type: 'RESET_QUANTITY' }
 
 export const bookOfferReducer = (state: BookingState, action: Action): BookingState => {
   switch (action.type) {
-    case 'RESET':
-      return { ...initialBookingState, offerId: state.offerId }
-    case 'SET_OFFER_ID':
-      return { ...initialBookingState, offerId: action.payload }
     case 'VALIDATE_OPTIONS':
       return { ...state, step: Step.CONFIRMATION }
     case 'SELECT_STOCK':

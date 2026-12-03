@@ -9,9 +9,11 @@ import { getVenueBlock } from 'features/offer/components/OfferVenueBlock/getVenu
 import { VenueBlock } from 'features/offer/components/OfferVenueBlock/VenueBlock'
 import { getAddress, getVenue } from 'features/offer/helpers/getVenueBlockProps'
 import { isDateNotWithinNextNbDays } from 'features/offer/helpers/isDateNotWithinNextNbDays'
+import { analytics } from 'libs/analytics/provider'
 import { getDistance } from 'libs/location/getDistance'
 import { useUserLocation, usePlace, useLocationMode } from 'libs/locationV2/location.store'
 import { useSubcategoriesMapping } from 'libs/subcategories'
+import { SpecialEventTrackingOrigin } from 'shared/types'
 
 type CineBlockOffer = Pick<OfferResponse, 'address' | 'subcategoryId' | 'venue'>
 
@@ -22,6 +24,11 @@ type CineBlockBaseProps = {
   onSeeVenuePress?: VoidFunction
   nextDate?: Date
   withDivider?: boolean
+  consultStock?: {
+    offerId: number
+    stockId: number
+    origin: SpecialEventTrackingOrigin
+  }
 }
 
 export const CineBlockBase: FunctionComponent<CineBlockBaseProps> = ({
@@ -31,6 +38,7 @@ export const CineBlockBase: FunctionComponent<CineBlockBaseProps> = ({
   onSeeVenuePress,
   nextDate,
   withDivider,
+  consultStock,
 }) => {
   const { selectedDate, goToDate } = useMovieCalendar()
   const userLocation = useUserLocation()
@@ -57,6 +65,19 @@ export const CineBlockBase: FunctionComponent<CineBlockBaseProps> = ({
     offerAddress: venueBlockAddress,
   })
 
+  const handleNextScreeningPress = (date: Date) => {
+    if (consultStock) {
+      void analytics.logConsultStock(consultStock)
+    }
+
+    if (isDateNotWithinNextNbDays(new Date(), date, 15)) {
+      onPressOfferCTA()
+      return
+    }
+
+    goToDate(date)
+  }
+
   return (
     <React.Fragment>
       <Container>
@@ -72,14 +93,7 @@ export const CineBlockBase: FunctionComponent<CineBlockBaseProps> = ({
         />
 
         {nextDate ? (
-          <NextScreeningButton
-            date={nextDate}
-            onPress={
-              isDateNotWithinNextNbDays(new Date(), nextDate, 15)
-                ? () => onPressOfferCTA()
-                : () => goToDate(nextDate)
-            }
-          />
+          <NextScreeningButton date={nextDate} onPress={() => handleNextScreeningPress(nextDate)} />
         ) : (
           renderScreenings(selectedDate)
         )}

@@ -47,6 +47,7 @@ import { buildAccessibilityFilterParam, buildModuleDisplayedOnHomepage } from 'l
 import { ContentTypes } from 'libs/contentful/types'
 import { AnalyticsEvent } from 'libs/firebase/analytics/events'
 import { ColorSchemeType } from 'libs/styled/useColorScheme'
+import { SpecialEventTrackingOrigin } from 'shared/types'
 
 type ConsultHomeParams = { homeEntryId: string }
 
@@ -302,6 +303,15 @@ export const logEventAnalytics = {
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_AUTHENTICATION_MODAL }, { offerId }),
   logConsultAvailableDates: (offerId: number) =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_AVAILABLE_DATES }, { offerId }),
+  logConsultDetails: (params: {
+    featureName: string
+    origin: SpecialEventTrackingOrigin
+    offerId?: number
+    stockId?: number
+    venueId?: number
+    bookingId?: number
+    originDetail?: string
+  }) => analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_DETAILS }, params),
   logConsultDisclaimerValidationMail: () =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_DISCLAIMER_VALIDATION_MAIL }),
   logConsultErrorApplicationModal: (offerId: number) =>
@@ -320,6 +330,11 @@ export const logEventAnalytics = {
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_OFFER }, params),
   logConsultPracticalInformations: (params: { venueId: number }) =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_PRACTICAL_INFORMATIONS }, params),
+  logConsultStock: (params: {
+    offerId: number
+    stockId: number
+    origin: SpecialEventTrackingOrigin
+  }) => analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_STOCK }, params),
   logConsultSubscriptionModal: () =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_SUBSCRIPTION_MODAL }),
   logConsultThematicHome: (params: ConsultThematicHomeParams) =>
@@ -370,6 +385,12 @@ export const logEventAnalytics = {
   }) => analytics.logEvent({ firebase: AnalyticsEvent.DISPLAY_ACHIEVEMENTS }, params),
   logDisplayForcedLoginHelpMessage: () =>
     analytics.logEvent({ firebase: AnalyticsEvent.DISPLAY_FORCED_LOGIN_HELP_MESSAGE }),
+  logDisplayModal: (params: {
+    funnel?: string
+    modalName: string
+    userId?: number
+    offerId?: number
+  }) => analytics.logEvent({ firebase: AnalyticsEvent.DISPLAY_MODAL }, params),
   logExtendSearchRadiusClicked: (searchId?: string) =>
     analytics.logEvent({ firebase: AnalyticsEvent.EXTEND_SEARCH_RADIUS_CLICKED }, { searchId }),
   logFeatureFeedbackClicked: (params: {
@@ -400,8 +421,6 @@ export const logEventAnalytics = {
       { firebase: AnalyticsEvent.HAS_APPLIED_FAVORITES_SORTING },
       { type: sortBy }
     ),
-  logHasBookedCineScreeningOffer: (params: { offerId: number }) =>
-    analytics.logEvent({ firebase: AnalyticsEvent.HAS_BOOKED_CINE_SCREENING_OFFER }, params),
   logHasChangedPassword: ({
     from,
     reason,
