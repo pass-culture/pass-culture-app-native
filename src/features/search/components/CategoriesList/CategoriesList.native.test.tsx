@@ -95,19 +95,17 @@ describe('CategoriesList', () => {
     })
   })
 
-  it.each`
-    hasGeolocPosition | selectedLocationMode      | place          | FF
-    ${true}           | ${LocationMode.AROUND_ME} | ${mockedPlace} | ${[]}
-  `(
-    'should not display venue map block',
-    async ({ hasGeolocPosition, selectedLocationMode, place, FF }) => {
-      setFeatureFlags(FF)
-      setupLocation({ hasGeolocPosition, selectedLocationMode, place })
-      render(<CategoriesList />)
+  it('should not display venue map block when feature flag is disabled', () => {
+    setFeatureFlags()
+    setupLocation({
+      hasGeolocPosition: true,
+      selectedLocationMode: LocationMode.AROUND_ME,
+      place: mockedPlace,
+    })
+    render(<CategoriesList />)
 
-      expect(screen.queryByText('Explore la carte')).not.toBeOnTheScreen()
-    }
-  )
+    expect(screen.queryByText('Explore la carte')).not.toBeOnTheScreen()
+  })
 
   it.each`
     hasGeolocPosition | selectedLocationMode         | place
