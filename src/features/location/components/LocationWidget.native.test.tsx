@@ -31,6 +31,18 @@ describe('LocationWidget', () => {
 
     expect(mockNavigate).toHaveBeenCalledWith('HomeLocationModal')
   })
+
+  it('should navigate to home location modal from thematic home', async () => {
+    render(
+      <NavigationContainer>
+        <LocationWidget screenOrigin={ScreenOrigin.THEMATIC_HOME} />
+      </NavigationContainer>
+    )
+
+    await user.press(screen.getByTestId('France entière - Ouvrir la modale de localisation'))
+
+    expect(mockNavigate).toHaveBeenCalledWith('HomeLocationModal')
+  })
 })
 
 const renderLocationWidget = () => {

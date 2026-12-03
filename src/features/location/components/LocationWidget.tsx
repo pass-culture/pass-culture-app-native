@@ -21,7 +21,7 @@ type Props = {
 }
 
 export const LocationWidget: FunctionComponent<Props> = ({ screenOrigin }) => {
-  const shouldShowHomeLocationModal = screenOrigin === ScreenOrigin.HOME
+  const shouldShowHomeLocationModal = screenOrigin !== ScreenOrigin.SEARCH
   const { navigate } = useNavigation<UseNavigationType>()
 
   const selectedLocationMode = useLocationMode()

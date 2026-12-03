@@ -3,6 +3,7 @@ import React from 'react'
 
 import { navigate } from '__mocks__/@react-navigation/native'
 import { LocationWidgetBadge } from 'features/location/components/LocationWidgetBadge'
+import { ScreenOrigin } from 'features/location/enums'
 import { LocationLabel, LocationMode } from 'libs/location/types'
 import {
   defaultLocationState,
@@ -34,6 +35,14 @@ describe('LocationWidgetBadge', () => {
     await user.press(button)
 
     expect(navigate).toHaveBeenCalledWith('SearchLocationModal')
+  })
+
+  it('should navigate to home location modal from thematic home', async () => {
+    render(<LocationWidgetBadge screenOrigin={ScreenOrigin.THEMATIC_HOME} />)
+
+    await user.press(screen.getByLabelText('France entière - Ouvrir la modale de localisation'))
+
+    expect(navigate).toHaveBeenCalledWith('HomeLocationModal')
   })
 
   it(`should render a filled location pointer and the text ${LocationLabel.aroundMeLabel} if the user is geolocated`, async () => {

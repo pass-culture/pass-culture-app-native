@@ -153,6 +153,16 @@ describe('ThematicHome', () => {
     expect(useGoBackSpy).toHaveBeenCalledWith(...homeNavigationConfig)
   })
 
+  it('should display the location badge below the thematic header', async () => {
+    renderThematicHome()
+
+    await screen.findByLabelText('Suivre le thème')
+
+    expect(
+      screen.getByLabelText('Ma position - Ouvrir la modale de localisation')
+    ).toBeOnTheScreen()
+  })
+
   describe('header', () => {
     it('should show highlight header when provided', async () => {
       mockUseHomepageData.mockReturnValueOnce({
@@ -344,32 +354,6 @@ describe('ThematicHome', () => {
         moduleListId: undefined,
       })
     })
-  })
-
-  it('should not show geolocation banner when user is geolocated or located', async () => {
-    renderThematicHome()
-
-    await screen.findByLabelText('Suivre le thème')
-
-    expect(screen.queryByText('Géolocalise-toi')).not.toBeOnTheScreen()
-  })
-
-  it('should show system banner when user is not geolocated or located', async () => {
-    useLocationV2.setState(defaultLocationState)
-    locationActions.setPermissionState(null)
-    renderThematicHome()
-
-    await screen.findByLabelText('Suivre le thème')
-
-    expect(screen.getByTestId('systemBanner')).toBeOnTheScreen()
-  })
-
-  it('should not show system banner when user is geolocated or located', async () => {
-    renderThematicHome()
-
-    await screen.findByLabelText('Suivre le thème')
-
-    expect(screen.queryByText('Géolocalise-toi')).not.toBeOnTheScreen()
   })
 
   it('should set the location if present in url parameters', async () => {
