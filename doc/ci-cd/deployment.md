@@ -28,7 +28,7 @@ If you modified native code, you need to hard deploy:
 
 - `yarn trigger:testing:deploy`
 
-This will bump the patch number, create a tag `testing/vX.X.X+1` and push it.
+This triggers the [`Create/Push ehp deploy tags`](../../.github/workflows/dev_on_dispatch_create_and_push_ehp_deploy_tags.yml) workflow with `versionType=patch` (requires the [GitHub CLI](https://cli.github.com/) authenticated with `gh auth login`). The CI bumps the patch number on `master`, creates a tag `testing/vX.X.X+1` and pushes it.
 The **CI** will detect the tag and launch the lanes [`hard-deploy-android-testing`](../../.github/workflows/dev_on_push_workflow_main.yml#L133) & [`dhard-eploy-ios-testing`](../../.github/workflows/dev_on_push_workflow_main.yml#L143).
 
 ### Hard deploy
@@ -44,7 +44,7 @@ It will bump the `minor` version, create a tag `vX.X+1.X` and push it.
 
 In case there is a problem with the automation when you want to deploy the new staging version from a specific commit you can manually trigger the [GithubAction][8] :
 
-- Click the `Run workflow` button select the `master` branch and give the commit from which you want to create a version
+- Click the `Run workflow` button select the `master` branch, keep `versionType` to `minor` and give the commit from which you want to create a version
 
 This will bump the `minor` version, create a tag `vX.X+1.X` and push it.
 
