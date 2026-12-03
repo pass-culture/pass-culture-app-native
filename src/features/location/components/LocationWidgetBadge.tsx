@@ -3,6 +3,7 @@ import React from 'react'
 import styled from 'styled-components/native'
 
 import { LOCATION_TITLE_MAX_WIDTH } from 'features/location/components/LocationWidget'
+import { ScreenOrigin } from 'features/location/enums'
 import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { LocationMode } from 'libs/location/types'
@@ -14,7 +15,11 @@ import { LocationPointer } from 'ui/svg/icons/LocationPointer'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
-export const LocationWidgetBadge = () => {
+type Props = {
+  screenOrigin?: ScreenOrigin
+}
+
+export const LocationWidgetBadge = ({ screenOrigin = ScreenOrigin.SEARCH }: Props) => {
   const { navigate } = useNavigation<UseNavigationType>()
   const numberOfLines = useMobileFontScaleToDisplay({ default: 1, at200PercentZoom: 3 })
 
@@ -30,7 +35,7 @@ export const LocationWidgetBadge = () => {
   )
 
   const onPress = () => {
-    navigate('SearchLocationModal')
+    navigate(screenOrigin === ScreenOrigin.SEARCH ? 'SearchLocationModal' : 'HomeLocationModal')
   }
 
   return (
