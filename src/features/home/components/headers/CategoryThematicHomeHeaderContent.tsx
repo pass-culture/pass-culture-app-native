@@ -22,7 +22,7 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
   subtitle,
   imageUrl,
   color,
-  gradientTranslation,
+  imageAnimatedHeight,
 }) => {
   const { designSystem } = useTheme()
   const backgroundColor = getCategoryHeaderBackgroundColor(color, designSystem.color.illustration)
@@ -31,39 +31,57 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
     at200PercentZoom: true,
   })
   const titlePartsToDisplay = shouldUseAccessibleLayout ? [title] : (titleParts ?? [title])
+  const backgroundHeight = imageAnimatedHeight ?? getSpacing(CATEGORY_HEADER_HEIGHT)
+  const illustrationTranslation = imageAnimatedHeight
+    ? Animated.subtract(imageAnimatedHeight, getSpacing(CATEGORY_HEADER_HEIGHT))
+    : 0
 
   return (
-    <Container backgroundColor={backgroundColor} testID="CategoryThematicHomeHeaderV2">
-      {imageUrl && !shouldUseAccessibleLayout ? (
-        <AnimatedIllustration
-          accessible={false}
-          source={{ uri: imageUrl }}
-          resizeMode="contain"
-          testID="categoryHeaderIllustration"
-        />
-      ) : null}
-      <AnimatedContent style={{ transform: [{ translateY: gradientTranslation || 0 }] }}>
-        <TextContainer>
-          {subtitle ? <Subtitle numberOfLines={1}>{subtitle}</Subtitle> : null}
-          <TitleContainer accessibilityLabel={title}>
-            {titlePartsToDisplay.map((titlePart, index) => (
-              <Title key={`${titlePart}-${index}`} numberOfLines={1}>
-                {titlePart}
-              </Title>
-            ))}
-          </TitleContainer>
-        </TextContainer>
-      </AnimatedContent>
+    <Container testID="CategoryThematicHomeHeaderV2">
+      <AnimatedBackground backgroundColor={backgroundColor} style={{ height: backgroundHeight }}>
+        {imageUrl && !shouldUseAccessibleLayout ? (
+          <AnimatedIllustration
+            accessible={false}
+            source={{ uri: imageUrl }}
+            resizeMode="contain"
+            style={{ transform: [{ translateY: illustrationTranslation }] }}
+            testID="categoryHeaderIllustration"
+          />
+        ) : null}
+        <AnimatedContent>
+          <TextContainer>
+            {subtitle ? <Subtitle numberOfLines={1}>{subtitle}</Subtitle> : null}
+            <TitleContainer accessibilityLabel={title}>
+              {titlePartsToDisplay.map((titlePart, index) => (
+                <Title key={`${titlePart}-${index}`} numberOfLines={1}>
+                  {titlePart}
+                </Title>
+              ))}
+            </TitleContainer>
+          </TextContainer>
+        </AnimatedContent>
+      </AnimatedBackground>
     </Container>
   )
 }
 
-const Container = styled.View<{ backgroundColor: string }>(({ backgroundColor, theme }) => ({
+const Container = styled.View({
   height: getSpacing(CATEGORY_HEADER_HEIGHT),
+  position: 'relative',
+  overflow: 'visible',
+})
+
+const Background = styled.View<{ backgroundColor: string }>(({ backgroundColor, theme }) => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
   backgroundColor,
   overflow: 'hidden',
   borderBottomRightRadius: theme.designSystem.size.spacing['4xl'],
 }))
+
+const AnimatedBackground = Animated.createAnimatedComponent(Background)
 
 const Illustration = styled(FastImage)({
   position: 'absolute',
