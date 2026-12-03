@@ -6,7 +6,7 @@ import { LocationModalFooter } from 'features/location/components/LocationModalF
 import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
 import { LocationLabel, LocationMode } from 'libs/location/types'
-import { useIsGeolocated } from 'libs/locationV2/location.store'
+import { locationSelectors, useIsGeolocated } from 'libs/locationV2/location.store'
 import { locationModalActions, locationModalStore } from 'libs/locationV2/locationModal.store'
 import { requestGeolocPermission } from 'libs/locationV2/requestGeolocPermission'
 import { LocationSearchFilters } from 'shared/location/LocationSearchFilters'
@@ -191,7 +191,12 @@ export const LocationModal = ({
 const handleChange = async (mode: string) => {
   if (mode === LocationMode.AROUND_ME) {
     await requestGeolocPermission({
-      onSuccess: () => locationModalActions.setLocationMode(LocationMode.AROUND_ME),
+      onSuccess: () => {
+        // Permission granted but device location disabled: "Ma position" has no position to use
+        if (locationSelectors.selectIsGeolocated()) {
+          locationModalActions.setLocationMode(LocationMode.AROUND_ME)
+        }
+      },
     })
     return
   }
