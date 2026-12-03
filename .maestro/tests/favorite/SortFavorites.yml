@@ -1,0 +1,93 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - favorite
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'UBBLE'
+        step: 'BENEFICIARY'
+        age: 18
+  - runScript:
+      file: ../common/helpers/generateOffer.js
+      env:
+        subcategory_id: 'SEANCE_CINE'
+        price: 15
+        is_duo: false
+  - runScript:
+      file: ../common/helpers/generateOffer.js
+      env:
+        subcategory_id: 'SEANCE_CINE'
+        price: 5
+        is_duo: false
+  - runScript:
+      file: ../common/helpers/generateOffer.js
+      env:
+        subcategory_id: 'SEANCE_CINE'
+        price: 10
+        is_duo: false
+onFlowComplete:
+  - runScript: ../common/helpers/deactivateOffer.js
+---
+- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
+
+- runFlow:
+    file: ../common/helpers/AddOfferToFavorites.yml
+    env:
+      OFFER_DEEPLINK: ${output.offers[0].deeplink}
+      OFFER_NAME: ${output.offers[0].name}
+- runFlow:
+    file: ../common/helpers/AddOfferToFavorites.yml
+    env:
+      OFFER_DEEPLINK: ${output.offers[1].deeplink}
+      OFFER_NAME: ${output.offers[1].name}
+- runFlow:
+    file: ../common/helpers/AddOfferToFavorites.yml
+    env:
+      OFFER_DEEPLINK: ${output.offers[2].deeplink}
+      OFFER_NAME: ${output.offers[2].name}
+
+- runFlow: ../common/navigation/GoToFavoritesFromTabBar.yml
+- assertVisible: '3 offres en favoris'
+
+- assertVisible:
+    text: '.*${output.offers[2].name}.*'
+    above:
+      text: '.*${output.offers[1].name}.*'
+- assertVisible:
+    text: '.*${output.offers[1].name}.*'
+    above:
+      text: '.*${output.offers[0].name}.*'
+
+- tapOn:
+    id: 'Trier'
+- assertVisible: 'Trier par'
+- assertVisible: '.*Ajouté récemment.*'
+- assertVisible: '.*Prix croissant.*'
+- assertVisible: '.*Proximité géographique.*'
+- tapOn: '.*Prix croissant.*'
+- tapOn: 'Valider'
+
+- assertVisible:
+    text: '.*${output.offers[1].name}.*'
+    above:
+      text: '.*${output.offers[2].name}.*'
+- assertVisible:
+    text: '.*${output.offers[2].name}.*'
+    above:
+      text: '.*${output.offers[0].name}.*'
+
+- tapOn:
+    id: 'Trier'
+- tapOn: '.*Proximité géographique.*'
+- runFlow:
+    when:
+      visible: 'Paramètres de localisation'
+    commands:
+      - tapOn: 'Fermer la modale'
+- tapOn: 'Valider'
+- assertVisible: '3 offres en favoris'
+
+- runFlow: ../common/lifecycle/StopApp.yml
