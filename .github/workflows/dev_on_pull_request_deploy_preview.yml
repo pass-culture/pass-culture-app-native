@@ -178,6 +178,9 @@ jobs:
     uses: ./.github/workflows/dev_on_workflow_environment_android_deploy.yml
     with:
       ENV: preview
+    secrets:
+      github_app_id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
+      github_app_private_key: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}
 
   mark_android_ready:
     needs: deploy_android
@@ -293,6 +296,9 @@ jobs:
     uses: ./.github/workflows/dev_on_workflow_environment_ios_deploy.yml
     with:
       ENV: preview
+    secrets:
+      github_app_id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
+      github_app_private_key: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}
 
   mark_ios_ready:
     needs: deploy_ios

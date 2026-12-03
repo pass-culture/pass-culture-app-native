@@ -6,6 +6,13 @@ on:
       ENV:
         type: string
         required: true
+    secrets:
+      github_app_id:
+        description: GitHub App ID allowed to read passdirector
+        required: false
+      github_app_private_key:
+        description: Private key of that GitHub App
+        required: false
     outputs:
       testing_uri:
         description: Firebase App Distribution tester link (preview builds)
@@ -35,11 +42,19 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
         with:
           persist-credentials: false
+      - name: Install passdirector
+        uses: pass-culture/common-workflows/actions/setup-passdirector@b470d76b19d7f3ebcda367f5e17484228021d388 # setup-passdirector/v1.0.0
+        with:
+          version: native-preview-commands
+          github_app_id: ${{ secrets.github_app_id }}
+          github_app_private_key: ${{ secrets.github_app_private_key }}
       - name: Resolve preview channel
         id: preview_channel
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: python3 scripts/ci/preview_channel.py --github-output "$GITHUB_OUTPUT"
+        run: |
+          CHANNEL="$(passdirector native channel --title "$PR_TITLE")"
+          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
       - name: Set up Cloud SDK to get gsutils
         uses: 'google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db' #v3.1.0
         with:
@@ -97,10 +112,11 @@ jobs:
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
         run: |
-          python3 scripts/ci/publish_preview_fingerprint.py \
-            --lookup \
-            --platform ios \
-            --github-output "$GITHUB_OUTPUT"
+          passdirector native fingerprint lookup --platform ios | jq -r '
+            "exists=\(.exists)",
+            "fingerprint_hash=\(.fingerprint_hash)",
+            "testing_uri=\(.testing_uri)"
+          ' >> "$GITHUB_OUTPUT"
       - name: Deploy preview JS bundle
         env:
           NODE_ENV: preview
@@ -146,6 +162,13 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
         with:
           persist-credentials: false
+      - name: Install passdirector
+        if: inputs.ENV == 'preview'
+        uses: pass-culture/common-workflows/actions/setup-passdirector@b470d76b19d7f3ebcda367f5e17484228021d388 # setup-passdirector/v1.0.0
+        with:
+          version: native-preview-commands
+          github_app_id: ${{ secrets.github_app_id }}
+          github_app_private_key: ${{ secrets.github_app_private_key }}
       - name: Set up Cloud SDK to get gsutils
         uses: 'google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db' #v3.1.0
         with:
@@ -296,7 +319,7 @@ jobs:
           COMMIT_SHA: ${{ github.sha }}
           TESTING_URI: ${{ steps.preview_release.outputs.testing_uri }}
         run: |
-          python3 scripts/ci/publish_preview_fingerprint.py \
+          passdirector native fingerprint publish \
             --platform ios \
             --commit-sha "${COMMIT_SHA}" \
             --testing-uri "${TESTING_URI}"
