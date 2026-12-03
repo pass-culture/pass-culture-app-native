@@ -12,17 +12,15 @@ import { NotificationsSettingsModal } from 'features/subscription/NotificationsS
 import { SubscriptionTheme } from 'features/subscription/types'
 import { storage } from 'libs/storage'
 import { useModal } from 'ui/components/modals/useModal'
-import type { ButtonSize } from 'ui/designSystem/Button/types'
 import { showSuccessSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 
 import { SubscribeButtonWithTooltip } from './SubscribeButtonWithTooltip'
 
 interface Props {
   homeId: string
-  size?: ButtonSize
 }
 
-export const SubscribeButtonWithModals = ({ homeId, size }: Props) => {
+export const SubscribeButtonWithModals = ({ homeId }: Props) => {
   const { user, isLoggedIn } = useAuthContext()
   const thematic = useMapSubscriptionHomeIdsToThematic(homeId)
 
@@ -97,7 +95,6 @@ export const SubscribeButtonWithModals = ({ homeId, size }: Props) => {
       <SubscribeButtonWithTooltip
         active={isSubscribeButtonActive}
         onPress={onSubscribeButtonPress}
-        size={size}
       />
 
       <NotificationsSettingsModal

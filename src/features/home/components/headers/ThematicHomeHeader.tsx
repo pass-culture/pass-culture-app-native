@@ -25,7 +25,7 @@ export const ThematicHomeHeader: FunctionComponent<Props> = ({
       onBackPress={onBackPress}
       RightElement={
         thematicHeader?.type === ThematicHeaderType.Category ? (
-          <SubscribeButtonWithModals homeId={homeId} size="small" />
+          <SubscribeButtonWithModals homeId={homeId} />
         ) : null
       }
     />
