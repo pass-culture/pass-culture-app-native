@@ -232,12 +232,13 @@ export interface AlgoliaFields {
   recommendationParameters?: RecommendationParameters
 }
 
-interface ArtistEditorialFields {
+export interface ArtistEditorialFields {
   title: string
   artistId: string
   color: Color
   illustration: CategoryButtonIllustrationName
   algoliaParameters: AlgoliaParameters
+  additionalAlgoliaParameters?: AlgoliaParameters[]
 }
 
 interface ArtistHighlightingFields {
