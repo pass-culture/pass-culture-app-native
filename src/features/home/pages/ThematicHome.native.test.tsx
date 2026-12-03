@@ -145,7 +145,7 @@ describe('ThematicHome', () => {
   it('should render correctly', async () => {
     renderThematicHome()
 
-    await screen.findByText('Suivre')
+    await screen.findByLabelText('Suivre le thème')
 
     expect(screen).toMatchSnapshot()
   })
@@ -278,7 +278,7 @@ describe('ThematicHome', () => {
     it('should log ConsultThematicHome', async () => {
       renderThematicHome()
 
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         homeEntryId: 'fakeEntryId',
@@ -296,7 +296,7 @@ describe('ThematicHome', () => {
       })
       renderThematicHome()
 
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         homeEntryId: 'fakeEntryId',
@@ -315,7 +315,7 @@ describe('ThematicHome', () => {
         },
       })
       renderThematicHome()
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         homeEntryId: 'fakeEntryId',
@@ -331,7 +331,7 @@ describe('ThematicHome', () => {
         },
       })
       renderThematicHome()
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         from: 'deeplink',
@@ -346,7 +346,7 @@ describe('ThematicHome', () => {
   it('should not show geolocation banner when user is geolocated or located', async () => {
     renderThematicHome()
 
-    await screen.findByText('Suivre')
+    await screen.findByLabelText('Suivre le thème')
 
     expect(screen.queryByText('Géolocalise-toi')).not.toBeOnTheScreen()
   })
@@ -356,7 +356,7 @@ describe('ThematicHome', () => {
     locationActions.setPermissionState(null)
     renderThematicHome()
 
-    await screen.findByText('Suivre')
+    await screen.findByLabelText('Suivre le thème')
 
     expect(screen.getByTestId('systemBanner')).toBeOnTheScreen()
   })
@@ -364,7 +364,7 @@ describe('ThematicHome', () => {
   it('should not show system banner when user is geolocated or located', async () => {
     renderThematicHome()
 
-    await screen.findByText('Suivre')
+    await screen.findByLabelText('Suivre le thème')
 
     expect(screen.queryByText('Géolocalise-toi')).not.toBeOnTheScreen()
   })
@@ -378,7 +378,7 @@ describe('ThematicHome', () => {
     })
     renderThematicHome()
 
-    await screen.findByText('Suivre')
+    await screen.findByLabelText('Suivre le thème')
 
     expect(setLocationModeSpy).toHaveBeenCalledWith(LocationMode.AROUND_PLACE)
 

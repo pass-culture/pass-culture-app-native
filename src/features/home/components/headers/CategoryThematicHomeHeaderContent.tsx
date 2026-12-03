@@ -4,7 +4,6 @@ import React, { FunctionComponent } from 'react'
 import { Animated } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
-import { SubscribeButtonWithModals } from 'features/home/components/SubscribeButtonWithModals'
 import { getCategoryHeaderBackgroundColor } from 'features/home/helpers/getCategoryColor'
 import { CategoryThematicHeader } from 'features/home/types'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
@@ -15,9 +14,7 @@ const CATEGORY_HEADER_ILLUSTRATION_WIDTH = getSpacing(80)
 const CATEGORY_HEADER_ILLUSTRATION_ASPECT_RATIO = 3 / 2
 const CATEGORY_HEADER_TEXT_MAX_WIDTH = '58%'
 
-type Props = Omit<CategoryThematicHeader, 'type'> & {
-  homeId: string
-}
+type Props = Omit<CategoryThematicHeader, 'type'>
 
 export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
   title,
@@ -26,7 +23,6 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
   imageUrl,
   color,
   gradientTranslation,
-  homeId,
 }) => {
   const { designSystem } = useTheme()
   const backgroundColor = getCategoryHeaderBackgroundColor(color, designSystem.color.illustration)
@@ -57,9 +53,6 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
             ))}
           </TitleContainer>
         </TextContainer>
-        <SubscribeButtonContainer>
-          <SubscribeButtonWithModals homeId={homeId} />
-        </SubscribeButtonContainer>
       </AnimatedContent>
     </Container>
   )
@@ -86,10 +79,6 @@ const AnimatedContent = styled(Animated.View)(({ theme }) => ({
   right: theme.designSystem.size.spacing.xl,
   bottom: theme.designSystem.size.spacing.xl,
   left: theme.designSystem.size.spacing.xl,
-  flexDirection: 'row',
-  alignItems: 'flex-end',
-  justifyContent: 'space-between',
-  gap: theme.designSystem.size.spacing.s,
 }))
 
 const TextContainer = styled.View({
@@ -125,7 +114,3 @@ const Subtitle = styled(Typo.Title4)(({ theme }) => ({
   paddingHorizontal: theme.designSystem.size.spacing.xs,
   paddingVertical: theme.designSystem.size.spacing['2xs'],
 }))
-
-const SubscribeButtonContainer = styled.View({
-  flexShrink: 0,
-})

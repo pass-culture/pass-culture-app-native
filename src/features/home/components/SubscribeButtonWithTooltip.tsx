@@ -60,8 +60,6 @@ export const SubscribeButtonWithTooltip = (props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [displayTooltipIfNeeded, hideTooltip])
 
-  const isSmall = props.size === 'small'
-  const wording = props.active ? 'Déjà suivi' : 'Suivre'
   const a11yLabel = props.active ? 'Thème déjà suivi' : 'Suivre le thème'
   const icon = props.active ? ActiveBellIcon : Bell
 
@@ -70,20 +68,15 @@ export const SubscribeButtonWithTooltip = (props: {
     props.onPress()
   }
 
-  const buttonCommonProps = {
+  const buttonProps: ButtonNativeProps = {
     icon,
     variant: 'secondary',
     color: 'neutral',
-    size: 'small',
     onPress: onPressWithAnimation,
     accessibilityLabel: a11yLabel,
     iconAnimatedStyle,
+    iconButton: true,
   } as const
-
-  const buttonProps: ButtonNativeProps = {
-    ...buttonCommonProps,
-    ...(isSmall ? { iconButton: true } : { wording }),
-  }
 
   const tooltipOffset = buttonHeight ?? WIDGET_HEIGHT
 
@@ -92,7 +85,7 @@ export const SubscribeButtonWithTooltip = (props: {
       <Button {...buttonProps} />
       <StyledTooltip
         label="Suis ce thème pour recevoir de l’actualité sur ce sujet&nbsp;!"
-        pointerDirection="bottom"
+        pointerDirection="top"
         isVisible={isTooltipVisible}
         onHide={hideTooltip}
         onCloseIconPress={onCloseIconPress}
@@ -106,7 +99,7 @@ const TooltipAnchor = styled.View({ alignSelf: 'flex-start', position: 'relative
 
 const StyledTooltip = styled(Tooltip)<{ offset: number }>(({ theme, offset }) => ({
   position: 'absolute',
-  bottom: offset,
+  top: offset,
   right: 0,
   zIndex: theme.zIndex.header,
   width: TOOLTIP_WIDTH,
