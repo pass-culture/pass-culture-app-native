@@ -7,7 +7,7 @@ import styled from 'styled-components/native'
 import {
   VENUE_ITEM_HEIGHT,
   VENUE_ITEM_WIDTH,
-} from 'features/search/components/VenuePlaylist/VenuePlaylist'
+} from 'features/search/pages/SearchResults/v2/components/SearchPlaylists/VenuesPlaylist'
 import {
   ModuleTitlePlaceholder,
   OfferPlaylistSkeleton,
