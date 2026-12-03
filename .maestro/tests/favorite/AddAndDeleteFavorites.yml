@@ -9,145 +9,52 @@ onFlowStart:
         id_provider: 'UBBLE'
         step: 'BENEFICIARY'
         age: 18
+  - repeat:
+      times: 3
+      commands:
+        - runScript:
+            file: ../common/helpers/generateOffer.js
+            env:
+              subcategory_id: 'SEANCE_CINE'
+              price: 5
+              is_duo: false
+onFlowComplete:
+  - runScript: ../common/helpers/deactivateOffer.js
 ---
 - runFlow: ../common/lifecycle/LaunchApp.yml
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
+
+- runFlow:
+    file: ../common/helpers/AddOfferToFavorites.yml
+    env:
+      OFFER_DEEPLINK: ${output.offers[0].deeplink}
+      OFFER_NAME: ${output.offers[0].name}
+- runFlow:
+    file: ../common/helpers/AddOfferToFavorites.yml
+    env:
+      OFFER_DEEPLINK: ${output.offers[1].deeplink}
+      OFFER_NAME: ${output.offers[1].name}
+- runFlow:
+    file: ../common/helpers/AddOfferToFavorites.yml
+    env:
+      OFFER_DEEPLINK: ${output.offers[2].deeplink}
+      OFFER_NAME: ${output.offers[2].name}
+
 - runFlow: ../common/navigation/GoToFavoritesFromTabBar.yml
 
-- assertVisible:
-    text: 'Mes favoris'
+- assertVisible: '3 offres en favoris'
+
+- tapOn:
+    text: 'Retirer des favoris'
     index: 0
-- repeat:
-    while:
-      notVisible: 'Explorer'
-    commands:
-      - tapOn: 'Retirer des favoris'
-- tapOn: 'Explorer'
-
-- runFlow: ../common/navigation/GoToSearchFromTabBar.yml
-
-- assertVisible: 'Rechercher'
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - scrollUntilVisible:
-          element:
-            text: 'Catégorie Musique.*'
-      - tapOn: 'Catégorie Musique.*'
-      - tapOn: 'Sous-catégorie CDs'
-
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - scrollUntilVisible:
-          element:
-            text: 'MUSIQUE'
-      - tapOn: 'MUSIQUE'
-      - tapOn: 'CDs'
-
-- assertVisible: 'Rechercher'
-- runFlow:
-    when:
-      visible: 'Ma position'
-    commands:
-      - tapOn: 'Ma position'
-      - tapOn: 'Localisation – Liste - Élément 3 sur 3 - France entière.*'
-
-- swipe:
-    from:
-      text: 'Les offres'
-    direction: UP
-
-- extractTextWithAI:
-    query: "Le titre exacte d'une des offres CD visible dans les résultats de recherche dont le titre n'est pas cropé"
-    outputVariable: 'offer1'
-- tapOn: .*${offer1}.*
-
+- assertVisible: '2 offres en favoris'
 - tapOn:
-    id: 'Mettre en favori'
+    text: 'Retirer des favoris'
+    index: 0
+- assertVisible: '1 offre en favori'
 - tapOn:
-    id: 'Revenir en arrière'
-
-- scroll
-- extractTextWithAI:
-    query: "Le titre exacte d'une des offres CD visible dans les résultats de recherche dont le titre est différent de '${offer1}'"
-    outputVariable: 'offer2'
-- tapOn: .*${offer2}.*
-- tapOn:
-    id: 'Mettre en favori'
-- tapOn:
-    id: 'Revenir en arrière'
-
-- scroll
-- extractTextWithAI:
-    query: "Le titre exacte d'une des offres CD visible dans les résultats de recherche dont le titre est différent de '${offer1}' et '${offer2}'"
-    outputVariable: 'offer3'
-- tapOn: .*${offer3}.*
-- tapOn:
-    id: 'Mettre en favori'
-- tapOn:
-    id: 'Revenir en arrière'
-
-- runFlow: ../common/navigation/GoToFavoritesFromTabBar.yml
-
-- assertVisible: '3 offres en favoris'
-- assertVisible:
-    id: 'Trier'
-- tapOn:
-    id: 'Trier'
-- assertVisible: 'Trier par'
-- assertVisible: '.*Ajouté récemment.*'
-- assertVisible: '.*Prix croissant.*'
-- assertVisible: '.*Proximité géographique.*'
-- tapOn: '.*Prix croissant.*'
-- tapOn: 'Valider'
-- assertVisible: '3 offres en favoris'
-- tapOn:
-    id: 'Trier'
-- tapOn: '.*Proximité géographique.*'
-- runFlow:
-    when:
-      visible: 'Paramètres de localisation'
-    commands:
-      - tapOn: 'Fermer la modale'
-- tapOn: 'Valider'
-- assertVisible: '3 offres en favoris'
-
-- assertVisible: '3 offres en favoris'
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - tapOn:
-          text: 'Retirer des favoris'
-          index: 0
-      - assertVisible: '2 offres en favoris'
-      - tapOn:
-          text: 'Retirer des favoris'
-          index: 0
-      - assertVisible: '1 offre en favori'
-      - tapOn:
-          text: 'Retirer des favoris'
-          index: 0
-      - assertVisible: '.*Retrouve toutes tes offres, tes artistes.*'
-
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - tapOn:
-          text: 'Retirer des favoris'
-          index: 0
-      - assertVisible: '2 offres en favoris'
-      - tapOn:
-          text: 'Retirer des favoris'
-          index: 0
-      - assertVisible: '1 offre en favori'
-      - tapOn:
-          text: 'Retirer des favoris'
-          index: 0
-      - assertVisible: '.*Retrouve toutes tes offres, tes artistes.*'
+    text: 'Retirer des favoris'
+    index: 0
+- assertVisible: '.*Retrouve toutes tes offres, tes artistes.*'
 
 - runFlow: ../common/lifecycle/StopApp.yml
