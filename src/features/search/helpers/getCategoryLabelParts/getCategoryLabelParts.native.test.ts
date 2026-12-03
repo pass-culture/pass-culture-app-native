@@ -2,7 +2,7 @@ import { getCategoryLabelParts } from 'features/search/helpers/getCategoryLabelP
 
 describe('getCategoryLabelParts', () => {
   it('should split category labels while preserving separator', () => {
-    expect(getCategoryLabelParts('Concerts & festivals')).toEqual(['Concerts', '& festivals'])
+    expect(getCategoryLabelParts('Concerts et festivals')).toEqual(['Concerts', 'et festivals'])
     expect(getCategoryLabelParts('Films, séries et documentaires')).toEqual([
       'Films, séries',
       'et documentaires',

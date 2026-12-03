@@ -107,7 +107,7 @@ describe('gtlPlaylist helpers functions', () => {
     })
 
     it('should return empty array when no playlist matches the label', () => {
-      const result = filterByContentfulLabel(mockPlaylistConfig, 'Jeux & jeux vidéos')
+      const result = filterByContentfulLabel(mockPlaylistConfig, 'Jeux et jeux vidéos')
 
       expect(result).toHaveLength(0)
     })
