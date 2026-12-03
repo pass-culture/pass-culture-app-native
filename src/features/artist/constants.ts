@@ -12,9 +12,41 @@ import {
 } from 'features/artist/types'
 
 export const artistRoleLabelMapping: Record<ArtistType, ArtistRoleLabelConfig> = {
+  [ArtistType.adapter]: {
+    singular: 'Adaptateur',
+    plural: 'Adaptateurs',
+  },
+  [ArtistType.afterword_author]: {
+    singular: 'Auteur de la postface',
+    plural: 'Auteurs de la postface',
+  },
   [ArtistType.author]: {
     singular: 'Auteur',
     plural: 'Auteurs',
+  },
+  [ArtistType.cartographer]: {
+    singular: 'Cartographe',
+    plural: 'Cartographes',
+  },
+  [ArtistType.co_author]: {
+    singular: 'Co-auteur',
+    plural: 'Co-auteurs',
+  },
+  [ArtistType.collection_director]: {
+    singular: 'Directeur de collection',
+    plural: 'Directeurs de collection',
+  },
+  [ArtistType.comic_artist]: {
+    singular: 'Dessinateur',
+    plural: 'Dessinateurs',
+  },
+  [ArtistType.creator]: {
+    singular: 'Créateur',
+    plural: 'Créateurs',
+  },
+  [ArtistType.editorial_coordinator]: {
+    singular: 'Coordinateur éditorial',
+    plural: 'Coordinateurs éditoriaux',
   },
   [ArtistType.film_actor]: {
     singular: 'Acteur',
@@ -24,9 +56,65 @@ export const artistRoleLabelMapping: Record<ArtistType, ArtistRoleLabelConfig> =
     singular: 'Réalisateur',
     plural: 'Réalisateurs',
   },
+  [ArtistType.foreword_author]: {
+    singular: 'Auteur de l’avant-propos',
+    plural: 'Auteurs de l’avant-propos',
+  },
+  [ArtistType.illustrator]: {
+    singular: 'Illustrateur',
+    plural: 'Illustrateurs',
+  },
+  [ArtistType.introduction_author]: {
+    singular: 'Auteur de l’introduction',
+    plural: 'Auteurs de l’introduction',
+  },
+  [ArtistType.main_subject]: {
+    singular: 'Sujet du livre',
+    plural: 'Sujets du livre',
+  },
+  [ArtistType.narrator]: {
+    singular: 'Narrateur',
+    plural: 'Narrateurs',
+  },
+  [ArtistType.original_author]: {
+    singular: 'Auteur original',
+    plural: 'Auteurs originaux',
+  },
+  [ArtistType.photographer]: {
+    singular: 'Photographe',
+    plural: 'Photographes',
+  },
+  [ArtistType.posthumous_completer]: {
+    singular: 'Suite écrite par',
+    plural: 'Suites écrites par',
+  },
+  [ArtistType.preface_author]: {
+    singular: 'Préfacier',
+    plural: 'Préfaciers',
+  },
+  [ArtistType.revised_translator]: {
+    singular: 'Réviseur',
+    plural: 'Réviseurs',
+  },
+  [ArtistType.scriptwriter]: {
+    singular: 'Scénariste',
+    plural: 'Scénaristes',
+  },
   [ArtistType.stage_director]: {
     singular: 'Metteur en scène',
     plural: 'Metteurs en scène',
+  },
+  [ArtistType.thesis_director]: {
+    singular: 'Directeur de thèse',
+    plural: 'Directeurs de thèse',
+  },
+  [ArtistType.translator]: {
+    singular: 'Traducteur',
+    plural: 'Traducteurs',
+  },
+  [ArtistType.volume_editor]: {
+    singular: 'Responsable de volume',
+    plural: 'Responsables de volume',
   },
   [ArtistType.performer]: {
     [CategoryIdEnum.SPECTACLE]: {
