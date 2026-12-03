@@ -58,10 +58,11 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
   )
 }
 
-const Container = styled.View<{ backgroundColor: string }>(({ backgroundColor }) => ({
+const Container = styled.View<{ backgroundColor: string }>(({ backgroundColor, theme }) => ({
   height: getSpacing(CATEGORY_HEADER_HEIGHT),
   backgroundColor,
   overflow: 'hidden',
+  borderBottomRightRadius: theme.designSystem.size.spacing['4xl'],
 }))
 
 const Illustration = styled(FastImage)({

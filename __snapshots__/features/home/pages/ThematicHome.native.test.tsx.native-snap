@@ -656,6 +656,7 @@ exports[`ThematicHome should render correctly 1`] = `
         style={
           {
             "backgroundColor": "#20c5e9",
+            "borderBottomRightRadius": 48,
             "height": 212,
             "overflow": "hidden",
           }
