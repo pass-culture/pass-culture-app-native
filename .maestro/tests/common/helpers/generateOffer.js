@@ -20,7 +20,7 @@ const response = http.post(`${MAESTRO_E2E_BASE_URL}/offer`, {
         'x-api-key': `${MAESTRO_E2E_API_KEY}`,
     },
     body: JSON.stringify({
-        name: `E2E mobile ${subcategory_id} ${Date.now()}`,
+        name: `E2E mobile ${subcategory_id} ${Date.now()}-${(output.offers || []).length + 1}`,
         price: Number(price),
         subcategory_id,
         is_duo: `${is_duo}` === 'true',
@@ -40,6 +40,10 @@ output.offerName = offerData.name
 const offerPath = `offre/${offerData.id}`
 
 output.offerDeeplink = `passculturestaging://${offerPath}`
+
+output.offers = (output.offers || []).concat([
+    { id: offerData.id, name: offerData.name, deeplink: output.offerDeeplink },
+])
 
 const screeningDay = new Date()
 screeningDay.setDate(screeningDay.getDate() + 3)
