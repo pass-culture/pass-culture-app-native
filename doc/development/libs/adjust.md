@@ -4,7 +4,9 @@ Adjust n'est actif que sur mobile : rien ne part sur le web (`src/libs/adjust/ad
 
 ## Quand les événements partent
 
-Les événements d'inscription (`REGISTRATION`, `REGISTRATION_15`...) partent à chaque inscription réussie, sans protection contre un second envoi.
+Aucun événement n'est envoyé ni marqué comme envoyé avant qu'Adjust soit prêt, c'est-à-dire initialisé après l'acceptation de ses cookies (`isReady`, `src/libs/adjust/store/adjustStore.ts`) : le SDK jette les événements reçus avant son initialisation.
+
+Les événements d'inscription (`REGISTRATION`, `REGISTRATION_15`...) partent à chaque inscription réussie, sans protection contre un second envoi. Si Adjust n'est pas encore prêt alors que ses cookies sont acceptés, ils attendent en mémoire qu'il le soit ; ils sont perdus si l'app est fermée entre-temps.
 
 Les événements bénéficiaire (`COMPLETE_BENEFICIARY*`, `NEW_BENEFICIARY*`, `NEW_FREE_BENEFICIARY*`) ne partent qu'une fois par installation, quel que soit le compte connecté. L'app le retient dans la clé AsyncStorage `adjust_events` (`src/features/auth/helpers/useAdjustBeneficiaryEvent.ts`). Cette clé se vide :
 
@@ -13,19 +15,22 @@ Les événements bénéficiaire (`COMPLETE_BENEFICIARY*`, `NEW_BENEFICIARY*`, `N
 
 La déconnexion ne vide pas `adjust_events`, et `yarn start --reset-cache` non plus : cette commande vide le cache de Metro sur l'ordinateur, pas le stockage de l'appareil.
 
-Deux événements ont une condition de plus :
+Si Adjust n'est pas prêt au chargement du profil, les événements bénéficiaire partent dès qu'il le devient.
 
-- **`NEW_*`** : l'app doit avoir vu l'utilisateur **non bénéficiaire** sur la même installation, avant qu'il obtienne son crédit (drapeau `alreadySeenAsNotBeneficiary`). Sinon, elle le considère comme un bénéficiaire existant qui change de téléphone.
-- **`NEW_BENEFICIARY_WITH_REGISTRATION`** : le compte doit aussi avoir été créé sur cette installation (drapeau `adjustRegistrationEventAlreadySent`).
+Deux familles d'événements ont une condition de plus, chacune indépendante de l'autre. Les drapeaux sont propres à l'installation, pas au compte :
+
+- **`NEW_BENEFICIARY`, `NEW_BENEFICIARY_17`, `NEW_BENEFICIARY_18`, `NEW_FREE_BENEFICIARY`, `NEW_FREE_BENEFICIARY_15`, `NEW_FREE_BENEFICIARY_16`** : l'app doit avoir vu un utilisateur **non bénéficiaire**, Adjust prêt, sur la même installation, avant qu'il obtienne son crédit (drapeau `alreadySeenAsNotBeneficiary`). Sinon, elle le considère comme un bénéficiaire existant qui change de téléphone.
+- **`NEW_BENEFICIARY_WITH_REGISTRATION`** : une inscription doit avoir été envoyée à Adjust depuis cette installation (drapeau `adjustRegistrationEventAlreadySent`).
 
 ## Rejouer les événements bénéficiaire
 
-1. Vider `adjust_events` (voir plus haut).
-2. Ouvrir l'app et accepter les cookies Adjust **avant** de se connecter.
-3. Se connecter avec un compte non bénéficiaire, ou en créer un pour obtenir aussi `NEW_BENEFICIARY_WITH_REGISTRATION`.
-4. Obtenir le crédit dans l'app. Le parcours recharge le profil, ce qui déclenche les événements. Si le crédit est accordé hors de l'app, relancer l'app : en dev et en testing, revenir au premier plan ne recharge pas le profil.
+1. Se déconnecter. Le cheatcode vide le stockage local, dont le choix des cookies, mais pas le jeton de rafraîchissement, gardé dans le trousseau : sans déconnexion, l'app reste connectée au compte précédent, et accepter les cookies à l'étape 3 enverrait ses événements bénéficiaire et poserait le marqueur.
+2. Vider `adjust_events` (voir plus haut), puis relancer l'app.
+3. Accepter les cookies Adjust.
+4. Se connecter avec un compte non bénéficiaire, ou en créer un pour obtenir aussi `NEW_BENEFICIARY_WITH_REGISTRATION`. Les événements par âge (`REGISTRATION_15`, `NEW_FREE_BENEFICIARY_16`...) demandent un compte de l'âge voulu, calculé à l'envoi.
+5. Obtenir le crédit dans l'app. Le parcours recharge le profil, ce qui déclenche les événements.
 
-L'ordre de l'étape 2 compte. Avant l'initialisation du SDK, c'est-à-dire tant que les cookies Adjust ne sont pas acceptés, `Adjust.isEnabled` répond vrai sur une installation neuve alors que l'événement n'est pas envoyé. L'app marque alors l'événement comme envoyé et ne le renverra plus. Ce comportement est lu dans le code du SDK iOS installé, et constaté sur Android.
+Si le crédit est accordé hors de l'app, il faut recharger le profil. Il est conservé entre deux lancements et n'est rechargé que s'il a plus de 5 minutes (`src/features/auth/queries/useUserProfileInfoQuery.ts`), au lancement, et au retour au premier plan sauf en dev et en testing (`src/libs/react-query/queryClient.ts`). Pour le forcer, se déconnecter puis se reconnecter : la déconnexion retire le profil du cache.
 
 ## [Vérifier dans la console de test Adjust](https://help.adjust.com/fr/article/testing-console)
 
@@ -37,7 +42,7 @@ L'ordre de l'étape 2 compte. Avant l'initialisation du SDK, c'est-à-dire tant 
 
 ## En développement (simulateur)
 
-En mode `__DEV__`, l'initialisation du SDK et l'envoi des événements sont désactivés, mais `Adjust.isEnabled` ne l'est pas. Un lancement en dev avec un compte bénéficiaire marque donc les événements bénéficiaire comme envoyés sans rien envoyer. Il faut faire les modifications ci-dessous avant le premier lancement, ou vider `adjust_events` ensuite.
+En mode `__DEV__`, le SDK n'est pas initialisé : Adjust n'est jamais prêt, rien n'est envoyé ni marqué comme envoyé. Pour tester Adjust en dev, faire les modifications ci-dessous.
 
 Dans `src/libs/adjust/adjust.ts` :
 
