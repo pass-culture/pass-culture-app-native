@@ -5,7 +5,6 @@ import { useMemo } from 'react'
 
 import { useAccessibilityFiltersContext } from 'features/accessibility/context/AccessibilityFiltersWrapper'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
-import { useSearch } from 'features/search/context/SearchWrapper'
 import { SearchOfferHits, SearchState } from 'features/search/types'
 import { Venue } from 'features/venue/types'
 import { GeolocatedVenue } from 'features/venueMap/components/VenueMapView/types'
@@ -160,9 +159,4 @@ export const useSearchInfiniteQuery = (searchState: SearchState) => {
     offerVenues,
     ...infiniteQuery,
   }
-}
-
-export const useSearchResults = () => {
-  const { searchState } = useSearch()
-  return useSearchInfiniteQuery(searchState)
 }
