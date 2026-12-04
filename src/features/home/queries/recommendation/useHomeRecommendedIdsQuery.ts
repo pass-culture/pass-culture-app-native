@@ -21,7 +21,10 @@ export const useHomeRecommendedIdsQuery = (parameters: Parameters) => {
   const { isLoggedIn } = useAuthContext()
 
   return useQuery({
-    queryKey: [QueryKeys.RECOMMENDATION_OFFER_IDS, parameters],
+    queryKey: [
+      QueryKeys.RECOMMENDATION_OFFER_IDS,
+      { playlistRequestBody, playlistRequestQuery, userId },
+    ] as const,
     queryFn: async () => {
       try {
         return await api.postNativeV1RecommendationPlaylist(
@@ -45,6 +48,8 @@ export const useHomeRecommendedIdsQuery = (parameters: Parameters) => {
     meta: { private: true },
     staleTime: 1000 * 60 * 5,
     enabled: isLoggedIn && !!userId && shouldFetch,
+    placeholderData: (previousData, previousQuery) =>
+      previousQuery?.queryKey[1].userId === userId ? previousData : undefined,
   })
 }
 

@@ -27,7 +27,7 @@ export const useAlgoliaSimilarOffersQuery = (
   })
 
   return useMemo(() => {
-    if (!hits || hits.length === 0) return
+    if (!hits?.length) return hits
 
     if (shouldPreserveIdsOrder) {
       const offers = getSimilarOrRecoOffersInOrder(ids, hits)
