@@ -1,6 +1,7 @@
 import mockdate from 'mockdate'
 import React from 'react'
 
+import { navigate } from '__mocks__/@react-navigation/native'
 import { OffersStocksResponse } from 'api/gen/api'
 import { MovieCalendarProvider } from 'features/offer/components/MoviesScreeningCalendar/MovieCalendarContext'
 import { SpecialEventOfferCineBlock } from 'features/offer/components/OfferCine/SpecialEventOfferCineBlock'
@@ -86,6 +87,7 @@ describe('SpecialEventOfferCineContent', () => {
     useLocationV2.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition(mockUserLocation)
+    navigate.mockClear()
   })
 
   afterEach(() => {
@@ -171,6 +173,37 @@ describe('SpecialEventOfferCineContent', () => {
     })
   })
 
+  it('should navigate to FAQ webview when pressing the special event FAQ link', async () => {
+    const hookContent = {
+      data: {
+        offers: [
+          {
+            ...defaultOffersStocksFromOfferQuery.data.offers[0],
+            stocks: [
+              {
+                ...defaultOffersStocksFromOfferQuery.data.offers[0]?.stocks[0],
+                screeningFeatures: { specialEventType: 'PLEIN_AIR' },
+              },
+            ],
+          },
+        ],
+      } as OffersStocksResponse,
+      isLoading: false,
+    }
+    mockuseOffersStocksFromOfferSpecialEventQuery
+      .mockReturnValueOnce(hookContent)
+      .mockReturnValueOnce(hookContent)
+    const calendarStartDate = new Date(
+      defaultOffersStocksFromOfferQuery.data.offers[0]?.stocks[0]?.beginningDatetime ?? '2024-05-08'
+    )
+    calendarStartDate.setHours(calendarStartDate.getHours() - 1)
+    renderOfferCineContent({ initialDates: getDates(calendarStartDate, 15) })
+
+    await user.press(await screen.findByText(/Qu’est-ce qu’une séance spéciale/))
+
+    expect(navigate).toHaveBeenCalledWith('SpecialEventFAQWebview', undefined)
+  })
+
   it('should not display special event banner if offer has had special event screenings in the past', async () => {
     const hookContent = {
       data: {
@@ -240,9 +273,7 @@ const renderOfferCineContent = ({ initialDates = undefined }: { initialDates?: D
     reactQueryProviderHOC(
       <MovieCalendarProvider
         initialDates={initialDates}
-        specialEventBannerProps={{
-          title: 'Des séances spéciales sont disponibles pour ce film.',
-        }}>
+        specialEventBannerTitle="Des séances spéciales sont disponibles pour ce film.">
         <SpecialEventOfferCineContent onSeeVenuePress={jest.fn()} offer={mockOffer} />
       </MovieCalendarProvider>
     )

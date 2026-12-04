@@ -7,12 +7,12 @@ import styled, { useTheme } from 'styled-components/native'
 
 import { MovieCalendarBottomBar } from 'features/offer/components/MovieCalendar/components/MovieCalendarBottomBar'
 import { MovieCalendarDay } from 'features/offer/components/MovieCalendar/components/MovieCalendarDay'
-import {
-  SpecialEventBanner,
-  SpecialEventBannerProps,
-} from 'features/offer/components/OfferCine/SpecialEventBanner'
+import { getSpecialEventBannerLinks } from 'features/offer/helpers/getSpecialEventBannerLinks'
 import { AbsoluteRoundedButton } from 'ui/components/buttons/AbsoluteRoundedButton'
+import { Banner } from 'ui/designSystem/Banner/Banner'
+import { BannerType } from 'ui/designSystem/Banner/enums'
 import { useHorizontalFlatListScroll } from 'ui/hooks/useHorizontalFlatListScroll'
+import { InfoPlain } from 'ui/svg/icons/InfoPlain'
 import { getSpacing } from 'ui/theme'
 
 import { handleMovieCalendarScroll } from '../MoviesScreeningCalendar/helpers/handleMovieCalendarScroll'
@@ -28,7 +28,8 @@ type Props = {
   itemWidth?: number
   onItemLayout?: (event: LayoutChangeEvent) => void
   shouldDisplaySpecialEventBanner?: boolean
-  specialEventBannerProps?: SpecialEventBannerProps
+  specialEventBannerTitle?: string
+  specialEventBannerOnBeforeNavigate?: VoidFunction
 }
 
 export const MovieCalendar: React.FC<Props> = ({
@@ -42,7 +43,8 @@ export const MovieCalendar: React.FC<Props> = ({
   onItemLayout,
   disabledDates,
   shouldDisplaySpecialEventBanner,
-  specialEventBannerProps,
+  specialEventBannerTitle,
+  specialEventBannerOnBeforeNavigate,
 }) => {
   const isWeb = Platform.OS === 'web'
   const { designSystem } = useTheme()
@@ -91,9 +93,14 @@ export const MovieCalendar: React.FC<Props> = ({
 
   return (
     <React.Fragment>
-      {shouldDisplaySpecialEventBanner && specialEventBannerProps ? (
+      {shouldDisplaySpecialEventBanner && specialEventBannerTitle ? (
         <SpecialEventBannerContainer>
-          <SpecialEventBanner {...specialEventBannerProps} />
+          <Banner
+            type={BannerType.DEFAULT}
+            label={specialEventBannerTitle}
+            links={getSpecialEventBannerLinks(specialEventBannerOnBeforeNavigate)}
+            Icon={InfoPlain}
+          />
         </SpecialEventBannerContainer>
       ) : null}
       <View onLayout={onContainerLayout}>
