@@ -1,5 +1,7 @@
 appId: ${MAESTRO_APP_ID}
 ---
+- runScript: generateIdentity.js
+
 - assertVisible:
     id: 'Profil - non complété'
     enabled: true
@@ -26,14 +28,14 @@ appId: ${MAESTRO_APP_ID}
 - pressKey: backspace
 
 - inputText:
-    text: ${faker.name().firstName()}
+    text: ${output.identity.firstName}
 
 - tapOn: 'Champs de texte - Nom - Obligatoire - Ce champ contient des caractères invalides. - Ce champ contient des caractères invalides.'
 
 - pressKey: backspace
 
 - inputText:
-    text: ${faker.name().lastName()}
+    text: ${output.identity.lastName}
 
 - runFlow:
     when:
@@ -61,7 +63,7 @@ appId: ${MAESTRO_APP_ID}
 - tapOn: 'Champs de texte - Recherche et sélectionne ton adresse - Exemple : 34 avenue de l’Opéra - Ton adresse ne doit pas contenir de caractères spéciaux ou n’être composée que d’espaces.'
 
 - inputText:
-    text: ${faker.address().streetAddress()}
+    text: ${output.identity.streetAddress}
 
 - runFlow:
     when:
