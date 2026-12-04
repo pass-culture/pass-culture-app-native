@@ -43,7 +43,7 @@ export const FavoriteButton: React.FC<FavoriteButtonProps> = ({
 
   const isFavorited = optimisticFavorite ?? !!favorite
   const isAnimating = animatingAction !== null
-  const isPurple = isFavorited || isAnimating
+  const isColorBrand = isFavorited || isAnimating
 
   const handleAnimationFinish = useCallback(() => {
     setAnimatingAction(null)
@@ -84,12 +84,12 @@ export const FavoriteButton: React.FC<FavoriteButtonProps> = ({
     () => (
       <AnimatedFavoriteIcon
         isFavorited={isFavorited}
-        isPurple={isPurple}
+        isColorBrand={isColorBrand}
         animatingAction={animatingAction}
         onAnimationFinish={handleAnimationFinish}
       />
     ),
-    [animatingAction, handleAnimationFinish, isFavorited, isPurple]
+    [animatingAction, handleAnimationFinish, isFavorited, isColorBrand]
   )
 
   const accessibilityLabel = isFavorited ? 'Retirer des favoris' : 'Mettre en favori'
@@ -100,7 +100,7 @@ export const FavoriteButton: React.FC<FavoriteButtonProps> = ({
       <Button
         iconButton
         variant="secondary"
-        color={isPurple ? 'brand' : 'neutral'}
+        color={isColorBrand ? 'brand' : 'neutral'}
         icon={renderFavoriteIcon}
         onPress={pressFavorite}
         disabled={isRemoveFavoriteLoading || isAddFavoriteLoading || isAnimating}
