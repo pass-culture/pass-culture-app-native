@@ -1,4 +1,4 @@
-# v1.419.1
+# v1.420.0
 To find the diff, use `git diff tag_min_required_version tag_current_version -- route_usage_changelog.md`
 ## Used routes:
 - /native/v1/me/reminders/{reminder_id}
