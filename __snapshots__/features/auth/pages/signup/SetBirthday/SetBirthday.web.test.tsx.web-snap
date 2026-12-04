@@ -159,7 +159,6 @@ exports[`<SetBirthday /> no touch device should render correctly 1`] = `
   cursor: pointer;
   outline: none;
   display: inline-flex;
-  overflow: hidden;
   text-decoration: none;
   box-sizing: border-box;
 }
@@ -1511,7 +1510,6 @@ exports[`<SetBirthday /> touch device should render correctly 1`] = `
   cursor: pointer;
   outline: none;
   display: inline-flex;
-  overflow: hidden;
   text-decoration: none;
   box-sizing: border-box;
 }
