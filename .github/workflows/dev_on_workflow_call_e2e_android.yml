@@ -12,6 +12,21 @@ on:
         description: 'Tags to include in the test run. If empty, all tests are run.'
         required: false
         type: string
+      run_maestro_cloud:
+        description: 'Run the tests on Maestro Cloud'
+        required: false
+        type: boolean
+        default: true
+      run_maestro_runner:
+        description: 'POC: also run the tests with maestro-runner on GitHub-hosted emulators'
+        required: false
+        type: boolean
+        default: false
+      maestro_runner_shards:
+        description: 'POC: number of parallel emulators used by maestro-runner'
+        required: false
+        type: number
+        default: 6
 
 permissions:
   contents: read
@@ -148,7 +163,17 @@ jobs:
           fi
           echo "CUSTOM_NAME=$CUSTOM_NAME" >> "$GITHUB_OUTPUT"
 
+      - name: Upload app for maestro-runner
+        if: inputs.run_maestro_runner
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        with:
+          name: e2e-android-app
+          path: android/app/build/outputs/apk/staging/debug/app-staging-debug.apk
+          retention-days: 3
+          if-no-files-found: error
+
       - name: Upload and run android tests with Maestro cloud
+        if: inputs.run_maestro_cloud
         uses: mobile-dev-inc/action-maestro-cloud@5759506b4ec7ee0a1ece4b7e6574bba2b282f241 #v3.0.1
         with:
           api-key: ${{ steps.secrets.outputs.ROBIN_API_KEY }}
@@ -174,3 +199,13 @@ jobs:
             MAESTRO_CLOUD_API_KEY=${{ steps.secrets.outputs.MAESTRO_CLOUD_API_KEY }}
             MAESTRO_E2E_API_KEY=${{ steps.secrets.outputs.MAESTRO_E2E_API_KEY }}
             MAESTRO_E2E_BASE_URL=${{ steps.secrets.outputs.MAESTRO_E2E_BASE_URL }}
+
+  maestro-runner:
+    needs: maestro-cloud
+    if: inputs.run_maestro_runner
+    uses: ./.github/workflows/dev_on_workflow_call_e2e_maestro_runner.yml
+    with:
+      platform: android
+      app_artifact: e2e-android-app
+      shards: ${{ inputs.maestro_runner_shards }}
+      test_tags: ${{ inputs.test_tags }}
