@@ -30,6 +30,12 @@ export const AdjustConfig = jest
     }
   })
 
+// Static members of the real AdjustConfig class
+Object.assign(AdjustConfig, {
+  EnvironmentProduction: 'production',
+  EnvironmentSandbox: 'sandbox',
+})
+
 export const AdjustEvent = jest.fn()
 
 export const AdjustDeeplink = jest.fn().mockImplementation((deeplink: string) => {
