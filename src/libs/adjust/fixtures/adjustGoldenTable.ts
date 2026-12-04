@@ -17,8 +17,8 @@ import RECORDED from './adjustGoldenTable.recorded.json'
 // isEnabled answers the current state. Its answers are asynchronous, like through the React Native bridge. The API,
 // the auth context, Firebase analytics, the monitoring and the device id are mocked; useFocusEffect is useEffect.
 // Not simulated: the SDK internal queue, the order of the answers given before the init on iOS (concurrent queue), the
-// forgotten user disabled by the server answer, and what the Adjust server receives: the `device` column says when it
-// was seen on a device.
+// forgotten user disabled by the server answer, the consents and sharing dropped for a forgotten user, and what the
+// Adjust server receives: the `device` column says when it was seen on a device.
 //
 // Not covered here, left to the unit tests and to the device checks: the screens that call the emitters (booking,
 // account deletion, signup screens), the order of real network answers (the API answers at once), a new SDK version,
@@ -212,6 +212,14 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     ACCEPTED_AND_ENABLED,
     [{ do: 'forgetMe' }, { do: 'book' }],
     'PC-44471, wanted (launch order); the booking still reaches the SDK after gdprForgetMe, which drops it (SDK code)'
+  ),
+  row(
+    'C13',
+    'Accepted consent, the user asks to be forgotten, signs up, then accepts the cookies again',
+    'PC-44427',
+    ACCEPTED_AND_ENABLED,
+    [{ do: 'forgetMe' }, { do: 'signup', age: 18 }, { do: 'accept' }],
+    'PC-44427, unchanged for Adjust (known limit): the new cookies acceptance releases the waiting signup (master and PC-44471 alone sent it at once); the forgotten SDK drops it, yet the marker is written, unlike E13. Copilot review on #10362. Once the server answers the forget, the SDK is disabled: nothing is then sent nor marked (not simulated)'
   ),
   // Events
   row(
