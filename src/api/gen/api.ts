@@ -386,6 +386,22 @@ export interface AudioDisability {
 }
 /**
  * @export
+ * @interface AvailableMfaV3
+ */
+export interface AvailableMfaV3 {
+  /**
+   * @type {string}
+   * @memberof AvailableMfaV3
+   */
+  mfaToken: string
+  /**
+   * @type {SecondFactor}
+   * @memberof AvailableMfaV3
+   */
+  type: SecondFactor
+}
+/**
+ * @export
  * @interface AvailableReactionBooking
  */
 export interface AvailableReactionBooking {
@@ -4242,6 +4258,105 @@ export enum OnlineOfflinePlatformChoicesEnum {
 }
 /**
  * @export
+ * @interface OtpChallengeRequestV3
+ */
+export interface OtpChallengeRequestV3 {
+  /**
+   * @type {string}
+   * @memberof OtpChallengeRequestV3
+   */
+  mfaToken: string
+}
+/**
+ * @export
+ * @interface OtpChallengeResponseV3
+ */
+export interface OtpChallengeResponseV3 {
+  /**
+   * @type {number}
+   * @memberof OtpChallengeResponseV3
+   */
+  charCount: number
+  /**
+   * @type {number}
+   * @memberof OtpChallengeResponseV3
+   */
+  expiration: number
+  /**
+   * @type {string}
+   * @memberof OtpChallengeResponseV3
+   */
+  mfaToken: string
+  /**
+   * @type {boolean}
+   * @memberof OtpChallengeResponseV3
+   */
+  newEmailSent: boolean
+  /**
+   * @type {number}
+   * @memberof OtpChallengeResponseV3
+   */
+  nextEmailAt: number
+  /**
+   * @type {number}
+   * @memberof OtpChallengeResponseV3
+   */
+  retryLeft: number
+}
+/**
+ * @export
+ * @interface OtpRequestV3
+ */
+export interface OtpRequestV3 {
+  /**
+   * @type {string}
+   * @memberof OtpRequestV3
+   */
+  mfaToken: string
+  /**
+   * @type {string}
+   * @memberof OtpRequestV3
+   */
+  response: string
+}
+/**
+ * @export
+ * @interface OtpResponseV3
+ */
+export interface OtpResponseV3 {
+  /**
+   * @type {number}
+   * @memberof OtpResponseV3
+   */
+  charCount: number
+  /**
+   * @type {number}
+   * @memberof OtpResponseV3
+   */
+  expiration: number
+  /**
+   * @type {string | null}
+   * @memberof OtpResponseV3
+   */
+  mfaToken: string | null
+  /**
+   * @type {number}
+   * @memberof OtpResponseV3
+   */
+  nextEmailAt: number
+  /**
+   * @type {number}
+   * @memberof OtpResponseV3
+   */
+  retryLeft: number
+  /**
+   * @type {UserAuthenticatedV3 | null}
+   * @memberof OtpResponseV3
+   */
+  sessionTokens: UserAuthenticatedV3 | null
+}
+/**
+ * @export
  * @interface PaginatedFavoritesResponse
  */
 export interface PaginatedFavoritesResponse {
@@ -4968,6 +5083,14 @@ export interface SearchGroupResponseModelv2 {
   value?: string | null
 }
 /**
+ * 
+ * @export
+ * @enum {string}
+ */
+export enum SecondFactor {
+  'OTP_MAIL' = 'OTP_MAIL',
+}
+/**
  * @export
  * @interface SettingsResponse
  */
@@ -5149,6 +5272,32 @@ export interface SigninRequestV2 {
 }
 /**
  * @export
+ * @interface SigninRequestV3
+ */
+export interface SigninRequestV3 {
+  /**
+   * @type {string | null}
+   * @memberof SigninRequestV3
+   */
+  captchaToken?: string | null
+  /**
+   * @type {DeviceInfoV2}
+   * @memberof SigninRequestV3
+   */
+  deviceInfo: DeviceInfoV2
+  /**
+   * @type {string}
+   * @memberof SigninRequestV3
+   */
+  identifier: string
+  /**
+   * @type {string}
+   * @memberof SigninRequestV3
+   */
+  password: string
+}
+/**
+ * @export
  * @interface SigninResponse
  */
 export interface SigninResponse {
@@ -5188,6 +5337,22 @@ export interface SigninResponseV2 {
    * @memberof SigninResponseV2
    */
   refreshToken: string
+}
+/**
+ * @export
+ * @interface SigninResponseV3
+ */
+export interface SigninResponseV3 {
+  /**
+   * @type {Array<AvailableMfaV3>}
+   * @memberof SigninResponseV3
+   */
+  availableMfas: Array<AvailableMfaV3>
+  /**
+   * @type {number}
+   * @memberof SigninResponseV3
+   */
+  expiration: number
 }
 /**
  * @export
@@ -5896,6 +6061,27 @@ export interface UpdateEmailTokenExpiration {
    * @memberof UpdateEmailTokenExpiration
    */
   expiration?: string | null
+}
+/**
+ * @export
+ * @interface UserAuthenticatedV3
+ */
+export interface UserAuthenticatedV3 {
+  /**
+   * @type {string}
+   * @memberof UserAuthenticatedV3
+   */
+  accessToken: string
+  /**
+   * @type {AccountState}
+   * @memberof UserAuthenticatedV3
+   */
+  accountState: AccountState
+  /**
+   * @type {string}
+   * @memberof UserAuthenticatedV3
+   */
+  refreshToken: string
 }
 /**
  * @export
@@ -8830,6 +9016,87 @@ export const DefaultApiFetchParamCreator = function (configuration?: Configurati
       }
     },
     /**
+     * @summary otp_challenge <POST>
+     * @param {OtpChallengeRequestV3} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postNativeV3OtpChallenge(body: OtpChallengeRequestV3, options: any = {}): Promise<FetchArgs> {
+      // verify required parameter 'body' is not null or undefined
+      if (body === null || body === undefined) {
+        throw new RequiredError(
+          'body',
+          'Required parameter body was null or undefined when calling postNativeV3OtpChallenge.'
+        )
+      }
+      let pathname = `/native/v3/otp/challenge`
+      let secureOptions = Object.assign(options, { credentials: 'omit' })
+      const localVarRequestOptions = Object.assign({ method: 'POST' }, secureOptions)
+      const localVarHeaderParameter = await getAuthenticationHeaders(secureOptions)
+      localVarHeaderParameter['Content-Type'] = 'application/json'
+      localVarRequestOptions.headers = Object.assign({}, localVarHeaderParameter, options.headers)
+      const needsSerialization = (<any>"OtpChallengeRequestV3" !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json'
+      localVarRequestOptions.body =  needsSerialization ? JSON.stringify(body || {}) : (body || "")
+      return {
+        url: pathname,
+        options: localVarRequestOptions,
+      }
+    },
+    /**
+     * @summary submit_otp_response <POST>
+     * @param {OtpRequestV3} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postNativeV3OtpResponse(body: OtpRequestV3, options: any = {}): Promise<FetchArgs> {
+      // verify required parameter 'body' is not null or undefined
+      if (body === null || body === undefined) {
+        throw new RequiredError(
+          'body',
+          'Required parameter body was null or undefined when calling postNativeV3OtpResponse.'
+        )
+      }
+      let pathname = `/native/v3/otp/response`
+      let secureOptions = Object.assign(options, { credentials: 'omit' })
+      const localVarRequestOptions = Object.assign({ method: 'POST' }, secureOptions)
+      const localVarHeaderParameter = await getAuthenticationHeaders(secureOptions)
+      localVarHeaderParameter['Content-Type'] = 'application/json'
+      localVarRequestOptions.headers = Object.assign({}, localVarHeaderParameter, options.headers)
+      const needsSerialization = (<any>"OtpRequestV3" !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json'
+      localVarRequestOptions.body =  needsSerialization ? JSON.stringify(body || {}) : (body || "")
+      return {
+        url: pathname,
+        options: localVarRequestOptions,
+      }
+    },
+    /**
+     * @summary signin <POST>
+     * @param {SigninRequestV3} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postNativeV3Signin(body: SigninRequestV3, options: any = {}): Promise<FetchArgs> {
+      // verify required parameter 'body' is not null or undefined
+      if (body === null || body === undefined) {
+        throw new RequiredError(
+          'body',
+          'Required parameter body was null or undefined when calling postNativeV3Signin.'
+        )
+      }
+      let pathname = `/native/v3/signin`
+      let secureOptions = Object.assign(options, { credentials: 'omit' })
+      const localVarRequestOptions = Object.assign({ method: 'POST' }, secureOptions)
+      const localVarHeaderParameter = await getAuthenticationHeaders(secureOptions)
+      localVarHeaderParameter['Content-Type'] = 'application/json'
+      localVarRequestOptions.headers = Object.assign({}, localVarHeaderParameter, options.headers)
+      const needsSerialization = (<any>"SigninRequestV3" !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json'
+      localVarRequestOptions.body =  needsSerialization ? JSON.stringify(body || {}) : (body || "")
+      return {
+        url: pathname,
+        options: localVarRequestOptions,
+      }
+    },
+    /**
      * @summary validate_user_email <PUT>
      * @param {ChangeBeneficiaryEmailBody} body
      * @param {*} [options] Override http request option.
@@ -9886,6 +10153,42 @@ export const DefaultApiFp = function(api: DefaultApi, configuration?: Configurat
       return handleGeneratedApiResponse(response, localVarFetchArgs.options)
     },
     /**
+     * 
+     * @summary otp_challenge <POST>
+     * @param {OtpChallengeRequestV3} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postNativeV3OtpChallenge(body: OtpChallengeRequestV3, options?: any): Promise<OtpChallengeResponseV3> {
+      const localVarFetchArgs = await DefaultApiFetchParamCreator(configuration).postNativeV3OtpChallenge(body, options)
+      const response = await safeFetch(configuration?.basePath + localVarFetchArgs.url, localVarFetchArgs.options, api)
+      return handleGeneratedApiResponse(response, localVarFetchArgs.options)
+    },
+    /**
+     * 
+     * @summary submit_otp_response <POST>
+     * @param {OtpRequestV3} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postNativeV3OtpResponse(body: OtpRequestV3, options?: any): Promise<OtpResponseV3> {
+      const localVarFetchArgs = await DefaultApiFetchParamCreator(configuration).postNativeV3OtpResponse(body, options)
+      const response = await safeFetch(configuration?.basePath + localVarFetchArgs.url, localVarFetchArgs.options, api)
+      return handleGeneratedApiResponse(response, localVarFetchArgs.options)
+    },
+    /**
+     * 
+     * @summary signin <POST>
+     * @param {SigninRequestV3} body 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async postNativeV3Signin(body: SigninRequestV3, options?: any): Promise<SigninResponseV3> {
+      const localVarFetchArgs = await DefaultApiFetchParamCreator(configuration).postNativeV3Signin(body, options)
+      const response = await safeFetch(configuration?.basePath + localVarFetchArgs.url, localVarFetchArgs.options, api)
+      return handleGeneratedApiResponse(response, localVarFetchArgs.options)
+    },
+    /**
      *
      * @summary validate_user_email <PUT>
      * @param {ChangeBeneficiaryEmailBody} body
@@ -10927,6 +11230,42 @@ export class DefaultApi extends BaseAPI {
   public async postNativeV3OffersStocks(body: OffersStocksRequest, options?: any) {
     const configuration = this.getConfiguration()
     return DefaultApiFp(this, configuration).postNativeV3OffersStocks(body, options)
+  }
+  /**
+    * 
+    * @summary otp_challenge <POST>
+    * @param {OtpChallengeRequestV3} body 
+    * @param {*} [options] Override http request option.
+    * @throws {RequiredError}
+    * @memberof DefaultApi
+    */
+  public async postNativeV3OtpChallenge(body: OtpChallengeRequestV3, options?: any) {
+    const configuration = this.getConfiguration()
+    return DefaultApiFp(this, configuration).postNativeV3OtpChallenge(body, options)
+  }
+  /**
+    * 
+    * @summary submit_otp_response <POST>
+    * @param {OtpRequestV3} body 
+    * @param {*} [options] Override http request option.
+    * @throws {RequiredError}
+    * @memberof DefaultApi
+    */
+  public async postNativeV3OtpResponse(body: OtpRequestV3, options?: any) {
+    const configuration = this.getConfiguration()
+    return DefaultApiFp(this, configuration).postNativeV3OtpResponse(body, options)
+  }
+  /**
+    * 
+    * @summary signin <POST>
+    * @param {SigninRequestV3} body 
+    * @param {*} [options] Override http request option.
+    * @throws {RequiredError}
+    * @memberof DefaultApi
+    */
+  public async postNativeV3Signin(body: SigninRequestV3, options?: any) {
+    const configuration = this.getConfiguration()
+    return DefaultApiFp(this, configuration).postNativeV3Signin(body, options)
   }
   /**
     *
