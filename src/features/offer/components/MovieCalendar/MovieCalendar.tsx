@@ -157,7 +157,7 @@ const FadeComponent = styled(LinearGradient)(
 `
 )
 
-const FadeLeft = styled(FadeComponent).attrs<{ colors?: string[] }>(({ theme }) => ({
+export const FadeLeft = styled(FadeComponent).attrs<{ colors?: string[] }>(({ theme }) => ({
   colors: [
     theme.designSystem.color.background.gradientMaximum,
     theme.designSystem.color.background.gradientMinimum,
@@ -168,7 +168,7 @@ const FadeLeft = styled(FadeComponent).attrs<{ colors?: string[] }>(({ theme }) 
   left: -1px;
 `
 
-const FadeRight = styled(FadeComponent).attrs<{ colors?: string[] }>(({ theme }) => ({
+export const FadeRight = styled(FadeComponent).attrs<{ colors?: string[] }>(({ theme }) => ({
   colors: [
     theme.designSystem.color.background.gradientMinimum,
     theme.designSystem.color.background.gradientMaximum,
