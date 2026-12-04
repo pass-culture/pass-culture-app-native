@@ -26,8 +26,8 @@ import RECORDED from './adjustGoldenTable.recorded.json'
 //
 // When a PR changes rows on purpose: re-record only those rows, with an anchored filter, then run the whole table
 // without GOLDEN_RECORD (recording asserts nothing) and read the diff of the recorded file. A full re-record also
-// records the regressions, for instance guards lost while solving a merge conflict. PC-44558 (#10330) is expected to
-// change E12 and E19 to E22 only (REGISTRATION_15/16/17, NEW_FREE_BENEFICIARY_15/16):
+// records the regressions, for instance guards lost while solving a merge conflict. PC-44558 changed E12 and E19 to
+// E22 only (REGISTRATION_15/16/17, NEW_FREE_BENEFICIARY_15/16), re-recorded with:
 //   GOLDEN_RECORD=1 TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable \
 //     -t "^Adjust golden table (E12|E19|E20|E21|E22) "
 //   TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable
@@ -337,7 +337,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'PC-44427',
     { ...ACCEPTED_AND_ENABLED, isEnabledAnswers: 'manual' },
     [{ do: 'signup', age: 16 }, { do: 'answerIsEnabled' }, { do: 'answerIsEnabled' }],
-    'PC-44471, wanted (launch order); same events on all versions. PC-44558 adds REGISTRATION_16'
+    'PC-44471, wanted (launch order); same events on all versions. PC-44558, wanted: adds REGISTRATION_16'
   ),
   row(
     'E13',
@@ -419,7 +419,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'existing',
     ACCEPTED_AND_ENABLED,
     [{ do: 'signup', age: 15 }],
-    'PC-44471, wanted (launch order); PC-44558 adds REGISTRATION_15'
+    'PC-44471, wanted (launch order); PC-44558, wanted: adds REGISTRATION_15'
   ),
   row(
     'E20',
@@ -427,7 +427,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'existing',
     ACCEPTED_AND_ENABLED,
     [{ do: 'signup', age: 17 }],
-    'PC-44471, wanted (launch order); PC-44558 adds REGISTRATION_17'
+    'PC-44471, wanted (launch order); PC-44558, wanted: adds REGISTRATION_17'
   ),
   row(
     'E21',
@@ -435,7 +435,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'existing',
     { ...ACCEPTED_AND_ENABLED, storedMarkers: { alreadySeenAsNotBeneficiary: true } },
     [{ do: 'loadProfile', profile: 'freeBeneficiary15' }],
-    'PC-44471, wanted (launch order); PC-44558 adds NEW_FREE_BENEFICIARY_15'
+    'PC-44471, wanted (launch order); PC-44558, wanted: adds NEW_FREE_BENEFICIARY_15'
   ),
   row(
     'E22',
@@ -443,7 +443,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'existing',
     { ...ACCEPTED_AND_ENABLED, storedMarkers: { alreadySeenAsNotBeneficiary: true } },
     [{ do: 'loadProfile', profile: 'freeBeneficiary16' }],
-    'PC-44471, wanted (launch order); PC-44558 adds NEW_FREE_BENEFICIARY_16'
+    'PC-44471, wanted (launch order); PC-44558, wanted: adds NEW_FREE_BENEFICIARY_16'
   ),
   // Deep links (useAdjustDeeplinkAttribution)
   row(
