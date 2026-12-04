@@ -1,0 +1,234 @@
+name: '0 [on_workflow] Dev on workflow call e2e maestro-runner'
+
+# POC: runs the Maestro flows with maestro-runner (https://github.com/devicelab-dev/maestro-runner)
+# on GitHub-hosted emulators/simulators, sharded across several jobs, instead of Maestro Cloud.
+
+on:
+  workflow_call:
+    inputs:
+      platform:
+        description: 'android or ios'
+        required: true
+        type: string
+      app_artifact:
+        description: 'Name of the artifact containing the app built by the calling workflow (.apk or zipped .app)'
+        required: true
+        type: string
+      shards:
+        description: 'Number of parallel devices (one job per device)'
+        required: false
+        type: number
+        default: 6
+      test_tags:
+        description: 'Tags to include in the test run. If empty, all tests are run.'
+        required: false
+        type: string
+        default: ''
+      retries:
+        description: 'Number of retries of a failed flow'
+        required: false
+        type: number
+        default: 1
+
+permissions: {}
+
+env:
+  MAESTRO_RUNNER_VERSION: '1.1.31'
+  MAESTRO_RUNNER_NO_TELEMETRY: '1'
+  MAESTRO_RUNNER_NO_UPDATE_CHECK: '1'
+
+jobs:
+  plan:
+    name: 'Plan maestro-runner shards (${{ inputs.platform }})'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - name: Compute shards
+        id: plan
+        env:
+          TEST_TAGS: ${{ inputs.test_tags }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python3 scripts/maestro_runner_flows.py --include-tags "$TEST_TAGS" --json > selection.json
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          selected = len(json.load(open("selection.json"))["selected"])
+          shards = max(1, min(int(os.environ["SHARDS"]), selected))
+          print(f"shards={json.dumps(list(range(1, shards + 1)))}")
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+  test:
+    name: 'maestro-runner ${{ inputs.platform }} shard ${{ matrix.shard }}'
+    needs: plan
+    runs-on: ${{ inputs.platform == 'ios' && 'macos-26' || 'ubuntu-latest' }}
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      REPORT_DIR: ${{ github.workspace }}/maestro-runner-report
+    steps:
+      - name: Record job start
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Download app
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c #v8.0.1
+        with:
+          name: ${{ inputs.app_artifact }}
+          path: ${{ runner.temp }}/app
+
+      - name: Install maestro-runner
+        env:
+          RUNNER_ARCH_NAME: ${{ inputs.platform == 'ios' && 'darwin-arm64' || 'linux-amd64' }}
+        run: |
+          case "$RUNNER_ARCH_NAME" in
+            linux-amd64) EXPECTED_SHA256='a5c19b6eeea0b520a82d58a77a2d6355e4373871bdf7c2489decdbdb2dd08b0e' ;;
+            darwin-arm64) EXPECTED_SHA256='c6f4f5940bc0258c1bc2310df61ad6c01f487d67475e8f9cb4af68a493cf9a70' ;;
+          esac
+          ARCHIVE="maestro-runner-${MAESTRO_RUNNER_VERSION}-${RUNNER_ARCH_NAME}.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/$ARCHIVE" \
+            "https://github.com/devicelab-dev/maestro-runner/releases/download/v${MAESTRO_RUNNER_VERSION}/${ARCHIVE}"
+          echo "$EXPECTED_SHA256  $RUNNER_TEMP/$ARCHIVE" | shasum --algorithm 256 --check
+          tar --extract --gzip --file "$RUNNER_TEMP/$ARCHIVE" --directory "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro-runner/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/maestro-runner/bin/maestro-runner" --version
+
+      - name: List shard flows
+        env:
+          TEST_TAGS: ${{ inputs.test_tags }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: ${{ strategy.job-total }}
+        run: |
+          python3 scripts/maestro_runner_flows.py --include-tags "$TEST_TAGS" \
+            --shard-index "$SHARD_INDEX" --shard-total "$SHARD_TOTAL" > "$RUNNER_TEMP/flows.txt"
+          cat "$RUNNER_TEMP/flows.txt"
+
+      - name: Authentification to Google
+        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service_account: ${{ vars.NATIVE_CI_SERVICE_ACCOUNT }}
+
+      - name: Get Secret
+        id: 'secrets'
+        uses: 'google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262' #v3.0.0
+        with:
+          secrets: |-
+            MAESTRO_PASSWORD:pc-native-production/e2e-maestro-password
+            MAESTRO_E2E_API_KEY:pc-native-production/pcapi-staging-e2e-api-key
+            MAESTRO_E2E_BASE_URL:pc-native-production/pcapi-staging-e2e-base-url
+
+      - name: Write maestro env file
+        env:
+          MAESTRO_PASSWORD: ${{ steps.secrets.outputs.MAESTRO_PASSWORD }}
+          MAESTRO_E2E_API_KEY: ${{ steps.secrets.outputs.MAESTRO_E2E_API_KEY }}
+          MAESTRO_E2E_BASE_URL: ${{ steps.secrets.outputs.MAESTRO_E2E_BASE_URL }}
+        run: |
+          umask 077
+          cat > "$RUNNER_TEMP/maestro.env" <<EOF
+          MAESTRO_APP_ID=app.passculture.staging
+          MAESTRO_PASSWORD=$MAESTRO_PASSWORD
+          MAESTRO_VALID_IOS_EMAIL=dev-tests-e2e-ios@passculture.team
+          MAESTRO_VALID_ANDROID_EMAIL=dev-tests-e2e-android@passculture.team
+          MAESTRO_INVALID_EMAIL=dev-tests-e2e-invalid@passculture.team
+          MAESTRO_UNREGISTERED_EMAIL=dev-tests-unregistered+e2e@passculture.team
+          MAESTRO_MOCK_ANALYTICS_SERVER=http://localhost:4001
+          MAESTRO_RUN_TRACKING_TESTS=false
+          MAESTRO_RUN_CLOUD_COMMANDS=true
+          MAESTRO_E2E_API_KEY=$MAESTRO_E2E_API_KEY
+          MAESTRO_E2E_BASE_URL=$MAESTRO_E2E_BASE_URL
+          EOF
+          echo "ENV_FILE=$RUNNER_TEMP/maestro.env" >> "$GITHUB_ENV"
+
+      - name: Enable KVM
+        if: inputs.platform == 'android'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run Android shard on emulator
+        if: inputs.platform == 'android'
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d #v2.38.0
+        env:
+          PLATFORM: android
+          APP_DIR: ${{ runner.temp }}/app
+          FLOWS_FILE: ${{ runner.temp }}/flows.txt
+          SHARD_INDEX: ${{ matrix.shard }}
+          RETRIES: ${{ inputs.retries }}
+          ANDROID_LOCALE: fr-FR
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6000M
+          disable-animations: true
+          script: bash scripts/maestro_runner_ci.sh
+
+      - name: Boot iOS simulator
+        if: inputs.platform == 'ios'
+        run: echo "DEVICE=$(bash scripts/maestro_runner_ios_simulator.sh)" >> "$GITHUB_ENV"
+
+      - name: Run iOS shard on simulator
+        if: inputs.platform == 'ios'
+        env:
+          PLATFORM: ios
+          APP_DIR: ${{ runner.temp }}/app
+          FLOWS_FILE: ${{ runner.temp }}/flows.txt
+          SHARD_INDEX: ${{ matrix.shard }}
+          RETRIES: ${{ inputs.retries }}
+        run: bash scripts/maestro_runner_ci.sh
+
+      - name: Upload shard report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        with:
+          name: maestro-runner-report-${{ inputs.platform }}-shard-${{ matrix.shard }}
+          path: ${{ env.REPORT_DIR }}
+          retention-days: 14
+          if-no-files-found: warn
+
+  report:
+    name: 'maestro-runner ${{ inputs.platform }} report'
+    needs: test
+    if: always() && needs.test.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - name: Download shard reports
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c #v8.0.1
+        with:
+          pattern: maestro-runner-report-${{ inputs.platform }}-shard-*
+          path: ${{ runner.temp }}/reports
+      - name: Write summary
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          TEST_TAGS: ${{ inputs.test_tags }}
+        run: |
+          python3 scripts/maestro_runner_flows.py --include-tags "$TEST_TAGS" --json > "$RUNNER_TEMP/selection.json"
+          python3 scripts/maestro_runner_report.py --platform "$PLATFORM" \
+            --reports-dir "$RUNNER_TEMP/reports" --selection "$RUNNER_TEMP/selection.json" >> "$GITHUB_STEP_SUMMARY"

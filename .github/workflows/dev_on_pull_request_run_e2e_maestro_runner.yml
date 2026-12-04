@@ -1,0 +1,57 @@
+name: '[on_pr] POC maestro-runner vs Maestro Cloud E2E when labeled'
+
+# POC: builds the app once and runs the E2E flows both on Maestro Cloud and with maestro-runner
+# on GitHub-hosted emulators/simulators, to compare duration and cost.
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      run_maestro_cloud:
+        description: 'Also run on Maestro Cloud (comparison)'
+        type: boolean
+        default: true
+      shards:
+        description: 'Number of parallel emulators/simulators per platform'
+        type: number
+        default: 6
+      test_tags:
+        description: 'Tags to include in the test run. If empty, all tests are run.'
+        type: string
+        default: ''
+
+permissions: {}
+
+jobs:
+  e2e-tests-ios:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'e2e-maestro-runner' }}
+    concurrency:
+      group: e2e-maestro-runner-ios-${{ github.head_ref || github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_ios.yml
+    with:
+      upload_name_prefix: '[POC maestro-runner]'
+      test_tags: ${{ inputs.test_tags || '' }}
+      run_maestro_cloud: ${{ github.event_name == 'pull_request' || inputs.run_maestro_cloud }}
+      run_maestro_runner: true
+      maestro_runner_shards: ${{ inputs.shards || 6 }}
+
+  e2e-tests-android:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'e2e-maestro-runner' }}
+    concurrency:
+      group: e2e-maestro-runner-android-${{ github.head_ref || github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_android.yml
+    with:
+      upload_name_prefix: '[POC maestro-runner]'
+      test_tags: ${{ inputs.test_tags || '' }}
+      run_maestro_cloud: ${{ github.event_name == 'pull_request' || inputs.run_maestro_cloud }}
+      run_maestro_runner: true
+      maestro_runner_shards: ${{ inputs.shards || 6 }}

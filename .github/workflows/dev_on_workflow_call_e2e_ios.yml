@@ -12,6 +12,21 @@ on:
         description: 'Tags to include in the test run. If empty, all tests are run.'
         required: false
         type: string
+      run_maestro_cloud:
+        description: 'Run the tests on Maestro Cloud'
+        required: false
+        type: boolean
+        default: true
+      run_maestro_runner:
+        description: 'POC: also run the tests with maestro-runner on GitHub-hosted simulators'
+        required: false
+        type: boolean
+        default: false
+      maestro_runner_shards:
+        description: 'POC: number of parallel simulators used by maestro-runner'
+        required: false
+        type: number
+        default: 6
 
 permissions: {}
 
@@ -129,7 +144,22 @@ jobs:
             CUSTOM_NAME="${UPLOAD_NAME_PREFIX}[iOS] Staging du ${DATE} (${COMMIT_HASH})"
           fi
           echo "CUSTOM_NAME=$CUSTOM_NAME" >> "$GITHUB_OUTPUT"
+      - name: Zip .app for maestro-runner
+        if: inputs.run_maestro_runner
+        env:
+          APP_PATH: ${{ steps.find_app.outputs.APP_PATH }}
+        run: ditto -c -k --keepParent "$APP_PATH" "$RUNNER_TEMP/e2e-ios-app.zip"
+      - name: Upload app for maestro-runner
+        if: inputs.run_maestro_runner
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #v7.0.1
+        with:
+          name: e2e-ios-app
+          path: ${{ runner.temp }}/e2e-ios-app.zip
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
       - name: Upload and run ios tests with Maestro cloud
+        if: inputs.run_maestro_cloud
         uses: mobile-dev-inc/action-maestro-cloud@5759506b4ec7ee0a1ece4b7e6574bba2b282f241 #v3.0.1
         with:
           api-key: ${{ steps.secrets.outputs.ROBIN_API_KEY }}
@@ -155,3 +185,16 @@ jobs:
             MAESTRO_CLOUD_API_KEY=${{ steps.secrets.outputs.MAESTRO_CLOUD_API_KEY }}
             MAESTRO_E2E_API_KEY=${{ steps.secrets.outputs.MAESTRO_E2E_API_KEY }}
             MAESTRO_E2E_BASE_URL=${{ steps.secrets.outputs.MAESTRO_E2E_BASE_URL }}
+
+  maestro-runner:
+    needs: build_e2e
+    if: inputs.run_maestro_runner
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_maestro_runner.yml
+    with:
+      platform: ios
+      app_artifact: e2e-ios-app
+      shards: ${{ inputs.maestro_runner_shards }}
+      test_tags: ${{ inputs.test_tags }}
