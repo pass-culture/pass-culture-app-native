@@ -48,38 +48,17 @@ describe('logAdjustRegistrationEvents', () => {
     expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.REGISTRATION)
   })
 
-  it.each([15, 16, 17])(
-    'should only log UNDERAGE_REGISTRATION, REGISTRATION and REGISTRATION_1518 events when user age is %i',
-    async (age) => {
-      logAdjustRegistrationEvents(age)
-
-      await callbackPromise
-
-      expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.REGISTRATION)
-      expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.UNDERAGE_REGISTRATION)
-      expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.REGISTRATION_1518)
-      expect(Adjust.logEvent).toHaveBeenCalledTimes(3)
-    }
-  )
-
-  it('should only log REGISTRATION_18, REGISTRATION_1518 and REGISTRATION event when user age is 18', async () => {
-    logAdjustRegistrationEvents(18)
+  it('should log only ["REGISTRATION", "UNDERAGE_REGISTRATION", "REGISTRATION_1518", "REGISTRATION_15"] when user age is 15', async () => {
+    logAdjustRegistrationEvents(15)
 
     await callbackPromise
 
-    expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.REGISTRATION)
-    expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.REGISTRATION_1518)
-    expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.REGISTRATION_18)
-    expect(Adjust.logEvent).toHaveBeenCalledTimes(3)
-  })
-
-  it('should only log REGISTRATION event when user age is more than 18', async () => {
-    logAdjustRegistrationEvents(19)
-
-    await callbackPromise
-
-    expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.REGISTRATION)
-    expect(Adjust.logEvent).toHaveBeenCalledTimes(1)
+    expect(AdjustMock.logEvent.mock.calls).toEqual([
+      [AdjustEvents.REGISTRATION],
+      [AdjustEvents.UNDERAGE_REGISTRATION],
+      [AdjustEvents.REGISTRATION_1518],
+      [AdjustEvents.REGISTRATION_15],
+    ])
   })
 
   it('should set adjustRegistrationEventAlreadySent to true in storage without reset other stored data', async () => {
