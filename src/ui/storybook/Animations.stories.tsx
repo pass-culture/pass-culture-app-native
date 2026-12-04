@@ -194,7 +194,7 @@ const LoopingFavoriteIcon: React.FC<{ action: CodeAnimationAction; isPlaying: bo
       <AnimatedFavoriteIcon
         key={loopCount}
         isFavorited={isPlaying ? isAdding : !isAdding}
-        isPurple={isPlaying || !isAdding}
+        isColorBrand={isPlaying || !isAdding}
         animatingAction={isPlaying ? action : null}
         onAnimationFinish={() => setLoopCount((count) => count + 1)}
       />

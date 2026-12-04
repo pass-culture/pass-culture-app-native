@@ -34,20 +34,22 @@ const ANIMATION_DURATIONS = {
 
 type AnimatedFavoriteIconProps = {
   isFavorited: boolean
-  isPurple: boolean
+  isColorBrand: boolean
   animatingAction: FavoriteAnimationAction
   onAnimationFinish: () => void
 }
 
 export const AnimatedFavoriteIcon: React.FC<AnimatedFavoriteIconProps> = ({
   isFavorited,
-  isPurple,
+  isColorBrand,
   animatingAction,
   onAnimationFinish,
 }) => {
   const { designSystem } = useTheme()
   const size = designSystem.size.icon.button
-  const color = isPurple ? designSystem.color.icon.brandPrimary : designSystem.color.icon.default
+  const color = isColorBrand
+    ? designSystem.color.icon.brandPrimary
+    : designSystem.color.icon.default
   const elapsedTime = useSharedValue(0)
 
   useEffect(
