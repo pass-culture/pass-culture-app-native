@@ -77,6 +77,14 @@ describe('getScreenFromDeeplink()', () => {
     expect(screen).toEqual('Offer')
     expect(params).toEqual({ id: 666, from: 'offer' })
   })
+
+  it('should not expose PreviewInstallModal outside preview', () => {
+    const { screen } = getScreenFromDeeplink(
+      getFullUrl('/preview-install?platform=android&downloadUrl=https%3A%2F%2Fexample.com%2Fapp')
+    )
+
+    expect(screen).toEqual('PageNotFound')
+  })
 })
 
 function getFullUrl(path: string, webappUrl = WEBAPP_V2_URL) {

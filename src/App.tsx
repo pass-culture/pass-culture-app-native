@@ -20,6 +20,8 @@ import { ScreenErrorProvider } from 'features/errors/pages/ScreenErrorProvider'
 import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { SubscriptionContextProvider } from 'features/identityCheck/context/SubscriptionContextProvider'
 import { AppNavigationContainer } from 'features/navigation/NavigationContainer'
+import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
+import { initPreviewChannel } from 'features/preview/initPreviewChannel'
 import { SearchWrapper } from 'features/search/context/SearchWrapper'
 import { ShareAppWrapper } from 'features/share/context/ShareAppWrapper'
 import { getDeviceInfo } from 'features/trustedDevice/helpers/getDeviceInfo'
@@ -66,6 +68,9 @@ const App: FunctionComponent = function () {
   useEffect(() => {
     initAlgoliaAnalytics()
     initLocation()
+    if (isPreviewEnvironment()) {
+      void initPreviewChannel()
+    }
     BatchPush.refreshToken() //  Synchronizes the user's iOS token with Batch. Should be called at each app launch. No effect on Android.
     void BatchMessaging.setFontOverride(
       'Montserrat-Regular',
@@ -131,13 +136,15 @@ const App: FunctionComponent = function () {
   )
 }
 
+const hotUpdaterStrategy = env.ENV === 'preview' ? 'fingerprint' : 'appVersion'
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const AppWithHotUpdater: any =
-  __DEV__ || env.ENV !== 'testing'
+  __DEV__ || (env.ENV !== 'testing' && env.ENV !== 'preview')
     ? App
     : HotUpdater.wrap({
         baseURL: `${env.HOT_UPDATER_FUNCTION_URL}/api/check-update`,
-        updateStrategy: 'appVersion',
+        updateStrategy: hotUpdaterStrategy,
       })(App)
 
 export { AppWithHotUpdater as App }
