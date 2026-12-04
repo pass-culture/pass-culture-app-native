@@ -185,6 +185,33 @@
       "eventsWaitingForAdjust": 0
     }
   },
+  "C13": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "gdprForgetMe",
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "measurementConsent(true)",
+      "event(REGISTRATION, dropped)",
+      "event(REGISTRATION_1518, dropped)",
+      "event(REGISTRATION_18, dropped)"
+    ],
+    "markers": {
+      "adjustRegistrationEventAlreadySent": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
   "E1": {
     "calls": [
       "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
