@@ -1,7 +1,6 @@
 import 'intl'
 import 'intl/locale-data/jsonp/en'
-import { HotUpdater } from '@hot-updater/react-native'
-import React, { FunctionComponent, useEffect } from 'react'
+import React, { FC, FunctionComponent, useEffect } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 import { LogBox } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
@@ -27,6 +26,7 @@ import { initAlgoliaAnalytics } from 'libs/algolia/analytics/initAlgoliaAnalytic
 import { env } from 'libs/environment/env'
 import { AnalyticsInitializer } from 'libs/firebase/analytics/AnalyticsInitializer'
 import { FirestoreNetworkObserver } from 'libs/firebase/firestore/FirestoreNetworkObserver/FirestoreNetworkObserver'
+import { otaStore } from 'libs/hotUpdater/ota.store'
 import { initLocation } from 'libs/locationV2/initLocation'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { NetInfoWrapper } from 'libs/network/NetInfoWrapper'
@@ -131,13 +131,7 @@ const App: FunctionComponent = function () {
   )
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const AppWithHotUpdater: any =
-  __DEV__ || env.ENV !== 'testing'
-    ? App
-    : HotUpdater.wrap({
-        baseURL: `${env.HOT_UPDATER_FUNCTION_URL}/api/check-update`,
-        updateStrategy: 'appVersion',
-      })(App)
+// App mounts the splash provider. Leaving it unmounted keeps the native splash visible.
+const AppWithHotUpdater: FC = () => (otaStore.hooks.useIsReady() ? <App /> : null)
 
 export { AppWithHotUpdater as App }
