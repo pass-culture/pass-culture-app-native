@@ -23,7 +23,8 @@ export function UnlockEighteenCredit() {
   const { data } = useGetStepperInfoQuery()
   const shouldUseSimplifiedActivation = shouldUseSimplifiedActivation18({
     enableSimplifiedActivation18,
-    user,
+    userEligibilityType: user?.eligibilityType,
+    userDomainsCreditInitial: user?.domainsCredit?.all.initial,
     underageOkIdentityCheckMethod: data?.underageOkIdentityCheckMethod,
   })
 

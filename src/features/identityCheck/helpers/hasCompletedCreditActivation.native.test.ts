@@ -29,7 +29,7 @@ describe('hasCompletedCreditActivation', () => {
     ).toBe(false)
   })
 
-  it('should return true when expired credits', () => {
+  it('should return false when expired credits', () => {
     expect(
       hasCompletedCreditActivation({ ...activeUser, depositExpirationDate: '2000-01-01' })
     ).toBe(false)

@@ -43,7 +43,8 @@ export const ActivationBanner = ({ featureFlags }: ProfileFeatureFlagsProps) => 
   const { navigate } = useNavigation<UseNavigationType>()
   const shouldNavigateToUnlockUnlockEighteenCredit = shouldUseSimplifiedActivation18({
     enableSimplifiedActivation18,
-    user,
+    userEligibilityType: user?.eligibilityType,
+    userDomainsCreditInitial: user?.domainsCredit?.all.initial,
     underageOkIdentityCheckMethod: subscriptionInfos?.underageOkIdentityCheckMethod,
   })
 

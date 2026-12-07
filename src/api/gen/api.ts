@@ -3029,7 +3029,7 @@ export interface IdentificationSessionResponse {
 export enum IdentityCheckMethod {
   'educonnect' = 'educonnect',
   'ubble' = 'ubble',
-'dms' = 'dms',
+  'dms' = 'dms',
 }
 /**
  * @export
