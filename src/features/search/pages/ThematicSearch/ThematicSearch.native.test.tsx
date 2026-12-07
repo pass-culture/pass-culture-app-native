@@ -103,16 +103,8 @@ jest.mock('features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery', (
   useSearchVenuesQuery: jest.fn(),
 }))
 
-const defaultOffersResponse = {
-  offers: [],
-  nbHits: 0,
-  duplicatedOffers: [],
-  offerVenues: [],
-  lastPage: undefined,
-  userData: null,
-}
 const defaultOffersQueryResult = {
-  data: defaultOffersResponse,
+  data: 0,
   isLoading: false,
 } as unknown as ReturnType<typeof useSearchOffersQuery>
 const mockUseSearchOffersQuery = jest.mocked(useSearchOffersQuery)
@@ -276,7 +268,7 @@ describe('<ThematicSearch/>', () => {
         } as unknown as ReturnType<typeof useSearchOffersQuery>)
         .mockReturnValueOnce({
           ...defaultOffersQueryResult,
-          data: { ...defaultOffersResponse, nbHits: 12 },
+          data: 12,
         } as unknown as ReturnType<typeof useSearchOffersQuery>)
       const { rerender } = render(reactQueryProviderHOC(<ThematicSearch />))
 

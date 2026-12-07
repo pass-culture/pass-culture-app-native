@@ -23,19 +23,19 @@ import { ConcertsAndFestivalsPlaylists } from 'features/search/pages/ThematicSea
 import { FilmsPlaylists } from 'features/search/pages/ThematicSearch/Films/FilmsPlaylists'
 import { MusicPlaylists } from 'features/search/pages/ThematicSearch/Music/MusicPlaylists'
 import { ThematicSearchBar } from 'features/search/pages/ThematicSearch/ThematicSearchBar'
-import { selectSearchOffers } from 'features/search/queries/useSearchOffersQuery/selectors/selectSearchOffers'
+import { selectSearchOffersNbHits } from 'features/search/queries/useSearchOffersQuery/selectors/selectSearchOffersNbHits'
 import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
 import { selectSearchVenues } from 'features/search/queries/useSearchVenuesQuery/selectors/selectSearchVenues'
 import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { useTopArtistsPlaylistQuery } from 'features/search/queries/useTopArtistsPlaylistQuery/useTopArtistsPlaylistQuery'
 import { SearchState, SearchView } from 'features/search/types'
 import { getShouldDisplayGtlPlaylist } from 'features/venue/pages/Venue/getShouldDisplayGtlPlaylist'
-import { useTransformOfferHits } from 'libs/algolia/fetchAlgolia/transformOfferHit'
 import {
   asVenueId,
   THEMATIC_SEARCH_ORIGIN_ID_BY_CATEGORY,
 } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
+import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { LocationMode } from 'libs/location/types'
 import {
   useLocationConfiguration,
@@ -83,6 +83,10 @@ export const ThematicSearch: React.FC = () => {
     }
   }, [params, searchState.locationFilter])
 
+  const {
+    data: { aroundPrecision },
+  } = useRemoteConfigQuery()
+
   const queryParameters = {
     parameters: { page: 0, ...thematicSearchState },
     buildLocationParameterParams: {
@@ -92,6 +96,7 @@ export const ThematicSearch: React.FC = () => {
       aroundMeRadius,
       geolocPosition,
     },
+    aroundPrecision,
     disabilitiesProperties: disabilities,
     isUserUnderage,
   }
@@ -100,11 +105,9 @@ export const ThematicSearch: React.FC = () => {
   const venues = venuesData?.venues ?? []
   const venuesUserData = venuesData?.venuesUserData
 
-  const transformHits = useTransformOfferHits()
-  const { data: offersResponse, isLoading } = useSearchOffersQuery(queryParameters, {
-    select: (data) => selectSearchOffers({ data, transformHits }),
+  const { data: nbHits = 0, isLoading } = useSearchOffersQuery(queryParameters, {
+    select: selectSearchOffersNbHits,
   })
-  const nbHits = offersResponse?.nbHits ?? 0
 
   const isFocused = useIsFocused()
 
