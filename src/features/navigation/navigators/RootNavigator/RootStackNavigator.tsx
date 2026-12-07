@@ -517,7 +517,7 @@ const rootScreens: RouteConfig[] = [
           component: PreviewInstallModal,
           options: {
             title: 'Installation preview',
-            presentation: Platform.OS === 'web' ? 'transparentModal' : 'modal',
+            presentation: 'modal' as const,
             animation: 'slide_from_bottom' as const,
             headerShown: false,
           },
