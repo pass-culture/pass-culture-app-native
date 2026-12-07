@@ -10,12 +10,12 @@ export type AccessibilityDetailContent = ScreeningDetailContent & {
 }
 
 export const VIDEO: Record<string, ScreeningDetailContent> = {
-  '4DX': {
+  FOUR_DX: {
     name: '4DX',
     description:
       'Les sièges bougent au rythme du film et des effets s’ajoutent\u00a0: vent, eau, odeurs, lumière… Accès limité selon l’âge ou la taille.',
   },
-  '4DX_3D': {
+  FOUR_DX_3D: {
     name: '4DX 3D',
     description:
       'Film en relief en salle 4DX\u00a0: sièges qui bougent, effets (vent, eau, odeurs…). Lunettes 3D nécessaires. Accès limité selon l’âge ou la taille.',
@@ -45,21 +45,21 @@ export const VIDEO: Record<string, ScreeningDetailContent> = {
     description:
       'Le film est projeté en relief avec Dolby Vision\u00a0: image très contrastée et couleurs vives. Il faut des lunettes 3D.',
   },
-  '2D': {
+  TWO_D: {
     name: '2D',
     description: 'Le film est projeté de façon classique, sans relief. Pas besoin de lunettes.',
   },
-  '3D': {
+  THREE_D: {
     name: '3D',
     description:
       'Le film est projeté en relief. Il faut des lunettes 3D, fournies ou vendues par le cinéma.',
   },
-  '4K': {
+  FOUR_K: {
     name: '4K',
     description:
       'Le film est projeté en très haute définition\u00a0: l’image est plus nette et plus détaillée qu’en projection classique.',
   },
-  ODYSEE: {
+  ODYSSEE: {
     name: 'Odyssée',
     description:
       'Le film est projeté dans une salle premium avec des fauteuils qui s’inclinent entièrement à commande électrique',
@@ -74,12 +74,17 @@ export const VIDEO: Record<string, ScreeningDetailContent> = {
     description:
       'Le film est projeté avec plus d’images par seconde (48 ou plus, contre 24 d’habitude)\u00a0: les mouvements sont plus fluides.',
   },
+  ICE: {
+    name: 'ICE',
+    description:
+      'Des panneaux lumineux sur les murs de côté prolongent les couleurs de l’image, surtout avant le film.',
+  },
   ONYX: {
     name: 'Onyx',
     description:
       'Le film est diffusé sur un écran LED Samsung Onyx, sans projecteur\u00a0: l’image est très lumineuse, avec des noirs profonds.',
   },
-  '70MM': {
+  SEVENTY_MM: {
     name: '70mm',
     description:
       'Le film est projeté sur pellicule grand format (70 mm) et non en numérique\u00a0: l’image est très détaillée.',
@@ -106,14 +111,11 @@ export const VIDEO: Record<string, ScreeningDetailContent> = {
   },
 }
 
-const dolbyAtmos: ScreeningDetailContent = {
-  name: 'Dolby Atmos',
-  description: 'Le son vient de tous les côtés de la salle, y compris du plafond.',
-}
-
 export const AUDIO: Record<string, ScreeningDetailContent> = {
-  ATMOS: dolbyAtmos,
-  DOLBY_ATMOS: dolbyAtmos,
+  ATMOS: {
+    name: 'Dolby Atmos',
+    description: 'Le son vient de tous les côtés de la salle, y compris du plafond.',
+  },
   SON_IMMERSIF: {
     name: 'Son Immersif',
     description: 'Le son vient de tous les côtés de la salle, y compris du dessus.',
@@ -123,7 +125,7 @@ export const AUDIO: Record<string, ScreeningDetailContent> = {
     description:
       'Le son vient de tous les côtés et du dessus, grâce à des enceintes placées en hauteur.',
   },
-  DSTX: {
+  DTSX: {
     name: 'DTS:X',
     description:
       'Le son vient de tous les côtés de la salle, y compris du dessus. Technologie DTS:X.',
@@ -148,11 +150,6 @@ export const AUDIO: Record<string, ScreeningDetailContent> = {
   },
 }
 
-const avantPremiere: ScreeningDetailContent = {
-  name: 'Avant-première',
-  description: 'Le film est projeté avant sa sortie officielle en salles.',
-}
-
 export const EVENT: Record<string, ScreeningDetailContent> = {
   PLEIN_AIR: {
     name: 'Plein air',
@@ -169,8 +166,10 @@ export const EVENT: Record<string, ScreeningDetailContent> = {
     description:
       'Des musiciennes et musiciens jouent la musique du film en direct, pendant la projection.',
   },
-  AVANT_PREMIERE: avantPremiere,
-  PREVIEW_SCREENING: avantPremiere,
+  AVANT_PREMIERE: {
+    name: 'Avant-première',
+    description: 'Le film est projeté avant sa sortie officielle en salles.',
+  },
   AVANT_PREMIERE_EQUIPE: {
     name: 'Avant-première équipe',
     description:
@@ -181,7 +180,7 @@ export const EVENT: Record<string, ScreeningDetailContent> = {
     description:
       'La projection est suivie d’un débat avec le public, souvent animé par une personne invitée.',
   },
-  DERNIERE_DIFFUSION: {
+  DERNIERE_PROJECTION: {
     name: 'Dernière projection',
     description: 'C’est la dernière séance de ce film prévue dans ce cinéma.',
   },
@@ -189,7 +188,7 @@ export const EVENT: Record<string, ScreeningDetailContent> = {
     name: 'Séance unique',
     description: 'Le film n’est projeté qu’une seule fois dans ce cinéma.',
   },
-  PREMIERE_DIFFUSION: {
+  PREMIERE_PROJECTION: {
     name: 'Première projection',
     description:
       'C’est la première séance de ce film dans ce cinéma, souvent le jour de sa sortie.',
@@ -240,22 +239,13 @@ export const EVENT: Record<string, ScreeningDetailContent> = {
   },
 }
 
-const subtitleCcap: AccessibilityDetailContent = {
-  name: 'Sous-titré CCAP',
-  description:
-    'Sous-titres pour personnes sourdes ou malentendantes, affichés sur un petit écran individuel ou des lunettes fournis par le cinéma.',
-  category: 'audio',
-}
-
-const audioDescriptionGreta: AccessibilityDetailContent = {
-  name: 'Audio description Greta',
-  description: 'Audio Description, disponible avec l’application Greta.',
-  category: 'visual',
-}
-
 export const ACCESSIBILITY: Record<string, AccessibilityDetailContent> = {
-  SUBTITLE_CCAP: subtitleCcap,
-  CCAP: subtitleCcap,
+  SUBTITLE_CCAP: {
+    name: 'Sous-titré CCAP',
+    description:
+      'Sous-titres pour personnes sourdes ou malentendantes, affichés sur un petit écran individuel ou des lunettes fournis par le cinéma.',
+    category: 'audio',
+  },
   AUDIO_HI: {
     name: 'Ecoute Assistée',
     description:
@@ -284,6 +274,31 @@ export const ACCESSIBILITY: Record<string, AccessibilityDetailContent> = {
     name: 'Accessible aux personnes en situation de handicap auditif',
     description:
       'Séance accessible aux personnes sourdes ou malentendantes. Les équipements proposés sont à demander au cinéma.',
+    category: 'audio',
+  },
+  SR_TWAVOX: {
+    name: 'Son renforcé Twavox/Audio Point',
+    description: 'Le son du film est amplifié, disponible avec l’application Twavox ou AudioPoint.',
+    category: 'audio',
+  },
+  SR_CINE_ACCESS: {
+    name: 'Son renforcé CineAccess',
+    description: 'Le son du film est amplifié, disponible avec l’application CinéAccess.',
+    category: 'audio',
+  },
+  ST_CINE_ACCESS: {
+    name: 'Sous-titres CineAccess',
+    description: 'Sous-titres disponibles avec l’application CinéAccess.',
+    category: 'audio',
+  },
+  SR_GRETA: {
+    name: 'Son renforcé Greta',
+    description: 'Le son du film est amplifié, disponible avec l’application Greta.',
+    category: 'audio',
+  },
+  ST_GRETA: {
+    name: 'Sous-titres Greta',
+    description: 'Sous-titres disponibles avec l’application Greta.',
     category: 'audio',
   },
   RELAX: {
@@ -326,6 +341,19 @@ export const ACCESSIBILITY: Record<string, AccessibilityDetailContent> = {
       'Séance accessible aux personnes aveugles ou malvoyantes. Les équipements proposés sont à demander au cinéma.',
     category: 'visual',
   },
-  AD_GRETA: audioDescriptionGreta,
-  GRETA: audioDescriptionGreta,
+  AD_TWAVOX: {
+    name: 'Audio Description Twavox/Audio Point',
+    description: 'Audio Description, disponible avec l’application Twavox ou AudioPoint.',
+    category: 'visual',
+  },
+  AD_CINE_ACCESS: {
+    name: 'Audio description CineAccess',
+    description: 'Audio Description, disponible avec l’application CinéAccess.',
+    category: 'visual',
+  },
+  AD_GRETA: {
+    name: 'Audio description Greta',
+    description: 'Audio Description, disponible avec l’application Greta.',
+    category: 'visual',
+  },
 }
