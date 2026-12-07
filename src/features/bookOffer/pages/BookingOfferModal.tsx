@@ -38,6 +38,7 @@ type BookingOfferModalProps = {
   isEndedUsedBooking?: boolean
   bookingDataMovieScreening?: MovieScreeningBookingData
   dismissModal: () => void
+  shouldLogClickBookOffer?: boolean
 }
 
 type BookingOfferModalComponentProps = {
@@ -45,6 +46,7 @@ type BookingOfferModalComponentProps = {
   isEndedUsedBooking?: boolean
   bookingDataMovieScreening?: MovieScreeningBookingData
   onCancel: () => void
+  shouldLogClickBookOffer: boolean
 }
 
 const errorCodeToMessage: Record<string, string> = {
@@ -62,6 +64,7 @@ const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProps> = ({
   isEndedUsedBooking,
   bookingDataMovieScreening,
   onCancel,
+  shouldLogClickBookOffer,
 }) => {
   const { data: offer } = useOfferQuery({ offerId })
   const { dismissModal, bookingState } = useBookingContext()
@@ -150,9 +153,14 @@ const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProps> = ({
     onLeftIconPress,
   } as ModalLeftIconProps
 
-  useEffect(() => {
-    void analytics.logClickBookOffer({ offerId })
-  }, [offerId])
+  useEffect(
+    function logClickBookOfferOnOpen() {
+      if (shouldLogClickBookOffer) {
+        void analytics.logClickBookOffer({ offerId })
+      }
+    },
+    [offerId, shouldLogClickBookOffer]
+  )
 
   const shouldAddSpacerBetweenHeaderAndContent = step === Step.CONFIRMATION
 
@@ -192,6 +200,7 @@ export const BookingOfferModal: React.FC<BookingOfferModalProps> = ({
   isEndedUsedBooking,
   bookingDataMovieScreening,
   dismissModal,
+  shouldLogClickBookOffer = true,
 }) => {
   const { user } = useAuthContext()
   const isQualtricsSurveyEnabled = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_QUALTRICS_SURVEY)
@@ -216,6 +225,7 @@ export const BookingOfferModal: React.FC<BookingOfferModalProps> = ({
             isEndedUsedBooking={isEndedUsedBooking}
             bookingDataMovieScreening={bookingDataMovieScreening}
             onCancel={showQualtricsSurveyModal}
+            shouldLogClickBookOffer={shouldLogClickBookOffer}
           />
         </BookingWrapper>
       ) : null}

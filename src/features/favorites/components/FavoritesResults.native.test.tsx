@@ -1,6 +1,6 @@
 import { QueryObserverSuccessResult } from '@tanstack/react-query'
 import React from 'react'
-import { Text as MockText } from 'react-native'
+import { Text as MockText, View as MockView } from 'react-native'
 
 import {
   FavoriteArtistResponse,
@@ -66,9 +66,23 @@ const mockUseArtistFavorites = useArtistFavoritesQuery as jest.MockedFunction<
 >
 
 jest.mock('features/favorites/components/FavoriteOffer', () => ({
-  FavoriteOffer: ({ favorite }: { favorite: FavoriteOfferResponseV2 }) => {
+  FavoriteOffer: ({
+    favorite,
+    onInAppBooking,
+  }: {
+    favorite: FavoriteOfferResponseV2
+    onInAppBooking: (offer: FavoriteOfferResponseV2['offer']) => void
+  }) => {
     const Text = MockText
-    return <Text>{favorite.offer.name}</Text>
+    const View = MockView
+    return (
+      <View>
+        <Text>{favorite.offer.name}</Text>
+        <Text onPress={() => onInAppBooking(favorite.offer)}>
+          {`Réserver ${favorite.offer.name}`}
+        </Text>
+      </View>
+    )
   },
 }))
 jest.mock('features/favorites/components/FavoriteVenue', () => ({
@@ -85,9 +99,22 @@ jest.mock('features/favorites/components/FavoriteArtist', () => ({
 }))
 
 jest.mock('features/bookOffer/pages/BookingOfferModal', () => ({
-  BookingOfferModal() {
+  BookingOfferModal({
+    dismissModal,
+    shouldLogClickBookOffer,
+  }: {
+    dismissModal: () => void
+    shouldLogClickBookOffer?: boolean
+  }) {
     const Text = MockText
-    return <Text>BookingOfferModalMock</Text>
+    const View = MockView
+    return (
+      <View>
+        <Text>BookingOfferModalMock</Text>
+        <Text>{`shouldLogClickBookOffer: ${String(shouldLogClickBookOffer)}`}</Text>
+        <Text onPress={dismissModal}>Fermer la modale</Text>
+      </View>
+    )
   },
 }))
 
@@ -202,6 +229,45 @@ describe('FavoritesResults component', () => {
     renderFavoritesResults()
 
     expect(await screen.findByText('Spectacle une seule date')).toBeOnTheScreen()
+  })
+
+  it('should log ClickBookOffer once from favorites when pressing in-app booking CTA', async () => {
+    renderFavoritesResults()
+
+    await user.press(await screen.findByText('Réserver Spectacle une seule date'))
+
+    expect(await screen.findByText('BookingOfferModalMock')).toBeOnTheScreen()
+    expect(analytics.logClickBookOffer).toHaveBeenCalledTimes(1)
+    expect(analytics.logClickBookOffer).toHaveBeenCalledWith({
+      offerId: 146193,
+      from: 'favorites',
+    })
+  })
+
+  it('should open booking modal without letting it log ClickBookOffer again', async () => {
+    renderFavoritesResults()
+
+    await user.press(await screen.findByText('Réserver Spectacle une seule date'))
+
+    expect(await screen.findByText('shouldLogClickBookOffer: false')).toBeOnTheScreen()
+  })
+
+  it('should log a new ClickBookOffer when pressing in-app booking CTA again after closing the modal', async () => {
+    renderFavoritesResults()
+
+    await user.press(await screen.findByText('Réserver Spectacle une seule date'))
+    await user.press(await screen.findByText('Fermer la modale'))
+    await user.press(await screen.findByText('Réserver Spectacle une seule date'))
+
+    expect(analytics.logClickBookOffer).toHaveBeenCalledTimes(2)
+  })
+
+  it('should not log ClickBookOffer when no booking CTA is pressed', async () => {
+    renderFavoritesResults()
+
+    await screen.findByText('Spectacle une seule date')
+
+    expect(analytics.logClickBookOffer).not.toHaveBeenCalled()
   })
 
   it('should not render offers when user is not available', async () => {

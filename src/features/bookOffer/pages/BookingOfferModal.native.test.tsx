@@ -159,6 +159,12 @@ describe('<BookingOfferModal />', () => {
     expect(analytics.logClickBookOffer).toHaveBeenCalledWith({ offerId })
   })
 
+  it('should not log event ClickBookOffer when modal opens and the caller already logged it', () => {
+    renderBookingOfferModal({ offerId: 30, shouldLogClickBookOffer: false })
+
+    expect(analytics.logClickBookOffer).not.toHaveBeenCalled()
+  })
+
   it('should show AlreadyBooked when isEndedUsedBooking is true', () => {
     const offerId = 30
     renderBookingOfferModal({ offerId, isEndedUsedBooking: true })
@@ -480,6 +486,7 @@ const renderBookingOfferModal = ({
   bookingDataMovieScreening,
   visible = true,
   isEndedUsedBooking,
+  shouldLogClickBookOffer,
 }: Partial<ComponentProps<typeof Component>>) =>
   render(
     <Component
@@ -487,6 +494,7 @@ const renderBookingOfferModal = ({
       visible={visible}
       offerId={offerId}
       bookingDataMovieScreening={bookingDataMovieScreening}
+      shouldLogClickBookOffer={shouldLogClickBookOffer}
     />
   )
 
