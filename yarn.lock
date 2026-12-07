@@ -7730,11 +7730,11 @@ __metadata:
   linkType: hard
 
 "@playwright/browser-chromium@npm:^1.52.0":
-  version: 1.54.1
-  resolution: "@playwright/browser-chromium@npm:1.54.1"
+  version: 1.62.1
+  resolution: "@playwright/browser-chromium@npm:1.62.1"
   dependencies:
-    playwright-core: "npm:1.54.1"
-  checksum: 10/7041c788345a935195c7554b939dcefbe1788f6b8be3d433646f922d0069c30ca2e1b03ffdb196bd2c32495de9417318564744840b3ac9a1f37e28677a28f6f3
+    playwright-core: "npm:1.62.1"
+  checksum: 10/291118d5c4d319eb9df7699e3adde0a6ae2da11e8b267007a51b34e5eab0f91e608dd325798d6e3d5d738724ea0f891f6c5e8c0b4633b3623c36071dc0188ca1
   languageName: node
   linkType: hard
 
@@ -23603,24 +23603,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright-core@npm:1.54.1":
-  version: 1.54.1
-  resolution: "playwright-core@npm:1.54.1"
-  bin:
-    playwright-core: cli.js
-  checksum: 10/c0acfb7ecb48e9fb6c22f71298b966244bd4f8659093a798cc7f9a509deee22109560e44f2d507124e7718779640e0b4cb05a05c068b034405418d8740ec31ff
-  languageName: node
-  linkType: hard
-
-"playwright-core@npm:1.59.1":
-  version: 1.59.1
-  resolution: "playwright-core@npm:1.59.1"
-  bin:
-    playwright-core: cli.js
-  checksum: 10/d27857a6701587c2a9bfa26fed9a5d8c617a392299b99b187f2ddc198d012a1e296449806bc907220debea938152677e8b4d91d304ed00645f762f778de3abec
-  languageName: node
-  linkType: hard
-
 "playwright-core@npm:1.62.1":
   version: 1.62.1
   resolution: "playwright-core@npm:1.62.1"
@@ -23646,7 +23628,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright@npm:1.62.1":
+"playwright@npm:1.62.1, playwright@npm:^1.52.0":
   version: 1.62.1
   resolution: "playwright@npm:1.62.1"
   dependencies:
@@ -23658,21 +23640,6 @@ __metadata:
   bin:
     playwright: cli.js
   checksum: 10/f99546873ab2545160ad5a0145fef8e2c1d805efd1ba77356f5b0ee3d8688192b3a2af08cd948bece36ca386fdfad889ef7e53b7aaad309940744c0bbccc0a19
-  languageName: node
-  linkType: hard
-
-"playwright@npm:^1.52.0":
-  version: 1.59.1
-  resolution: "playwright@npm:1.59.1"
-  dependencies:
-    fsevents: "npm:2.3.2"
-    playwright-core: "npm:1.59.1"
-  dependenciesMeta:
-    fsevents:
-      optional: true
-  bin:
-    playwright: cli.js
-  checksum: 10/17b2df42effa362adc6aa3192b625bd80f26b91a0c253a2375ac89ace68407b746dd87b4081629c50c58c3cb031c5b837a32fef43a3c98c60ea504e0b001e5fa
   languageName: node
   linkType: hard
 
