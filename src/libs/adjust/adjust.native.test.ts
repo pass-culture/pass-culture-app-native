@@ -46,7 +46,7 @@ describe('Adjust', () => {
       expect(AdjustMock.initSdk).toHaveBeenCalledTimes(1)
     })
 
-    it('Adjust sdk is enabled and not init twice if it has already been init', async () => {
+    it('enables the sdk at each call but inits it only once', async () => {
       Adjust.initOrEnable()
       Adjust.initOrEnable()
 
@@ -97,17 +97,33 @@ describe('Adjust', () => {
     })
   })
 
+  // A measurement consent sent before the install session makes the Adjust server create a device record and a
+  // "Measurement Consent Updated Before Install" link:
+  // https://help.adjust.com/en/article/how-data-retention-settings-work#consent-updated-before-adjust-measures-an-install
+  describe('when the user accepts Adjust cookies for the first time', () => {
+    it('tracks the measurement consent after init', () => {
+      Adjust.initOrEnable(true)
+
+      expect(AdjustMock.trackMeasurementConsent).toHaveBeenCalledWith(true)
+      expect(AdjustMock.trackMeasurementConsent.mock.invocationCallOrder[0]).toBeGreaterThan(
+        AdjustMock.initSdk.mock.invocationCallOrder[0] ?? Infinity
+      )
+    })
+
+    it('waits for the state saved on disk before init', () => {
+      AdjustMock.isEnabled.mockImplementationOnce(() => undefined)
+
+      Adjust.initOrEnable(true)
+
+      expect(AdjustMock.initSdk).not.toHaveBeenCalled()
+      expect(AdjustMock.trackMeasurementConsent).not.toHaveBeenCalled()
+    })
+  })
+
   // The native SDK remembers a disable() called before initSdk and applies it at init, then saves
   // the disabled state on disk: the SDK stays disabled at the next launches unless enable() is called.
   describe('when Adjust cookies were refused then accepted', () => {
-    // Before init, the SDK answers true when it has no saved state yet
-    const mockIsEnabledBeforeInit = () =>
-      AdjustMock.isEnabled.mockImplementationOnce((callback) => {
-        callback(true)
-      })
-
     it('enables the sdk before init when the user accepts after a refusal in the same launch', () => {
-      mockIsEnabledBeforeInit()
       Adjust.disable()
       jest.advanceTimersByTime(1000)
 
@@ -131,7 +147,6 @@ describe('Adjust', () => {
     // The SDK replays the consents saved before init, then sends the session: the server rejects the session
     // ("measurement consent required") if the refusal saved at launch is not followed by the acceptance before init.
     it('tracks the measurement consent before init when the user accepts after a refusal in the same launch', () => {
-      mockIsEnabledBeforeInit()
       Adjust.disable()
       jest.advanceTimersByTime(1000)
 
@@ -209,8 +224,21 @@ describe('Adjust', () => {
       expect(AdjustMock.trackMeasurementConsent).not.toHaveBeenCalled()
     })
 
+    // A user who refused at a previous launch, then accepts when the consent modal comes back
+    it('tracks the measurement consent before init when the user accepts while the sdk is disabled on disk', () => {
+      AdjustMock.isEnabled.mockImplementationOnce((callback) => {
+        callback(false)
+      })
+
+      Adjust.initOrEnable(true)
+
+      expect(AdjustMock.trackMeasurementConsent).toHaveBeenCalledWith(true)
+      expect(AdjustMock.trackMeasurementConsent.mock.invocationCallOrder[0]).toBeLessThan(
+        AdjustMock.initSdk.mock.invocationCallOrder[0] ?? 0
+      )
+    })
+
     it('does not disable the sdk when the user accepts within the disable delay', () => {
-      mockIsEnabledBeforeInit()
       Adjust.disable()
       Adjust.initOrEnable(true)
       jest.advanceTimersByTime(1000)
