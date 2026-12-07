@@ -91,7 +91,8 @@ export const useStepperInfo = (): StepperInfo => {
     if (
       shouldUseSimplifiedActivation18({
         enableSimplifiedActivation18,
-        user,
+        userEligibilityType: user?.eligibilityType,
+        userDomainsCreditInitial: user?.domainsCredit?.all.initial,
         underageOkIdentityCheckMethod: data.underageOkIdentityCheckMethod,
       })
     ) {
@@ -117,8 +118,7 @@ export const useStepperInfo = (): StepperInfo => {
         completed: () => <IconStepDone Icon={Profile} testID="profile-step-done" />,
         retry: () => <IconStepRetry Icon={Profile} testID="profile-retry-step" />,
       },
-      firstScreen: getProfileScreen().firstScreen,
-      firstScreenType: getProfileScreen().firstScreenType,
+      ...getProfileScreen(),
       subtitle: shouldDisplayValidateYourInformation ? 'Confirme tes informations' : undefined,
     },
     [IdentityCheckStep.IDENTIFICATION]: {

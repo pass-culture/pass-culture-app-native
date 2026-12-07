@@ -83,14 +83,15 @@ export const HomeBanner = ({ isLoggedIn }: HomeBannerProps) => {
   const { data } = useGetStepperInfoQuery()
 
   const SystemBanner = useMemo(() => {
-    const shouldNavigateToUnlockUnlockEighteenCredit = shouldUseSimplifiedActivation18({
+    const shouldNavigateToUnlockEighteenCredit = shouldUseSimplifiedActivation18({
       enableSimplifiedActivation18,
-      user,
+      userEligibilityType: user?.eligibilityType,
+      userDomainsCreditInitial: user?.domainsCredit?.all.initial,
       underageOkIdentityCheckMethod: data?.underageOkIdentityCheckMethod,
     })
 
     const onPressSystemBanner = () => {
-      if (shouldNavigateToUnlockUnlockEighteenCredit) {
+      if (shouldNavigateToUnlockEighteenCredit) {
         navigate('UnlockEighteenCredit')
       } else {
         navigate(...getSubscriptionHookConfig('Stepper', { from: StepperOrigin.HOME }))
@@ -176,17 +177,20 @@ export const HomeBanner = ({ isLoggedIn }: HomeBannerProps) => {
 
     return null
   }, [
+    enableSimplifiedActivation18,
+    user?.eligibilityType,
+    user?.domainsCredit?.all.initial,
+    user?.qfBonificationStatus,
+    user?.subscriptionStatus,
+    data?.underageOkIdentityCheckMethod,
     enableBonification,
     hasClosedBonificationBanner,
-    user,
     banner.name,
     banner.title,
     banner.text,
     disableActivation,
     remoteActivationBannerOptions,
     isLoggedIn,
-    enableSimplifiedActivation18,
-    data?.underageOkIdentityCheckMethod,
     navigate,
     onCloseBanner,
   ])
