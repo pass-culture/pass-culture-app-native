@@ -8,7 +8,7 @@ type GetSSOErrorMessageParams = {
   context: SSOErrorContext
 }
 
-export const getSSOErrorMessage = ({ provider, context }: GetSSOErrorMessageParams): string => {
+const getSSOErrorMessage = ({ provider, context }: GetSSOErrorMessageParams): string => {
   const providerName = getProviderName(provider)
   const action = context === 'signup' ? 'L’inscription avec ce' : 'La connexion avec ton'
   return `${action} compte ${providerName} est refusée. Contacte le support pour plus d\u2019informations depuis le Profil.`
@@ -20,7 +20,8 @@ export const getSnackbarSSOErrorMessage = ({
   response,
   context,
 }: GetSnackbarSSOErrorMessageProps) => {
-  const failureCode = response.content?.code
+  const content = response.content
+  const failureCode = content && 'code' in content ? content.code : undefined
   const tooManyRequestStatusCode = response.statusCode === 429
   const tooManyAttemptsErrorCodes = failureCode === 'TOO_MANY_ATTEMPTS'
 

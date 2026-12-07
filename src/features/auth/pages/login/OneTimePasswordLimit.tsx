@@ -3,14 +3,14 @@ import styled from 'styled-components/native'
 
 import { useOneTimePasswordAttempts } from 'features/auth/helpers/useOneTimePasswordAttempts'
 import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome'
-import { formatRemainingTime } from 'shared/times/formatRemainingTime'
+import { formatOtpRemainingTime } from 'features/auth/helpers/formatOtpRemainingTime'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { ProfileDeletion } from 'ui/svg/icons/ProfileDeletion'
 import { Typo } from 'ui/theme'
 
 export const OneTimePasswordLimit = () => {
   const { remainingSeconds } = useOneTimePasswordAttempts()
-  const duration = formatRemainingTime(remainingSeconds)
+  const duration = formatOtpRemainingTime(remainingSeconds)
 
   const subtitle =
     'Tu as saisi plusieurs codes incorrects d’affilée. Par mesure de sécurité, l’accès à ton compte est suspendu pendant '

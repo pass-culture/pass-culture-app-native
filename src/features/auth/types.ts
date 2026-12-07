@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { OAuthSigninRequestV2, SigninRequest } from 'api/gen'
+import { OAuthSigninRequestV2, SigninRequestV2 } from 'api/gen'
 import { AccessibleIcon } from 'ui/svg/icons/types'
 
 export enum Provider {
@@ -10,7 +10,6 @@ export enum Provider {
 }
 
 export type SignInResponseFailure = {
-  isSuccess: false
   statusCode?: number
   provider?: Provider.GOOGLE | Provider.APPLE
   content?:
@@ -28,6 +27,15 @@ export type SignInResponseFailure = {
         accountCreationToken: string
         email: string
         general: string[]
+      }
+    | {
+        general: string[]
+      }
+    | {
+        token: string[]
+      }
+    | {
+        banExpiration: number
       }
 }
 
@@ -59,7 +67,8 @@ export type PreValidationSignupLastStepProps = {
 type OAuthLoginRequest = Omit<OAuthSigninRequestV2, 'deviceInfo'> & {
   provider: Provider.GOOGLE | Provider.APPLE
 }
-export type LoginRequest = SigninRequest | OAuthLoginRequest
+type SigninLoginRequest = Omit<SigninRequestV2, 'deviceInfo'>
+export type LoginRequest = SigninLoginRequest | OAuthLoginRequest
 
 export const isOAuthLoginRequest = (req: LoginRequest): req is OAuthLoginRequest =>
   'provider' in req

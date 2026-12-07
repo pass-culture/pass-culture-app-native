@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports
 import appleAuth from '@invertase/react-native-apple-authentication'
 import React from 'react'
 
@@ -96,7 +95,6 @@ describe('<SSOButtonApple />', () => {
     await user.press(await screen.findByTestId('S\u2019inscrire avec Apple'))
 
     expect(onSignInFailureSpy).toHaveBeenCalledWith({
-      isSuccess: false,
       content: { code: 'NETWORK_REQUEST_FAILED', general: [] },
       provider: Provider.APPLE,
     })

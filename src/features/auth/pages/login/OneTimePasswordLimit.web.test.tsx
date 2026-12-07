@@ -1,7 +1,7 @@
 import React from 'react'
 
 import * as useOneTimePasswordAttemptsModule from 'features/auth/helpers/useOneTimePasswordAttempts'
-import * as formatRemainingTimeModule from 'shared/times/formatRemainingTime'
+import * as formatRemainingTimeModule from 'features/auth/helpers/formatOtpRemainingTime'
 import { checkAccessibilityFor, render, screen } from 'tests/utils/web'
 
 import { OneTimePasswordLimit } from './OneTimePasswordLimit'
