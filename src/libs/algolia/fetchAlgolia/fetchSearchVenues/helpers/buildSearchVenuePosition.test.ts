@@ -3,7 +3,7 @@ import { BuildLocationParameterParams } from 'libs/algolia/fetchAlgolia/buildAlg
 import {
   buildSearchVenuePosition,
   convertKmToMeters,
-} from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/buildSearchVenuePosition'
+} from 'libs/algolia/fetchAlgolia/fetchSearchVenues/helpers/buildSearchVenuePosition'
 import { LocationMode } from 'libs/algolia/types'
 import { Position } from 'libs/location/location'
 import { SuggestedPlace } from 'libs/place/types'

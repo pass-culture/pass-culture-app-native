@@ -10,14 +10,13 @@ import {
 } from 'api/gen'
 import { DisabilitiesProperties } from 'features/accessibility/types'
 import { DATE_FILTER_OPTIONS } from 'features/search/enums'
-import { Artist, Venue } from 'features/venue/types'
+import { Venue } from 'features/venue/types'
 import { BuildLocationParameterParams } from 'libs/algolia/fetchAlgolia/buildAlgoliaParameters/buildLocationParameter'
-import { AlgoliaVenue, SearchQueryParameters } from 'libs/algolia/types'
+import { SearchQueryParameters } from 'libs/algolia/types'
 import { CustomRemoteConfig } from 'libs/firebase/remoteConfig/remoteConfig.types'
 import { LocationMode } from 'libs/location/types'
 import { SuggestedPlace } from 'libs/place/types'
 import { Range } from 'libs/typesUtils/typeHelpers'
-import { Offer } from 'shared/offer/types'
 import { ColorsType } from 'theme/types'
 import { AccessibleIcon } from 'ui/svg/icons/types'
 interface SelectedDate {
@@ -143,12 +142,4 @@ export type FetchSearchResultsArgs = {
   isUserUnderage: boolean
   disabilitiesProperties: DisabilitiesProperties
   aroundPrecision?: CustomRemoteConfig['aroundPrecision']
-}
-
-export type SearchOfferHits = {
-  offers: Offer[]
-  venueNotOpenToPublic: AlgoliaVenue[]
-  venues: AlgoliaVenue[]
-  artists: Artist[]
-  duplicatedOffers: Offer[]
 }

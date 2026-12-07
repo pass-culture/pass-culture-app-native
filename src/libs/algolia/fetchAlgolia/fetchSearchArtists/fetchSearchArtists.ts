@@ -1,8 +1,8 @@
 import { FetchSearchResultsArgs } from 'features/search/types'
 import { captureAlgoliaError } from 'libs/algolia/fetchAlgolia/AlgoliaError'
 import { client } from 'libs/algolia/fetchAlgolia/clients'
-import { getDefaultSearchResponse } from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/getDefaultSearchResponse'
-import { buildArtistsQuery } from 'libs/algolia/fetchAlgolia/fetchSearchResults/queries/buildArtistsQuery'
+import { buildArtistsQuery } from 'libs/algolia/fetchAlgolia/fetchSearchArtists/queries/buildArtistsQuery'
+import { getDefaultSearchResponse } from 'libs/algolia/fetchAlgolia/helpers/getDefaultSearchResponse'
 import { AlgoliaArtist } from 'libs/algolia/types'
 
 export const fetchSearchArtists = async (args: FetchSearchResultsArgs) => {

@@ -1,4 +1,4 @@
-import { BuildOffersQueryArgs } from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/buildOffersQueryBase'
+import { BuildOffersQueryArgs } from 'libs/algolia/fetchAlgolia/fetchSearchOffers/helpers/buildOffersQueryBase'
 
 import { buildOffersQuery } from './buildOffersQuery'
 

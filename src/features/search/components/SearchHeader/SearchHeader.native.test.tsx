@@ -15,23 +15,7 @@ import { render, screen, waitFor, within } from 'tests/utils'
 
 jest.mock('libs/firebase/analytics/analytics')
 
-const mockData = { pages: [{ nbHits: 0, hits: [], page: 0 }] }
-const mockHasNextPage = true
-const mockFetchNextPage = jest.fn()
 const mockUseRoute = useRoute as jest.Mock
-
-jest.mock('features/search/api/useSearchResults/useSearchResults', () => ({
-  useSearchResults: () => ({
-    data: mockData,
-    hits: [],
-    nbHits: 0,
-    isFetching: false,
-    isLoading: false,
-    hasNextPage: mockHasNextPage,
-    fetchNextPage: mockFetchNextPage,
-    isFetchingNextPage: false,
-  }),
-}))
 
 jest.mock('react-instantsearch-core', () => ({
   useSearchBox: () => ({

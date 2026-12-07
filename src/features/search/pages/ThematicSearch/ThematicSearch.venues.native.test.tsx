@@ -6,7 +6,7 @@ import { Activity, SearchGroupNameEnumv2 } from 'api/gen'
 import { initialSearchState } from 'features/search/context/reducer'
 import { SearchWrapper, useSearch } from 'features/search/context/SearchWrapper'
 import { ThematicSearch } from 'features/search/pages/ThematicSearch/ThematicSearch'
-import * as multipleQueriesAPI from 'libs/algolia/fetchAlgolia/multipleQueries'
+import { client } from 'libs/algolia/fetchAlgolia/clients'
 import {
   mockedAlgoliaResponse,
   mockedAlgoliaVenueResponse,
@@ -47,7 +47,7 @@ const venueResponses = {
 }
 const genericVenueName = 'Librairie hors catégorie'
 const user = userEvent.setup()
-const multipleQueriesSpy = jest.spyOn(multipleQueriesAPI, 'multipleQueries')
+const searchForHitsSpy = jest.spyOn(client, 'searchForHits')
 
 // Exercise the same shared-state reset as the search header and the search tab,
 // without unmounting the thematic screen.
@@ -75,9 +75,11 @@ describe('ThematicSearch venue results', () => {
     useLocationV2.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition({ latitude: 48.85, longitude: 2.35 })
-    multipleQueriesSpy.mockImplementation((queries) =>
-      Promise.resolve(
-        queries.map((request) => {
+    searchForHitsSpy.mockImplementation((searchMethodParams) => {
+      const requests = Array.isArray(searchMethodParams) ? [] : (searchMethodParams.requests ?? [])
+
+      return Promise.resolve({
+        results: requests.map((request) => {
           const { indexName } = request
           const query = 'query' in request ? request.query : undefined
           if (indexName !== env.ALGOLIA_VENUES_INDEX_PLAYLIST_SEARCH) {
@@ -98,9 +100,9 @@ describe('ThematicSearch venue results', () => {
             nbHits: 2,
             userData: response ? [{ venue_playlist_title: response.title }] : [],
           }
-        })
-      )
-    )
+        }),
+      })
+    })
   })
 
   it.each([SearchGroupNameEnumv2.CINEMA, SearchGroupNameEnumv2.CONCERTS_FESTIVALS] as const)(
@@ -143,9 +145,14 @@ describe('ThematicSearch venue results', () => {
         expect(screen.queryByText('Les lieux culturels près de toi')).not.toBeOnTheScreen()
       }
 
-      const venueQueries = multipleQueriesSpy.mock.calls.flatMap(([queries]) =>
-        queries.filter(({ indexName }) => indexName === env.ALGOLIA_VENUES_INDEX_PLAYLIST_SEARCH)
-      )
+      const venueQueries = searchForHitsSpy.mock.calls.flatMap(([searchMethodParams]) => {
+        const requests = Array.isArray(searchMethodParams)
+          ? []
+          : (searchMethodParams?.requests ?? [])
+        return requests.filter(
+          ({ indexName }) => indexName === env.ALGOLIA_VENUES_INDEX_PLAYLIST_SEARCH
+        )
+      })
 
       expect(venueQueries.length).toBeGreaterThan(0)
 

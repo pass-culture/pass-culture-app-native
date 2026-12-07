@@ -12,6 +12,8 @@ import { SearchStackParamList } from 'features/navigation/navigators/SearchStack
 import { initialSearchState } from 'features/search/context/reducer'
 import { ISearchContext } from 'features/search/context/SearchWrapper'
 import { ThematicSearch } from 'features/search/pages/ThematicSearch/ThematicSearch'
+import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
+import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { useTopArtistsPlaylistQuery } from 'features/search/queries/useTopArtistsPlaylistQuery/useTopArtistsPlaylistQuery'
 import { BooksNativeCategoriesEnum, SearchState, SearchView } from 'features/search/types'
 import { analytics } from 'libs/analytics/provider'
@@ -92,19 +94,22 @@ jest.mock('features/search/context/SearchWrapper', () => ({
   useSearch: () => mockedUseSearch(),
 }))
 
-const defaultUseSearchResults = {
-  data: { pages: [{ nbHits: 0, hits: [], page: 0 }] },
-  hits: {},
-  nbHits: 0,
-  isFetching: false,
+const defaultVenuesQueryResult = {
+  data: { venues: [], venuesUserData: undefined, venueNotOpenToPublic: [] },
   isLoading: false,
-  hasNextPage: true,
-  fetchNextPage: jest.fn(),
-  isFetchingNextPage: false,
-}
-const mockUseSearchResults = jest.fn((_searchState: SearchState) => defaultUseSearchResults)
-jest.mock('features/search/api/useSearchResults/useSearchResults', () => ({
-  useSearchInfiniteQuery: (searchState: SearchState) => mockUseSearchResults(searchState),
+} as unknown as ReturnType<typeof useSearchVenuesQuery>
+const mockUseSearchVenuesQuery = jest.mocked(useSearchVenuesQuery)
+jest.mock('features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery', () => ({
+  useSearchVenuesQuery: jest.fn(),
+}))
+
+const defaultOffersQueryResult = {
+  data: 0,
+  isLoading: false,
+} as unknown as ReturnType<typeof useSearchOffersQuery>
+const mockUseSearchOffersQuery = jest.mocked(useSearchOffersQuery)
+jest.mock('features/search/queries/useSearchOffersQuery/useSearchOffersQuery', () => ({
+  useSearchOffersQuery: jest.fn(),
 }))
 
 const mockData = PLACEHOLDER_DATA
@@ -127,14 +132,15 @@ describe('<ThematicSearch/>', () => {
     useLocationV2.setState(defaultLocationState)
     useIsFocused.mockReturnValue(true)
     mockedUseSearch.mockReturnValue(defaultUseSearch)
-    mockUseSearchResults.mockReturnValue(defaultUseSearchResults)
+    mockUseSearchVenuesQuery.mockReturnValue(defaultVenuesQueryResult)
+    mockUseSearchOffersQuery.mockReturnValue(defaultOffersQueryResult)
     mockUseTopArtistsPlaylistQuery.mockReturnValue({ data: { artists: [] } })
   })
 
   describe('book offerCategory', () => {
     beforeEach(() => {
       mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.LIVRES] })
-      mockUseSearchResults.mockReturnValue(defaultUseSearchResults)
+      mockUseSearchVenuesQuery.mockReturnValue(defaultVenuesQueryResult)
       mockedUseSearch.mockReturnValue({
         ...defaultUseSearch,
         searchState: { ...mockSearchState, offerCategories: [SearchGroupNameEnumv2.LIVRES] },
@@ -234,12 +240,13 @@ describe('<ThematicSearch/>', () => {
   describe('PerformSearch log', () => {
     beforeEach(() => {
       mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.LIVRES] })
-      mockUseSearchResults.mockReturnValue(defaultUseSearchResults)
-      mockedUseSearch.mockReturnValue(defaultUseSearch)
     })
 
-    it('should log PerformSearch when search query execution ends', async () => {
-      mockUseSearchResults.mockReturnValueOnce({ ...defaultUseSearchResults, isLoading: true })
+    it('should log PerformSearch when offers query execution ends', async () => {
+      mockUseSearchOffersQuery.mockReturnValueOnce({
+        ...defaultOffersQueryResult,
+        isLoading: true,
+      } as unknown as ReturnType<typeof useSearchOffersQuery>)
       const { rerender } = render(reactQueryProviderHOC(<ThematicSearch />))
 
       rerender(reactQueryProviderHOC(<ThematicSearch />))
@@ -253,8 +260,34 @@ describe('<ThematicSearch/>', () => {
       )
     })
 
-    it('should log PerformSearch only one time when there is search query execution and several re-render', async () => {
-      mockUseSearchResults.mockReturnValueOnce({ ...defaultUseSearchResults, isLoading: true })
+    it('should log PerformSearch with the number of hits returned by the offers query', async () => {
+      mockUseSearchOffersQuery
+        .mockReturnValueOnce({
+          ...defaultOffersQueryResult,
+          isLoading: true,
+        } as unknown as ReturnType<typeof useSearchOffersQuery>)
+        .mockReturnValueOnce({
+          ...defaultOffersQueryResult,
+          data: 12,
+        } as unknown as ReturnType<typeof useSearchOffersQuery>)
+      const { rerender } = render(reactQueryProviderHOC(<ThematicSearch />))
+
+      rerender(reactQueryProviderHOC(<ThematicSearch />))
+      await screen.findByText('Livres')
+
+      expect(analytics.logPerformSearch).toHaveBeenCalledWith(
+        { ...mockSearchState, offerCategories: [SearchGroupNameEnumv2.LIVRES] },
+        defaultDisabilitiesProperties,
+        12,
+        SearchView.Thematic
+      )
+    })
+
+    it('should log PerformSearch only one time when there is offers query execution and several re-render', async () => {
+      mockUseSearchOffersQuery.mockReturnValueOnce({
+        ...defaultOffersQueryResult,
+        isLoading: true,
+      } as unknown as ReturnType<typeof useSearchOffersQuery>)
       const { rerender } = render(reactQueryProviderHOC(<ThematicSearch />))
 
       rerender(reactQueryProviderHOC(<ThematicSearch />))
@@ -264,7 +297,7 @@ describe('<ThematicSearch/>', () => {
       expect(analytics.logPerformSearch).toHaveBeenCalledTimes(1)
     })
 
-    it('should not log PerformSearch when there is no search query execution', async () => {
+    it('should not log PerformSearch when there is no offers query execution', async () => {
       render(reactQueryProviderHOC(<ThematicSearch />))
       await screen.findByText('Livres')
 
@@ -388,10 +421,12 @@ describe('<ThematicSearch/>', () => {
         const { rerender } = render(reactQueryProviderHOC(<ThematicSearch />))
         await act(async () => {})
 
-        expect(mockUseSearchResults).toHaveBeenCalledWith({
-          ...initialSearchState,
-          offerCategories: [category],
-        })
+        expect(mockUseSearchVenuesQuery).toHaveBeenCalledWith(
+          expect.objectContaining({
+            parameters: { page: 0, ...initialSearchState, offerCategories: [category] },
+          }),
+          expect.any(Object)
+        )
 
         for (let cycle = 0; cycle < 3; cycle++) {
           useIsFocused.mockReturnValue(false)
@@ -411,8 +446,12 @@ describe('<ThematicSearch/>', () => {
           await act(async () => {})
         }
 
-        for (const [state] of mockUseSearchResults.mock.calls) {
-          expect(state).toEqual({ ...initialSearchState, offerCategories: [category] })
+        for (const [searchFilters] of mockUseSearchVenuesQuery.mock.calls) {
+          expect(searchFilters).toEqual(
+            expect.objectContaining({
+              parameters: { page: 0, ...initialSearchState, offerCategories: [category] },
+            })
+          )
         }
       }
     )
@@ -426,10 +465,16 @@ describe('<ThematicSearch/>', () => {
       rerender(reactQueryProviderHOC(<ThematicSearch />))
       await act(async () => {})
 
-      expect(mockUseSearchResults).toHaveBeenLastCalledWith({
-        ...initialSearchState,
-        offerCategories: [SearchGroupNameEnumv2.CONCERTS_FESTIVALS],
-      })
+      expect(mockUseSearchVenuesQuery).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          parameters: {
+            page: 0,
+            ...initialSearchState,
+            offerCategories: [SearchGroupNameEnumv2.CONCERTS_FESTIVALS],
+          },
+        }),
+        expect.any(Object)
+      )
     })
 
     it('should preserve route filters while following the current location', async () => {
@@ -447,13 +492,19 @@ describe('<ThematicSearch/>', () => {
       rerender(reactQueryProviderHOC(<ThematicSearch />))
       await act(async () => {})
 
-      expect(mockUseSearchResults).toHaveBeenLastCalledWith({
-        ...initialSearchState,
-        offerCategories: [SearchGroupNameEnumv2.CINEMA],
-        query: 'cinéma',
-        searchId: 'thematic-search',
-        locationFilter,
-      })
+      expect(mockUseSearchVenuesQuery).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          parameters: {
+            page: 0,
+            ...initialSearchState,
+            offerCategories: [SearchGroupNameEnumv2.CINEMA],
+            query: 'cinéma',
+            searchId: 'thematic-search',
+            locationFilter,
+          },
+        }),
+        expect.any(Object)
+      )
     })
   })
 

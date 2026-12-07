@@ -1,9 +1,9 @@
 import { FetchSearchResultsArgs } from 'features/search/types'
 import { captureAlgoliaError } from 'libs/algolia/fetchAlgolia/AlgoliaError'
 import { client } from 'libs/algolia/fetchAlgolia/clients'
-import { getDefaultSearchResponse } from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/getDefaultSearchResponse'
-import { buildDuplicatedOffersQuery } from 'libs/algolia/fetchAlgolia/fetchSearchResults/queries/buildDuplicatedOffersQuery'
-import { buildOffersQuery } from 'libs/algolia/fetchAlgolia/fetchSearchResults/queries/buildOffersQuery'
+import { buildDuplicatedOffersQuery } from 'libs/algolia/fetchAlgolia/fetchSearchOffers/queries/buildDuplicatedOffersQuery'
+import { buildOffersQuery } from 'libs/algolia/fetchAlgolia/fetchSearchOffers/queries/buildOffersQuery'
+import { getDefaultSearchResponse } from 'libs/algolia/fetchAlgolia/helpers/getDefaultSearchResponse'
 import { algoliaAnalyticsActions } from 'libs/algolia/store/algoliaAnalyticsStore'
 import { Offer } from 'shared/offer/types'
 
