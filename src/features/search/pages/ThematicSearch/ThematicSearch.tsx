@@ -123,8 +123,7 @@ export const ThematicSearch: React.FC = () => {
   )
     ? offerCategory
     : undefined
-  const { data } = useTopArtistsPlaylistQuery({ searchGroupName })
-  const shouldDisplayArtistsPlaylist = !!data?.artists?.length
+  const { data, isLoading: isTopArtistLoading } = useTopArtistsPlaylistQuery({ searchGroupName })
 
   const handleArtistPlaylistItemPress = (id: string, name: string) => {
     void analytics.logConsultArtist({
@@ -185,28 +184,26 @@ export const ThematicSearch: React.FC = () => {
     <React.Fragment>
       <SubcategoryButtonListWrapper offerCategory={offerCategory} />
 
-      {shouldDisplayArtistsPlaylist ? (
-        <StyledHorizontalArtistsPlaylist
-          artists={data.artists}
-          onItemPress={handleArtistPlaylistItemPress}
-          title="Les personnalités du moment"
-          isLoading={isLoading}
-          seeAllData={{
-            onBeforeNavigate: onBeforeNavigateArtistPlaylistItem,
-            navigateToVerticalPlaylist: {
-              screen: 'VerticalPlaylistArtists',
-              params: {
-                title: ARTIST_PLAYLIST_TITLE,
-                subtitle: undefined,
-                originDetails: 'topArtistsPlaylist',
-                searchGroupName: offerCategory,
-              },
+      <StyledHorizontalArtistsPlaylist
+        artists={data?.artists || []}
+        onItemPress={handleArtistPlaylistItemPress}
+        title="Les personnalités du moment"
+        isLoading={isTopArtistLoading}
+        seeAllData={{
+          onBeforeNavigate: onBeforeNavigateArtistPlaylistItem,
+          navigateToVerticalPlaylist: {
+            screen: 'VerticalPlaylistArtists',
+            params: {
+              title: ARTIST_PLAYLIST_TITLE,
+              subtitle: undefined,
+              originDetails: 'topArtistsPlaylist',
+              searchGroupName: offerCategory,
             },
-            hideSearchSeeAll: true,
-          }}
-          itemConfig={{ size: AVATAR_MEDIUM, rounded: true }}
-        />
-      ) : null}
+          },
+          hideSearchSeeAll: true,
+        }}
+        itemConfig={{ size: AVATAR_MEDIUM, rounded: true }}
+      />
 
       {shouldDisplayVenuesPlaylist ? (
         <ObservedPlaylist
