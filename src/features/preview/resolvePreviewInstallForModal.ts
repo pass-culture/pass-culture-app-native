@@ -1,4 +1,5 @@
 import { handlePreviewInstallFromDeeplink } from 'features/preview/handlePreviewInstallFromDeeplink'
+import { PreviewInstallReport } from 'features/preview/helpers/previewDebugInfo'
 
 type ResolvePreviewInstallForModalParams = {
   channel?: string
@@ -6,7 +7,7 @@ type ResolvePreviewInstallForModalParams = {
   downloadUrl?: string
   onReloaded: () => void
   onMismatch: () => void
-  onReport: (detail: string) => void
+  onReport: (report: PreviewInstallReport) => void
 }
 
 export const resolvePreviewInstallForModal = async ({
@@ -33,5 +34,9 @@ export const resolvePreviewInstallForModal = async ({
     return
   }
 
-  onReport(result.detail)
+  onReport(
+    result.status === 'up_to_date'
+      ? { debug: result.debug }
+      : { debug: result.debug, message: result.message }
+  )
 }

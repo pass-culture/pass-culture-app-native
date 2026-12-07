@@ -20,6 +20,7 @@ import { ScreenErrorProvider } from 'features/errors/pages/ScreenErrorProvider'
 import { FavoritesWrapper } from 'features/favorites/context/FavoritesWrapper'
 import { SubscriptionContextProvider } from 'features/identityCheck/context/SubscriptionContextProvider'
 import { AppNavigationContainer } from 'features/navigation/NavigationContainer'
+import { PreviewBundleArrival } from 'features/preview/components/PreviewBundleArrival'
 import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
 import { initPreviewChannel } from 'features/preview/initPreviewChannel'
 import { SearchWrapper } from 'features/search/context/SearchWrapper'
@@ -109,6 +110,7 @@ const App: FunctionComponent = function () {
                             <CulturalSurveyContextProvider>
                               <SubscriptionContextProvider>
                                 <SplashScreenProvider>
+                                  <PreviewBundleArrival />
                                   <ShareAppWrapper>
                                     <OfflineModeContainer>
                                       <ScreenErrorProvider>

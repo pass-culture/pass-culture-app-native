@@ -5,10 +5,16 @@ import styled from 'styled-components/native'
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import { useGoBack } from 'features/navigation/useGoBack'
+import {
+  hasImportantPreviewDebugInfo,
+  PreviewDebugInfo,
+  PreviewInstallReport,
+} from 'features/preview/helpers/previewDebugInfo'
 import { resolvePreviewInstallForModal } from 'features/preview/resolvePreviewInstallForModal'
 import { ModalScreenWrapper } from 'shared/ModalScreenWrapper/ModalScreenWrapper'
 import { ModalHeader } from 'ui/components/modals/ModalHeader'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
+import { ValidationMark } from 'ui/components/ValidationMark'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { Close } from 'ui/svg/icons/Close'
@@ -25,7 +31,7 @@ export const PreviewInstallModal: FunctionComponent = () => {
   const { params } = useRoute<UseRouteType<'PreviewInstallModal'>>()
   const { downloadUrl, platform, channel, fingerprint } = params
   const [phase, setPhase] = useState<'loading' | 'download' | 'report'>('loading')
-  const [report, setReport] = useState('')
+  const [report, setReport] = useState<PreviewInstallReport | null>(null)
 
   const platformLabel = platform ? PLATFORM_LABELS[platform] : undefined
 
@@ -66,10 +72,11 @@ export const PreviewInstallModal: FunctionComponent = () => {
             </Content>
           ) : null}
 
-          {phase === 'report' ? (
+          {phase === 'report' && report ? (
             <React.Fragment>
-              <Content gap={6}>
-                <Typo.Body>{report}</Typo.Body>
+              <Content gap={4}>
+                <PreviewDebugStatus debug={report.debug} />
+                {report.message ? <Typo.Body>{report.message}</Typo.Body> : null}
               </Content>
               <FooterContainer>
                 <Button wording="Fermer" onPress={closeWithTransition} fullWidth />
@@ -112,6 +119,18 @@ export const PreviewInstallModal: FunctionComponent = () => {
     </ModalScreenWrapper>
   )
 }
+
+const PreviewDebugStatus: FunctionComponent<{ debug: PreviewDebugInfo }> = ({ debug }) => (
+  <ViewGap gap={3}>
+    {hasImportantPreviewDebugInfo(debug) ? <ValidationMark isValid /> : null}
+    <Typo.Body>{`Channel ${debug.activeChannel || 'absent'}`}</Typo.Body>
+    {debug.activeChannel === debug.requestedChannel ? null : (
+      <Typo.Body>{`Demandé ${debug.requestedChannel}`}</Typo.Body>
+    )}
+    <Typo.Body>{`Fingerprint ${debug.fingerprint ? 'présent' : 'absent'}`}</Typo.Body>
+    <Typo.Body>{`Bundle ${debug.bundleId ? 'présent' : 'absent'}`}</Typo.Body>
+  </ViewGap>
+)
 
 const HeaderContainer = styled.View(({ theme }) => ({
   padding: theme.designSystem.size.spacing.l,

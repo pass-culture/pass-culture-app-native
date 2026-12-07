@@ -37,10 +37,16 @@ describe('resolvePreviewInstallForModal', () => {
     expect(onReport).not.toHaveBeenCalled()
   })
 
-  it('should keep the failure on screen when no bundle is downloaded', async () => {
+  it('should keep the debug info on screen when no bundle is downloaded', async () => {
+    const debug = {
+      requestedChannel: 'PC-1234',
+      activeChannel: 'PC-1234',
+      fingerprint: 'fp-device',
+      bundleId: 'bundle-1',
+    }
     mockHandlePreviewInstallFromDeeplink.mockResolvedValueOnce({
       status: 'up_to_date',
-      detail: 'Aucun bundle téléchargé',
+      debug,
     })
 
     await resolvePreviewInstallForModal({
@@ -51,7 +57,7 @@ describe('resolvePreviewInstallForModal', () => {
       onReport,
     })
 
-    expect(onReport).toHaveBeenCalledWith('Aucun bundle téléchargé')
+    expect(onReport).toHaveBeenCalledWith({ debug })
     expect(onReloaded).not.toHaveBeenCalled()
     expect(onMismatch).not.toHaveBeenCalled()
   })

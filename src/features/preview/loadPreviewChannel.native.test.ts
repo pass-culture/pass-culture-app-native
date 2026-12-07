@@ -1,6 +1,7 @@
 import { HotUpdater } from '@hot-updater/react-native'
 
 import { loadPreviewChannel } from 'features/preview/loadPreviewChannel'
+import { storage } from 'libs/storage'
 
 jest.mock('@hot-updater/react-native', () => ({
   HotUpdater: {
@@ -20,8 +21,16 @@ const mockGetChannel = HotUpdater.getChannel as jest.Mock
 const mockResetChannel = HotUpdater.resetChannel as jest.Mock
 const mockReload = HotUpdater.reload as jest.Mock
 
+const debugOnProduction = {
+  requestedChannel: 'PC-1234',
+  activeChannel: 'production',
+  fingerprint: 'fp-device',
+  bundleId: 'bundle-1',
+}
+
 describe('loadPreviewChannel', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    await storage.clear('preview_bundle_notice')
     mockCheckForUpdate.mockReset()
     mockIsChannelSwitched.mockReset()
     mockIsChannelSwitched.mockReturnValue(false)
@@ -31,7 +40,7 @@ describe('loadPreviewChannel', () => {
     mockReload.mockClear()
   })
 
-  it('should report that nothing was downloaded when the check returns null', async () => {
+  it('should return debug info when the check returns null', async () => {
     mockCheckForUpdate.mockResolvedValueOnce(null)
 
     const result = await loadPreviewChannel('PC-1234')
@@ -44,7 +53,7 @@ describe('loadPreviewChannel', () => {
     })
     expect(result).toEqual({
       status: 'up_to_date',
-      detail: expect.stringMatching(/Aucun bundle téléchargé[\s\S]*fingerprint fp-device/),
+      debug: debugOnProduction,
     })
   })
 
@@ -64,9 +73,12 @@ describe('loadPreviewChannel', () => {
     })
   })
 
-  it('should update bundle and reload when an update is available', async () => {
+  it('should persist the channel before reload when an update is available', async () => {
     const updateBundle = jest.fn().mockResolvedValue(true)
     mockCheckForUpdate.mockResolvedValueOnce({ updateBundle })
+    mockReload.mockImplementationOnce(async () => {
+      expect(await storage.readString('preview_bundle_notice')).toBe('PC-1234')
+    })
 
     await expect(loadPreviewChannel('PC-1234')).resolves.toEqual({ status: 'reloaded' })
 
@@ -82,7 +94,11 @@ describe('loadPreviewChannel', () => {
 
     expect(updateBundle).toHaveBeenCalledTimes(1)
     expect(mockReload).not.toHaveBeenCalled()
-    expect(result.status).toBe('download_failed')
+    expect(result).toEqual({
+      status: 'download_failed',
+      message: 'Téléchargement du bundle impossible',
+      debug: debugOnProduction,
+    })
   })
 
   it('should surface the check error instead of looking successful', async () => {
@@ -95,7 +111,8 @@ describe('loadPreviewChannel', () => {
 
     expect(result).toEqual({
       status: 'error',
-      detail: expect.stringContaining('Request timed out'),
+      message: 'Request timed out',
+      debug: debugOnProduction,
     })
 
     expect(mockReload).not.toHaveBeenCalled()
