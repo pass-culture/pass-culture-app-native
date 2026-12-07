@@ -1,0 +1,17 @@
+appId: ${MAESTRO_APP_ID}
+---
+- runFlow:
+    file: ../deeplinks/OpenDeeplink.yml
+    env:
+      LINK: ${OFFER_DEEPLINK}
+- waitForAnimationToEnd
+- runFlow: ../cookies/AcceptCookiesOptional.yml
+- assertVisible: '.*${OFFER_NAME}.*'
+
+- tapOn:
+    id: 'Mettre en favori'
+- assertVisible:
+    id: 'Retirer des favoris'
+
+- tapOn:
+    id: 'Revenir en arrière'
