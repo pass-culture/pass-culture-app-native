@@ -4,9 +4,10 @@ import { StyleProp, View, ViewStyle } from 'react-native'
 import { styled } from 'styled-components/native'
 
 import { hasActiveSearchFilters } from 'features/search/queries/helpers'
-import { selectSearchArtists } from 'features/search/queries/useSearchArtists/selectors/selectSearchArtists'
+import { selectSearchArtistsWithQueryID } from 'features/search/queries/useSearchArtists/selectors/selectSearchArtistsWithQueryID'
 import { useSearchArtistsQuery } from 'features/search/queries/useSearchArtists/useSearchArtistsQuery'
 import { FetchSearchResultsArgs } from 'features/search/types'
+import { logClickOnArtist } from 'libs/algolia/analytics/logClickOnArtist'
 import { asArtistId, asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { NumberOfItems } from 'shared/NumberOfItems/NumberOfItems'
@@ -33,9 +34,10 @@ export const ArtistsPlaylist = ({
   searchFilters,
 }: ArtistSectionProps) => {
   const isFocused = useIsFocused()
-  const { data: artistsResponse = [] } = useSearchArtistsQuery(searchFilters, {
-    select: (data) => selectSearchArtists(data),
-  })
+  const { data: { artists: artistsResponse = [], queryID } = { artists: [], queryID: undefined } } =
+    useSearchArtistsQuery(searchFilters, {
+      select: selectSearchArtistsWithQueryID,
+    })
 
   const onBeforeNavigate = () => {
     void analytics.logClickSeeAll({ type: 'artists', moduleName: playlistTitle, from: 'search' })
@@ -47,6 +49,8 @@ export const ArtistsPlaylist = ({
   }
 
   const handleOnArtistPlaylistItemPress = (artistId: string, artistName: string) => {
+    const position = artistsResponse.findIndex((artist) => artist.id === artistId)
+    void logClickOnArtist({ objectID: artistId, position, queryID })
     void analytics.logConsultArtist({ artistId, artistName, searchId, from: 'search' })
   }
 

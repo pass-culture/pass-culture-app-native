@@ -36,6 +36,7 @@ describe('buildArtistsQuery', () => {
       indexName: env.ALGOLIA_ARTISTS_INDEX_NAME,
       facetFilters: [[`name:${mockParams.query}`]],
       hitsPerPage: 100,
+      clickAnalytics: true,
     })
   })
 })

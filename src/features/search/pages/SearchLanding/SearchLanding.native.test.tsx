@@ -146,6 +146,8 @@ const mockHits = [
   },
 ]
 
+const mockSendEvent = jest.fn()
+
 jest.mock('react-instantsearch-core', () => ({
   ...jest.requireActual('react-instantsearch-core'),
   useSearchBox: () => ({
@@ -154,6 +156,7 @@ jest.mock('react-instantsearch-core', () => ({
   }),
   useInfiniteHits: () => ({
     hits: mockHits,
+    sendEvent: mockSendEvent,
   }),
 }))
 
