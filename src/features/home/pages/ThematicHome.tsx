@@ -139,7 +139,7 @@ export const ThematicHome: FunctionComponent = () => {
       moduleItemId,
     },
   } = useRoute<UseRouteType<'ThematicHome'>>()
-  const { goBack } = useGoBack('ClubAdvices')
+  const { goBack } = useGoBack(...homeNavigationConfig)
   const isFromDeeplink = from === 'deeplink'
   const { navigate } = useNavigation<UseNavigationType>()
 
