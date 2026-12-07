@@ -1,7 +1,7 @@
 import {
   BuildOffersQueryArgs,
   buildOffersQueryBase,
-} from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/buildOffersQueryBase'
+} from 'libs/algolia/fetchAlgolia/fetchSearchOffers/helpers/buildOffersQueryBase'
 import { buildHitsPerPage } from 'libs/algolia/fetchAlgolia/utils'
 
 export const buildDuplicatedOffersQuery = (args: BuildOffersQueryArgs) => ({

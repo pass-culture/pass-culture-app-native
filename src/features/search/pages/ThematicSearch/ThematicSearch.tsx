@@ -9,7 +9,7 @@ import { SearchGroupNameEnumv2 } from 'api/gen'
 import { useAccessibilityFiltersContext } from 'features/accessibility/context/AccessibilityFiltersWrapper'
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { ThematicSearchCategories } from 'features/navigation/navigators/SearchStackNavigator/types'
-import { useSearchInfiniteQuery } from 'features/search/api/useSearchResults/useSearchResults'
+import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { TOP_ARTISTS_PLAYLIST_SEARCH_GROUP } from 'features/search/constants'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
@@ -23,16 +23,25 @@ import { ConcertsAndFestivalsPlaylists } from 'features/search/pages/ThematicSea
 import { FilmsPlaylists } from 'features/search/pages/ThematicSearch/Films/FilmsPlaylists'
 import { MusicPlaylists } from 'features/search/pages/ThematicSearch/Music/MusicPlaylists'
 import { ThematicSearchBar } from 'features/search/pages/ThematicSearch/ThematicSearchBar'
+import { selectSearchOffers } from 'features/search/queries/useSearchOffersQuery/selectors/selectSearchOffers'
+import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
+import { selectSearchVenues } from 'features/search/queries/useSearchVenuesQuery/selectors/selectSearchVenues'
+import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { useTopArtistsPlaylistQuery } from 'features/search/queries/useTopArtistsPlaylistQuery/useTopArtistsPlaylistQuery'
 import { SearchState, SearchView } from 'features/search/types'
 import { getShouldDisplayGtlPlaylist } from 'features/venue/pages/Venue/getShouldDisplayGtlPlaylist'
+import { useTransformOfferHits } from 'libs/algolia/fetchAlgolia/transformOfferHit'
 import {
   asVenueId,
   THEMATIC_SEARCH_ORIGIN_ID_BY_CATEGORY,
 } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { LocationMode } from 'libs/location/types'
-import { useLocationMode } from 'libs/locationV2/location.store'
+import {
+  useLocationConfiguration,
+  useLocationMode,
+  useUserLocation,
+} from 'libs/locationV2/location.store'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
@@ -54,7 +63,13 @@ export const ThematicSearch: React.FC = () => {
 
   const isWeb = Platform.OS === 'web'
   const { disabilities } = useAccessibilityFiltersContext()
+  const userLocation = useUserLocation()
   const selectedLocationMode = useLocationMode()
+  const { radius: aroundPlaceRadius } = useLocationConfiguration(LocationMode.AROUND_PLACE)
+  const { radius: aroundMeRadius, geolocation: geolocPosition } = useLocationConfiguration(
+    LocationMode.AROUND_ME
+  )
+  const isUserUnderage = useIsUserUnderage()
   const [fallbackSearchId] = useState(() => uuidv4())
   const currentSearchId = params?.searchId ?? fallbackSearchId
   const isLandscape = useIsLandscape()
@@ -68,12 +83,28 @@ export const ThematicSearch: React.FC = () => {
     }
   }, [params, searchState.locationFilter])
 
-  const {
-    hits: { venues },
-    venuesUserData,
-    nbHits,
-    isLoading,
-  } = useSearchInfiniteQuery(thematicSearchState)
+  const queryParameters = {
+    parameters: { page: 0, ...thematicSearchState },
+    buildLocationParameterParams: {
+      userLocation,
+      selectedLocationMode,
+      aroundPlaceRadius,
+      aroundMeRadius,
+      geolocPosition,
+    },
+    disabilitiesProperties: disabilities,
+    isUserUnderage,
+  }
+
+  const { data: venuesData } = useSearchVenuesQuery(queryParameters, { select: selectSearchVenues })
+  const venues = venuesData?.venues ?? []
+  const venuesUserData = venuesData?.venuesUserData
+
+  const transformHits = useTransformOfferHits()
+  const { data: offersResponse, isLoading } = useSearchOffersQuery(queryParameters, {
+    select: (data) => selectSearchOffers({ data, transformHits }),
+  })
+  const nbHits = offersResponse?.nbHits ?? 0
 
   const isFocused = useIsFocused()
 

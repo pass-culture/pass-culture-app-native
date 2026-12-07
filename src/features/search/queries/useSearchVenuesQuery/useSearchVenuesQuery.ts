@@ -11,11 +11,12 @@ export const useSearchVenuesQuery = <TSelect = FetchSearchVenuesResponse>(
   params: FetchSearchResultsArgs,
   options?: CustomQueryOptions<FetchSearchVenuesResponse, TSelect>
 ) => {
-  const { buildLocationParameterParams, parameters } = params
+  const { buildLocationParameterParams, disabilitiesProperties, parameters } = params
   return useQuery({
     queryKey: [
       QueryKeys.SEARCH_RESULTS_VENUES,
       buildLocationParameterParams.userLocation,
+      disabilitiesProperties,
       getSearchQueryKey(parameters),
     ],
     queryFn: () => fetchSearchVenues(params),

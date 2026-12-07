@@ -1,5 +1,5 @@
 import { NativeCategoryIdEnumv2, SearchGroupNameEnumv2 } from 'api/gen'
-import { getSearchVenueQuery } from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/getSearchVenueQuery'
+import { getSearchVenueQuery } from 'libs/algolia/fetchAlgolia/fetchSearchVenues/helpers/getSearchVenueQuery'
 import { searchQueryParametersFixture } from 'libs/algolia/fixtures/searchQueryParametersFixture'
 
 describe('getVenuesQuery', () => {

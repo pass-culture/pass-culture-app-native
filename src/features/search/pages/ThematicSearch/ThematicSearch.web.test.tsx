@@ -10,7 +10,8 @@ import { contentfulGtlPlaylistSnap } from 'features/gtlPlaylist/fixtures/content
 import { initialSearchState } from 'features/search/context/reducer'
 import * as useSearch from 'features/search/context/SearchWrapper'
 import { ThematicSearch } from 'features/search/pages/ThematicSearch/ThematicSearch'
-import { SearchState } from 'features/search/types'
+import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
+import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { env } from 'libs/environment/env'
 import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
@@ -35,19 +36,30 @@ jest.spyOn(useSearch, 'useSearch').mockReturnValue({
 })
 const mockUseNetInfoContext = jest.spyOn(useNetInfoContextDefault, 'useNetInfoContext') as jest.Mock
 
-const defaultUseSearchResults = {
-  data: { pages: [{ nbHits: 0, hits: [], page: 0 }] },
-  hits: {},
-  nbHits: 0,
-  isFetching: false,
+const defaultVenuesQueryResult = {
+  data: { venues: [], venuesUserData: undefined, venueNotOpenToPublic: [] },
   isLoading: false,
-  hasNextPage: true,
-  fetchNextPage: jest.fn(),
-  isFetchingNextPage: false,
+} as unknown as ReturnType<typeof useSearchVenuesQuery>
+const mockUseSearchVenuesQuery = jest.mocked(useSearchVenuesQuery)
+jest.mock('features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery', () => ({
+  useSearchVenuesQuery: jest.fn(),
+}))
+
+const defaultOffersResponse = {
+  offers: [],
+  nbHits: 0,
+  duplicatedOffers: [],
+  offerVenues: [],
+  lastPage: undefined,
+  userData: null,
 }
-const mockUseSearchResults = jest.fn((_searchState: SearchState) => defaultUseSearchResults)
-jest.mock('features/search/api/useSearchResults/useSearchResults', () => ({
-  useSearchInfiniteQuery: (searchState: SearchState) => mockUseSearchResults(searchState),
+const defaultOffersQueryResult = {
+  data: defaultOffersResponse,
+  isLoading: false,
+} as unknown as ReturnType<typeof useSearchOffersQuery>
+const mockUseSearchOffersQuery = jest.mocked(useSearchOffersQuery)
+jest.mock('features/search/queries/useSearchOffersQuery/useSearchOffersQuery', () => ({
+  useSearchOffersQuery: jest.fn(),
 }))
 
 describe('<ThematicSearch/>', () => {
@@ -64,7 +76,8 @@ describe('<ThematicSearch/>', () => {
     )
     mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', PLACEHOLDER_DATA)
     MockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.MUSIQUE] })
-    mockUseSearchResults.mockReturnValue(defaultUseSearchResults)
+    mockUseSearchVenuesQuery.mockReturnValue(defaultVenuesQueryResult)
+    mockUseSearchOffersQuery.mockReturnValue(defaultOffersQueryResult)
     mockServer.getApi<TopArtistsPlaylistResponse>(
       'v1/recommendation/top_artists_playlist/MUSIQUE?',
       {}
@@ -89,11 +102,16 @@ describe('<ThematicSearch/>', () => {
     rerender(reactQueryProviderHOC(<ThematicSearch />))
     await act(async () => {})
 
-    for (const [state] of mockUseSearchResults.mock.calls) {
-      expect(state).toEqual({
-        ...initialSearchState,
-        offerCategories: [SearchGroupNameEnumv2.MUSIQUE],
-      })
+    for (const [searchFilters] of mockUseSearchVenuesQuery.mock.calls) {
+      expect(searchFilters).toEqual(
+        expect.objectContaining({
+          parameters: {
+            page: 0,
+            ...initialSearchState,
+            offerCategories: [SearchGroupNameEnumv2.MUSIQUE],
+          },
+        })
+      )
     }
   })
 
