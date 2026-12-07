@@ -52,7 +52,7 @@ export const ActivationBanner = ({ featureFlags }: ProfileFeatureFlagsProps) => 
     if (shouldNavigateToUnlockUnlockEighteenCredit) {
       navigate('UnlockEighteenCredit')
     } else {
-      navigate(...getSubscriptionHookConfig('Stepper', { from: StepperOrigin.HOME }))
+      navigate(...getSubscriptionHookConfig('Stepper', { from: StepperOrigin.PROFILE }))
     }
   }
 

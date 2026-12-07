@@ -19,6 +19,7 @@ export function UnlockEighteenCredit() {
   const enableSimplifiedActivation18 = useFeatureFlag(
     RemoteStoreFeatureFlags.WIP_SIMPLIFIED_ACTIVATION_18
   )
+  const disableActivation = useFeatureFlag(RemoteStoreFeatureFlags.DISABLE_ACTIVATION)
   const { eighteenYearsOldDeposit } = useDepositAmountsByAge()
   const { data } = useGetStepperInfoQuery()
   const shouldUseSimplifiedActivation = shouldUseSimplifiedActivation18({
@@ -40,6 +41,8 @@ export function UnlockEighteenCredit() {
 
   const primaryButtonNavigation =
     shouldUseSimplifiedActivation &&
+    !disableActivation &&
+    data?.nextSubscriptionStep !== 'maintenance' &&
     (data?.underageOkIdentityCheckMethod === 'ubble' ||
       data?.underageOkIdentityCheckMethod === 'dms')
       ? getSubscriptionPropConfig('CheckAddress')

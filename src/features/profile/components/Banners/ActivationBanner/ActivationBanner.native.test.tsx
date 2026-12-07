@@ -66,7 +66,7 @@ describe('ActivationBanner', () => {
 
     expect(navigate.mock.calls.at(-1)).toEqual([
       'SubscriptionStackNavigator',
-      { screen: 'Stepper', params: { from: 'home' } },
+      { screen: 'Stepper', params: { from: 'profile' } },
     ])
   })
 
@@ -110,7 +110,7 @@ describe('ActivationBanner', () => {
 
       expect(navigate.mock.calls.at(-1)).toEqual([
         'SubscriptionStackNavigator',
-        { screen: 'Stepper', params: { from: 'home' } },
+        { screen: 'Stepper', params: { from: 'profile' } },
       ])
     })
   })
