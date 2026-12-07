@@ -5,7 +5,7 @@ import styled from 'styled-components/native'
 
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { removeGeolocFromVenue } from 'features/search/helpers/searchList/removeGeolocFromVenue'
-import { VenuePlaylist } from 'features/search/pages/SearchResults/v2/components/SearchPlaylists/VenuesPlaylist'
+import { VenuePlaylist } from 'features/search/pages/SearchResults/components/SearchPlaylists/VenuesPlaylist'
 import { hasActiveSearchFilters } from 'features/search/queries/helpers'
 import { selectSearchVenues } from 'features/search/queries/useSearchVenuesQuery/selectors/selectSearchVenues'
 import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'

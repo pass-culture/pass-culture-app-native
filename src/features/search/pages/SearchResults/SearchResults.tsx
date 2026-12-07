@@ -1,22 +1,25 @@
-import React, { FC, useCallback, useEffect, useId, useState } from 'react'
+import { useFocusEffect, useRoute } from '@react-navigation/native'
+import React, { FC, useCallback, useEffect, useId, useState, useLayoutEffect, useRef } from 'react'
 import { Configure, InstantSearch } from 'react-instantsearch-core'
 import AlgoliaSearchInsights from 'search-insights'
 import styled from 'styled-components/native'
 import { v4 as uuidv4 } from 'uuid'
 
 import { useAccessibilityFiltersContext } from 'features/accessibility/context/AccessibilityFiltersWrapper'
+import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { SearchHeader } from 'features/search/components/SearchHeader/SearchHeader'
 import { SearchSuggestions } from 'features/search/components/SearchSuggestions/SearchSuggestions'
 import { SearchSuggestionsAnnouncer } from 'features/search/components/SearchSuggestionsStatus/SearchSuggestionsAnnouncer'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getSearchClient } from 'features/search/helpers/getSearchClient'
+import { syncSearchStateFromRouteParams } from 'features/search/helpers/syncSearchStateFromRouteParams'
 import { useSearchHistory } from 'features/search/helpers/useSearchHistory/useSearchHistory'
-import { AllSearchResultsList } from 'features/search/pages/SearchResults/v2/components/SearchLists/AllSearchResultsList'
-import { ArtistsList } from 'features/search/pages/SearchResults/v2/components/SearchLists/ArtistsList'
-import { OffersList } from 'features/search/pages/SearchResults/v2/components/SearchLists/OffersList'
-import { VenuesList } from 'features/search/pages/SearchResults/v2/components/SearchLists/VenuesList'
-import { SearchTabs } from 'features/search/pages/SearchResults/v2/components/SearchTabs/SearchTabs'
+import { AllSearchResultsList } from 'features/search/pages/SearchResults/components/SearchLists/AllSearchResultsList'
+import { ArtistsList } from 'features/search/pages/SearchResults/components/SearchLists/ArtistsList'
+import { OffersList } from 'features/search/pages/SearchResults/components/SearchLists/OffersList'
+import { VenuesList } from 'features/search/pages/SearchResults/components/SearchLists/VenuesList'
+import { SearchTabs } from 'features/search/pages/SearchResults/components/SearchTabs/SearchTabs'
 import { hasActiveSearchFilters } from 'features/search/queries/helpers'
 import {
   SearchFilter,
@@ -40,9 +43,22 @@ const searchIdGenerated = uuidv4()
 const suggestionsIndex = env.ALGOLIA_SUGGESTIONS_INDEX_NAME
 
 export const SearchResults: FC = () => {
+  const { params } = useRoute<UseRouteType<'SearchResults'>>()
+  const { isFocusOnSuggestions, searchState, dispatch } = useSearch()
+  const paramsRef = useRef(params)
+
+  const syncParamsRef = () => {
+    paramsRef.current = params
+  }
+  useLayoutEffect(syncParamsRef, [params])
+
+  useFocusEffect(
+    useCallback(() => {
+      syncSearchStateFromRouteParams(paramsRef.current, dispatch)
+    }, [dispatch])
+  )
   const suggestionsId = useId()
   const netInfo = useNetInfoContext()
-  const { isFocusOnSuggestions, searchState, dispatch } = useSearch()
   const { setQueryHistory, queryHistory, addToHistory, removeFromHistory, filteredHistory } =
     useSearchHistory()
   const isZoomedAt200 = useMobileFontScaleToDisplay({ default: false, at200PercentZoom: true })
@@ -86,12 +102,13 @@ export const SearchResults: FC = () => {
 
   const hasSelectedSearchFilters = hasActiveSearchFilters(searchFilters)
 
-  useEffect(() => {
+  const setSearchIdIfMissing = () => {
     // searchId generation when search results is the app entry point (deeplinks generator)
     if (!searchState.searchId) {
       dispatch({ type: 'SET_SEARCH_ID', payload: searchIdGenerated })
     }
-  }, [searchState.searchId, dispatch])
+  }
+  useEffect(setSearchIdIfMissing, [searchState.searchId, dispatch])
 
   if (!netInfo.isConnected) {
     return <OfflinePage />

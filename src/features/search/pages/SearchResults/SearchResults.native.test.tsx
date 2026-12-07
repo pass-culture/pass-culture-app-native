@@ -5,7 +5,7 @@ import React from 'react'
 import { initialSearchState } from 'features/search/context/reducer'
 import * as useSearch from 'features/search/context/SearchWrapper'
 import { ISearchContext } from 'features/search/context/SearchWrapper'
-import { SearchResults as SearchResultsV2 } from 'features/search/pages/SearchResults/v2/SearchResults'
+import { SearchResults as SearchResultsV2 } from 'features/search/pages/SearchResults/SearchResults'
 import {
   mockedAlgoliaArtistsResponse,
   mockedAlgoliaResponse,

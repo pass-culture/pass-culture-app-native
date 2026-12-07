@@ -7,7 +7,7 @@ import {
 import { usePreviousRouteName } from 'features/navigation/helpers/usePreviousRouteName'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
-import { OffersList } from 'features/search/pages/SearchResults/v2/components/SearchLists/OffersList'
+import { OffersList } from 'features/search/pages/SearchResults/components/SearchLists/OffersList'
 import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
 import { FetchSearchResultsArgs, SearchState, SearchView } from 'features/search/types'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'

@@ -1,8 +1,8 @@
 import React, { FC } from 'react'
 import styled from 'styled-components/native'
 
-import { SearchTab } from 'features/search/pages/SearchResults/v2/components/SearchTabs/SearchTab'
-import { SearchTabProps } from 'features/search/pages/SearchResults/v2/components/SearchTabs/types'
+import { SearchTab } from 'features/search/pages/SearchResults/components/SearchTabs/SearchTab'
+import { SearchTabProps } from 'features/search/pages/SearchResults/components/SearchTabs/types'
 import { useSearchArtistsQuery } from 'features/search/queries/useSearchArtists/useSearchArtistsQuery'
 import { SearchFilter } from 'features/search/queries/useSearchOffersQuery/types'
 import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
