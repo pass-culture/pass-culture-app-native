@@ -221,6 +221,19 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     [{ do: 'forgetMe' }, { do: 'signup', age: 18 }, { do: 'accept' }],
     'PC-44427, unchanged for Adjust (known limit): the new cookies acceptance releases the waiting signup (master and PC-44471 alone sent it at once); the forgotten SDK drops it, yet the marker is written, unlike E13. Copilot review on #10362. Once the server answers the forget, the SDK is disabled: nothing is then sent nor marked (not simulated)'
   ),
+  row(
+    'C14',
+    'Accepted consent, the user asks to be forgotten before the SDK answers at launch, then signs up',
+    'PC-44427',
+    { ...ACCEPTED_AND_ENABLED, isEnabledAnswers: 'manual' },
+    [
+      { do: 'forgetMe' },
+      { do: 'answerIsEnabled' }, // launch: the SDK gets initialized and keeps the forget
+      { do: 'signup', age: 18 },
+      { do: 'answerIsEnabled' },
+    ],
+    'PC-44471, unchanged for Adjust (known limit): the forget now precedes initSdk, kept by the SDK and applied at the init (master initializes first); the SDK answer at launch sets isReady again after gdprForgetMe, so the signup is passed and dropped, yet the marker is written, unlike E13, like on master and PC-44471 alone. Copilot review on #10362. Once the server answers the forget, the SDK is disabled: nothing is then sent nor marked (not simulated)'
+  ),
   // Events
   row(
     'E1',
