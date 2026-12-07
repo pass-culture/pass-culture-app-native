@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import { useQueryClient } from '@tanstack/react-query'
-import React from 'react'
+import React, { useState } from 'react'
 import { ScrollView } from 'react-native'
 import styled from 'styled-components/native'
 
@@ -27,6 +27,42 @@ export const IdentityCheckHonor = () => {
   const { navigate } = useNavigation<UseNavigationType>()
   const { refetchUser } = useAuthContext()
   const saveStep = useSaveStep()
+  const [hasRefreshFailed, setHasRefreshFailed] = useState(false)
+  const [isRefreshingUser, setIsRefreshingUser] = useState(false)
+
+  const refreshUser = async () => {
+    setHasRefreshFailed(false)
+    setIsRefreshingUser(true)
+    let result
+    try {
+      result = await refetchUser()
+    } catch (error) {
+      setHasRefreshFailed(true)
+      showErrorSnackBar(extractApiErrorMessage(error))
+      return
+    } finally {
+      setIsRefreshingUser(false)
+    }
+    if (result.isError || !result.data) {
+      setHasRefreshFailed(true)
+      showErrorSnackBar(
+        result.isError
+          ? extractApiErrorMessage(result.error)
+          : 'Une erreur est survenue lors de la mise à jour de ton profil'
+      )
+      return
+    }
+
+    if (hasCompletedCreditActivation(result.data)) {
+      const [navigator, screenConfig] = getSubscriptionHookConfig('BeneficiaryAccountCreated', {
+        from: 'IdentityCheckHonor',
+      })
+      navigate(navigator, { ...screenConfig, params: { from: 'IdentityCheckHonor' } })
+    } else {
+      void saveStep(IdentityCheckStep.CONFIRMATION)
+      navigate(...getSubscriptionHookConfig('BeneficiaryRequestSent'))
+    }
+  }
 
   const {
     mutate: postHonorStatement,
@@ -37,38 +73,22 @@ export const IdentityCheckHonor = () => {
       void queryClient.invalidateQueries({
         queryKey: [QueryKeys.HOME_BANNER],
       })
-      let result
-      try {
-        result = await refetchUser()
-      } catch (error) {
-        showErrorSnackBar(extractApiErrorMessage(error))
-        return
-      }
-      if (result.isError || !result.data) {
-        showErrorSnackBar(
-          result.isError
-            ? extractApiErrorMessage(result.error)
-            : 'Une erreur est survenue lors de la mise à jour de ton profil'
-        )
-        return
-      }
-
-      if (hasCompletedCreditActivation(result.data)) {
-        const [navigator, screenConfig] = getSubscriptionHookConfig('BeneficiaryAccountCreated', {
-          from: 'IdentityCheckHonor',
-        })
-        navigate(navigator, { ...screenConfig, params: { from: 'IdentityCheckHonor' } })
-      } else {
-        void saveStep(IdentityCheckStep.CONFIRMATION)
-        navigate(...getSubscriptionHookConfig('BeneficiaryRequestSent'))
-      }
+      await refreshUser()
     },
     onError: (error) => showErrorSnackBar(extractApiErrorMessage(error)),
   })
 
-  // If the mutation is loading or is a success, we don't want the user to trigger the button again
-  const isSubmitButtonEnabled = isPostingHonorLoading || isPostingHonorSuccess
-  useEnterKeyAction(() => postHonorStatement())
+  const isSubmitButtonLoading =
+    isPostingHonorLoading || isRefreshingUser || (isPostingHonorSuccess && !hasRefreshFailed)
+  const submit = () => {
+    if (isSubmitButtonLoading) return
+    if (hasRefreshFailed) {
+      void refreshUser()
+    } else {
+      postHonorStatement()
+    }
+  }
+  useEnterKeyAction(submit)
 
   return (
     <Page>
@@ -91,9 +111,9 @@ export const IdentityCheckHonor = () => {
           <Button
             fullWidth
             type="submit"
-            onPress={postHonorStatement}
+            onPress={submit}
             wording="Valider et continuer"
-            isLoading={isSubmitButtonEnabled}
+            isLoading={isSubmitButtonLoading}
           />
         </ButtonContainer>
         <Spacer.BottomScreen />

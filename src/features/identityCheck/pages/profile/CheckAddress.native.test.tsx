@@ -182,11 +182,10 @@ describe('<CheckAddress />', () => {
   })
 
   it('should wait for the backend profile before confirming the eighteen credit', async () => {
-    let resolveRefetch: (value: { data: typeof beneficiaryUser; isError: boolean }) => void = () =>
-      undefined
+    let resolveRefetch: () => void = () => undefined
     mockRefetchUser.mockReturnValueOnce(
       new Promise((resolve) => {
-        resolveRefetch = resolve
+        resolveRefetch = () => resolve({ data: beneficiaryUser, isError: false })
       })
     )
     renderCheckAddress()
@@ -197,7 +196,7 @@ describe('<CheckAddress />', () => {
 
     expect(navigate).not.toHaveBeenCalled()
 
-    resolveRefetch({ data: beneficiaryUser, isError: false })
+    resolveRefetch()
 
     await waitFor(() =>
       expect(navigate).toHaveBeenCalledWith('SubscriptionStackNavigator', {
