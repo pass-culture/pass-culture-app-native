@@ -247,6 +247,13 @@ type LoginParams = {
   venueId?: number
 }
 
+type LoginWithOneTimePasswordParams = {
+  mfaToken: string
+  offerId?: number
+  artistId?: string
+  venueId?: number
+}
+
 type FakeDoorModalParams = {
   surveyKey: StorageKey
   surveyUrl: string
@@ -295,7 +302,7 @@ export type RootStackParamList = {
   Login?: LoginParams
   LoginMethods?: LoginParams
   LoginMethodsWithLastLoginInfo?: LoginParams
-  LoginWithOneTimePassword?: undefined
+  LoginWithOneTimePassword?: LoginWithOneTimePasswordParams
   OneTimePasswordLimit?: undefined
   Maintenance: undefined
   MandatoryUpdatePersonalData: undefined

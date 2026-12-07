@@ -10,7 +10,9 @@ import {
   FavoriteVenueResponse,
   OauthStateResponseV2,
   RecreditType,
+  SecondFactor,
   SigninResponseV2,
+  SigninResponseV3,
 } from 'api/gen'
 import { AuthContext } from 'features/auth/context/AuthContext'
 import { FavoriteType } from 'features/favorites/enum'
@@ -26,6 +28,7 @@ import { beneficiaryUser } from 'fixtures/user'
 import { analytics } from 'libs/analytics/provider'
 import { firebaseAnalytics } from 'libs/firebase/analytics/analytics'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import * as monitoringErrorsModule from 'libs/monitoring/errors'
 import { NetworkErrorFixture, UnknownErrorFixture } from 'libs/recaptcha/fixtures'
 import { storage } from 'libs/storage'
@@ -60,6 +63,9 @@ const apiPostOfferFavoriteSpy = jest.spyOn(API.api, 'postNativeV2MeFavoritesOffe
 const apiPostArtistFavoriteSpy = jest.spyOn(API.api, 'postNativeV2MeFavoritesArtists')
 const apiPostVenueFavoriteSpy = jest.spyOn(API.api, 'postNativeV2MeFavoritesVenues')
 const apiSignInSpy = jest.spyOn(API.api, 'postNativeV2Signin')
+const apiSignInV3Spy = jest.spyOn(API.api, 'postNativeV3Signin')
+
+const MFA_TOKEN = 'mfaToken'
 
 jest.mock('react-native/Libraries/Animated/createAnimatedComponent', () => {
   return function createAnimatedComponent(Component: unknown) {
@@ -748,6 +754,121 @@ describe('<Login/>', () => {
       expect(screen.queryByText('Se connecter')).toBeEnabled()
     })
   })
+
+  describe('Login with OTP', () => {
+    beforeEach(() => {
+      setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_OTP])
+      useRoute.mockReturnValue({ params: {} })
+      simulateSigninV3Success()
+    })
+
+    it('should sign in with v3 endpoint and device info', async () => {
+      renderLogin()
+
+      await fillInputs()
+      await user.press(screen.getByText('Se connecter'))
+
+      expect(apiSignInV3Spy).toHaveBeenCalledWith({
+        identifier: 'email@gmail.com',
+        password: 'user@AZERTY123',
+        deviceInfo: {
+          deviceId: 'ad7b7b5a169641e27cadbdb35adad9c4ca23099a',
+          os: 'iOS',
+          source: 'iPhone 13',
+        },
+      })
+      expect(apiSignInSpy).not.toHaveBeenCalled()
+    })
+
+    it('should navigate to LoginWithOneTimePassword with the mfa token when signin is successful', async () => {
+      renderLogin()
+
+      await fillInputs()
+      await user.press(screen.getByText('Se connecter'))
+
+      expect(navigate).toHaveBeenCalledWith('LoginWithOneTimePassword', { mfaToken: MFA_TOKEN })
+      expect(navigateToHome).not.toHaveBeenCalled()
+    })
+
+    describe('when login comes with from, offer, artist and venue params', () => {
+      beforeEach(() => {
+        useRoute.mockReturnValue({
+          params: { offerId: 1, artistId: 'artistId', venueId: 2, from: StepperOrigin.FAVORITE },
+        })
+      })
+
+      it('should forward them to LoginWithOneTimePassword', async () => {
+        renderLogin()
+
+        await fillInputs()
+        await user.press(screen.getByText('Se connecter'))
+
+        expect(navigate).toHaveBeenCalledWith('LoginWithOneTimePassword', {
+          offerId: 1,
+          artistId: 'artistId',
+          venueId: 2,
+          from: StepperOrigin.FAVORITE,
+          mfaToken: MFA_TOKEN,
+        })
+      })
+    })
+
+    it('should display wrong credentials error message when signin fails', async () => {
+      simulateSigninV3Failure(400, { general: ['Identifiant ou Mot de passe incorrect'] })
+      renderLogin()
+
+      await fillInputs()
+      await user.press(screen.getByText('Se connecter'))
+
+      expect(screen.getByText('E-mail ou mot de passe incorrect')).toBeOnTheScreen()
+      expect(navigate).not.toHaveBeenCalledWith('LoginWithOneTimePassword', expect.anything())
+    })
+
+    it('should display remaining ban time when account is temporarily banned', async () => {
+      const NOW_IN_SECONDS = 1_700_000_000
+      jest.setSystemTime(NOW_IN_SECONDS * 1000)
+      simulateSigninV3Failure(403, { banExpiration: NOW_IN_SECONDS + 120 })
+      renderLogin()
+
+      await fillInputs()
+      await user.press(screen.getByText('Se connecter'))
+
+      expect(
+        screen.getByText('Ce compte est temporairement bloqué. Réessaye dans 2 minutes')
+      ).toBeOnTheScreen()
+    })
+
+    describe('with reCAPTCHA', () => {
+      beforeAll(() => setSettingsMock())
+
+      afterAll(() => setSettingsMock({ patchSettingsWith: { isRecaptchaEnabled: false } }))
+
+      it('should sign in with v3 endpoint and captcha token when reCAPTCHA challenge is successful', async () => {
+        renderLogin()
+
+        await fillInputs()
+        await user.press(screen.getByText('Se connecter'))
+
+        const recaptchaWebview = screen.getByTestId('recaptcha-webview')
+        await simulateWebviewMessage(
+          recaptchaWebview,
+          '{ "message": "success", "token": "fakeToken" }'
+        )
+
+        expect(apiSignInV3Spy).toHaveBeenCalledWith({
+          identifier: 'email@gmail.com',
+          password: 'user@AZERTY123',
+          captchaToken: 'fakeToken',
+          deviceInfo: {
+            deviceId: 'ad7b7b5a169641e27cadbdb35adad9c4ca23099a',
+            os: 'iOS',
+            source: 'iPhone 13',
+          },
+        })
+        expect(apiSignInSpy).not.toHaveBeenCalled()
+      })
+    })
+  })
 })
 
 const fillInputs = async () => {
@@ -784,6 +905,17 @@ function simulateSignin200(accountState: AccountState) {
     refreshToken: 'refreshToken',
     accountState,
   })
+}
+
+function simulateSigninV3Success() {
+  mockServer.postApi<SigninResponseV3>('/v3/signin', {
+    availableMfas: [{ mfaToken: MFA_TOKEN, type: SecondFactor.OTP_MAIL }],
+    expiration: 1_700_000_000,
+  })
+}
+
+function simulateSigninV3Failure(statusCode: number, data: object) {
+  mockServer.postApi('/v3/signin', { responseOptions: { statusCode, data } })
 }
 
 function simulateSigninWrongCredentials() {

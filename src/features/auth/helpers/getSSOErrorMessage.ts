@@ -20,7 +20,8 @@ export const getSnackbarSSOErrorMessage = ({
   response,
   context,
 }: GetSnackbarSSOErrorMessageProps) => {
-  const failureCode = response.content?.code
+  const content = response.content
+  const failureCode = content && 'code' in content ? content.code : undefined
   const tooManyRequestStatusCode = response.statusCode === 429
   const tooManyAttemptsErrorCodes = failureCode === 'TOO_MANY_ATTEMPTS'
 

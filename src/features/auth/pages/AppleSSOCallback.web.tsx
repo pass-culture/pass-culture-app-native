@@ -42,7 +42,8 @@ export const AppleSSOCallback = () => {
 
   const handleFailure = useCallback(
     (response: SignInResponseFailure) => {
-      const failureCode = response.content?.code
+      const content = response.content
+      const failureCode = content && 'code' in content ? content.code : undefined
 
       eventMonitoring.captureException(
         new Error(`Apple SSO sign-in failed: ${failureCode ?? 'unknown'}`),
@@ -58,8 +59,9 @@ export const AppleSSOCallback = () => {
 
       if (failureCode === 'SSO_EMAIL_NOT_FOUND') {
         resetFromRef('SignupMethods', {
-          accountCreationToken: response.content?.accountCreationToken,
-          email: response.content?.email,
+          accountCreationToken:
+            content && 'accountCreationToken' in content ? content.accountCreationToken : undefined,
+          email: content && 'email' in content ? content.email : undefined,
           from: context?.type === 'signup' ? StepperOrigin.SIGNUP : StepperOrigin.LOGIN,
           ssoProvider: Provider.APPLE,
         })
