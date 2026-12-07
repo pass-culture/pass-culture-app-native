@@ -1,7 +1,7 @@
 import React from 'react'
 
 import * as useOneTimePasswordAttemptsModule from 'features/auth/helpers/useOneTimePasswordAttempts'
-import * as formatRemainingTimeModule from 'shared/times/formatRemainingTime'
+import * as formatRemainingTimeModule from 'features/auth/helpers/formatOtpRemainingTime'
 import { render, screen } from 'tests/utils'
 
 import { OneTimePasswordLimit } from './OneTimePasswordLimit'
@@ -45,7 +45,7 @@ describe('<OneTimePasswordLimit />', () => {
 
     expect(screen.getByText('1 heure.')).toBeOnTheScreen()
 
-    expect(formatRemainingTimeModule.formatRemainingTime).toHaveBeenCalledWith(3600)
+    expect(formatRemainingTimeModule.formatOtpRemainingTime).toHaveBeenCalledWith(3600)
   })
 
   it('should display the login and home buttons', () => {

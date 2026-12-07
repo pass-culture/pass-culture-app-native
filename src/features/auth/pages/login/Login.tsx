@@ -5,11 +5,11 @@ import { useForm } from 'react-hook-form'
 import { Keyboard } from 'react-native'
 import styled from 'styled-components/native'
 
-import { OtpStatusBanner } from 'features/auth/components/OtpStatusBanner'
+import { getAndFormatOtpRemainingTime } from 'features/auth/helpers/getAndFormatOtpRemainingTime'
 import { getSSOErrorMessage } from 'features/auth/helpers/getSSOErrorMessage'
-import { useOneTimePasswordAttempts } from 'features/auth/helpers/useOneTimePasswordAttempts'
 import { loginSchema } from 'features/auth/pages/login/schema/loginSchema'
 import { useSignInMutation } from 'features/auth/queries/useSignInMutation'
+import { useSignInV3Mutation } from 'features/auth/queries/useSigninV3Mutation'
 import { SignInResponseFailure } from 'features/auth/types'
 import {
   StepperOrigin,
@@ -51,9 +51,6 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
   const { navigate } = useNavigation<UseNavigationType>()
   const [isDoingReCaptchaChallenge, setIsDoingReCaptchaChallenge] = useState(false)
 
-  const { remainingSeconds, hasReachedMaxCodeAttempts, saveLoginEmail, loginEmail } =
-    useOneTimePasswordAttempts()
-
   const {
     handleSubmit,
     control,
@@ -85,12 +82,14 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
 
   const handleSigninFailure = useCallback(
     (response: SignInResponseFailure) => {
-      const failureCode = response.content?.code
+      const content = response.content
+      const failureCode = content && 'code' in content ? content.code : undefined
       setFocus('email')
       if (failureCode === 'SSO_EMAIL_NOT_FOUND') {
         navigate('SignupMethods', {
-          accountCreationToken: response.content?.accountCreationToken,
-          email: response.content?.email,
+          accountCreationToken:
+            content && 'accountCreationToken' in content ? content.accountCreationToken : undefined,
+          email: content && 'email' in content ? content.email : undefined,
           from: StepperOrigin.LOGIN,
           ssoProvider: response.provider,
         })
@@ -109,6 +108,9 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
         setErrorMessage('Erreur réseau. Tu peux réessayer une fois la connexion réétablie')
       } else if (response.statusCode === 429 || failureCode === 'TOO_MANY_ATTEMPTS') {
         setErrorMessage('Nombre de tentatives dépassé. Réessaye dans 1 minute')
+      } else if (response.statusCode === 403 && content && 'banExpiration' in content) {
+        const remainingTime = getAndFormatOtpRemainingTime(content.banExpiration)
+        setErrorMessage(`Ce compte est temporairement inaccessible. Réessaye dans ${remainingTime}`)
       } else {
         setErrorMessage('E-mail ou mot de passe incorrect')
       }
@@ -116,14 +118,24 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
     [getValues, navigate, setErrorMessage, setFocus, setFormErrors]
   )
 
-  const { mutate: signIn, isPending } = useSignInMutation({
+  const { mutate: signIn, isPending: isSignInPending } = useSignInMutation({
     doNotNavigateOnSigninSuccess: props.doNotNavigateOnSigninSuccess,
     params,
     setErrorMessage,
     onFailure: handleSigninFailure,
   })
 
-  const shouldDisableLoginButton = !isValid || isPending || isDoingReCaptchaChallenge
+  const { mutate: signInV3, isPending: isSignInV3Pending } = useSignInV3Mutation({
+    params: {
+      offerId: params?.offerId,
+      artistId: params?.artistId,
+      venueId: params?.venueId,
+    },
+    onFailure: handleSigninFailure,
+  })
+
+  const shouldDisableLoginButton =
+    !isValid || isSignInPending || isSignInV3Pending || isDoingReCaptchaChallenge
 
   const openReCaptchaChallenge = useCallback(() => {
     setIsDoingReCaptchaChallenge(true)
@@ -158,10 +170,12 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
     (token: string) => {
       setIsDoingReCaptchaChallenge(false)
       void handleSubmit((data) =>
-        signIn({ identifier: data.email, password: data.password, token })
+        enableOTP
+          ? signInV3({ identifier: data.email, password: data.password, captchaToken: token })
+          : signIn({ identifier: data.email, password: data.password, token })
       )()
     },
-    [handleSubmit, signIn]
+    [handleSubmit, signIn, signInV3, enableOTP]
   )
 
   const onSubmit = useCallback(
@@ -169,18 +183,20 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
       if (shouldDisableLoginButton) return
       setErrorMessage('')
       Keyboard.dismiss()
-      if (enableOTP) await saveLoginEmail(data.email)
       if (isRecaptchaEnabled) openReCaptchaChallenge()
-      else signIn({ identifier: data.email, password: data.password })
+      else {
+        if (enableOTP) signInV3({ identifier: data.email, password: data.password })
+        else signIn({ identifier: data.email, password: data.password })
+      }
     },
     [
       shouldDisableLoginButton,
       setErrorMessage,
       enableOTP,
-      saveLoginEmail,
       isRecaptchaEnabled,
       openReCaptchaChallenge,
       signIn,
+      signInV3,
     ]
   )
 
@@ -249,13 +265,6 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
                   icon={Key}
                 />
               </ButtonContainer>
-              {enableOTP ? (
-                <OtpStatusBanner
-                  isAccountLocked={hasReachedMaxCodeAttempts}
-                  remainingSeconds={remainingSeconds}
-                  email={loginEmail}
-                />
-              ) : null}
               <Button
                 fullWidth
                 wording="Se connecter"

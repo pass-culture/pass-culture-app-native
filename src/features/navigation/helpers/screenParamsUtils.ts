@@ -16,6 +16,7 @@ type ScreensRequiringParsing = Extract<
   | 'Login'
   | 'LoginMethods'
   | 'LoginMethodsWithLastLoginInfo'
+  | 'LoginWithOneTimePassword'
   | 'Offer'
   | 'OfferPreview'
   | 'OfferVideoPreview'
@@ -127,6 +128,12 @@ export const screenParamsParser: ParamsParsers = {
     artistId: identityFn,
     venueId: identityFn,
     from: identityFn,
+  },
+  LoginWithOneTimePassword: {
+    mfaToken: identityFn,
+    offerId: identityFn,
+    artistId: identityFn,
+    venueId: identityFn,
   },
   Offer: {
     id: Number,

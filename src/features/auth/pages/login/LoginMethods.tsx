@@ -3,11 +3,9 @@ import React, { useCallback, useEffect } from 'react'
 import styled from 'styled-components/native'
 
 import { AuthenticationButton } from 'features/auth/components/AuthenticationButton/AuthenticationButton'
-import { OtpStatusBanner } from 'features/auth/components/OtpStatusBanner'
 import { SSOButtonAppleBase } from 'features/auth/components/SSOButton/SSOButtonAppleBase'
 import { SSOButtonGoogleBase } from 'features/auth/components/SSOButton/SSOButtonGoogleBase'
 import { getSnackbarSSOErrorMessage } from 'features/auth/helpers/getSSOErrorMessage'
-import { useOneTimePasswordAttempts } from 'features/auth/helpers/useOneTimePasswordAttempts'
 import { useSignInMutation } from 'features/auth/queries/useSignInMutation'
 import { SignInResponseFailure } from 'features/auth/types'
 import {
@@ -37,9 +35,6 @@ export const LoginMethods = () => {
   const { navigate } = useNavigation<UseNavigationType>()
   const { params } = useRoute<UseRouteType<'LoginMethods'>>()
   const enableAppleSSO = useFeatureFlag(RemoteStoreFeatureFlags.WIP_ENABLE_APPLE_SSO)
-  const enableOTP = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_OTP)
-
-  const { remainingSeconds, hasReachedMaxCodeAttempts, loginEmail } = useOneTimePasswordAttempts()
 
   const onLogSignUpAnalytics = useCallback(() => {
     void analytics.logSignUpClicked({ from: 'loginMethods' })
@@ -62,10 +57,13 @@ export const LoginMethods = () => {
 
   const onSSOSignInFailure = useCallback(
     (response: SignInResponseFailure) => {
-      if (response.content?.code === 'SSO_EMAIL_NOT_FOUND') {
+      const content = response.content
+      const failureCode = content && 'code' in content ? content.code : undefined
+      if (failureCode === 'SSO_EMAIL_NOT_FOUND') {
         return navigate('SignupForm', {
-          accountCreationToken: response.content?.accountCreationToken,
-          email: response.content?.email,
+          accountCreationToken:
+            content && 'accountCreationToken' in content ? content.accountCreationToken : undefined,
+          email: content && 'email' in content ? content.email : undefined,
           from: StepperOrigin.LOGIN_METHODS,
           ssoProvider: response.provider,
         })
@@ -119,13 +117,6 @@ export const LoginMethods = () => {
                   }}
                 />
               </ButtonContainer>
-              {enableOTP ? (
-                <OtpStatusBanner
-                  isAccountLocked={hasReachedMaxCodeAttempts}
-                  remainingSeconds={remainingSeconds}
-                  email={loginEmail}
-                />
-              ) : null}
               <Separator text="ou" />
               <InternalTouchableLink
                 as={Button}
