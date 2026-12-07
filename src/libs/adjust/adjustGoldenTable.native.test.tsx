@@ -236,6 +236,14 @@ const App = ({
   return null
 }
 
+// In auto mode, the bridge answers every call, including the ones made by an answered callback
+const answerAllIsEnabled = async () => {
+  for (let i = 0; i < 5 && sdk.pendingIsEnabled.length > 0; i++) {
+    await answerIsEnabled()
+    await settle()
+  }
+}
+
 // Lets the promises (storage, react-query, async callbacks) settle between two steps
 const settle = async () => {
   for (let i = 0; i < 10; i++) {
@@ -266,7 +274,7 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
   const homeId = given.spectacleVivantHome ? TESTING_SPECTACLE_VIVANT_HOME_ID : 'otherHomeId'
   const { rerender } = render(reactQueryProviderHOC(<App homeId={homeId} onCookies={onCookies} />))
   await settle()
-  if (autoAnswer) await answerIsEnabled()
+  if (autoAnswer) await answerAllIsEnabled()
 
   for (const step of steps) {
     switch (step.do) {
@@ -313,7 +321,7 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
         break
     }
     await settle()
-    if (autoAnswer) await answerIsEnabled()
+    if (autoAnswer) await answerAllIsEnabled()
     await settle()
   }
 

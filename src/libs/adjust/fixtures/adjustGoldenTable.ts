@@ -126,8 +126,8 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'PC-44471',
     { storedConsent: 'none' },
     [{ do: 'accept' }],
-    'PC-44471, wanted: enable() and the measurement consent before initSdk',
-    'Android 01/12: Session tracked (PR #10360, control)'
+    'PC-44471, wanted: enable() before initSdk; the measurement consent after initSdk, so after the install session (Adjust: a consent before the install creates a "Measurement Consent Updated Before Install" link)',
+    'Android 01/12 on master: queue [third_party_sharing, session, measurement_consent]; Session tracked'
   ),
   row(
     'C3',
@@ -187,7 +187,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'PC-44471',
     { storedConsent: 'none', isEnabledAnswers: 'manual' },
     [{ do: 'refuse' }, { do: 'accept' }, { do: 'answerIsEnabled' }, { do: 'wait', ms: 1000 }],
-    'PC-44471, fix: no refusal sent to Adjust after the acceptance'
+    'PC-44471, fix: no refusal sent to Adjust after the acceptance, so the measurement consent follows initSdk'
   ),
   row(
     'C10',

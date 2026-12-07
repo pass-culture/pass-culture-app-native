@@ -11,14 +11,14 @@
     "calls": [
       "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
       "enable",
-      "measurementConsent(true)",
       "config(appToken, sandbox)",
       "attConsentWaitingInterval(60)",
       "disableDeferredDeeplinkOpening",
       "initSdk",
       "attStatus?",
       "attRequest",
-      "firebase(campaignTrackerEnabled)"
+      "firebase(campaignTrackerEnabled)",
+      "measurementConsent(true)"
     ],
     "markers": null,
     "pending": {
@@ -130,14 +130,14 @@
     "calls": [
       "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
       "enable",
-      "measurementConsent(true)",
       "config(appToken, sandbox)",
       "attConsentWaitingInterval(60)",
       "disableDeferredDeeplinkOpening",
       "initSdk",
       "attStatus?",
       "attRequest",
-      "firebase(campaignTrackerEnabled)"
+      "firebase(campaignTrackerEnabled)",
+      "measurementConsent(true)"
     ],
     "markers": null,
     "pending": {
@@ -259,7 +259,6 @@
     "calls": [
       "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
       "enable",
-      "measurementConsent(true)",
       "config(appToken, sandbox)",
       "attConsentWaitingInterval(60)",
       "disableDeferredDeeplinkOpening",
@@ -267,6 +266,7 @@
       "attStatus?",
       "attRequest",
       "firebase(campaignTrackerEnabled)",
+      "measurementConsent(true)",
       "event(SPECTACLE_VIVANT)"
     ],
     "markers": null,
@@ -371,7 +371,6 @@
     "calls": [
       "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
       "enable",
-      "measurementConsent(true)",
       "config(appToken, sandbox)",
       "attConsentWaitingInterval(60)",
       "disableDeferredDeeplinkOpening",
@@ -379,6 +378,7 @@
       "attStatus?",
       "attRequest",
       "firebase(campaignTrackerEnabled)",
+      "measurementConsent(true)",
       "event(COMPLETE_BENEFICIARY)",
       "event(COMPLETE_BENEFICIARY_18)"
     ],
@@ -425,14 +425,14 @@
     "calls": [
       "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
       "enable",
-      "measurementConsent(true)",
       "config(appToken, sandbox)",
       "attConsentWaitingInterval(60)",
       "disableDeferredDeeplinkOpening",
       "initSdk",
       "attStatus?",
       "attRequest",
-      "firebase(campaignTrackerEnabled)"
+      "firebase(campaignTrackerEnabled)",
+      "measurementConsent(true)"
     ],
     "markers": null,
     "pending": {
@@ -681,14 +681,14 @@
       "processDeeplink(campaign, kept until init)",
       "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
       "enable",
-      "measurementConsent(true)",
       "config(appToken, sandbox)",
       "attConsentWaitingInterval(60)",
       "disableDeferredDeeplinkOpening",
       "initSdk",
       "attStatus?",
       "attRequest",
-      "firebase(campaignTrackerEnabled)"
+      "firebase(campaignTrackerEnabled)",
+      "measurementConsent(true)"
     ],
     "markers": null,
     "pending": {
