@@ -12,7 +12,6 @@ import { View, ViewStyle } from 'react-native'
 import { useTheme } from 'styled-components'
 
 import { MovieCalendar } from 'features/offer/components/MovieCalendar/MovieCalendar'
-import { SpecialEventBannerProps } from 'features/offer/components/OfferCine/SpecialEventBanner'
 import { useDaysSelector } from 'features/offer/helpers/useDaysSelector/useDaysSelector'
 import { Anchor } from 'ui/components/anchor/Anchor'
 import { AnchorNames } from 'ui/components/anchor/anchor-name'
@@ -37,8 +36,15 @@ export const MovieCalendarProvider: React.FC<{
   children: React.ReactNode
   containerStyle?: ViewStyle
   initialDates?: Date[]
-  specialEventBannerProps?: SpecialEventBannerProps
-}> = ({ containerStyle, children, initialDates = [], specialEventBannerProps }) => {
+  specialEventBannerTitle?: string
+  specialEventBannerOnBeforeNavigate?: VoidFunction
+}> = ({
+  containerStyle,
+  children,
+  initialDates = [],
+  specialEventBannerTitle,
+  specialEventBannerOnBeforeNavigate,
+}) => {
   const { dates, selectedDate, setSelectedDate, setDates } = useDaysSelector(initialDates)
   const [disabledDates, setDisabledDates] = useState<Date[]>([])
   const flatListRef = useRef<FlashListRef<Date> | null>(null)
@@ -124,7 +130,8 @@ export const MovieCalendarProvider: React.FC<{
               itemWidth={itemWidth}
               onItemLayout={onItemLayout}
               shouldDisplaySpecialEventBanner={shouldDisplaySpecialEventBanner}
-              specialEventBannerProps={specialEventBannerProps}
+              specialEventBannerTitle={specialEventBannerTitle}
+              specialEventBannerOnBeforeNavigate={specialEventBannerOnBeforeNavigate}
             />
           </Anchor>
         </View>

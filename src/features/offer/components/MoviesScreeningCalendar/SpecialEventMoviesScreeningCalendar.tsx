@@ -25,10 +25,8 @@ export const SpecialEventMoviesScreeningCalendar: FunctionComponent<Props> = ({ 
   return (
     <MovieCalendarProvider
       initialDates={next15Dates}
-      specialEventBannerProps={{
-        title: 'Des séances spéciales sont disponibles dans ce lieu.',
-        onBeforeNavigate,
-      }}>
+      specialEventBannerTitle="Des séances spéciales sont disponibles dans ce lieu."
+      specialEventBannerOnBeforeNavigate={onBeforeNavigate}>
       <SpecialEventVenueCalendar venueOffers={venueOffers} offerIds={offerIds} />
     </MovieCalendarProvider>
   )

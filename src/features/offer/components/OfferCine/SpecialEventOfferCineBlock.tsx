@@ -76,10 +76,8 @@ export const SpecialEventOfferCineBlock: FC<Props> = ({ title, onSeeVenuePress, 
       <MovieCalendarProvider
         initialDates={next15Dates}
         containerStyle={getCalendarStyle(theme)}
-        specialEventBannerProps={{
-          title: 'Des séances spéciales sont disponibles pour ce film.',
-          onBeforeNavigate,
-        }}>
+        specialEventBannerTitle="Des séances spéciales sont disponibles pour ce film."
+        specialEventBannerOnBeforeNavigate={onBeforeNavigate}>
         <SpecialEventOfferCineContent offer={offer} onSeeVenuePress={onSeeVenuePress} />
       </MovieCalendarProvider>
     </Container>

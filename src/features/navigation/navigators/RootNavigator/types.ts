@@ -332,6 +332,7 @@ export type RootStackParamList = {
   _DeeplinkOnlySignupMethods1: SignupParams
   SignupForm: SignupParams
   _DeeplinkOnlySignupForm1: SignupParams
+  SpecialEventFAQWebview: undefined
   SubscriptionStackNavigator?: NavigatorScreenParams<SubscriptionStackParamList>
   TabNavigator: NavigatorScreenParams<TabParamList>
   ThematicHome: ThematicHomeParams
