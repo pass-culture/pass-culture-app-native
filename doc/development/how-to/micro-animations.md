@@ -1,48 +1,48 @@
-# Micro-animations : guidelines dev
+# Micro-animations: dev guidelines
 
-> Guidelines génériques. Exemple d'implémentation : [AnimatedFavoriteIcon](../../../src/ui/components/AnimatedFavoriteIcon.tsx) (cœur du bouton favori).
+> Generic guidelines. Implementation example: [AnimatedFavoriteIcon](../../../src/ui/components/AnimatedFavoriteIcon.tsx) (heart of the favorite button).
 
-Une micro-animation est une animation courte (< 1 s) déclenchée par une action de l'utilisateur sur un élément d'UI : pop d'une icône, rebond, coche, toggle, fondu, cassure…
+A micro-animation is a short animation (< 1 s) triggered by a user action on a UI element: icon pop, bounce, checkmark, toggle, fade, break…
 
-## Quel outil choisir
+## Which tool to choose
 
-| Besoin | Outil |
+| Need | Tool |
 | --- | --- |
-| Micro-interaction sur une icône existante (pop, rebond, fondu, cassure, rotation…) | **Reanimated + icônes SVG du DS** |
-| Transition d'UI simple (apparition, déplacement, couleur) | **Reanimated** (`useAnimatedStyle`, `entering`/`exiting`, ou les animations CSS de Reanimated 4) |
-| Illustration narrative riche (succès, onboarding, chargement illustré), morphing de tracés, particules | **Lottie** |
+| Micro-interaction on an existing icon (pop, bounce, fade, break, rotation…) | **Reanimated + DS SVG icons** |
+| Simple UI transition (appearance, movement, color) | **Reanimated** (`useAnimatedStyle`, `entering`/`exiting`, or Reanimated 4 CSS animations) |
+| Rich narrative illustration (success, onboarding, illustrated loading), path morphing, particles | **Lottie** |
 
-Tout le nécessaire est déjà dans le projet : `react-native-reanimated` (v4), `react-native-worklets`, `react-native-svg` et les icônes de `ui/svg/icons`.
+Everything needed is already in the project: `react-native-reanimated` (v4), `react-native-worklets`, `react-native-svg` and the icons in `ui/svg/icons`.
 
-Pourquoi pas Lottie pour les micro-animations :
+Why not Lottie for micro-animations:
 
-- il faut un export designer à chaque retouche, et le JSON est illisible en review ;
-- la couleur doit être patchée à l'exécution pour suivre le thème ([ThemedStyledLottieView](../../../src/ui/animations/ThemedStyledLottieView.tsx)) ;
-- l'animation se pilote en _frames_, avec des contournements spécifiques au web ;
-- le rendu n'est pas testable, car Lottie est mocké par une `View` vide en test.
+- every tweak requires a designer export, and the JSON is unreadable in review;
+- the color must be patched at runtime to follow the theme ([ThemedStyledLottieView](../../../src/ui/animations/ThemedStyledLottieView.tsx));
+- the animation is driven in _frames_, with web-specific workarounds;
+- the rendering is not testable, since Lottie is mocked by an empty `View` in tests.
 
-Options écartées : les sprites (raster, pas de thème, poids), Skia (dépendance lourde, web via wasm), Rive (reste un asset designer).
+Rejected options: sprites (raster, no theming, weight), Skia (heavy dependency, web via wasm), Rive (still a designer asset).
 
-## Le modèle : une timeline + des pistes de keyframes
+## The model: a timeline + keyframe tracks
 
-On reprend le modèle d'After Effects / Figma, en TypeScript :
+We reuse the After Effects / Figma model, in TypeScript:
 
-1. **Une horloge** : une shared value `elapsedTime` qui va de `0` à `duration` (ms) en linéaire.
-2. **Des pistes** : chaque propriété animée est une liste de keyframes `{ at: ms, value }` (type `KeyframeTrack`).
-3. **Une lecture** : dans `useAnimatedStyle`, `interpolateKeyframes(elapsedTime.value, piste)` donne la valeur à l'instant courant.
+1. **A clock**: an `elapsedTime` shared value going linearly from `0` to `duration` (ms).
+2. **Tracks**: each animated property is a list of keyframes `{ at: ms, value }` (`KeyframeTrack` type).
+3. **A playhead**: in `useAnimatedStyle`, `interpolateKeyframes(elapsedTime.value, track)` gives the value at the current time.
 
-Le helper [interpolateKeyframes.ts](../../../src/shared/animations/interpolateKeyframes.ts) applique entre deux keyframes un easing `t² (3 − 2t)`. C'est exactement `cubic-bezier(0.33, 0, 0.67, 1)`, l'« Easy Ease » par défaut d'After Effects. Avant la première keyframe (ou après la dernière), la première (ou dernière) valeur est conservée.
+The [interpolateKeyframes.ts](../../../src/shared/animations/interpolateKeyframes.ts) helper applies a `t² (3 − 2t)` easing between two keyframes. This is exactly `cubic-bezier(0.33, 0, 0.67, 1)`, the default After Effects "Easy Ease". Before the first keyframe (or after the last one), the first (or last) value is held.
 
-Ce modèle plutôt que des `withSequence(withTiming(…))` imbriqués, parce que :
+This model rather than nested `withSequence(withTiming(…))`, because:
 
-- les **données** de l'animation sont séparées du code, donc relisibles et modifiables avec un designer ;
-- toutes les propriétés partagent **la même horloge**, donc leur synchronisation est garantie ;
-- on transcrit directement une spec designer (ou un Lottie existant) sans la réinterpréter.
+- the animation **data** is separated from the code, so it can be reviewed and edited with a designer;
+- all properties share **the same clock**, so their synchronization is guaranteed;
+- a designer spec (or an existing Lottie) is transcribed directly without reinterpreting it.
 
-### Gabarit
+### Template
 
 ```ts
-// ui/animations/xxxKeyframes.ts : données pures, une piste par propriété
+// ui/animations/xxxKeyframes.ts: pure data, one track per property
 export const XXX_DURATION = 400
 
 export const xxxKeyframes = {
@@ -59,7 +59,7 @@ export const xxxKeyframes = {
 ```
 
 ```tsx
-// Composant
+// Component
 const elapsedTime = useSharedValue(0)
 
 useEffect(
@@ -81,7 +81,7 @@ const iconStyle = useAnimatedStyle(
     opacity: interpolateKeyframes(elapsedTime.value, xxxKeyframes.iconOpacity),
     transform: [{ scale: interpolateKeyframes(elapsedTime.value, xxxKeyframes.iconScale) }],
   }),
-  [elapsedTime] // obligatoire pour le web, voir plus bas
+  [elapsedTime] // required for web, see below
 )
 
 return (
@@ -91,49 +91,49 @@ return (
 )
 ```
 
-## Règles
+## Rules
 
-1. **Animer les icônes du DS, pas de nouveaux assets.** On enveloppe l'icône existante dans des `Animated.View`. Si une forme manque, on l'ajoute au DS comme un SVG classique.
-2. **N'animer que `transform` et `opacity`** sur des `Animated.View`. C'est exécuté hors du thread JS, et le rendu est identique sur iOS, Android et web. On évite `useAnimatedProps` sur les props SVG (`Path`, etc.), moins fiable sur le web et plus coûteux.
-3. **Une horloge par animation.** Pas de `withSequence` concurrents qui se désynchronisent.
-4. **Couleurs = tokens du thème**, passés en props aux icônes. Jamais de couleur en dur.
-5. **Point d'ancrage** : par défaut le centre de la vue. Utiliser `transformOrigin` (ex. `'bottom'`) en style **statique**.
-6. **Un calque = un `Animated.View`** en `position: 'absolute'`, pour superposer et animer indépendamment plusieurs icônes (ex. un fondu enchaîné contour → plein).
-7. **Durée** : 200 à 500 ms. Si l'élément est bloqué pendant l'animation (anti double tap), au-delà de 600 ms il faut en discuter avec le design.
-8. **Storybook** : ajouter chaque micro-animation à la story `Fondations/Animations` ([Animations.stories.tsx](../../../src/ui/storybook/Animations.stories.tsx), `CodeAnimations`), où elle est jouée en boucle au survol. C'est le support de revue design.
+1. **Animate DS icons, no new assets.** Wrap the existing icon in `Animated.View`s. If a shape is missing, add it to the DS as a regular SVG.
+2. **Only animate `transform` and `opacity`** on `Animated.View`s. This runs off the JS thread, and rendering is identical on iOS, Android and web. Avoid `useAnimatedProps` on SVG props (`Path`, etc.), which is less reliable on web and more expensive.
+3. **One clock per animation.** No concurrent `withSequence`s that drift out of sync.
+4. **Colors = theme tokens**, passed as props to the icons. Never hardcoded colors.
+5. **Anchor point**: the center of the view by default. Use `transformOrigin` (e.g. `'bottom'`) as a **static** style.
+6. **One layer = one `Animated.View`** with `position: 'absolute'`, to stack and independently animate several icons (e.g. a crossfade outline → filled).
+7. **Duration**: 200 to 500 ms. If the element is locked during the animation (double-tap protection), anything above 600 ms must be discussed with design.
+8. **Storybook**: add each micro-animation to the `Fondations/Animations` story ([Animations.stories.tsx](../../../src/ui/storybook/Animations.stories.tsx), `CodeAnimations`), where it plays in a loop on hover. This is the design review medium.
 
-## Technique : découper une icône en morceaux
+## Technique: splitting an icon into pieces
 
-Pour casser, ouvrir ou éclater une icône sans nouvel asset :
+To break, open or burst an icon without a new asset:
 
-- exporter le tracé et le viewBox de l'icône depuis son fichier (`export const XXX_PATH`, `XXX_VIEWBOX`) ;
-- rendre l'icône une fois par morceau, chaque copie découpée par un `ClipPath` SVG (`Defs` > `ClipPath` > `Polygon`). Le polygone est une donnée (liste de points dans le viewBox), à mettre à côté des keyframes ;
-- animer chaque morceau via son `Animated.View` parent.
+- export the icon's path and viewBox from its file (`export const XXX_PATH`, `XXX_VIEWBOX`);
+- render the icon once per piece, each copy clipped by an SVG `ClipPath` (`Defs` > `ClipPath` > `Polygon`). The polygon is data (a list of points in the viewBox), to be stored next to the keyframes;
+- animate each piece via its parent `Animated.View`.
 
-Attention :
+Watch out:
 
-- **Id de `ClipPath` unique par instance** : sur le web, les ids SVG sont globaux au document. Utiliser `useId()` en retirant les caractères non `[\w-]`, qui cassent `url(#id)`.
-- **Liseré d'anti-aliasing** à la jointure : faire déborder légèrement chaque morceau sur la ligne de coupe (≈ 0,3 unité du viewBox). Hors animation, afficher l'icône entière.
+- **Unique `ClipPath` id per instance**: on web, SVG ids are global to the document. Use `useId()` and strip characters other than `[\w-]`, which break `url(#id)`.
+- **Anti-aliasing seam** at the joint: make each piece slightly overlap the cut line (≈ 0.3 viewBox units). Outside the animation, display the whole icon.
 
-## Pièges
+## Pitfalls
 
-- **Web : toujours passer les shared values lues dans les deps de `useAnimatedStyle`.** Le build web (Vite) n'utilise pas le plugin Babel `react-native-worklets/plugin`, donc Reanimated ne détecte pas les shared values lues dans le worklet. Sans elles en dépendances, le style n'est jamais recalculé et seul l'état final s'affiche. C'est la même convention que dans [CarouselDot](../../../src/ui/components/CarouselDot/CarouselDot.tsx).
-- **Fin d'animation : un timer JS, pas le callback de `withTiming`.** En Jest, Reanimated est mocké : `withTiming` appelle son callback de façon synchrone et `withSequence` renvoie `0`. Un `setTimeout(onAnimationFinish, duration)` nettoyé dans le cleanup de l'effet rend la fin déterministe et testable.
-- **Réduction des animations** : `withTiming` respecte la préférence système (`ReduceMotion.System`) et saute à l'état final. L'état final doit donc se suffire à lui-même.
-- **Accessibilité** : l'état ne doit jamais être porté uniquement par l'animation (label, `accessibilityState`…).
+- **Web: always pass the shared values read in `useAnimatedStyle` deps.** The web build (Vite) does not use the `react-native-worklets/plugin` Babel plugin, so Reanimated cannot detect the shared values read in the worklet. Without them as dependencies, the style is never recomputed and only the final state is displayed. This is the same convention as in [CarouselDot](../../../src/ui/components/CarouselDot/CarouselDot.tsx).
+- **End of animation: a JS timer, not the `withTiming` callback.** In Jest, Reanimated is mocked: `withTiming` calls its callback synchronously and `withSequence` returns `0`. A `setTimeout(onAnimationFinish, duration)` cleared in the effect cleanup makes the end deterministic and testable.
+- **Reduced motion**: `withTiming` respects the system preference (`ReduceMotion.System`) and jumps to the final state. The final state must therefore be self-sufficient.
+- **Accessibility**: state must never be conveyed by the animation alone (label, `accessibilityState`…).
 
 ## Tests
 
-- Les **pistes et helpers** (fonctions pures) se testent en unitaire.
-- Le **comportement** autour de l'animation (élément désactivé pendant l'animation, réactivé après) se teste avec les fake timers : `await act(() => jest.advanceTimersByTime(DURATION))`.
-- Les **valeurs intermédiaires** ne se testent pas en unitaire (Reanimated est mocké). On les vérifie visuellement dans Storybook (`yarn storybook`), qui tourne sur le moteur web, et sur device.
+- **Tracks and helpers** (pure functions) are unit tested.
+- The **behavior** around the animation (element disabled during the animation, re-enabled after) is tested with fake timers: `await act(() => jest.advanceTimersByTime(DURATION))`.
+- **Intermediate values** are not unit tested (Reanimated is mocked). They are checked visually in Storybook (`yarn storybook`), which runs on the web engine, and on device.
 
-## Checklist PR
+## PR checklist
 
-- [ ] Spec designer reçue (durée, keyframes, points d'ancrage, easing, couleurs)
-- [ ] Keyframes dans un fichier de données dédié, typées `KeyframeTrack`
-- [ ] Uniquement `transform` / `opacity`, couleurs issues du thème
-- [ ] Shared values dans les deps de chaque `useAnimatedStyle`
-- [ ] Fin d'animation pilotée par un timer, testée avec les fake timers
-- [ ] Ajoutée à la story `Fondations/Animations`
-- [ ] Vérifié sur web, iOS et Android
+- [ ] Designer spec received (duration, keyframes, anchor points, easing, colors)
+- [ ] Keyframes in a dedicated data file, typed `KeyframeTrack`
+- [ ] Only `transform` / `opacity`, colors from the theme
+- [ ] Shared values in the deps of each `useAnimatedStyle`
+- [ ] End of animation driven by a timer, tested with fake timers
+- [ ] Added to the `Fondations/Animations` story
+- [ ] Checked on web, iOS and Android
