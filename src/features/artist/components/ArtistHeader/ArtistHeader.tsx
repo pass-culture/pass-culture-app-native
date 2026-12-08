@@ -21,7 +21,12 @@ export const ArtistHeader = ({ avatarImage, name }: ArtistHeaderProps) => {
     <ArtistHeaderWrapper gap={4}>
       <Avatar size={AVATAR_LARGE}>
         {avatarImage ? (
-          <StyledImage url={avatarImage} testID="artistAvatar" />
+          <StyledImage
+            url={avatarImage}
+            width={AVATAR_LARGE}
+            height={AVATAR_LARGE}
+            testID="artistAvatar"
+          />
         ) : (
           <DefaultAvatar testID="defaultArtistAvatar" size={50} />
         )}

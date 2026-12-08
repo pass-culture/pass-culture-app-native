@@ -227,7 +227,12 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
           rounded={false}
           borderRadius={designSystem.size.borderRadius.pill}>
           {artist?.image ? (
-            <ArtistImage url={artist.image} testID="ArtistImage" />
+            <ArtistImage
+              url={artist.image}
+              width={AVATAR_SMALL}
+              height={AVATAR_SMALL}
+              testID="ArtistImage"
+            />
           ) : (
             <DefaultAvatar testID="defaultArtistAvatar" />
           )}

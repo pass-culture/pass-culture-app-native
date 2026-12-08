@@ -14,7 +14,7 @@ export const ArtistAvatar: FunctionComponent<ArtistAvatarProps> = ({ imageUrl, s
   return (
     <Avatar size={size}>
       {imageUrl ? (
-        <StyledImage url={imageUrl} testID="artistAvatar" />
+        <StyledImage url={imageUrl} width={size} height={size} testID="artistAvatar" />
       ) : (
         <DefaultAvatar testID="defaultArtistAvatar" size={size} />
       )}

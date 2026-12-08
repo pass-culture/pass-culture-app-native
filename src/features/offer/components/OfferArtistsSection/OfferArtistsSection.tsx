@@ -85,7 +85,12 @@ export const OfferArtistsSection: FunctionComponent<Props> = ({
           rounded={false}
           borderRadius={designSystem.size.borderRadius.pill}>
           {soloArtist?.image ? (
-            <ArtistImage url={soloArtist.image} testID="ArtistImage" />
+            <ArtistImage
+              url={soloArtist.image}
+              width={AVATAR_SMALL}
+              height={AVATAR_SMALL}
+              testID="ArtistImage"
+            />
           ) : (
             <DefaultAvatar testID="defaultArtistAvatar" />
           )}

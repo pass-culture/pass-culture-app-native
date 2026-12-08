@@ -20,7 +20,12 @@ export const HorizontalArtistTile = ({ artist, onBeforeNavigate }: ArtistItemPro
     <Container>
       <Avatar size={AVATAR_SMALL} {...artist}>
         {artist.image ? (
-          <StyledImage url={artist.image} testID="artistAvatar" />
+          <StyledImage
+            url={artist.image}
+            width={AVATAR_SMALL}
+            height={AVATAR_SMALL}
+            testID="artistAvatar"
+          />
         ) : (
           <DefaultAvatar testID="defaultArtistAvatar" />
         )}
