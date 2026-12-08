@@ -20,6 +20,8 @@ import { ThematicHomeHeader } from 'features/home/components/headers/ThematicHom
 import { GenericHome } from 'features/home/pages/GenericHome'
 import { useSpectacleVivantAdjustEvents } from 'features/home/pages/helpers/useSpectacleVivantAdjustEvents'
 import { ThematicHeader, ThematicHeaderType } from 'features/home/types'
+import { LocationWidgetBadge } from 'features/location/components/LocationWidgetBadge'
+import { ScreenOrigin } from 'features/location/enums'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import { useGoBack } from 'features/navigation/useGoBack'
@@ -29,7 +31,6 @@ import { locationActions, useUserLocation } from 'libs/locationV2/location.store
 import { ScreenPerformance } from 'performance/ScreenPerformance'
 import { useMeasureScreenPerformanceWhenVisible } from 'performance/useMeasureScreenPerformanceWhenVisible'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
-import { GeolocationBanner } from 'shared/Banners/GeolocationBanner'
 import { useOpacityTransition } from 'ui/animations/helpers/useOpacityTransition'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Page } from 'ui/pages/Page'
@@ -103,28 +104,25 @@ const SubHeader: FunctionComponent<{ homeId: string; thematicHeader?: ThematicHe
   )
 }
 
-const ThematicHeaderWithGeolocBanner: FunctionComponent<{
+const ThematicHomeListHeader: FunctionComponent<{
   homeId: string
   thematicHeader?: ThematicHeader
 }> = ({ homeId, thematicHeader }) => {
-  const { designSystem, home } = useTheme()
-
   return (
     <React.Fragment>
       <SubHeader homeId={homeId} thematicHeader={thematicHeader} />
-      <GeolocationBanner
-        title="Géolocalise-toi"
-        subtitle="pour trouver des offres autour de toi"
-        analyticsFrom="thematicHome"
-        // cannot be styled with styled-components because of a circular dependency
-        style={{
-          marginHorizontal: designSystem.size.spacing.xl,
-          marginBottom: home.spaceBetweenModules,
-        }}
-      />
+      <LocationWidgetContainer>
+        <LocationWidgetBadge screenOrigin={ScreenOrigin.THEMATIC_HOME} />
+      </LocationWidgetContainer>
     </React.Fragment>
   )
 }
+
+const LocationWidgetContainer = styled.View(({ theme }) => ({
+  flexDirection: 'row',
+  marginHorizontal: theme.designSystem.size.spacing.xl,
+  marginBottom: theme.designSystem.size.spacing.xl,
+}))
 
 export const ThematicHome: FunctionComponent = () => {
   const {
@@ -208,7 +206,7 @@ export const ThematicHome: FunctionComponent = () => {
         modules={modules}
         homeId={homeId}
         thematicHeader={thematicHeader}
-        Header={<ThematicHeaderWithGeolocBanner homeId={homeId} thematicHeader={thematicHeader} />}
+        Header={<ThematicHomeListHeader homeId={homeId} thematicHeader={thematicHeader} />}
         shouldDisplayScrollToTop
         onScroll={onScroll}
         videoModuleId={videoModuleId}

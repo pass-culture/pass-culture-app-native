@@ -56,7 +56,7 @@ exports[`ThematicHome should render correctly 1`] = `
           <View
             testID="listHeader"
           >
-            <ThematicHeaderWithGeolocBanner
+            <ThematicHomeListHeader
               homeId="fakeEntryId"
               thematicHeader={
                 {
@@ -165,6 +165,102 @@ exports[`ThematicHome should render correctly 1`] = `
                   }
                 }
               />
+              <View
+                style={
+                  {
+                    "flexDirection": "row",
+                    "marginBottom": 24,
+                    "marginHorizontal": 24,
+                  }
+                }
+              >
+                <View
+                  highlighted={true}
+                  style={
+                    {
+                      "backgroundColor": "#f1f1f4",
+                      "borderBottomLeftRadius": 16,
+                      "borderBottomRightRadius": 16,
+                      "borderColor": "#161617",
+                      "borderTopLeftRadius": 16,
+                      "borderTopRightRadius": 16,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "minHeight": 32,
+                      "paddingHorizontal": 8,
+                    }
+                  }
+                >
+                  <View
+                    accessibilityLabel="Ma position - Ouvrir la modale de localisation"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
+                    accessible={true}
+                    collapsable={false}
+                    focusable={true}
+                    onClick={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "marginLeft": 4,
+                        "opacity": 1,
+                        "userSelect": "auto",
+                      }
+                    }
+                    testID="Ma position - Ouvrir la modale de localisation"
+                  >
+                    <View
+                      height={16}
+                      testID="location pointer highlighted"
+                      width={16}
+                    >
+                      <Text>
+                        location pointer highlighted-SVG-Mock
+                      </Text>
+                    </View>
+                    <Text
+                      accessibilityLevel="p"
+                      accessibilityRole="text"
+                      numberOfLines={1}
+                      style={
+                        {
+                          "color": "#161617",
+                          "fontFamily": "Montserrat-SemiBold",
+                          "fontSize": 12,
+                          "lineHeight": 19.2,
+                          "marginLeft": 4,
+                          "maxWidth": 100,
+                        }
+                      }
+                    >
+                      Ma position
+                    </Text>
+                  </View>
+                </View>
+              </View>
               <View
                 style={
                   {
