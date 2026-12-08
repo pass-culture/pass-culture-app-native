@@ -24,6 +24,7 @@ export const useSpectacleVivantAdjustEvents = (homeId: string) => {
   useFocusEffect(
     useCallback(() => {
       // the Adjust SDK drops the events sent before its initialization, which follows the Adjust cookies consent
+      // (at launch, a few milliseconds after it: handled by PC-44427)
       if (!hasAcceptedAdjustCookies) return
       if (homeId !== SPECTACLE_VIVANT_HOME_ID[env.CONTENTFUL_ENVIRONMENT]) return
       Adjust.logEvent(AdjustEvents.SPECTACLE_VIVANT)
