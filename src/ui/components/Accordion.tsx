@@ -37,6 +37,7 @@ interface AccordionProps {
   onOpenOnce?: () => void
   onOpen?: () => void
   accessibilityLabel?: string
+  headingLevel?: 'h2' | 'h3' | 'h4'
 }
 
 const isWeb = Platform.OS === 'web'
@@ -53,6 +54,7 @@ export const Accordion = ({
   onOpenOnce,
   onOpen,
   accessibilityLabel,
+  headingLevel = 'h3',
 }: AccordionProps) => {
   const focusProps = useHandleFocus()
   const [open, setOpen] = useState(defaultOpen)
@@ -125,8 +127,6 @@ export const Accordion = ({
         accordionStateDescription
       )
 
-  const titleTextProps = setTextSemantic(isWeb ? 'span' : 'h3')
-
   const AccordionButton = (
     <StyledTouchableOpacity
       accessibilityLabel={computedAccessibilityLabel}
@@ -138,10 +138,12 @@ export const Accordion = ({
       {...focusProps}
       {...accessibilityProps}>
       <StyledTitleContainer nativeID={accordionLabelId} style={titleStyle}>
-        <Title {...titleTextProps}>{title}</Title>
+        <Title>{title}</Title>
         <StyledArrowAnimatedView
           style={{ transform: [{ rotateZ: arrowAngle }] }}
-          testID="accordionArrow">
+          testID="accordionArrow"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants">
           <ArrowNext />
         </StyledArrowAnimatedView>
       </StyledTitleContainer>
@@ -154,7 +156,7 @@ export const Accordion = ({
         {leftComponent ? (
           <LeftComponentView style={titleStyle}>{leftComponent}</LeftComponentView>
         ) : null}
-        {AccordionButton}
+        <HeadingWrapper {...setTextSemantic(headingLevel)}>{AccordionButton}</HeadingWrapper>
       </SwitchContainer>
       <StyledAnimatedView style={{ height: bodyHeight }} testID="accordionBody">
         <StyledView
@@ -226,3 +228,15 @@ const ArrowNext = styled(DefaultArrowNext).attrs(({ theme }) => ({
 const LeftComponentView = styled(StyledTitleContainer)(({ theme }) => ({
   marginRight: theme.designSystem.size.spacing.s,
 }))
+
+const HeadingWrapper = styled.View({
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+  ...(isWeb
+    ? {
+        margin: 0,
+        padding: 0,
+      }
+    : {}),
+})
