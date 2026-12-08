@@ -309,11 +309,7 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
 const ArtistImage = styled(FastImage)(({ theme }) => ({
   width: '100%',
   height: '100%',
-  alignItems: 'center',
-  justifyContent: 'center',
   backgroundColor: theme.designSystem.color.background.subtle,
-  borderWidth: 1,
-  borderColor: theme.designSystem.color.border.subtle,
 }))
 
 const StyledInfoHeader = styled(InfoHeader)(({ theme }) => ({
