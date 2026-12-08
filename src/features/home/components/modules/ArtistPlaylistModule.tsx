@@ -34,7 +34,6 @@ import { PassPlaylist } from 'ui/components/PassPlaylist'
 import { CustomListRenderItem } from 'ui/components/Playlist'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { RightFilled } from 'ui/svg/icons/RightFilled'
-import { AVATAR_SMALL } from 'ui/theme/constants'
 
 const isWeb = Platform.OS === 'web'
 
@@ -220,17 +219,17 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
     <StyledInfoHeader
       title={artist?.name}
       subtitle="te partage ses pépites"
-      defaultThumbnailSize={AVATAR_SMALL}
+      defaultThumbnailSize={designSystem.size.image['2xs']}
       thumbnailComponent={
         <Avatar
-          size={AVATAR_SMALL}
+          size={designSystem.size.image['2xs']}
           rounded={false}
           borderRadius={designSystem.size.borderRadius.pill}>
           {artist?.image ? (
             <ArtistImage
               url={artist.image}
-              width={AVATAR_SMALL}
-              height={AVATAR_SMALL}
+              width={designSystem.size.image['2xs']}
+              height={designSystem.size.image['2xs']}
               testID="ArtistImage"
             />
           ) : (

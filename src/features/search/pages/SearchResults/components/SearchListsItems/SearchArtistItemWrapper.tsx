@@ -1,11 +1,11 @@
 import React, { FC } from 'react'
+import { useTheme } from 'styled-components/native'
 
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { Artist } from 'features/venue/types'
 import { logClickOnArtist } from 'libs/algolia/analytics/logClickOnArtist'
 import { analytics } from 'libs/analytics/provider'
 import { AvatarListItem } from 'ui/components/Avatar/AvatarListItem'
-import { AVATAR_SMALL } from 'ui/theme/constants'
 
 type SearchArtistItemWrapperProps = {
   item: Artist
@@ -17,6 +17,8 @@ export const SearchArtistItemWrapper: FC<SearchArtistItemWrapperProps> = ({
   position,
   queryID,
 }) => {
+  const { designSystem } = useTheme()
+
   const {
     searchState: { searchId },
   } = useSearch()
@@ -37,7 +39,7 @@ export const SearchArtistItemWrapper: FC<SearchArtistItemWrapperProps> = ({
       image={item.image}
       name={item.name}
       onItemPress={handleOnArtistPlaylistItemPress}
-      size={AVATAR_SMALL}
+      size={designSystem.size.image['2xs']}
       isFullWidth
     />
   )

@@ -1,5 +1,5 @@
 import React from 'react'
-import styled from 'styled-components/native'
+import styled, { useTheme } from 'styled-components/native'
 
 import {
   ArtistHeaderWrapper,
@@ -9,7 +9,6 @@ import { FastImage } from 'libs/resizing-image-on-demand/FastImage'
 import { Avatar } from 'ui/components/Avatar/Avatar'
 import { DefaultAvatar } from 'ui/components/Avatar/DefaultAvatar'
 import { Typo } from 'ui/theme'
-import { AVATAR_LARGE } from 'ui/theme/constants'
 
 type ArtistHeaderProps = {
   avatarImage?: string | null
@@ -17,18 +16,19 @@ type ArtistHeaderProps = {
 }
 
 export const ArtistHeader = ({ avatarImage, name }: ArtistHeaderProps) => {
+  const { designSystem } = useTheme()
   return (
     <ArtistHeaderWrapper gap={4}>
-      <Avatar size={AVATAR_LARGE}>
+      <Avatar size={designSystem.size.image['m']}>
         {avatarImage ? (
           <StyledImage
             url={avatarImage}
-            width={AVATAR_LARGE}
-            height={AVATAR_LARGE}
+            width={designSystem.size.image['m']}
+            height={designSystem.size.image['m']}
             testID="artistAvatar"
           />
         ) : (
-          <DefaultAvatar testID="defaultArtistAvatar" size={50} />
+          <DefaultAvatar testID="defaultArtistAvatar" size={designSystem.size.image['m']} />
         )}
       </Avatar>
       <ArtistNameContainer gap={2}>

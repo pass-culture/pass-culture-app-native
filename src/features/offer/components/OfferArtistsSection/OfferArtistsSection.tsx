@@ -21,7 +21,6 @@ import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouch
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { RightFilled } from 'ui/svg/icons/RightFilled'
 import { Typo } from 'ui/theme'
-import { AVATAR_MEDIUM, AVATAR_SMALL } from 'ui/theme/constants'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
 interface Props {
@@ -78,17 +77,17 @@ export const OfferArtistsSection: FunctionComponent<Props> = ({
     <InfoHeader
       title={soloArtist?.name}
       subtitle={soloArtist?.role ? getArtistRole(soloArtist.role, offerCategoryId) : undefined}
-      defaultThumbnailSize={AVATAR_SMALL}
+      defaultThumbnailSize={designSystem.size.image['2xs']}
       thumbnailComponent={
         <Avatar
-          size={AVATAR_SMALL}
+          size={designSystem.size.image['2xs']}
           rounded={false}
           borderRadius={designSystem.size.borderRadius.pill}>
           {soloArtist?.image ? (
             <ArtistImage
               url={soloArtist.image}
-              width={AVATAR_SMALL}
-              height={AVATAR_SMALL}
+              width={designSystem.size.image['2xs']}
+              height={designSystem.size.image['2xs']}
               testID="ArtistImage"
             />
           ) : (
@@ -160,7 +159,7 @@ export const OfferArtistsSection: FunctionComponent<Props> = ({
           ) : null}
           <AvatarList
             data={selectedFilterRoles.length > 0 ? filteredFormattedArtists : formattedArtists}
-            avatarConfig={{ size: AVATAR_MEDIUM }}
+            avatarConfig={{ size: designSystem.size.image['xs'] }}
             onItemPress={onPlaylistItemPress}
             withMargins={false}
             keyExtractor={(item) => `${item.id}-${item.role ?? ''}`}

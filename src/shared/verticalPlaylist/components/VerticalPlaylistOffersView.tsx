@@ -29,7 +29,6 @@ import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouch
 import { Page } from 'ui/pages/Page'
 import { RightFilled } from 'ui/svg/icons/RightFilled'
 import { RATIO_HOME_IMAGE, Spacer, Typo } from 'ui/theme'
-import { AVATAR_SMALL } from 'ui/theme/constants'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
 const isWeb = Platform.OS === 'web'
@@ -168,17 +167,17 @@ export const VerticalPlaylistOffersView = ({
                 <StyledInfoHeader
                   title={artist.name}
                   subtitle="te partage ses pépites"
-                  defaultThumbnailSize={AVATAR_SMALL}
+                  defaultThumbnailSize={designSystem.size.image['2xs']}
                   thumbnailComponent={
                     <Avatar
-                      size={AVATAR_SMALL}
+                      size={designSystem.size.image['2xs']}
                       rounded={false}
                       borderRadius={designSystem.size.borderRadius.pill}>
                       {artist.image ? (
                         <ArtistImage
                           url={artist.image}
-                          width={AVATAR_SMALL}
-                          height={AVATAR_SMALL}
+                          width={designSystem.size.image['2xs']}
+                          height={designSystem.size.image['2xs']}
                           testID="ArtistImage"
                         />
                       ) : (

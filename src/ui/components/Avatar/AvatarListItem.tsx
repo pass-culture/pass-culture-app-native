@@ -10,7 +10,6 @@ import { DefaultAvatar } from 'ui/components/Avatar/DefaultAvatar'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Typo } from 'ui/theme'
-import { AVATAR_SMALL } from 'ui/theme/constants'
 
 type AvatarListItemProps = {
   id: number | string
@@ -65,8 +64,8 @@ export const AvatarListItem: FunctionComponent<AvatarListItemProps> = ({
         {image ? (
           <StyledImage
             url={image}
-            width={size ?? AVATAR_SMALL}
-            height={size ?? AVATAR_SMALL}
+            width={size ?? theme.designSystem.size['2xs']}
+            height={size ?? theme.designSystem.size['2xs']}
             testID="artistAvatar"
           />
         ) : (

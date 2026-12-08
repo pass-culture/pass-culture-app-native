@@ -11,7 +11,6 @@ import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { RightFilled } from 'ui/svg/icons/RightFilled'
 import { Venue } from 'ui/svg/icons/Venue'
 import { Typo } from 'ui/theme'
-import { AVATAR_SMALL } from 'ui/theme/constants'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
 type ProposedBySectionProps = {
@@ -33,9 +32,12 @@ export const ProposedBySection: FunctionComponent<ProposedBySectionProps> = ({
       rightComponent={
         navigateTo ? <RightFilled size={icons.sizes.extraSmall} testID="RightFilled" /> : undefined
       }
-      defaultThumbnailSize={AVATAR_SMALL}
+      defaultThumbnailSize={designSystem.size.image['2xs']}
       thumbnailComponent={
-        <Avatar size={AVATAR_SMALL} rounded={false} borderRadius={designSystem.size.borderRadius.m}>
+        <Avatar
+          size={designSystem.size.image['2xs']}
+          rounded={false}
+          borderRadius={designSystem.size.borderRadius.m}>
           {imageUrl ? (
             <FullSizeImage url={imageUrl} testID="VenueImage" />
           ) : (
