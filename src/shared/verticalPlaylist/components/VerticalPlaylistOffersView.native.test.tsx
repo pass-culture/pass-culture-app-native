@@ -91,6 +91,25 @@ describe('<VerticalPlaylistOffersView />', () => {
     ).toBeOnTheScreen()
   })
 
+  it('should not display subtitle when artist specified', async () => {
+    render(
+      reactQueryProviderHOC(
+        <VerticalPlaylistOffersView
+          title="My title"
+          subtitle="My subtitle"
+          items={mockHitsItems}
+          searchQuery="query"
+          analyticsFrom="searchresults"
+          artist={mockArtist}
+        />
+      )
+    )
+
+    await screen.findByLabelText('Accéder à la page artiste de Avril Lavigne')
+
+    expect(screen.queryByText('My subtitle')).not.toBeOnTheScreen()
+  })
+
   it('should not display artist button when artistId not specified', async () => {
     render(
       reactQueryProviderHOC(

@@ -187,7 +187,7 @@ export const VerticalPlaylistOffersView = ({
                 />
               </InternalTouchableLink>
             ) : null}
-            {subtitle ? <Subtitle>{subtitle}</Subtitle> : null}
+            {subtitle && !artist ? <Subtitle>{subtitle}</Subtitle> : null}
             <HeaderRow>
               <TitleContainer>
                 <NumberOfItems nbItems={nbHits} type="offers" />
