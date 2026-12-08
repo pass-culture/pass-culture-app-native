@@ -7,8 +7,8 @@ import {
 } from 'features/navigation/helpers/screenParamsUtils'
 import { SEARCH_STACK_NAVIGATOR_SCREEN_OPTIONS } from 'features/navigation/navigators/SearchStackNavigator/searchStackNavigationOptions'
 import { SearchLanding } from 'features/search/pages/SearchLanding/SearchLanding'
-import { SearchResultsContainer } from 'features/search/pages/SearchResults/SearchResultsContainer'
-import { SearchMapContainer } from 'features/search/pages/SearchResults/v2/components/SearchMap/SearchMapContainer'
+import { SearchMapContainer } from 'features/search/pages/SearchResults/components/SearchMap/SearchMapContainer'
+import { SearchResults } from 'features/search/pages/SearchResults/SearchResults'
 import { ThematicSearch } from 'features/search/pages/ThematicSearch/ThematicSearch'
 import { ThematicSearchSubcategories } from 'features/search/pages/ThematicSearch/ThematicSearchSubcategories'
 import { SearchView } from 'features/search/types'
@@ -30,7 +30,7 @@ const searchStackNavigatorConfig = {
       screen: SearchMapContainer,
     },
     SearchResults: {
-      screen: SearchResultsContainer,
+      screen: SearchResults,
       options: { title: 'Recherche - Résultats' },
       linking: {
         path: 'recherche/resultats',
