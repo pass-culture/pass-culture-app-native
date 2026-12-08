@@ -1,12 +1,16 @@
 import React from 'react'
+import { ReactTestInstance } from 'react-test-renderer'
 
 import { navigate } from '__mocks__/@react-navigation/native'
 import { RecommendationApiParams, SubcategoriesResponseModelv2 } from 'api/gen'
+import { RecommendedOffersParameters } from 'features/home/types'
+import { PlaylistType } from 'features/offer/enums'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
+import * as ObservedPlaylistModule from 'shared/ObservedPlaylist/ObservedPlaylist'
 import { VerticalPlaylist } from 'shared/verticalPlaylist/enums'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -97,9 +101,73 @@ describe('RecommendationModule', () => {
       type: VerticalPlaylist.RecommendationOffers,
     })
   })
+
+  it('should navigate to offer with QPI playlist type when module is the QPI playlist', async () => {
+    renderRecommendationModule(displayParameters, { isQPI: true })
+
+    await user.press((await screen.findAllByTestId('tileImage'))[0] as ReactTestInstance)
+
+    expect(navigate).toHaveBeenCalledWith(
+      'Offer',
+      expect.objectContaining({ moduleId: 'abcd', playlistType: PlaylistType.QPI_PLAYLIST })
+    )
+  })
+
+  it('should log ConsultOffer with QPI playlist type when module is the QPI playlist', async () => {
+    renderRecommendationModule(displayParameters, { isQPI: true })
+
+    await user.press((await screen.findAllByTestId('tileImage'))[0] as ReactTestInstance)
+
+    expect(analytics.logConsultOffer).toHaveBeenCalledWith(
+      expect.objectContaining({
+        from: 'home',
+        moduleId: 'abcd',
+        playlistType: PlaylistType.QPI_PLAYLIST,
+      })
+    )
+  })
+
+  it('should log ViewItem with the reco context when an offer of the QPI playlist is viewed', async () => {
+    const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
+    renderRecommendationModule(displayParameters, { isQPI: true })
+    await screen.findByLabelText('Tes offres recommandées')
+
+    observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
+      key: '102280',
+      index: 0,
+      item: mockedAlgoliaResponse.hits[0],
+    })
+
+    expect(analytics.logViewItem).toHaveBeenCalledWith({
+      origin: 'home',
+      playlistIndex: 0,
+      index: 0,
+      type: 'offer',
+      id: '102280',
+      playlistId: 'abcd',
+      originId: 'xyz',
+      callId: '1',
+    })
+
+    observedPlaylistSpy.mockRestore()
+  })
+
+  it('should navigate to offer without playlist type when module is not the QPI playlist', async () => {
+    renderRecommendationModule(displayParameters, { isQPI: false })
+
+    await user.press((await screen.findAllByTestId('tileImage'))[0] as ReactTestInstance)
+
+    expect(navigate).toHaveBeenCalledWith(
+      'Offer',
+      expect.objectContaining({ moduleId: 'abcd', playlistType: undefined })
+    )
+  })
 })
 
-const renderRecommendationModule = (additionalDisplayParams?: DisplayParametersFields) =>
+const renderRecommendationModule = (
+  additionalDisplayParams?: DisplayParametersFields,
+  recommendationParameters?: RecommendedOffersParameters
+) =>
   render(
     reactQueryProviderHOC(
       <RecommendationModule
@@ -107,6 +175,7 @@ const renderRecommendationModule = (additionalDisplayParams?: DisplayParametersF
         moduleId="abcd"
         homeEntryId="xyz"
         displayParameters={additionalDisplayParams || displayParameters}
+        recommendationParameters={recommendationParameters}
       />
     )
   )
