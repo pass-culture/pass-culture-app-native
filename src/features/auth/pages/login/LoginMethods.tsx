@@ -22,6 +22,7 @@ import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouch
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { EmailFilled } from 'ui/svg/icons/EmailFilled'
@@ -113,7 +114,7 @@ export const LoginMethods = () => {
                   }}
                 />
               </ButtonContainer>
-              <SeparatorWithText label="ou" />
+              <Separator text="ou" />
               <InternalTouchableLink
                 as={Button}
                 variant="secondary"
