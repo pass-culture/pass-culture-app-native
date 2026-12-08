@@ -44,7 +44,7 @@ describe('useShouldDisplayVenueMap', () => {
 
     expect(result.current).toEqual({
       hasGeolocPosition: false,
-      selectedLocationMode: LocationMode.AROUND_ME,
+      selectedLocationMode: LocationMode.EVERYWHERE,
       shouldDisplayVenueMap: false,
     })
   })

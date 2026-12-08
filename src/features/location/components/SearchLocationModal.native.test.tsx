@@ -150,6 +150,20 @@ describe('SearchLocationModal', () => {
     })
   })
 
+  it('should not highlight geolocation button when permission is granted but device location is disabled', async () => {
+    getGeolocPositionMock.mockRejectedValueOnce({ cause: null })
+    mockRequestGeolocPermission.mockResolvedValueOnce(GeolocPermissionState.GRANTED)
+
+    renderSearchLocationModal()
+    await act(() => jest.advanceTimersByTimeAsync(MODAL_TO_SHOW_TIME))
+
+    await user.press(screen.getByText('Utiliser ma position actuelle'))
+
+    expect(screen.getByLabelText(/Utiliser ma position actuelle/)).toHaveAccessibilityState({
+      checked: false,
+    })
+  })
+
   it('should hide Géolocalisation désactivée if geolocation is enabled', async () => {
     getGeolocPositionMock.mockResolvedValueOnce({ latitude: 0, longitude: 0 })
 

@@ -8,7 +8,7 @@ import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, checkAccessibilityFor, render, screen } from 'tests/utils/web'
 
-import { BookingOfferModalComponent } from './BookingOfferModal'
+import { BookingOfferModal } from './BookingOfferModal'
 
 jest.mock('features/auth/context/AuthContext')
 jest.mock('features/bookOffer/helpers/useBookingStock')
@@ -89,7 +89,7 @@ describe('<BookingOfferModal/>', () => {
 
     it('should not have basic accessibility issues for step "date"', async () => {
       mockStep = Step.DATE
-      const { container } = await renderBookingOfferModalComponent({
+      const { container } = await renderBookingOfferModal({
         offerId: mockOffer.id,
         visible: true,
       })
@@ -103,7 +103,7 @@ describe('<BookingOfferModal/>', () => {
 
     it('should not have basic accessibility issues for step "hour"', async () => {
       mockStep = Step.HOUR
-      const { container } = await renderBookingOfferModalComponent({
+      const { container } = await renderBookingOfferModal({
         offerId: mockOffer.id,
         visible: true,
       })
@@ -117,7 +117,7 @@ describe('<BookingOfferModal/>', () => {
 
     it('should not have basic accessibility issues for step "duo"', async () => {
       mockStep = Step.DUO
-      const { container } = await renderBookingOfferModalComponent({
+      const { container } = await renderBookingOfferModal({
         offerId: mockOffer.id,
         visible: true,
       })
@@ -131,7 +131,7 @@ describe('<BookingOfferModal/>', () => {
 
     it('should not have basic accessibility issues for step "confirmation"', async () => {
       mockStep = Step.CONFIRMATION
-      const { container } = await renderBookingOfferModalComponent({
+      const { container } = await renderBookingOfferModal({
         offerId: mockOffer.id,
         visible: true,
       })
@@ -144,7 +144,7 @@ describe('<BookingOfferModal/>', () => {
     })
 
     it('should not have basic accessibility issues for ended used booking', async () => {
-      const { container } = await renderBookingOfferModalComponent({
+      const { container } = await renderBookingOfferModal({
         offerId: mockOffer.id,
         visible: true,
         isEndedUsedBooking: true,
@@ -159,9 +159,9 @@ describe('<BookingOfferModal/>', () => {
   })
 })
 
-const renderBookingOfferModalComponent = async (
-  props: ComponentProps<typeof BookingOfferModalComponent>
+const renderBookingOfferModal = async (
+  props: Omit<ComponentProps<typeof BookingOfferModal>, 'dismissModal'>
 ) =>
   act(async () => {
-    return render(reactQueryProviderHOC(<BookingOfferModalComponent {...props} />))
+    return render(reactQueryProviderHOC(<BookingOfferModal {...props} dismissModal={jest.fn()} />))
   })

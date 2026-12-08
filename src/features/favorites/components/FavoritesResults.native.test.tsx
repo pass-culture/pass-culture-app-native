@@ -182,6 +182,7 @@ describe('FavoritesResults component', () => {
     const container = await screen.findByTestId('FavoritesResultsPlaceHolder')
 
     expect(container).toBeOnTheScreen()
+    expect(screen.queryByText('Trier')).not.toBeOnTheScreen()
   })
 
   it('should show number of result and sortBy button', async () => {

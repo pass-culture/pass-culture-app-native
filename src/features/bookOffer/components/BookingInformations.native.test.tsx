@@ -13,6 +13,7 @@ import { mockOffer as baseOffer } from 'features/bookOffer/fixtures/offer'
 import { useBookingStock } from 'features/bookOffer/helpers/useBookingStock'
 import { offerStockResponseSnap } from 'features/offer/fixtures/offerStockResponse'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { QueryKeys } from 'libs/queryKeys'
 import { mockServer } from 'tests/mswServer'
 import { queryCache, reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -39,6 +40,12 @@ const cinePleinAirOffer = {
   ...baseOffer,
   isDigital: false,
   subcategoryId: SubcategoryIdEnum.CINE_PLEIN_AIR,
+}
+
+const seanceCineOffer = {
+  ...baseOffer,
+  isDigital: false,
+  subcategoryId: SubcategoryIdEnum.SEANCE_CINE,
 }
 
 const carteCineOfferDigital = {
@@ -96,6 +103,11 @@ const mockOffersStocks = (screeningFeatures: ScreeningFeatures | null = emptyScr
   } as OffersStocksResponse)
 }
 
+const getScreeningFeaturesQuery = () =>
+  queryCache
+    .getAll()
+    .find((cachedQuery) => cachedQuery.queryKey[0] === QueryKeys.OFFER_STOCKS_SPECIAL_EVENT)
+
 const renderBookingInformations = () => render(reactQueryProviderHOC(<BookingInformations />))
 
 describe('<BookingInformations />', () => {
@@ -111,6 +123,7 @@ describe('<BookingInformations />', () => {
       dismissModal: () => null,
     }))
     mockedUseBookingStock.mockImplementation(() => stock)
+    mockOffersStocks()
   })
 
   it('should return empty component when no offer', () => {
@@ -173,42 +186,69 @@ describe('<BookingInformations />', () => {
     expect(screen.queryByTestId('price-line-label')).not.toBeOnTheScreen()
   })
 
-  it('should display the screening language when the stock has one', async () => {
-    bookingState = { ...initialBookingState, offerId, stockId: screeningStockId, quantity: 1 }
-    stock = { ...defaultStock, price: 1200 }
-    mockOffersStocks({ ...emptyScreeningFeatures, language: 'VOSTFR' })
-
-    renderBookingInformations()
-
-    expect(await screen.findByTestId('price-line-language')).toHaveTextContent(/VOSTFR/)
-  })
-
-  it("shouldn't display a screening language when the stock has none", async () => {
-    bookingState = { ...initialBookingState, offerId, stockId: screeningStockId, quantity: 1 }
-    stock = { ...defaultStock, price: 1200 }
-    mockOffersStocks(emptyScreeningFeatures)
-
-    renderBookingInformations()
-
-    await waitFor(() => {
-      const screeningQuery = queryCache
-        .getAll()
-        .find((cachedQuery) => cachedQuery.queryKey[0] === QueryKeys.OFFER_STOCKS_SPECIAL_EVENT)
-
-      expect(screeningQuery?.state.status).toBe('success')
+  describe('screening features', () => {
+    beforeEach(() => {
+      setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_SPECIAL_EVENT_SCREENINGS])
+      offer = seanceCineOffer
+      bookingState = { ...initialBookingState, offerId, stockId: screeningStockId, quantity: 1 }
     })
 
-    expect(screen.getByText('12\u00a0€')).toBeOnTheScreen()
-    expect(screen.queryByTestId('price-line-language')).not.toBeOnTheScreen()
-  })
+    it('should display the screening language when the stock has one', async () => {
+      stock = { ...defaultStock, price: 1200 }
+      mockOffersStocks({ ...emptyScreeningFeatures, language: 'VOSTFR' })
 
-  it('should display screening tags when the stock has screening features', async () => {
-    bookingState = { ...initialBookingState, offerId, stockId: screeningStockId, quantity: 1 }
-    mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+      renderBookingInformations()
 
-    renderBookingInformations()
+      expect(await screen.findByTestId('price-line-language')).toHaveTextContent(/VOSTFR/)
+    })
 
-    expect(await screen.findByText('Avant-première')).toBeOnTheScreen()
+    it("shouldn't display a screening language when the stock has none", async () => {
+      stock = { ...defaultStock, price: 1200 }
+      mockOffersStocks(emptyScreeningFeatures)
+
+      renderBookingInformations()
+
+      await waitFor(() => {
+        expect(getScreeningFeaturesQuery()?.state.status).toBe('success')
+      })
+
+      expect(screen.getByText('12\u00a0€')).toBeOnTheScreen()
+      expect(screen.queryByTestId('price-line-language')).not.toBeOnTheScreen()
+    })
+
+    it('should display screening tags when the stock has screening features', async () => {
+      mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+
+      renderBookingInformations()
+
+      expect(await screen.findByText('Avant-première')).toBeOnTheScreen()
+    })
+
+    it('should not fetch screening features when the special event screenings feature flag is disabled', () => {
+      setFeatureFlags()
+      mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+
+      renderBookingInformations()
+
+      expect(getScreeningFeaturesQuery()?.state).toMatchObject({
+        status: 'pending',
+        fetchStatus: 'idle',
+      })
+      expect(screen.queryByText('Avant-première')).not.toBeOnTheScreen()
+    })
+
+    it('should not fetch screening features when the offer is not a cinema screening', () => {
+      offer = cinePleinAirOffer
+      mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+
+      renderBookingInformations()
+
+      expect(getScreeningFeaturesQuery()?.state).toMatchObject({
+        status: 'pending',
+        fetchStatus: 'idle',
+      })
+      expect(screen.queryByText('Avant-première')).not.toBeOnTheScreen()
+    })
   })
 
   it('should display expirationDate section when offer is digital and has expirationDate', async () => {

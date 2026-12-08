@@ -17,7 +17,6 @@ import {
   useLocationV2,
 } from 'libs/locationV2/location.store'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
-import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent, waitFor } from 'tests/utils'
@@ -45,20 +44,6 @@ const setupEverywhereLocation = () => {
   useLocationV2.setState(defaultLocationState)
   locationActions.setLocationMode(LocationMode.EVERYWHERE)
 }
-
-const mockData = PLACEHOLDER_DATA
-jest.mock('features/search/api/useSearchResults/useSearchResults', () => ({
-  useSearchResults: () => ({
-    data: mockData,
-    hits: [],
-    nbHits: 0,
-    isFetching: false,
-    isLoading: false,
-    hasNextPage: true,
-    fetchNextPage: jest.fn(),
-    isFetchingNextPage: false,
-  }),
-}))
 
 jest.mock('libs/firebase/analytics/analytics')
 

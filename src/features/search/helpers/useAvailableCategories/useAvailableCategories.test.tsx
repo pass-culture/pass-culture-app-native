@@ -153,7 +153,7 @@ describe('useAvailableCategories', () => {
     mockData = {
       ...mockData,
       searchGroups: [
-        { name: SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS, value: 'Arts & loisirs créatifs' },
+        { name: SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS, value: 'Arts et loisirs créatifs' },
         { name: SearchGroupNameEnumv2.CARTES_JEUNES, value: 'Cartes jeunes' },
       ],
     }

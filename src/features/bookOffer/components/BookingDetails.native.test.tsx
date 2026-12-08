@@ -11,7 +11,9 @@ import { offerResponseSnap } from 'features/offer/fixtures/offerResponse'
 import { offerStockResponseSnap } from 'features/offer/fixtures/offerStockResponse'
 import * as UnderageUserAPI from 'features/profile/helpers/useIsUserUnderage'
 import { beneficiaryUser } from 'fixtures/user'
+import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { LocationMode } from 'libs/location/types'
 import {
   defaultLocationState,
@@ -756,6 +758,13 @@ describe('<BookingDetails />', () => {
     } as BookingState
 
     beforeEach(() => {
+      setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_SPECIAL_EVENT_SCREENINGS])
+      mockUseBookingOffer.mockReturnValue({
+        ...mockOffer,
+        isDuo: false,
+        subcategoryId: SubcategoryIdEnum.SEANCE_CINE,
+      })
+      mockUseSubcategoriesMapping.mockReturnValue({ SEANCE_CINE: { isEvent: true } })
       mockUseBookingContext.mockReturnValue({
         bookingState: screeningBookingState,
         dismissModal: mockDismissModal,
@@ -769,6 +778,24 @@ describe('<BookingDetails />', () => {
         dismissModal: mockDismissModal,
         dispatch: mockDispatch,
       })
+    })
+
+    it('should not fetch screening details when the special event screenings feature flag is disabled', async () => {
+      setFeatureFlags()
+      mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+
+      renderBookingDetails({ stocks: mockStocks, onPressBookOffer: mockOnPressBookOffer })
+
+      await screen.findByText('Confirmer la réservation')
+
+      const screeningQuery = queryCache
+        .getAll()
+        .find((cachedQuery) => cachedQuery.queryKey[0] === QueryKeys.OFFER_STOCKS_SPECIAL_EVENT)
+
+      expect(screeningQuery?.state).toMatchObject({ status: 'pending', fetchStatus: 'idle' })
+      expect(
+        screen.queryByText('Voir le détail des informations de la séance')
+      ).not.toBeOnTheScreen()
     })
 
     it('should display the screening details accordion when the stock has screening features', async () => {
@@ -788,6 +815,21 @@ describe('<BookingDetails />', () => {
       expect(
         screen.getByText('Le film est projeté avant sa sortie officielle en salles.')
       ).toBeOnTheScreen()
+    })
+
+    it('should log ConsultDetails when opening the screening details accordion', async () => {
+      mockOffersStocks({ ...emptyScreeningFeatures, specialEventType: 'AVANT_PREMIERE' })
+
+      renderBookingDetails({ stocks: mockStocks, onPressBookOffer: mockOnPressBookOffer })
+
+      await user.press(await screen.findByText('Voir le détail des informations de la séance'))
+
+      expect(analytics.logConsultDetails).toHaveBeenCalledWith({
+        featureName: 'SpecialMovieScreening',
+        origin: 'bookingDetails',
+        offerId: mockOffer.id,
+        stockId: screeningStockId,
+      })
     })
 
     it('should not display the screening details accordion when the stock has none', async () => {

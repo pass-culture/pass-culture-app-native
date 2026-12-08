@@ -42,7 +42,7 @@ describe('logClickOnVenue', () => {
   it("should not send an Algolia click event when user didn't accept cookies", async () => {
     mockGetAcceptedCookieConsent.mockResolvedValueOnce(false)
 
-    await logClickOnVenue({ objectID: 'object123', position: 0 })
+    await logClickOnVenue({ objectID: 'object123', position: 0, queryID: 'abc123' })
 
     expect(mockAlgoliaSearchInsights).not.toHaveBeenCalled()
   })

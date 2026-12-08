@@ -50,6 +50,7 @@ describe('LocationModal keyboard navigation', () => {
     mockRequestPermission.mockImplementationOnce(async ({ onSuccess } = {}) => {
       await new Promise<void>((resolve) => {
         acceptPermission = () => {
+          locationActions.setGeolocPosition({ latitude: 48.85, longitude: 2.35 })
           onSuccess?.()
           resolve()
         }

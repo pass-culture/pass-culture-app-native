@@ -1,9 +1,11 @@
 import mockdate from 'mockdate'
 import React from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent } from 'react-native'
+import { ReactTestInstance } from 'react-test-renderer'
 
 import { navigate } from '__mocks__/@react-navigation/native'
 import { OffersModuleParameters, HomepageModuleType } from 'features/home/types'
+import { PlaylistType } from 'features/offer/enums'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
@@ -122,6 +124,28 @@ describe('OffersModule', () => {
       nbPlaylistResults: 10,
       moduleId: 'fakeModuleId',
     })
+  })
+
+  it('should navigate to offer with QPI playlist type when module is the QPI playlist', async () => {
+    renderOffersModule({ recommendationParameters: { isQPI: true } })
+
+    await user.press((await screen.findAllByTestId('tileImage'))[0] as ReactTestInstance)
+
+    expect(navigate).toHaveBeenCalledWith(
+      'Offer',
+      expect.objectContaining({ moduleId: 'fakeModuleId', playlistType: PlaylistType.QPI_PLAYLIST })
+    )
+  })
+
+  it('should navigate to offer without playlist type when module is not the QPI playlist', async () => {
+    renderOffersModule({ recommendationParameters: { categories: ['Cinéma'] } })
+
+    await user.press((await screen.findAllByTestId('tileImage'))[0] as ReactTestInstance)
+
+    expect(navigate).toHaveBeenCalledWith(
+      'Offer',
+      expect.objectContaining({ moduleId: 'fakeModuleId', playlistType: undefined })
+    )
   })
 
   describe('Analytics', () => {

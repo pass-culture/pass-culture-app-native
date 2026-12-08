@@ -12,7 +12,7 @@ const defaultFeatures: ScreeningFeatures = {
 describe('hasCinemaScreeningFeatures', () => {
   it.each<[string, ScreeningFeatures]>([
     ['a special event', { ...defaultFeatures, specialEventType: 'CINE_DEBAT' }],
-    ['a video format', { ...defaultFeatures, video: '4DX' }],
+    ['a video format', { ...defaultFeatures, video: 'FOUR_DX' }],
     ['an audio format', { ...defaultFeatures, audio: 'ATMOS' }],
     [
       'an accessibility feature',

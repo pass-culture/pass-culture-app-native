@@ -68,7 +68,7 @@ export const OffersList: FC<PropsWithChildren<Props>> = ({
     isFetching,
     isLoading,
   } = useSearchOffersQuery(searchFilters, {
-    select: (offersResponse) => selectSearchOffers({ data: offersResponse, transformHits }),
+    select: (data) => selectSearchOffers({ data, transformHits }),
   })
 
   const { width } = useWindowDimensions()

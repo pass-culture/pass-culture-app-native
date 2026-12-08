@@ -267,4 +267,73 @@ describe('useHomeRecommendedIdsQuery', () => {
       expect(result.current.isFetching).toEqual(false)
     })
   })
+
+  describe('when parameters change after a first response', () => {
+    type HookProps = Parameters<typeof useHomeRecommendedIdsQuery>[0]
+
+    const defaultProps: HookProps = {
+      playlistRequestBody: {},
+      playlistRequestQuery: {},
+      userId: 1,
+      shouldFetch: true,
+    }
+
+    const firstResponse: PlaylistResponse = {
+      params: {},
+      playlistRecommendedOffers: ['102280', '102272'],
+    }
+
+    const renderUseHomeRecommendedIdsQuery = () =>
+      renderHook((props: HookProps) => useHomeRecommendedIdsQuery(props), {
+        initialProps: defaultProps,
+        wrapper: ({ children }) => reactQueryProviderHOC(children),
+      })
+
+    it('should keep data without refetching when shouldFetch becomes false', async () => {
+      const postPlaylistSpy = jest
+        .spyOn(api, 'postNativeV1RecommendationPlaylist')
+        .mockResolvedValueOnce(firstResponse)
+
+      const { result, rerender } = renderUseHomeRecommendedIdsQuery()
+
+      await waitFor(() => expect(result.current.data).toEqual(firstResponse))
+
+      rerender({ ...defaultProps, shouldFetch: false })
+
+      expect(result.current.data).toEqual(firstResponse)
+      expect(result.current.isPlaceholderData).toBe(false)
+      expect(postPlaylistSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('should keep previous data while fetching new parameters', async () => {
+      jest
+        .spyOn(api, 'postNativeV1RecommendationPlaylist')
+        .mockResolvedValueOnce(firstResponse)
+        .mockReturnValueOnce(new Promise(() => undefined))
+
+      const { result, rerender } = renderUseHomeRecommendedIdsQuery()
+
+      await waitFor(() => expect(result.current.data).toEqual(firstResponse))
+
+      rerender({ ...defaultProps, playlistRequestBody: { startDate: '2026-11-23T10:01+01:00' } })
+
+      expect(result.current.isPlaceholderData).toEqual(true)
+      expect(result.current.data).toEqual(firstResponse)
+    })
+
+    it('should not keep previous data when user changes', async () => {
+      jest
+        .spyOn(api, 'postNativeV1RecommendationPlaylist')
+        .mockResolvedValueOnce(firstResponse)
+        .mockReturnValueOnce(new Promise(() => undefined))
+
+      const { result, rerender } = renderUseHomeRecommendedIdsQuery()
+
+      await waitFor(() => expect(result.current.data).toEqual(firstResponse))
+
+      rerender({ ...defaultProps, userId: 2 })
+
+      expect(result.current.data).toBeUndefined()
+    })
+  })
 })

@@ -1,3 +1,4 @@
+import { Hit } from 'instantsearch.js'
 import React from 'react'
 import { styled } from 'styled-components/native'
 
@@ -15,10 +16,11 @@ type Props = {
 
 export function AutocompleteArtist({ onItemPress, onSuggestionsChange }: Props) {
   return (
-    <AutocompleteSection<AlgoliaArtist>
+    <AutocompleteSection<Hit<AlgoliaArtist>>
       title="Artistes"
-      renderItem={(hit) => {
+      renderItem={(hit, sendEvent) => {
         const handlePress = () => {
+          sendEvent('click', hit, 'Artist Suggestion Clicked')
           onItemPress(hit.objectID, hit.name)
         }
 

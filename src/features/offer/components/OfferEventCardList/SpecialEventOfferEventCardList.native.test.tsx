@@ -136,10 +136,12 @@ describe('SpecialEventOfferEventCardList', () => {
   it('should pass correct props to useSelectedDateSpecialEventScreening', () => {
     render(<SpecialEventOfferEventCardList offer={defaultOffer} />)
 
-    expect(mockUseSelectedDateScreening).toHaveBeenCalledWith(
-      [defaultOffer.stocks[0]],
-      defaultOffer.isExternalBookingsDisabled
-    )
+    expect(mockUseSelectedDateScreening).toHaveBeenCalledWith({
+      selectedScreeningStock: [defaultOffer.stocks[0]],
+      offerId: defaultOffer.id,
+      origin: 'offer',
+      isExternalBookingsDisabled: defaultOffer.isExternalBookingsDisabled,
+    })
   })
 
   it('should pass correct props to useOfferCTAButton', () => {

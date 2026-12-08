@@ -35,19 +35,6 @@ jest.mock('features/search/context/SearchWrapper', () => ({
 
 jest.mock('features/auth/context/AuthContext')
 
-jest.mock('features/search/api/useSearchResults/useSearchResults', () => ({
-  useSearchResults: () => ({
-    data: { pages: [{ nbHits: 0, hits: [], page: 0 }] },
-    hits: [],
-    nbHits: 0,
-    isFetching: false,
-    isLoading: false,
-    hasNextPage: true,
-    fetchNextPage: jest.fn(),
-    isFetchingNextPage: false,
-  }),
-}))
-
 const mockUseNetInfoContext = jest.spyOn(useNetInfoContextDefault, 'useNetInfoContext') as jest.Mock
 
 jest.mock('react-instantsearch-core', () => ({

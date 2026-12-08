@@ -26,6 +26,7 @@ import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { LocationMode } from 'libs/location/types'
 import * as useVenueOffersQueryAPI from 'queries/venue/useVenueOffersQuery'
 import { Currency } from 'shared/currency/useGetCurrencyToDisplay'
+import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent } from 'tests/utils'
 import { AnchorProvider } from 'ui/components/anchor/AnchorContext'
@@ -131,6 +132,26 @@ describe('<VenueOffers />', () => {
     expect(
       await screen.findByText('Il n’y a pas encore d’offre disponible dans ce lieu')
     ).toBeOnTheScreen()
+  })
+
+  it('should display the remote illustration in no offers placeholder when new vision UI is enabled', async () => {
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_VISION_UI])
+    renderVenueOffers({ venueOffers: { hits: [], nbHits: 0 } })
+
+    await screen.findByText('Il n’y a pas encore d’offre disponible dans ce lieu')
+
+    expect(screen.getByTestId('remote-illustration').props.source.uri).toEqual(
+      remoteIllustrationUrls.emptyDigitalWindowLarge
+    )
+  })
+
+  it('should not display the remote illustration in no offers placeholder when new vision UI is disabled', async () => {
+    setFeatureFlags()
+    renderVenueOffers({ venueOffers: { hits: [], nbHits: 0 } })
+
+    await screen.findByText('Il n’y a pas encore d’offre disponible dans ce lieu')
+
+    expect(screen.queryByTestId('remote-illustration')).not.toBeOnTheScreen()
   })
 
   it('should display specific wording placeholder when no offers and venue not open to public', async () => {

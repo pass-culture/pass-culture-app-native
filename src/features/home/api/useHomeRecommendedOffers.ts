@@ -1,4 +1,5 @@
 import { useIsFocused } from '@react-navigation/native'
+import { useState } from 'react'
 
 import { PlaylistRequestBody, RecommendationApiParams, SubcategoryIdEnumv2 } from 'api/gen'
 import { buildRecommendationOfferTypesList } from 'features/home/api/helpers/buildRecommendationOfferTypesList'
@@ -35,23 +36,27 @@ export function getRecommendationParameters(
 
   return {
     endDate: endingDatetime,
-    isEvent: parameters?.isEvent,
-    priceMin: parameters?.priceMin,
-    priceMax: parameters?.priceMax,
+    isEvent: parameters.isEvent,
+    priceMin: parameters.priceMin,
+    priceMax: parameters.priceMax,
     startDate: beginningDatetime,
     subcategories,
     isDuo: parameters.isDuo,
     isRecoShuffled: parameters.isRecoShuffled,
     offerTypeList: offertTypeValue,
+    isQpi: parameters.isQPI,
   }
 }
+
+type RecommendedPlaylist = { offers: Offer[]; recommendationApiParams?: RecommendationApiParams }
+const emptyPlaylist: RecommendedPlaylist = { offers: [] }
 
 export const useHomeRecommendedOffers = (
   position: Position,
   moduleId: string,
   recommendationParameters?: RecommendedOffersModule['recommendationParameters'],
   userId?: number
-): { offers: Offer[]; recommendationApiParams?: RecommendationApiParams } => {
+): RecommendedPlaylist => {
   const subcategoryLabelMapping = useSubcategoryLabelMapping()
   const isFocused = useIsFocused()
 
@@ -72,7 +77,7 @@ export const useHomeRecommendedOffers = (
 
   const requestParameters = getRecommendationParameters(recommendationParameters, subcategories)
 
-  const { data } = useHomeRecommendedIdsQuery({
+  const { data, isPlaceholderData } = useHomeRecommendedIdsQuery({
     playlistRequestBody: requestParameters,
     playlistRequestQuery: {
       latitude: position?.latitude,
@@ -83,10 +88,30 @@ export const useHomeRecommendedOffers = (
     userId,
   })
 
-  const ids = data?.playlistRecommendedOffers ?? []
-  return {
-    offers:
-      useAlgoliaSimilarOffersQuery(ids, true, [QueryKeys.RECOMMENDATION_HITS, moduleId, ids]) || [],
-    recommendationApiParams: data?.params,
+  const [lastPlaylist, setLastPlaylist] = useState<{
+    moduleId: string
+    userId?: number
+    result: RecommendedPlaylist
+  }>()
+  const samePlaylist = lastPlaylist?.moduleId === moduleId && lastPlaylist.userId === userId
+  const ids = isPlaceholderData && !samePlaylist ? [] : (data?.playlistRecommendedOffers ?? [])
+  const offers = useAlgoliaSimilarOffersQuery(ids, true, [
+    QueryKeys.RECOMMENDATION_HITS,
+    moduleId,
+    userId,
+    ids,
+  ])
+  if (isPlaceholderData || (ids.length > 0 && offers === undefined)) {
+    return samePlaylist ? lastPlaylist.result : emptyPlaylist
   }
+
+  const result = { offers: offers ?? emptyPlaylist.offers, recommendationApiParams: data?.params }
+  if (
+    !samePlaylist ||
+    lastPlaylist.result.offers !== result.offers ||
+    lastPlaylist.result.recommendationApiParams !== result.recommendationApiParams
+  ) {
+    setLastPlaylist({ moduleId, userId, result })
+  }
+  return result
 }

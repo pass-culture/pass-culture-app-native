@@ -398,7 +398,7 @@ def build_maestro_args(config: dict) -> list[str]:
     if config.get("run_name"):
         args.extend(["--name", config["run_name"]])
 
-    if config["platform"] == "web":
+    if config["target"] == "test":
         args.append(f"{TESTS_DIR}/")
 
     return args

@@ -1,19 +1,20 @@
-import { UseQueryResult } from '@tanstack/react-query'
 import mockdate from 'mockdate'
 
-import { PlaylistResponse, SubcategoryIdEnumv2 } from 'api/gen'
+import { api } from 'api/api'
+import { SubcategoryIdEnumv2 } from 'api/gen'
 import {
   getRecommendationParameters,
   useHomeRecommendedOffers,
 } from 'features/home/api/useHomeRecommendedOffers'
-import * as recommendedIdsAPI from 'features/home/queries/recommendation/useHomeRecommendedIdsQuery'
 import { RecommendedOffersModule, RecommendedOffersParameters } from 'features/home/types'
 import { useSubcategoryIdsFromSearchGroups } from 'features/search/helpers/categoriesHelpers/categoriesHelpers'
 import { getCategoriesFacetFilters } from 'libs/algolia/fetchAlgolia/buildAlgoliaParameters/getCategoriesFacetFilters'
-import { QueryKeys } from 'libs/queryKeys'
+import * as algolia from 'libs/algolia/fetchAlgolia/fetchOffersByIds'
+import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
 import { useSubcategoryLabelMapping } from 'libs/subcategories/mappings'
-import * as algoliaSimilarOffersAPI from 'queries/offer/useAlgoliaSimilarOffersQuery'
-import { renderHook } from 'tests/utils'
+import { Offer } from 'shared/offer/types'
+import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
+import { act, renderHook, waitFor } from 'tests/utils'
 
 const position = {
   latitude: 6,
@@ -23,33 +24,94 @@ const mockModuleId = 'abcd'
 mockdate.set(new Date('2022-11-25T00:00+00:00'))
 
 jest.mock('queries/subcategories/useSubcategoriesQuery')
-
+jest.mock('features/auth/context/AuthContext')
 jest.mock('libs/firebase/analytics/analytics')
+jest.mock('queries/settings/useSettings', () => ({ useObjectStorageUrl: () => ({}) }))
 
 describe('useHomeRecommendedOffers', () => {
-  it('should call algolia hook', () => {
+  const [firstHit, nextHit] = mockedAlgoliaResponse.hits
+  const initialProps = { position, moduleId: mockModuleId, userId: 1 }
+
+  const renderPlaylist = async () => {
     jest
-      .spyOn(recommendedIdsAPI, 'useHomeRecommendedIdsQuery')
-      .mockReturnValueOnce({ data: { playlistRecommendedOffers: ['1234'] } } as UseQueryResult<
-        PlaylistResponse,
-        Error
-      >)
+      .spyOn(api, 'postNativeV1RecommendationPlaylist')
+      .mockResolvedValueOnce({
+        playlistRecommendedOffers: [firstHit.objectID],
+        params: { callId: 'first' },
+      })
+      .mockResolvedValueOnce({
+        playlistRecommendedOffers: [nextHit.objectID],
+        params: { callId: 'next' },
+      })
+    const nextHits = Promise.withResolvers<Offer[]>()
+    const fetchHits = jest
+      .spyOn(algolia, 'fetchOffersByIds')
+      .mockResolvedValueOnce([firstHit])
+      .mockReturnValueOnce(nextHits.promise)
+    const { result, rerender } = renderHook(
+      (props: typeof initialProps) =>
+        useHomeRecommendedOffers(props.position, props.moduleId, undefined, props.userId),
+      { initialProps, wrapper: ({ children }) => reactQueryProviderHOC(children) }
+    )
+    await waitFor(() =>
+      expect(result.current.offers.map((offer) => offer.objectID)).toEqual([firstHit.objectID])
+    )
+    return { result, rerender, fetchHits, nextHits }
+  }
 
-    const algoliaSpy = jest
-      .spyOn(algoliaSimilarOffersAPI, 'useAlgoliaSimilarOffersQuery')
-      .mockImplementationOnce(jest.fn())
+  it.each([
+    ['new offers', [nextHit]],
+    ['no offers', []],
+  ] as const)(
+    'should keep the displayed playlist and its params until Algolia returns %s',
+    async (_, hits) => {
+      const { result, rerender, fetchHits, nextHits } = await renderPlaylist()
+      const firstPlaylist = result.current
 
-    renderHook(() => useHomeRecommendedOffers(position, mockModuleId))
+      expect(firstPlaylist.recommendationApiParams?.callId).toBe('first')
 
-    expect(algoliaSpy).toHaveBeenCalledWith(['1234'], true, [
-      QueryKeys.RECOMMENDATION_HITS,
-      'abcd',
-      ['1234'],
-    ])
+      rerender({ ...initialProps, position: { ...position, latitude: 7 } })
+      await waitFor(() =>
+        expect(fetchHits).toHaveBeenCalledWith({
+          objectIds: [nextHit.objectID],
+          isUserUnderage: false,
+        })
+      )
+
+      expect(result.current).toEqual(firstPlaylist)
+
+      await act(async () => nextHits.resolve([...hits]))
+      await waitFor(() => expect(result.current.recommendationApiParams?.callId).toBe('next'))
+
+      expect(result.current.offers.map((offer) => offer.objectID)).toEqual(
+        hits.map((hit) => hit.objectID)
+      )
+    }
+  )
+
+  it.each([
+    ['user', { userId: 2 }],
+    ['module', { moduleId: 'another-module' }],
+  ] as const)('should clear the previous playlist when the %s changes', async (_, change) => {
+    const { result, rerender, fetchHits, nextHits } = await renderPlaylist()
+
+    rerender({ ...initialProps, ...change, position: { ...position, latitude: 7 } })
+
+    expect(result.current.offers).toEqual([])
+
+    await waitFor(() =>
+      expect(fetchHits).toHaveBeenCalledWith({
+        objectIds: [nextHit.objectID],
+        isUserUnderage: false,
+      })
+    )
+
+    expect(result.current.offers).toEqual([])
+    expect(result.current.recommendationApiParams).toBeUndefined()
+
+    await act(async () => nextHits.resolve([nextHit]))
   })
 })
-
-jest.mock('libs/firebase/analytics/analytics')
 
 describe('getRecommendationParameters', () => {
   const {
@@ -132,6 +194,36 @@ describe('getRecommendationParameters', () => {
 
     expect(recommendationParameters).toEqual({
       isRecoShuffled: true,
+      offerTypeList: [],
+      subcategories: [
+        'CARTE_CINE_ILLIMITE',
+        'CARTE_CINE_MULTISEANCES',
+        'CINE_PLEIN_AIR',
+        'CINE_VENTE_DISTANCE',
+        'EVENEMENT_CINE',
+        'FESTIVAL_CINE',
+        'SEANCE_CINE',
+      ],
+    })
+  })
+
+  it('should return parameters with isQPI when provided', () => {
+    const parameters: RecommendedOffersParameters = {
+      categories: ['Cinéma'],
+      isQPI: true,
+    }
+    const categories = (parameters?.categories ?? []).map(getCategoriesFacetFilters)
+    const subcategories = (parameters?.subcategories ?? [])
+      .map((subcategoryLabel) => subcategoryLabelMapping[subcategoryLabel])
+      .filter((subcategory): subcategory is SubcategoryIdEnumv2 => subcategory !== undefined)
+    const subcategoryIds = useSubcategoryIdsFromSearchGroups(categories)
+    const recommendationParameters = getRecommendationParameters(parameters, [
+      ...subcategories,
+      ...subcategoryIds,
+    ])
+
+    expect(recommendationParameters).toEqual({
+      isQpi: true,
       offerTypeList: [],
       subcategories: [
         'CARTE_CINE_ILLIMITE',

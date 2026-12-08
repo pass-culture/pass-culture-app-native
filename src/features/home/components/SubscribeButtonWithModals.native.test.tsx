@@ -9,7 +9,7 @@ import { storage } from 'libs/storage'
 import { mockAuthContextWithUser, mockAuthContextWithoutUser } from 'tests/AuthContextUtils'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, fireEvent, render, screen } from 'tests/utils'
+import { render, screen, userEvent, waitFor } from 'tests/utils'
 
 import { SubscribeButtonWithModals } from './SubscribeButtonWithModals'
 
@@ -26,20 +26,21 @@ jest.mock('react-native/Libraries/Animated/createAnimatedComponent', () => {
   }
 })
 
+const user = userEvent.setup()
+jest.useFakeTimers()
+
 describe('SubscribeButtonWithModals', () => {
-  beforeEach(() => {
-    storage.clear('times_user_subscribed_to_a_theme')
+  beforeEach(async () => {
+    await storage.clear('times_user_subscribed_to_a_theme')
     setFeatureFlags()
   })
 
   it('should open logged out modal when user is not logged in', async () => {
-    mockAuthContextWithoutUser()
+    mockAuthContextWithoutUser({ persist: true })
 
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    // userEvent.press is not working correctly (MSW warning)
-    // eslint-disable-next-line local-rules/no-fireEvent
-    await act(async () => fireEvent.press(screen.getByText('Suivre')))
+    await user.press(screen.getByLabelText('Suivre le thème'))
 
     expect(screen.getByText('Identifie-toi pour t’abonner à un thème')).toBeOnTheScreen()
   })
@@ -47,7 +48,7 @@ describe('SubscribeButtonWithModals', () => {
   it('should show inactive SubscribeButton when user is logged in and not subscribed yet', async () => {
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    expect(await screen.findByText('Suivre')).toBeOnTheScreen()
+    expect(await screen.findByLabelText('Suivre le thème')).toBeOnTheScreen()
   })
 
   it('should show active SubscribeButton when user is logged in and already subscribed', async () => {
@@ -62,43 +63,47 @@ describe('SubscribeButtonWithModals', () => {
 
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    expect(await screen.findByText('Déjà suivi')).toBeOnTheScreen()
+    expect(await screen.findByLabelText('Thème déjà suivi')).toBeOnTheScreen()
   })
 
   it('should show notifications settings modal when user has no notifications activated and click on subscribe button', async () => {
-    mockAuthContextWithUser({
-      ...beneficiaryUser,
-      subscriptions: {
-        marketingEmail: false,
-        marketingPush: false,
-        subscribedThemes: [],
+    mockAuthContextWithUser(
+      {
+        ...beneficiaryUser,
+        subscriptions: {
+          marketingEmail: false,
+          marketingPush: false,
+          subscribedThemes: [],
+        },
       },
-    })
+      { persist: true }
+    )
 
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    // userEvent.press is not working correctly (MSW warning)
-    // eslint-disable-next-line local-rules/no-fireEvent
-    await act(async () => fireEvent.press(screen.getByText('Suivre')))
+    await user.press(screen.getByLabelText('Suivre le thème'))
 
-    expect(screen.getByText('Autoriser l’envoi d’e-mails')).toBeOnTheScreen()
+    await waitFor(() => {
+      expect(screen.getByText('Autoriser l’envoi d’e-mails')).toBeOnTheScreen()
+    })
   })
 
   it('should show unsubscribe modal when user is already subscribed and click on subscribe button', async () => {
-    mockAuthContextWithUser({
-      ...beneficiaryUser,
-      subscriptions: {
-        marketingEmail: true,
-        marketingPush: true,
-        subscribedThemes: [SubscriptionTheme.CINEMA],
+    mockAuthContextWithUser(
+      {
+        ...beneficiaryUser,
+        subscriptions: {
+          marketingEmail: true,
+          marketingPush: true,
+          subscribedThemes: [SubscriptionTheme.CINEMA],
+        },
       },
-    })
+      { persist: true }
+    )
 
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    // userEvent.press is not working correctly (MSW warning)
-    // eslint-disable-next-line local-rules/no-fireEvent
-    await act(async () => fireEvent.press(screen.getByText('Déjà suivi')))
+    await user.press(screen.getByLabelText('Thème déjà suivi'))
 
     expect(
       screen.getByText('Es-tu sûr de ne plus vouloir suivre ce thème\u00a0?')
@@ -106,28 +111,26 @@ describe('SubscribeButtonWithModals', () => {
   })
 
   it('should show subscription success modal when user subscribe to a thematic for the second time', async () => {
+    mockAuthContextWithUser(beneficiaryUser, { persist: true })
     mockServer.patchApi<UserProfile>('/v1/profile', {})
 
     await storage.saveObject('times_user_subscribed_to_a_theme', 1)
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    // userEvent.press is not working correctly (MSW warning)
-    // eslint-disable-next-line local-rules/no-fireEvent
-    await act(async () => fireEvent.press(screen.getByText('Suivre')))
+    await user.press(screen.getByLabelText('Suivre le thème'))
 
     expect(screen.getByText('Tu suis le thème "Cinéma"')).toBeOnTheScreen()
     expect(screen.getByText('Voir mes préférences')).toBeOnTheScreen()
   })
 
   it('should show snackbar when user subscribe to a thematic home for more than 3 times', async () => {
+    mockAuthContextWithUser(beneficiaryUser, { persist: true })
     mockServer.patchApi<UserProfile>('/v1/profile', {})
 
     await storage.saveObject('times_user_subscribed_to_a_theme', 3)
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    // userEvent.press is not working correctly (MSW warning)
-    // eslint-disable-next-line local-rules/no-fireEvent
-    await act(async () => fireEvent.press(screen.getByText('Suivre')))
+    await user.press(screen.getByLabelText('Suivre le thème'))
 
     expect(screen.getByTestId('snackbar-success')).toBeOnTheScreen()
     expect(
@@ -142,6 +145,6 @@ describe('SubscribeButtonWithModals', () => {
 
     render(reactQueryProviderHOC(<SubscribeButtonWithModals homeId="fakeEntryId" />))
 
-    expect(await screen.findByText('Suivre')).toBeOnTheScreen()
+    expect(await screen.findByLabelText('Suivre le thème')).toBeOnTheScreen()
   })
 })

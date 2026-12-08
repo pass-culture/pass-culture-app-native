@@ -52,11 +52,13 @@ export const BaseLeaveProfileReason = ({
         <ContentContainer gap={4}>
           <HeaderContainer>
             {enableNewVisionUi ? (
-              <RemoteIllustration
-                url={remoteIllustrationUrls.cryingManPaintingLarge}
-                backgroundColor="negative01"
-                size="s"
-              />
+              <IllustrationContainer>
+                <RemoteIllustration
+                  url={remoteIllustrationUrls.cryingManPaintingLarge}
+                  backgroundColor="negative01"
+                  size="s"
+                />
+              </IllustrationContainer>
             ) : (
               <StyledIcon />
             )}
@@ -100,6 +102,10 @@ const ItemContainer = styled.View(({ theme }) => ({
 const HeaderContainer = styled.View(({ theme }) => ({
   alignItems: 'center',
   paddingBottom: theme.designSystem.size.spacing.s,
+}))
+
+const IllustrationContainer = styled.View(({ theme }) => ({
+  marginBottom: theme.designSystem.size.spacing.l,
 }))
 
 const TitlesContainer = styled.View(({ theme }) => ({

@@ -1,8 +1,9 @@
 import { WEBAPP_V2_URL } from 'libs/environment/useWebAppUrl'
-import { BatchPush } from 'libs/react-native-batch'
+
+import { getInitialDeeplink } from './getInitialDeeplink'
 
 export async function getInitialURL(): Promise<string> {
-  const url = await BatchPush.getInitialURL()
+  const url = await getInitialDeeplink()
   if (url) {
     return url
   }

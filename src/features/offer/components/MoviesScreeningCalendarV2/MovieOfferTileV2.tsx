@@ -12,7 +12,6 @@ import {
   getEventCardLeftSubtitle,
   getEventCardRightSubtitle,
 } from 'features/offer/helpers/screeningBlockInfo/screeningBlockInfo'
-import { triggerConsultOfferLog } from 'libs/analytics/helpers/triggerLogConsultOffer/triggerConsultOfferLog'
 import { formatDateWithTimeZoneOffset } from 'libs/parsers/formatDates'
 import { usePacificFrancToEuroRate } from 'queries/settings/useSettings'
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
@@ -40,11 +39,6 @@ const transformScreening = (
   ({
     onPress: () => {
       setSelectedScreening(screening)
-      triggerConsultOfferLog({
-        offerId: offerId,
-        from: 'venue',
-        venueId: venueId,
-      })
       showModal()
     },
     isDisabled: !getEventCardIsEnabled(screening),

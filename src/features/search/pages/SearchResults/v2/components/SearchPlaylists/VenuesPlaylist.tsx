@@ -12,7 +12,7 @@ import { SearchVenueItem } from 'features/search/components/SearchVenueItems/Sea
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getActivitiesFromSearchGroup } from 'features/search/helpers/getActivitiesFromSearchGroup/getActivitiesFromSearchGroup'
 import { venuesFilterActions } from 'features/venueMap/store/venuesFilterStore'
-import { AlgoliaVenue } from 'libs/algolia/types'
+import { AlgoliaVenue, AlgoliaVenueOfferListItem } from 'libs/algolia/types'
 import { analytics } from 'libs/analytics/provider'
 import { ContentfulLabelCategories } from 'libs/contentful/types'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
@@ -29,13 +29,13 @@ import { Button } from 'ui/designSystem/Button/Button'
 import { Map } from 'ui/svg/icons/Map'
 import { LENGTH_XS, LENGTH_XXS, Typo } from 'ui/theme'
 
-const VENUE_ITEM_HEIGHT = LENGTH_XXS
-const VENUE_ITEM_WIDTH = LENGTH_XS
+export const VENUE_ITEM_HEIGHT = LENGTH_XXS
+export const VENUE_ITEM_WIDTH = LENGTH_XS
 const keyExtractor = (item: AlgoliaVenue) => item.objectID
 
 type Props = {
   venuePlaylistTitle: string
-  venues: AlgoliaVenue[]
+  venues: Array<AlgoliaVenue | AlgoliaVenueOfferListItem>
   isLocated?: boolean
   shouldDisplaySeparator?: boolean
   currentView?: keyof SearchStackParamList
@@ -159,16 +159,18 @@ export const VenuePlaylist: React.FC<Props> = ({
             <TitleContainer>
               <Typo.Title3 numberOfLines={isWeb ? 1 : undefined}>{venuePlaylistTitle}</Typo.Title3>
             </TitleContainer>
-            <View>
-              <SeeAllButton
-                playlistTitle={venuePlaylistTitle}
-                data={{
-                  onBeforeNavigate,
-                  navigateToVerticalPlaylist,
-                  hideSearchSeeAll: true,
-                }}
-              />
-            </View>
+            {venues.length > 1 ? (
+              <View>
+                <SeeAllButton
+                  playlistTitle={venuePlaylistTitle}
+                  data={{
+                    onBeforeNavigate,
+                    navigateToVerticalPlaylist,
+                    hideSearchSeeAll: true,
+                  }}
+                />
+              </View>
+            ) : null}
           </SeeAllButtonContainer>
           {shouldDisplaySeeOnMapButton ? (
             <ButtonContainer>

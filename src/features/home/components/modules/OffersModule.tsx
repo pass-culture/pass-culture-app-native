@@ -14,6 +14,7 @@ import {
 } from 'features/home/types'
 import { getSearchPropConfig } from 'features/navigation/navigators/SearchStackNavigator/getSearchPropConfig'
 import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileWrapper'
+import { PlaylistType } from 'features/offer/enums'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { useAdaptOffersPlaylistParameters } from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/useAdaptOffersPlaylistParameters'
 import { asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
@@ -79,6 +80,7 @@ export const OffersModule: FC<OffersModuleProps> = ({
   const searchTabConfig = getSearchPropConfig('SearchResults', searchParams)
 
   const moduleName = displayParameters.title ?? parameters?.title
+  const playlistType = recommendationParameters?.isQPI ? PlaylistType.QPI_PLAYLIST : undefined
 
   const logHasSeenAllTilesOnce = useFunctionOnce(() =>
     analytics.logAllTilesSeen({
@@ -117,12 +119,13 @@ export const OffersModule: FC<OffersModuleProps> = ({
           width={width}
           height={height}
           analyticsFrom="home"
+          playlistType={playlistType}
           hasSmallLayout={displayParameters.layout === 'three-items'}
         />
       )
     },
 
-    [moduleName, moduleId, homeEntryId, displayParameters.layout]
+    [moduleName, moduleId, homeEntryId, displayParameters.layout, playlistType]
   )
 
   const { itemWidth, itemHeight } = getPlaylistItemDimensionsFromLayout(displayParameters.layout)

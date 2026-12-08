@@ -16,15 +16,18 @@ import { SpecialEventMoviesScreeningCalendar } from 'features/offer/components/M
 import { offerResponseSnap } from 'features/offer/fixtures/offerResponse'
 import { offersStocksResponseSnap } from 'features/offer/fixtures/offersStocksResponse'
 import { VenueOffers } from 'features/venue/types'
+import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, render, screen } from 'tests/utils'
+import { act, render, screen, userEvent } from 'tests/utils'
 import { AnchorProvider } from 'ui/components/anchor/AnchorContext'
 
 jest.mock('libs/network/NetInfoWrapper')
 jest.mock('libs/firebase/analytics/analytics')
+
+const user = userEvent.setup()
 
 const MOCK_TIMESTAMP = '2024-05-08T12:50:00Z'
 const MOCK_DATE = new Date(MOCK_TIMESTAMP)
@@ -160,6 +163,47 @@ describe('SpecialEventMoviesScreeningCalendar', () => {
     expect(
       await screen.findByText('Des séances spéciales sont disponibles dans ce lieu.')
     ).toBeOnTheScreen()
+  })
+
+  it('should log ConsultDetails when pressing the special event FAQ link', async () => {
+    const stocksResponse = {
+      offers: [
+        {
+          ...offersStocksResponseSnap.offers[0],
+          stocks: [
+            {
+              id: 118928,
+              beginningDatetime: MOCK_TIMESTAMP,
+              price: PRICE,
+              isBookable: true,
+              isExpired: false,
+              isForbiddenToUnderage: false,
+              isSoldOut: false,
+              screeningFeatures: { specialEventType: 'PLEIN_AIR' },
+            } as StockResponse,
+          ],
+        },
+      ],
+    }
+    mockServer.postApi<OffersStocksResponse>(`/v3/offers/stocks`, stocksResponse)
+
+    renderSpecialEventMoviesScreeningCalendar({
+      isDesktopViewport: false,
+      venueOffers: {
+        ...venueOffersMock,
+        hits: venueOffersMock.hits.map((hit) => ({ ...hit, venue: { id: 42 } })),
+      },
+    })
+
+    await act(async () => {})
+
+    await user.press(await screen.findByText(/Qu’est-ce qu’une séance spéciale/))
+
+    expect(analytics.logConsultDetails).toHaveBeenCalledWith({
+      featureName: 'SpecialMovieScreening',
+      origin: 'venue',
+      venueId: 42,
+    })
   })
 })
 
