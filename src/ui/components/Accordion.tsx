@@ -7,6 +7,7 @@ import {
   StyleProp,
   TextProps,
   View,
+  ViewProps,
   ViewStyle,
 } from 'react-native'
 import styled from 'styled-components/native'
@@ -37,6 +38,7 @@ interface AccordionProps {
   onOpenOnce?: () => void
   onOpen?: () => void
   accessibilityLabel?: string
+  headingLevel?: 'h2' | 'h3' | 'h4'
 }
 
 const isWeb = Platform.OS === 'web'
@@ -53,6 +55,7 @@ export const Accordion = ({
   onOpenOnce,
   onOpen,
   accessibilityLabel,
+  headingLevel = 'h3',
 }: AccordionProps) => {
   const focusProps = useHandleFocus()
   const [open, setOpen] = useState(defaultOpen)
@@ -124,8 +127,9 @@ export const Accordion = ({
         'Accordéon',
         accordionStateDescription
       )
-
-  const titleTextProps = setTextSemantic(isWeb ? 'span' : 'h3')
+  const headingProps: ViewProps & { 'aria-level'?: number } = isWeb
+    ? { role: 'heading', 'aria-level': Number(headingLevel.slice(1)) }
+    : setTextSemantic(headingLevel)
 
   const AccordionButton = (
     <StyledTouchableOpacity
@@ -138,10 +142,12 @@ export const Accordion = ({
       {...focusProps}
       {...accessibilityProps}>
       <StyledTitleContainer nativeID={accordionLabelId} style={titleStyle}>
-        <Title {...titleTextProps}>{title}</Title>
+        <Title>{title}</Title>
         <StyledArrowAnimatedView
           style={{ transform: [{ rotateZ: arrowAngle }] }}
-          testID="accordionArrow">
+          testID="accordionArrow"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants">
           <ArrowNext />
         </StyledArrowAnimatedView>
       </StyledTitleContainer>
@@ -154,7 +160,7 @@ export const Accordion = ({
         {leftComponent ? (
           <LeftComponentView style={titleStyle}>{leftComponent}</LeftComponentView>
         ) : null}
-        {AccordionButton}
+        <HeadingWrapper {...headingProps}>{AccordionButton}</HeadingWrapper>
       </SwitchContainer>
       <StyledAnimatedView style={{ height: bodyHeight }} testID="accordionBody">
         <StyledView
@@ -206,7 +212,7 @@ const StyledTouchableOpacity = styled(TouchableOpacity)<{
   ...customFocusOutline({ theme, isFocus }),
 }))
 
-const StyledTitle = styled(Typo.Title4)({
+const StyledTitle = styled(Typo.Title4).attrs(isWeb ? { accessibilityLevel: 'span' } : {})({
   flexShrink: 1,
 })
 
@@ -226,3 +232,15 @@ const ArrowNext = styled(DefaultArrowNext).attrs(({ theme }) => ({
 const LeftComponentView = styled(StyledTitleContainer)(({ theme }) => ({
   marginRight: theme.designSystem.size.spacing.s,
 }))
+
+const HeadingWrapper = styled.View({
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+  ...(isWeb
+    ? {
+        margin: 0,
+        padding: 0,
+      }
+    : {}),
+})

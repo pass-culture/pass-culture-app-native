@@ -28,124 +28,140 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
       }
     >
       <View
-        accessibilityLabel="Qu’est-ce que les cookies ? - Accordéon - Développer l’accordéon"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": false,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
+        accessibilityLevel="h3"
+        accessibilityRole="header"
         style={
-          [
-            [
-              {
-                "userSelect": "auto",
-              },
-              {
-                "flexBasis": 0,
-                "flexGrow": 1,
-                "flexShrink": 1,
-                "width": "100%",
-              },
-            ],
-            {
-              "opacity": 1,
-            },
-          ]
+          {
+            "alignItems": "center",
+            "flexBasis": 0,
+            "flexDirection": "row",
+            "flexGrow": 1,
+            "flexShrink": 1,
+          }
         }
-        testID="Qu’est-ce que les cookies ? - Accordéon - Développer l’accordéon"
       >
         <View
-          nativeID="testUuidV4"
+          accessibilityLabel="Qu’est-ce que les cookies ? - Accordéon - Développer l’accordéon"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": false,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             [
+              [
+                {
+                  "userSelect": "auto",
+                },
+                {
+                  "flexBasis": 0,
+                  "flexGrow": 1,
+                  "flexShrink": 1,
+                  "width": "100%",
+                },
+              ],
               {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-                "paddingHorizontal": 24,
-                "paddingVertical": 24,
-              },
-              {
-                "backgroundColor": "#f1f1f4",
-                "paddingVertical": 16,
+                "opacity": 1,
               },
             ]
           }
+          testID="Qu’est-ce que les cookies ? - Accordéon - Développer l’accordéon"
         >
-          <Text
-            accessibilityLevel="h3"
-            accessibilityRole="header"
-            style={
-              {
-                "color": "#161617",
-                "flexShrink": 1,
-                "fontFamily": "Montserrat-Bold",
-                "fontSize": 17,
-                "lineHeight": 27.2,
-              }
-            }
-          >
-            <Text
-              accessibilityLevel="p"
-              accessibilityRole="text"
-              style={
-                {
-                  "color": "#161617",
-                  "fontFamily": "Montserrat-SemiBold",
-                  "fontSize": 16,
-                  "lineHeight": 25.6,
-                }
-              }
-            >
-              Qu’est-ce que les cookies ?
-            </Text>
-          </Text>
           <View
+            nativeID="testUuidV4"
             style={
               [
                 {
-                  "marginLeft": 8,
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "space-between",
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 24,
                 },
                 {
-                  "transform": [
-                    {
-                      "rotateZ": "1.5707963267948966rad",
-                    },
-                  ],
+                  "backgroundColor": "#f1f1f4",
+                  "paddingVertical": 16,
                 },
               ]
             }
-            testID="accordionArrow"
           >
-            <View
-              height={20}
-              width={20}
+            <Text
+              accessibilityLevel="h4"
+              accessibilityRole="header"
+              style={
+                {
+                  "color": "#161617",
+                  "flexShrink": 1,
+                  "fontFamily": "Montserrat-Bold",
+                  "fontSize": 17,
+                  "lineHeight": 27.2,
+                }
+              }
             >
-              <Text>
-                undefined-SVG-Mock
+              <Text
+                accessibilityLevel="p"
+                accessibilityRole="text"
+                style={
+                  {
+                    "color": "#161617",
+                    "fontFamily": "Montserrat-SemiBold",
+                    "fontSize": 16,
+                    "lineHeight": 25.6,
+                  }
+                }
+              >
+                Qu’est-ce que les cookies ?
               </Text>
+            </Text>
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "marginLeft": 8,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "rotateZ": "1.5707963267948966rad",
+                      },
+                    ],
+                  },
+                ]
+              }
+              testID="accordionArrow"
+            >
+              <View
+                height={20}
+                width={20}
+              >
+                <Text>
+                  undefined-SVG-Mock
+                </Text>
+              </View>
             </View>
           </View>
         </View>
@@ -264,6 +280,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         <Text
           accessibilityLevel="p"
           accessibilityRole="text"
+          aria-hidden={true}
           htmlFor="testUuidV4"
           id="testUuidV4"
           style={
@@ -505,124 +522,140 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         </View>
       </View>
       <View
-        accessibilityLabel="Personnaliser ta navigation - Accordéon - Développer l’accordéon"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": false,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
+        accessibilityLevel="h4"
+        accessibilityRole="header"
         style={
-          [
-            [
-              {
-                "userSelect": "auto",
-              },
-              {
-                "flexBasis": 0,
-                "flexGrow": 1,
-                "flexShrink": 1,
-                "width": "100%",
-              },
-            ],
-            {
-              "opacity": 1,
-            },
-          ]
+          {
+            "alignItems": "center",
+            "flexBasis": 0,
+            "flexDirection": "row",
+            "flexGrow": 1,
+            "flexShrink": 1,
+          }
         }
-        testID="Personnaliser ta navigation - Accordéon - Développer l’accordéon"
       >
         <View
-          nativeID="testUuidV4"
+          accessibilityLabel="Personnaliser ta navigation - Accordéon - Développer l’accordéon"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": false,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             [
+              [
+                {
+                  "userSelect": "auto",
+                },
+                {
+                  "flexBasis": 0,
+                  "flexGrow": 1,
+                  "flexShrink": 1,
+                  "width": "100%",
+                },
+              ],
               {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-                "paddingHorizontal": 24,
-                "paddingVertical": 24,
-              },
-              {
-                "paddingHorizontal": 0,
-                "paddingVertical": 16,
+                "opacity": 1,
               },
             ]
           }
+          testID="Personnaliser ta navigation - Accordéon - Développer l’accordéon"
         >
-          <Text
-            accessibilityLevel="h3"
-            accessibilityRole="header"
-            style={
-              {
-                "color": "#161617",
-                "flexShrink": 1,
-                "fontFamily": "Montserrat-Bold",
-                "fontSize": 17,
-                "lineHeight": 27.2,
-              }
-            }
-          >
-            <Text
-              accessibilityLevel="p"
-              accessibilityRole="text"
-              style={
-                {
-                  "color": "#161617",
-                  "fontFamily": "Montserrat-Medium",
-                  "fontSize": 16,
-                  "lineHeight": 25.6,
-                }
-              }
-            >
-              Personnaliser ta navigation
-            </Text>
-          </Text>
           <View
+            nativeID="testUuidV4"
             style={
               [
                 {
-                  "marginLeft": 8,
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "space-between",
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 24,
                 },
                 {
-                  "transform": [
-                    {
-                      "rotateZ": "1.5707963267948966rad",
-                    },
-                  ],
+                  "paddingHorizontal": 0,
+                  "paddingVertical": 16,
                 },
               ]
             }
-            testID="accordionArrow"
           >
-            <View
-              height={20}
-              width={20}
+            <Text
+              accessibilityLevel="h4"
+              accessibilityRole="header"
+              style={
+                {
+                  "color": "#161617",
+                  "flexShrink": 1,
+                  "fontFamily": "Montserrat-Bold",
+                  "fontSize": 17,
+                  "lineHeight": 27.2,
+                }
+              }
             >
-              <Text>
-                undefined-SVG-Mock
+              <Text
+                accessibilityLevel="p"
+                accessibilityRole="text"
+                style={
+                  {
+                    "color": "#161617",
+                    "fontFamily": "Montserrat-Medium",
+                    "fontSize": 16,
+                    "lineHeight": 25.6,
+                  }
+                }
+              >
+                Personnaliser ta navigation
               </Text>
+            </Text>
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "marginLeft": 8,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "rotateZ": "1.5707963267948966rad",
+                      },
+                    ],
+                  },
+                ]
+              }
+              testID="accordionArrow"
+            >
+              <View
+                height={20}
+                width={20}
+              >
+                <Text>
+                  undefined-SVG-Mock
+                </Text>
+              </View>
             </View>
           </View>
         </View>
@@ -859,124 +892,140 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         </View>
       </View>
       <View
-        accessibilityLabel="Enregistrer des statistiques de navigation - Accordéon - Développer l’accordéon"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": false,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
+        accessibilityLevel="h4"
+        accessibilityRole="header"
         style={
-          [
-            [
-              {
-                "userSelect": "auto",
-              },
-              {
-                "flexBasis": 0,
-                "flexGrow": 1,
-                "flexShrink": 1,
-                "width": "100%",
-              },
-            ],
-            {
-              "opacity": 1,
-            },
-          ]
+          {
+            "alignItems": "center",
+            "flexBasis": 0,
+            "flexDirection": "row",
+            "flexGrow": 1,
+            "flexShrink": 1,
+          }
         }
-        testID="Enregistrer des statistiques de navigation - Accordéon - Développer l’accordéon"
       >
         <View
-          nativeID="testUuidV4"
+          accessibilityLabel="Enregistrer des statistiques de navigation - Accordéon - Développer l’accordéon"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": false,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             [
+              [
+                {
+                  "userSelect": "auto",
+                },
+                {
+                  "flexBasis": 0,
+                  "flexGrow": 1,
+                  "flexShrink": 1,
+                  "width": "100%",
+                },
+              ],
               {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-                "paddingHorizontal": 24,
-                "paddingVertical": 24,
-              },
-              {
-                "paddingHorizontal": 0,
-                "paddingVertical": 16,
+                "opacity": 1,
               },
             ]
           }
+          testID="Enregistrer des statistiques de navigation - Accordéon - Développer l’accordéon"
         >
-          <Text
-            accessibilityLevel="h3"
-            accessibilityRole="header"
-            style={
-              {
-                "color": "#161617",
-                "flexShrink": 1,
-                "fontFamily": "Montserrat-Bold",
-                "fontSize": 17,
-                "lineHeight": 27.2,
-              }
-            }
-          >
-            <Text
-              accessibilityLevel="p"
-              accessibilityRole="text"
-              style={
-                {
-                  "color": "#161617",
-                  "fontFamily": "Montserrat-Medium",
-                  "fontSize": 16,
-                  "lineHeight": 25.6,
-                }
-              }
-            >
-              Enregistrer des statistiques de navigation
-            </Text>
-          </Text>
           <View
+            nativeID="testUuidV4"
             style={
               [
                 {
-                  "marginLeft": 8,
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "space-between",
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 24,
                 },
                 {
-                  "transform": [
-                    {
-                      "rotateZ": "1.5707963267948966rad",
-                    },
-                  ],
+                  "paddingHorizontal": 0,
+                  "paddingVertical": 16,
                 },
               ]
             }
-            testID="accordionArrow"
           >
-            <View
-              height={20}
-              width={20}
+            <Text
+              accessibilityLevel="h4"
+              accessibilityRole="header"
+              style={
+                {
+                  "color": "#161617",
+                  "flexShrink": 1,
+                  "fontFamily": "Montserrat-Bold",
+                  "fontSize": 17,
+                  "lineHeight": 27.2,
+                }
+              }
             >
-              <Text>
-                undefined-SVG-Mock
+              <Text
+                accessibilityLevel="p"
+                accessibilityRole="text"
+                style={
+                  {
+                    "color": "#161617",
+                    "fontFamily": "Montserrat-Medium",
+                    "fontSize": 16,
+                    "lineHeight": 25.6,
+                  }
+                }
+              >
+                Enregistrer des statistiques de navigation
               </Text>
+            </Text>
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "marginLeft": 8,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "rotateZ": "1.5707963267948966rad",
+                      },
+                    ],
+                  },
+                ]
+              }
+              testID="accordionArrow"
+            >
+              <View
+                height={20}
+                width={20}
+              >
+                <Text>
+                  undefined-SVG-Mock
+                </Text>
+              </View>
             </View>
           </View>
         </View>
@@ -1213,124 +1262,140 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         </View>
       </View>
       <View
-        accessibilityLabel="Mesurer l’efficacité de nos publicités - Accordéon - Développer l’accordéon"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": false,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
+        accessibilityLevel="h4"
+        accessibilityRole="header"
         style={
-          [
-            [
-              {
-                "userSelect": "auto",
-              },
-              {
-                "flexBasis": 0,
-                "flexGrow": 1,
-                "flexShrink": 1,
-                "width": "100%",
-              },
-            ],
-            {
-              "opacity": 1,
-            },
-          ]
+          {
+            "alignItems": "center",
+            "flexBasis": 0,
+            "flexDirection": "row",
+            "flexGrow": 1,
+            "flexShrink": 1,
+          }
         }
-        testID="Mesurer l’efficacité de nos publicités - Accordéon - Développer l’accordéon"
       >
         <View
-          nativeID="testUuidV4"
+          accessibilityLabel="Mesurer l’efficacité de nos publicités - Accordéon - Développer l’accordéon"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": false,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             [
+              [
+                {
+                  "userSelect": "auto",
+                },
+                {
+                  "flexBasis": 0,
+                  "flexGrow": 1,
+                  "flexShrink": 1,
+                  "width": "100%",
+                },
+              ],
               {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-                "paddingHorizontal": 24,
-                "paddingVertical": 24,
-              },
-              {
-                "paddingHorizontal": 0,
-                "paddingVertical": 16,
+                "opacity": 1,
               },
             ]
           }
+          testID="Mesurer l’efficacité de nos publicités - Accordéon - Développer l’accordéon"
         >
-          <Text
-            accessibilityLevel="h3"
-            accessibilityRole="header"
-            style={
-              {
-                "color": "#161617",
-                "flexShrink": 1,
-                "fontFamily": "Montserrat-Bold",
-                "fontSize": 17,
-                "lineHeight": 27.2,
-              }
-            }
-          >
-            <Text
-              accessibilityLevel="p"
-              accessibilityRole="text"
-              style={
-                {
-                  "color": "#161617",
-                  "fontFamily": "Montserrat-Medium",
-                  "fontSize": 16,
-                  "lineHeight": 25.6,
-                }
-              }
-            >
-              Mesurer l’efficacité de nos publicités
-            </Text>
-          </Text>
           <View
+            nativeID="testUuidV4"
             style={
               [
                 {
-                  "marginLeft": 8,
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "space-between",
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 24,
                 },
                 {
-                  "transform": [
-                    {
-                      "rotateZ": "1.5707963267948966rad",
-                    },
-                  ],
+                  "paddingHorizontal": 0,
+                  "paddingVertical": 16,
                 },
               ]
             }
-            testID="accordionArrow"
           >
-            <View
-              height={20}
-              width={20}
+            <Text
+              accessibilityLevel="h4"
+              accessibilityRole="header"
+              style={
+                {
+                  "color": "#161617",
+                  "flexShrink": 1,
+                  "fontFamily": "Montserrat-Bold",
+                  "fontSize": 17,
+                  "lineHeight": 27.2,
+                }
+              }
             >
-              <Text>
-                undefined-SVG-Mock
+              <Text
+                accessibilityLevel="p"
+                accessibilityRole="text"
+                style={
+                  {
+                    "color": "#161617",
+                    "fontFamily": "Montserrat-Medium",
+                    "fontSize": 16,
+                    "lineHeight": 25.6,
+                  }
+                }
+              >
+                Mesurer l’efficacité de nos publicités
               </Text>
+            </Text>
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "marginLeft": 8,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "rotateZ": "1.5707963267948966rad",
+                      },
+                    ],
+                  },
+                ]
+              }
+              testID="accordionArrow"
+            >
+              <View
+                height={20}
+                width={20}
+              >
+                <Text>
+                  undefined-SVG-Mock
+                </Text>
+              </View>
             </View>
           </View>
         </View>
@@ -1570,124 +1635,140 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
           </View>
         </View>
         <View
-          accessibilityLabel="Lire les contenus vidéos - Accordéon - Développer l’accordéon"
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": false,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          focusable={true}
-          onClick={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
+          accessibilityLevel="h4"
+          accessibilityRole="header"
           style={
-            [
-              [
-                {
-                  "userSelect": "auto",
-                },
-                {
-                  "flexBasis": 0,
-                  "flexGrow": 1,
-                  "flexShrink": 1,
-                  "width": "100%",
-                },
-              ],
-              {
-                "opacity": 1,
-              },
-            ]
+            {
+              "alignItems": "center",
+              "flexBasis": 0,
+              "flexDirection": "row",
+              "flexGrow": 1,
+              "flexShrink": 1,
+            }
           }
-          testID="Lire les contenus vidéos - Accordéon - Développer l’accordéon"
         >
           <View
-            nativeID="testUuidV4"
+            accessibilityLabel="Lire les contenus vidéos - Accordéon - Développer l’accordéon"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": false,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
             style={
               [
+                [
+                  {
+                    "userSelect": "auto",
+                  },
+                  {
+                    "flexBasis": 0,
+                    "flexGrow": 1,
+                    "flexShrink": 1,
+                    "width": "100%",
+                  },
+                ],
                 {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "paddingHorizontal": 24,
-                  "paddingVertical": 24,
-                },
-                {
-                  "paddingHorizontal": 0,
-                  "paddingVertical": 16,
+                  "opacity": 1,
                 },
               ]
             }
+            testID="Lire les contenus vidéos - Accordéon - Développer l’accordéon"
           >
-            <Text
-              accessibilityLevel="h3"
-              accessibilityRole="header"
-              style={
-                {
-                  "color": "#161617",
-                  "flexShrink": 1,
-                  "fontFamily": "Montserrat-Bold",
-                  "fontSize": 17,
-                  "lineHeight": 27.2,
-                }
-              }
-            >
-              <Text
-                accessibilityLevel="p"
-                accessibilityRole="text"
-                style={
-                  {
-                    "color": "#161617",
-                    "fontFamily": "Montserrat-Medium",
-                    "fontSize": 16,
-                    "lineHeight": 25.6,
-                  }
-                }
-              >
-                Lire les contenus vidéos
-              </Text>
-            </Text>
             <View
+              nativeID="testUuidV4"
               style={
                 [
                   {
-                    "marginLeft": 8,
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 24,
+                    "paddingVertical": 24,
                   },
                   {
-                    "transform": [
-                      {
-                        "rotateZ": "1.5707963267948966rad",
-                      },
-                    ],
+                    "paddingHorizontal": 0,
+                    "paddingVertical": 16,
                   },
                 ]
               }
-              testID="accordionArrow"
             >
-              <View
-                height={20}
-                width={20}
+              <Text
+                accessibilityLevel="h4"
+                accessibilityRole="header"
+                style={
+                  {
+                    "color": "#161617",
+                    "flexShrink": 1,
+                    "fontFamily": "Montserrat-Bold",
+                    "fontSize": 17,
+                    "lineHeight": 27.2,
+                  }
+                }
               >
-                <Text>
-                  undefined-SVG-Mock
+                <Text
+                  accessibilityLevel="p"
+                  accessibilityRole="text"
+                  style={
+                    {
+                      "color": "#161617",
+                      "fontFamily": "Montserrat-Medium",
+                      "fontSize": 16,
+                      "lineHeight": 25.6,
+                    }
+                  }
+                >
+                  Lire les contenus vidéos
                 </Text>
+              </Text>
+              <View
+                accessibilityElementsHidden={true}
+                importantForAccessibility="no-hide-descendants"
+                style={
+                  [
+                    {
+                      "marginLeft": 8,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "rotateZ": "1.5707963267948966rad",
+                        },
+                      ],
+                    },
+                  ]
+                }
+                testID="accordionArrow"
+              >
+                <View
+                  height={20}
+                  width={20}
+                >
+                  <Text>
+                    undefined-SVG-Mock
+                  </Text>
+                </View>
               </View>
             </View>
           </View>
@@ -1890,124 +1971,140 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
         </View>
       </View>
       <View
-        accessibilityLabel="Assurer la sécurité, prévenir la fraude et corriger les bugs - Accordéon - Développer l’accordéon"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": undefined,
-            "checked": undefined,
-            "disabled": undefined,
-            "expanded": false,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        focusable={true}
-        onClick={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
+        accessibilityLevel="h4"
+        accessibilityRole="header"
         style={
-          [
-            [
-              {
-                "userSelect": "auto",
-              },
-              {
-                "flexBasis": 0,
-                "flexGrow": 1,
-                "flexShrink": 1,
-                "width": "100%",
-              },
-            ],
-            {
-              "opacity": 1,
-            },
-          ]
+          {
+            "alignItems": "center",
+            "flexBasis": 0,
+            "flexDirection": "row",
+            "flexGrow": 1,
+            "flexShrink": 1,
+          }
         }
-        testID="Assurer la sécurité, prévenir la fraude et corriger les bugs - Accordéon - Développer l’accordéon"
       >
         <View
-          nativeID="testUuidV4"
+          accessibilityLabel="Assurer la sécurité, prévenir la fraude et corriger les bugs - Accordéon - Développer l’accordéon"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": false,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          focusable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             [
+              [
+                {
+                  "userSelect": "auto",
+                },
+                {
+                  "flexBasis": 0,
+                  "flexGrow": 1,
+                  "flexShrink": 1,
+                  "width": "100%",
+                },
+              ],
               {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "space-between",
-                "paddingHorizontal": 24,
-                "paddingVertical": 24,
-              },
-              {
-                "paddingHorizontal": 0,
-                "paddingVertical": 16,
+                "opacity": 1,
               },
             ]
           }
+          testID="Assurer la sécurité, prévenir la fraude et corriger les bugs - Accordéon - Développer l’accordéon"
         >
-          <Text
-            accessibilityLevel="h3"
-            accessibilityRole="header"
-            style={
-              {
-                "color": "#161617",
-                "flexShrink": 1,
-                "fontFamily": "Montserrat-Bold",
-                "fontSize": 17,
-                "lineHeight": 27.2,
-              }
-            }
-          >
-            <Text
-              accessibilityLevel="p"
-              accessibilityRole="text"
-              style={
-                {
-                  "color": "#161617",
-                  "fontFamily": "Montserrat-Medium",
-                  "fontSize": 16,
-                  "lineHeight": 25.6,
-                }
-              }
-            >
-              Assurer la sécurité, prévenir la fraude et corriger les bugs
-            </Text>
-          </Text>
           <View
+            nativeID="testUuidV4"
             style={
               [
                 {
-                  "marginLeft": 8,
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "justifyContent": "space-between",
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 24,
                 },
                 {
-                  "transform": [
-                    {
-                      "rotateZ": "1.5707963267948966rad",
-                    },
-                  ],
+                  "paddingHorizontal": 0,
+                  "paddingVertical": 16,
                 },
               ]
             }
-            testID="accordionArrow"
           >
-            <View
-              height={20}
-              width={20}
+            <Text
+              accessibilityLevel="h4"
+              accessibilityRole="header"
+              style={
+                {
+                  "color": "#161617",
+                  "flexShrink": 1,
+                  "fontFamily": "Montserrat-Bold",
+                  "fontSize": 17,
+                  "lineHeight": 27.2,
+                }
+              }
             >
-              <Text>
-                undefined-SVG-Mock
+              <Text
+                accessibilityLevel="p"
+                accessibilityRole="text"
+                style={
+                  {
+                    "color": "#161617",
+                    "fontFamily": "Montserrat-Medium",
+                    "fontSize": 16,
+                    "lineHeight": 25.6,
+                  }
+                }
+              >
+                Assurer la sécurité, prévenir la fraude et corriger les bugs
               </Text>
+            </Text>
+            <View
+              accessibilityElementsHidden={true}
+              importantForAccessibility="no-hide-descendants"
+              style={
+                [
+                  {
+                    "marginLeft": 8,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "rotateZ": "1.5707963267948966rad",
+                      },
+                    ],
+                  },
+                ]
+              }
+              testID="accordionArrow"
+            >
+              <View
+                height={20}
+                width={20}
+              >
+                <Text>
+                  undefined-SVG-Mock
+                </Text>
+              </View>
             </View>
           </View>
         </View>

@@ -36,6 +36,7 @@ export const CookiesAccordion = ({
     <React.Fragment>
       <StyledAccordionItem
         title={<Typo.Body>{info.title}</Typo.Body>}
+        headingLevel="h4"
         onOpenOnce={() => analytics.logHasOpenedCookiesAccordion(cookie)}
         labelId={accordionLabelId}
         leftComponent={

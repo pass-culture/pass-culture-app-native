@@ -8047,100 +8047,116 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLabel="Handicap auditif: Non accessible - Accordéon - Développer l’accordéon"
-                            accessibilityRole="button"
-                            accessibilityState={
-                              {
-                                "busy": undefined,
-                                "checked": undefined,
-                                "disabled": undefined,
-                                "expanded": false,
-                                "selected": undefined,
-                              }
-                            }
-                            accessibilityValue={
-                              {
-                                "max": undefined,
-                                "min": undefined,
-                                "now": undefined,
-                                "text": undefined,
-                              }
-                            }
-                            accessible={true}
-                            collapsable={false}
-                            focusable={true}
-                            onClick={[Function]}
-                            onResponderGrant={[Function]}
-                            onResponderMove={[Function]}
-                            onResponderRelease={[Function]}
-                            onResponderTerminate={[Function]}
-                            onResponderTerminationRequest={[Function]}
-                            onStartShouldSetResponder={[Function]}
+                            accessibilityLevel="h3"
+                            accessibilityRole="header"
                             style={
                               {
+                                "alignItems": "center",
                                 "flexBasis": 0,
+                                "flexDirection": "row",
                                 "flexGrow": 1,
                                 "flexShrink": 1,
-                                "opacity": 1,
-                                "userSelect": "auto",
-                                "width": "100%",
                               }
                             }
-                            testID="Handicap auditif: Non accessible - Accordéon - Développer l’accordéon"
                           >
                             <View
-                              nativeID="testUuidV4"
-                              style={
-                                [
-                                  {
-                                    "alignItems": "center",
-                                    "flexDirection": "row",
-                                    "justifyContent": "space-between",
-                                    "paddingHorizontal": 24,
-                                    "paddingVertical": 24,
-                                  },
-                                  {
-                                    "paddingHorizontal": 0,
-                                    "paddingVertical": 16,
-                                  },
-                                ]
+                              accessibilityLabel="Handicap auditif: Non accessible - Accordéon - Développer l’accordéon"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": undefined,
+                                  "checked": undefined,
+                                  "disabled": undefined,
+                                  "expanded": false,
+                                  "selected": undefined,
+                                }
                               }
+                              accessibilityValue={
+                                {
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
+                                }
+                              }
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onClick={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
+                              style={
+                                {
+                                  "flexBasis": 0,
+                                  "flexGrow": 1,
+                                  "flexShrink": 1,
+                                  "opacity": 1,
+                                  "userSelect": "auto",
+                                  "width": "100%",
+                                }
+                              }
+                              testID="Handicap auditif: Non accessible - Accordéon - Développer l’accordéon"
                             >
-                              <Text
-                                accessibilityLevel="h3"
-                                accessibilityRole="header"
-                                style={
-                                  {
-                                    "color": "#161617",
-                                    "fontFamily": "Montserrat-SemiBold",
-                                    "fontSize": 12,
-                                    "lineHeight": 19.2,
-                                  }
-                                }
-                              >
-                                Handicap auditif
-                              </Text>
                               <View
-                                collapsable={false}
+                                nativeID="testUuidV4"
                                 style={
-                                  {
-                                    "marginLeft": 8,
-                                    "transform": [
-                                      {
-                                        "rotateZ": "1.5707963267948966rad",
-                                      },
-                                    ],
-                                  }
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "flexDirection": "row",
+                                      "justifyContent": "space-between",
+                                      "paddingHorizontal": 24,
+                                      "paddingVertical": 24,
+                                    },
+                                    {
+                                      "paddingHorizontal": 0,
+                                      "paddingVertical": 16,
+                                    },
+                                  ]
                                 }
-                                testID="accordionArrow"
                               >
-                                <View
-                                  height={20}
-                                  width={20}
+                                <Text
+                                  accessibilityLevel="p"
+                                  accessibilityRole="text"
+                                  style={
+                                    {
+                                      "color": "#161617",
+                                      "fontFamily": "Montserrat-SemiBold",
+                                      "fontSize": 12,
+                                      "lineHeight": 19.2,
+                                    }
+                                  }
                                 >
-                                  <Text>
-                                    undefined-SVG-Mock
-                                  </Text>
+                                  Handicap auditif
+                                </Text>
+                                <View
+                                  accessibilityElementsHidden={true}
+                                  collapsable={false}
+                                  importantForAccessibility="no-hide-descendants"
+                                  style={
+                                    {
+                                      "marginLeft": 8,
+                                      "transform": [
+                                        {
+                                          "rotateZ": "1.5707963267948966rad",
+                                        },
+                                      ],
+                                    }
+                                  }
+                                  testID="accordionArrow"
+                                >
+                                  <View
+                                    height={20}
+                                    width={20}
+                                  >
+                                    <Text>
+                                      undefined-SVG-Mock
+                                    </Text>
+                                  </View>
                                 </View>
                               </View>
                             </View>
@@ -8331,100 +8347,116 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLabel="Handicap psychique ou cognitif: Accessible - Accordéon - Développer l’accordéon"
-                            accessibilityRole="button"
-                            accessibilityState={
-                              {
-                                "busy": undefined,
-                                "checked": undefined,
-                                "disabled": undefined,
-                                "expanded": false,
-                                "selected": undefined,
-                              }
-                            }
-                            accessibilityValue={
-                              {
-                                "max": undefined,
-                                "min": undefined,
-                                "now": undefined,
-                                "text": undefined,
-                              }
-                            }
-                            accessible={true}
-                            collapsable={false}
-                            focusable={true}
-                            onClick={[Function]}
-                            onResponderGrant={[Function]}
-                            onResponderMove={[Function]}
-                            onResponderRelease={[Function]}
-                            onResponderTerminate={[Function]}
-                            onResponderTerminationRequest={[Function]}
-                            onStartShouldSetResponder={[Function]}
+                            accessibilityLevel="h3"
+                            accessibilityRole="header"
                             style={
                               {
+                                "alignItems": "center",
                                 "flexBasis": 0,
+                                "flexDirection": "row",
                                 "flexGrow": 1,
                                 "flexShrink": 1,
-                                "opacity": 1,
-                                "userSelect": "auto",
-                                "width": "100%",
                               }
                             }
-                            testID="Handicap psychique ou cognitif: Accessible - Accordéon - Développer l’accordéon"
                           >
                             <View
-                              nativeID="testUuidV4"
-                              style={
-                                [
-                                  {
-                                    "alignItems": "center",
-                                    "flexDirection": "row",
-                                    "justifyContent": "space-between",
-                                    "paddingHorizontal": 24,
-                                    "paddingVertical": 24,
-                                  },
-                                  {
-                                    "paddingHorizontal": 0,
-                                    "paddingVertical": 16,
-                                  },
-                                ]
+                              accessibilityLabel="Handicap psychique ou cognitif: Accessible - Accordéon - Développer l’accordéon"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": undefined,
+                                  "checked": undefined,
+                                  "disabled": undefined,
+                                  "expanded": false,
+                                  "selected": undefined,
+                                }
                               }
+                              accessibilityValue={
+                                {
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
+                                }
+                              }
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onClick={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
+                              style={
+                                {
+                                  "flexBasis": 0,
+                                  "flexGrow": 1,
+                                  "flexShrink": 1,
+                                  "opacity": 1,
+                                  "userSelect": "auto",
+                                  "width": "100%",
+                                }
+                              }
+                              testID="Handicap psychique ou cognitif: Accessible - Accordéon - Développer l’accordéon"
                             >
-                              <Text
-                                accessibilityLevel="h3"
-                                accessibilityRole="header"
-                                style={
-                                  {
-                                    "color": "#161617",
-                                    "fontFamily": "Montserrat-SemiBold",
-                                    "fontSize": 12,
-                                    "lineHeight": 19.2,
-                                  }
-                                }
-                              >
-                                Handicap psychique ou cognitif
-                              </Text>
                               <View
-                                collapsable={false}
+                                nativeID="testUuidV4"
                                 style={
-                                  {
-                                    "marginLeft": 8,
-                                    "transform": [
-                                      {
-                                        "rotateZ": "1.5707963267948966rad",
-                                      },
-                                    ],
-                                  }
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "flexDirection": "row",
+                                      "justifyContent": "space-between",
+                                      "paddingHorizontal": 24,
+                                      "paddingVertical": 24,
+                                    },
+                                    {
+                                      "paddingHorizontal": 0,
+                                      "paddingVertical": 16,
+                                    },
+                                  ]
                                 }
-                                testID="accordionArrow"
                               >
-                                <View
-                                  height={20}
-                                  width={20}
+                                <Text
+                                  accessibilityLevel="p"
+                                  accessibilityRole="text"
+                                  style={
+                                    {
+                                      "color": "#161617",
+                                      "fontFamily": "Montserrat-SemiBold",
+                                      "fontSize": 12,
+                                      "lineHeight": 19.2,
+                                    }
+                                  }
                                 >
-                                  <Text>
-                                    undefined-SVG-Mock
-                                  </Text>
+                                  Handicap psychique ou cognitif
+                                </Text>
+                                <View
+                                  accessibilityElementsHidden={true}
+                                  collapsable={false}
+                                  importantForAccessibility="no-hide-descendants"
+                                  style={
+                                    {
+                                      "marginLeft": 8,
+                                      "transform": [
+                                        {
+                                          "rotateZ": "1.5707963267948966rad",
+                                        },
+                                      ],
+                                    }
+                                  }
+                                  testID="accordionArrow"
+                                >
+                                  <View
+                                    height={20}
+                                    width={20}
+                                  >
+                                    <Text>
+                                      undefined-SVG-Mock
+                                    </Text>
+                                  </View>
                                 </View>
                               </View>
                             </View>
@@ -8600,100 +8632,116 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLabel="Handicap moteur: Non accessible - Accordéon - Développer l’accordéon"
-                            accessibilityRole="button"
-                            accessibilityState={
-                              {
-                                "busy": undefined,
-                                "checked": undefined,
-                                "disabled": undefined,
-                                "expanded": false,
-                                "selected": undefined,
-                              }
-                            }
-                            accessibilityValue={
-                              {
-                                "max": undefined,
-                                "min": undefined,
-                                "now": undefined,
-                                "text": undefined,
-                              }
-                            }
-                            accessible={true}
-                            collapsable={false}
-                            focusable={true}
-                            onClick={[Function]}
-                            onResponderGrant={[Function]}
-                            onResponderMove={[Function]}
-                            onResponderRelease={[Function]}
-                            onResponderTerminate={[Function]}
-                            onResponderTerminationRequest={[Function]}
-                            onStartShouldSetResponder={[Function]}
+                            accessibilityLevel="h3"
+                            accessibilityRole="header"
                             style={
                               {
+                                "alignItems": "center",
                                 "flexBasis": 0,
+                                "flexDirection": "row",
                                 "flexGrow": 1,
                                 "flexShrink": 1,
-                                "opacity": 1,
-                                "userSelect": "auto",
-                                "width": "100%",
                               }
                             }
-                            testID="Handicap moteur: Non accessible - Accordéon - Développer l’accordéon"
                           >
                             <View
-                              nativeID="testUuidV4"
-                              style={
-                                [
-                                  {
-                                    "alignItems": "center",
-                                    "flexDirection": "row",
-                                    "justifyContent": "space-between",
-                                    "paddingHorizontal": 24,
-                                    "paddingVertical": 24,
-                                  },
-                                  {
-                                    "paddingHorizontal": 0,
-                                    "paddingVertical": 16,
-                                  },
-                                ]
+                              accessibilityLabel="Handicap moteur: Non accessible - Accordéon - Développer l’accordéon"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": undefined,
+                                  "checked": undefined,
+                                  "disabled": undefined,
+                                  "expanded": false,
+                                  "selected": undefined,
+                                }
                               }
+                              accessibilityValue={
+                                {
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
+                                }
+                              }
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onClick={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
+                              style={
+                                {
+                                  "flexBasis": 0,
+                                  "flexGrow": 1,
+                                  "flexShrink": 1,
+                                  "opacity": 1,
+                                  "userSelect": "auto",
+                                  "width": "100%",
+                                }
+                              }
+                              testID="Handicap moteur: Non accessible - Accordéon - Développer l’accordéon"
                             >
-                              <Text
-                                accessibilityLevel="h3"
-                                accessibilityRole="header"
-                                style={
-                                  {
-                                    "color": "#161617",
-                                    "fontFamily": "Montserrat-SemiBold",
-                                    "fontSize": 12,
-                                    "lineHeight": 19.2,
-                                  }
-                                }
-                              >
-                                Handicap moteur
-                              </Text>
                               <View
-                                collapsable={false}
+                                nativeID="testUuidV4"
                                 style={
-                                  {
-                                    "marginLeft": 8,
-                                    "transform": [
-                                      {
-                                        "rotateZ": "1.5707963267948966rad",
-                                      },
-                                    ],
-                                  }
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "flexDirection": "row",
+                                      "justifyContent": "space-between",
+                                      "paddingHorizontal": 24,
+                                      "paddingVertical": 24,
+                                    },
+                                    {
+                                      "paddingHorizontal": 0,
+                                      "paddingVertical": 16,
+                                    },
+                                  ]
                                 }
-                                testID="accordionArrow"
                               >
-                                <View
-                                  height={20}
-                                  width={20}
+                                <Text
+                                  accessibilityLevel="p"
+                                  accessibilityRole="text"
+                                  style={
+                                    {
+                                      "color": "#161617",
+                                      "fontFamily": "Montserrat-SemiBold",
+                                      "fontSize": 12,
+                                      "lineHeight": 19.2,
+                                    }
+                                  }
                                 >
-                                  <Text>
-                                    undefined-SVG-Mock
-                                  </Text>
+                                  Handicap moteur
+                                </Text>
+                                <View
+                                  accessibilityElementsHidden={true}
+                                  collapsable={false}
+                                  importantForAccessibility="no-hide-descendants"
+                                  style={
+                                    {
+                                      "marginLeft": 8,
+                                      "transform": [
+                                        {
+                                          "rotateZ": "1.5707963267948966rad",
+                                        },
+                                      ],
+                                    }
+                                  }
+                                  testID="accordionArrow"
+                                >
+                                  <View
+                                    height={20}
+                                    width={20}
+                                  >
+                                    <Text>
+                                      undefined-SVG-Mock
+                                    </Text>
+                                  </View>
                                 </View>
                               </View>
                             </View>
@@ -8995,100 +9043,116 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLabel="Handicap visuel: Non accessible - Accordéon - Développer l’accordéon"
-                            accessibilityRole="button"
-                            accessibilityState={
-                              {
-                                "busy": undefined,
-                                "checked": undefined,
-                                "disabled": undefined,
-                                "expanded": false,
-                                "selected": undefined,
-                              }
-                            }
-                            accessibilityValue={
-                              {
-                                "max": undefined,
-                                "min": undefined,
-                                "now": undefined,
-                                "text": undefined,
-                              }
-                            }
-                            accessible={true}
-                            collapsable={false}
-                            focusable={true}
-                            onClick={[Function]}
-                            onResponderGrant={[Function]}
-                            onResponderMove={[Function]}
-                            onResponderRelease={[Function]}
-                            onResponderTerminate={[Function]}
-                            onResponderTerminationRequest={[Function]}
-                            onStartShouldSetResponder={[Function]}
+                            accessibilityLevel="h3"
+                            accessibilityRole="header"
                             style={
                               {
+                                "alignItems": "center",
                                 "flexBasis": 0,
+                                "flexDirection": "row",
                                 "flexGrow": 1,
                                 "flexShrink": 1,
-                                "opacity": 1,
-                                "userSelect": "auto",
-                                "width": "100%",
                               }
                             }
-                            testID="Handicap visuel: Non accessible - Accordéon - Développer l’accordéon"
                           >
                             <View
-                              nativeID="testUuidV4"
-                              style={
-                                [
-                                  {
-                                    "alignItems": "center",
-                                    "flexDirection": "row",
-                                    "justifyContent": "space-between",
-                                    "paddingHorizontal": 24,
-                                    "paddingVertical": 24,
-                                  },
-                                  {
-                                    "paddingHorizontal": 0,
-                                    "paddingVertical": 16,
-                                  },
-                                ]
+                              accessibilityLabel="Handicap visuel: Non accessible - Accordéon - Développer l’accordéon"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": undefined,
+                                  "checked": undefined,
+                                  "disabled": undefined,
+                                  "expanded": false,
+                                  "selected": undefined,
+                                }
                               }
+                              accessibilityValue={
+                                {
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
+                                }
+                              }
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onClick={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
+                              style={
+                                {
+                                  "flexBasis": 0,
+                                  "flexGrow": 1,
+                                  "flexShrink": 1,
+                                  "opacity": 1,
+                                  "userSelect": "auto",
+                                  "width": "100%",
+                                }
+                              }
+                              testID="Handicap visuel: Non accessible - Accordéon - Développer l’accordéon"
                             >
-                              <Text
-                                accessibilityLevel="h3"
-                                accessibilityRole="header"
-                                style={
-                                  {
-                                    "color": "#161617",
-                                    "fontFamily": "Montserrat-SemiBold",
-                                    "fontSize": 12,
-                                    "lineHeight": 19.2,
-                                  }
-                                }
-                              >
-                                Handicap visuel
-                              </Text>
                               <View
-                                collapsable={false}
+                                nativeID="testUuidV4"
                                 style={
-                                  {
-                                    "marginLeft": 8,
-                                    "transform": [
-                                      {
-                                        "rotateZ": "1.5707963267948966rad",
-                                      },
-                                    ],
-                                  }
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "flexDirection": "row",
+                                      "justifyContent": "space-between",
+                                      "paddingHorizontal": 24,
+                                      "paddingVertical": 24,
+                                    },
+                                    {
+                                      "paddingHorizontal": 0,
+                                      "paddingVertical": 16,
+                                    },
+                                  ]
                                 }
-                                testID="accordionArrow"
                               >
-                                <View
-                                  height={20}
-                                  width={20}
+                                <Text
+                                  accessibilityLevel="p"
+                                  accessibilityRole="text"
+                                  style={
+                                    {
+                                      "color": "#161617",
+                                      "fontFamily": "Montserrat-SemiBold",
+                                      "fontSize": 12,
+                                      "lineHeight": 19.2,
+                                    }
+                                  }
                                 >
-                                  <Text>
-                                    undefined-SVG-Mock
-                                  </Text>
+                                  Handicap visuel
+                                </Text>
+                                <View
+                                  accessibilityElementsHidden={true}
+                                  collapsable={false}
+                                  importantForAccessibility="no-hide-descendants"
+                                  style={
+                                    {
+                                      "marginLeft": 8,
+                                      "transform": [
+                                        {
+                                          "rotateZ": "1.5707963267948966rad",
+                                        },
+                                      ],
+                                    }
+                                  }
+                                  testID="accordionArrow"
+                                >
+                                  <View
+                                    height={20}
+                                    width={20}
+                                  >
+                                    <Text>
+                                      undefined-SVG-Mock
+                                    </Text>
+                                  </View>
                                 </View>
                               </View>
                             </View>
