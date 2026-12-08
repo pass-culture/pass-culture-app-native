@@ -1,4 +1,5 @@
 import React, { ComponentProps } from 'react'
+import { ScrollView } from 'react-native'
 
 import { useRoute } from '__mocks__/@react-navigation/native'
 import { SubcategoriesResponseModelv2 } from 'api/gen'
@@ -7,7 +8,7 @@ import {
   formattedVenuesModule,
   highlightHeaderFixture,
 } from 'features/home/fixtures/homepage.fixture'
-import { GenericHome } from 'features/home/pages/GenericHome'
+import { GenericHome, type GenericHomeScrollHandler } from 'features/home/pages/GenericHome'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
@@ -16,7 +17,7 @@ import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategories
 // Removed: old tracking system import
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, render, screen, waitFor } from 'tests/utils'
+import { act, fireEvent, render, screen, waitFor } from 'tests/utils'
 import { Typo } from 'ui/theme'
 const useShowSkeletonSpy = jest.spyOn(showSkeletonAPI, 'useShowSkeleton').mockReturnValue(false)
 
@@ -73,6 +74,55 @@ describe('GenericHome', () => {
       renderGenericHome({})
 
       expect(await screen.findByText('Oups, pas de réseau !')).toBeOnTheScreen()
+    })
+
+    it('should use the parent scroll container in parent scroll mode', async () => {
+      const parentScrollHandlerRef: React.RefObject<GenericHomeScrollHandler | undefined> = {
+        current: undefined,
+      }
+      const modules = Array.from({ length: 11 }, (_, index) => ({
+        ...formattedVenuesModule,
+        id: `module-${index}`,
+      }))
+
+      render(
+        reactQueryProviderHOC(
+          <ScrollView
+            testID="parentScrollView"
+            onScroll={(event) => parentScrollHandlerRef.current?.(event)}>
+            <GenericHome
+              modules={modules}
+              Header={Header}
+              homeId={homeId}
+              scrollMode="parent"
+              parentScrollHandlerRef={parentScrollHandlerRef}
+            />
+          </ScrollView>
+        )
+      )
+      await act(async () => {})
+
+      expect(screen.queryByTestId('homeBodyScrollView')).not.toBeOnTheScreen()
+      expect(screen.getAllByTestId('parentScrollHomeModule')).toHaveLength(10)
+
+      fireEvent.scroll(screen.getByTestId('parentScrollView'), {
+        nativeEvent: {
+          layoutMeasurement: { height: 1000 },
+          contentOffset: { y: 900 },
+          contentSize: { height: 1600 },
+        },
+        persist: jest.fn(),
+      })
+      await act(async () => {
+        jest.advanceTimersByTime(100)
+      })
+
+      await waitFor(() => {
+        expect(screen.getAllByTestId('parentScrollHomeModule')).toHaveLength(11)
+      })
+
+      expect(analytics.logAllModulesSeen).not.toHaveBeenCalled()
+      expect(BatchProfile.trackEvent).not.toHaveBeenCalled()
     })
   })
 })
