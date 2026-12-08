@@ -17,7 +17,12 @@ import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileW
 import { PlaylistType } from 'features/offer/enums'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { useAdaptOffersPlaylistParameters } from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/useAdaptOffersPlaylistParameters'
-import { asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
+import {
+  asHomeEntryId,
+  asOfferId,
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { getPlaylistItemDimensionsFromLayout } from 'libs/contentful/getPlaylistItemDimensionsFromLayout'
 import { ContentTypes } from 'libs/contentful/types'
@@ -39,6 +44,8 @@ export type OffersModuleProps = {
   homeEntryId: string | undefined
   data: ModuleData | undefined
   recommendationParameters?: RecommendedOffersParameters
+  trackingOrigin?: 'home' | 'search'
+  trackingOriginId?: SearchId
 }
 
 const keyExtractor = (item: Offer) => item.objectID
@@ -51,6 +58,8 @@ export const OffersModule: FC<OffersModuleProps> = ({
   homeEntryId,
   data,
   recommendationParameters,
+  trackingOrigin = 'home',
+  trackingOriginId,
 }) => {
   const adaptedPlaylistParameters = useAdaptOffersPlaylistParameters()
   const queryClient = useQueryClient()
@@ -105,7 +114,7 @@ export const OffersModule: FC<OffersModuleProps> = ({
         moduleId,
       }
     )
-    void analytics.logClickSeeAll({ type: 'offers', moduleName, moduleId, from: 'home' })
+    void analytics.logClickSeeAll({ type: 'offers', moduleName, moduleId, from: trackingOrigin })
   }
 
   const renderItem: CustomListRenderItem<Offer> = useCallback(
@@ -118,14 +127,14 @@ export const OffersModule: FC<OffersModuleProps> = ({
           homeEntryId={homeEntryId}
           width={width}
           height={height}
-          analyticsFrom="home"
+          analyticsFrom={trackingOrigin}
           playlistType={playlistType}
           hasSmallLayout={displayParameters.layout === 'three-items'}
         />
       )
     },
 
-    [moduleName, moduleId, homeEntryId, displayParameters.layout, playlistType]
+    [moduleName, moduleId, homeEntryId, trackingOrigin, playlistType, displayParameters.layout]
   )
 
   const { itemWidth, itemHeight } = getPlaylistItemDimensionsFromLayout(displayParameters.layout)
@@ -157,30 +166,34 @@ export const OffersModule: FC<OffersModuleProps> = ({
 
   const hybridModuleOffsetIndex = playlistItems.length === 0 ? 1 : playlistItems.length
 
-  useEffect(() => {
-    if (shouldModuleBeDisplayed) {
-      void analytics.logModuleDisplayedOnHomepage({
-        moduleId,
-        moduleType: recommendationParameters ? ContentTypes.HYBRID : ContentTypes.ALGOLIA,
-        index,
-        homeEntryId,
-        hybridModuleOffsetIndex: recommendationParameters ? hybridModuleOffsetIndex : undefined,
-        call_id: recommendationParameters ? recommendationApiParams?.callId : undefined,
-        offers: (offersToDisplay as Offer[]).map((item) => item.objectID),
-      })
-    }
-  }, [
-    homeEntryId,
-    hybridModuleOffsetIndex,
-    hybridPlaylistItems,
-    index,
-    moduleId,
-    offersToDisplay,
-    playlistItems,
-    recommendationParameters,
-    recommendationApiParams?.callId,
-    shouldModuleBeDisplayed,
-  ])
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (shouldModuleBeDisplayed && trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId,
+          moduleType: recommendationParameters ? ContentTypes.HYBRID : ContentTypes.ALGOLIA,
+          index,
+          homeEntryId,
+          hybridModuleOffsetIndex: recommendationParameters ? hybridModuleOffsetIndex : undefined,
+          call_id: recommendationParameters ? recommendationApiParams?.callId : undefined,
+          offers: (offersToDisplay as Offer[]).map((item) => item.objectID),
+        })
+      }
+    },
+    [
+      homeEntryId,
+      hybridModuleOffsetIndex,
+      hybridPlaylistItems,
+      index,
+      moduleId,
+      offersToDisplay,
+      playlistItems,
+      recommendationParameters,
+      recommendationApiParams?.callId,
+      shouldModuleBeDisplayed,
+      trackingOrigin,
+    ]
+  )
 
   if (!shouldModuleBeDisplayed) return null
 
@@ -200,15 +213,19 @@ export const OffersModule: FC<OffersModuleProps> = ({
   return (
     <ObservedPlaylist
       onItemViewed={({ index: itemIndex, item }) => {
-        if (!homeEntryId) return
+        const viewItemOrigin = getHomeOrSearchViewItemOrigin(
+          trackingOrigin,
+          homeEntryId,
+          trackingOriginId
+        )
+        if (!viewItemOrigin) return
         void analytics.logViewItem({
-          origin: 'home',
+          ...viewItemOrigin,
           playlistIndex,
           index: itemIndex,
           type: 'offer',
           id: asOfferId(item.objectID),
           playlistId: asHomeEntryId(moduleId),
-          originId: asHomeEntryId(homeEntryId),
           callId: recommendationParameters
             ? (recommendationApiParams?.callId ?? undefined)
             : undefined,

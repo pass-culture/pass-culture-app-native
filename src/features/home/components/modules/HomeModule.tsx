@@ -13,6 +13,7 @@ import { VenueMapModule } from 'features/home/components/modules/VenueMapModule'
 import { VenuesModule } from 'features/home/components/modules/venues/VenuesModule'
 import { VideoModule } from 'features/home/components/modules/video/VideoModule'
 import { HomepageModule, HomepageModuleType, ModuleData } from 'features/home/types'
+import { SearchId } from 'libs/analytics/helpers/logViewItem'
 
 const modules = {
   [HomepageModuleType.ArtistHighlightingModule]: ArtistHighlightingModule,
@@ -35,12 +36,16 @@ const UnmemoizedModule = ({
   homeEntryId,
   data,
   videoModuleId,
+  trackingOrigin = 'home',
+  trackingOriginId,
 }: {
   item: HomepageModule
   index: number
-  homeEntryId: string
+  homeEntryId: string | undefined
   data?: ModuleData
   videoModuleId?: string
+  trackingOrigin?: 'home' | 'search'
+  trackingOriginId?: SearchId
 }) => {
   /* eslint-disable @typescript-eslint/no-explicit-any */
   const ComponentModule: any = modules[item.type]
@@ -54,6 +59,8 @@ const UnmemoizedModule = ({
       moduleId={item.id}
       data={data}
       shouldShowModal={item.id === videoModuleId}
+      trackingOrigin={trackingOrigin}
+      trackingOriginId={trackingOriginId}
     />
   )
 }

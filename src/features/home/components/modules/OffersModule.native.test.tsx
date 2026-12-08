@@ -7,6 +7,7 @@ import { navigate } from '__mocks__/@react-navigation/native'
 import { OffersModuleParameters, HomepageModuleType } from 'features/home/types'
 import { PlaylistType } from 'features/offer/enums'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
+import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -220,6 +221,34 @@ describe('OffersModule', () => {
         id: '102280',
         playlistId: props.moduleId,
         originId: props.homeEntryId,
+        callId: undefined,
+      })
+
+      observedPlaylistSpy.mockRestore()
+    })
+
+    it('should log ViewItem with the search context when an offer is viewed', async () => {
+      const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
+      renderOffersModule({
+        trackingOrigin: 'search',
+        trackingOriginId: asSearchId('search-id'),
+      })
+      await screen.findByLabelText('Module title')
+
+      observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
+        key: '102280',
+        index: 0,
+        item: mockHitsItems[0],
+      })
+
+      expect(analytics.logViewItem).toHaveBeenCalledWith({
+        origin: 'search',
+        playlistIndex: 0,
+        index: 0,
+        type: 'offer',
+        id: '102280',
+        playlistId: props.moduleId,
+        originId: 'search-id',
         callId: undefined,
       })
 

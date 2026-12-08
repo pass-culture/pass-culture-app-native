@@ -4,7 +4,9 @@ import styled, { useTheme } from 'styled-components/native'
 import { AccessibleTitle } from 'features/home/components/AccessibleTitle'
 import { getCategoryBlockColor } from 'features/home/helpers/getCategoryColor'
 import { CategoryBlock as CategoryBlockData } from 'features/home/types'
+import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { getCategoryLabelParts } from 'features/search/helpers/getCategoryLabelParts/getCategoryLabelParts'
+import { SearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
@@ -21,7 +23,9 @@ type CategoryListProps = {
   title: string
   categoryBlockList: CategoryBlockData[]
   index: number
-  homeEntryId: string
+  homeEntryId: string | undefined
+  trackingOrigin?: Referrals
+  trackingOriginId?: SearchId
 }
 
 const BLOCK_HEIGHT = getSpacing(25)
@@ -37,6 +41,8 @@ export const CategoryListModule = ({
   categoryBlockList,
   index,
   homeEntryId,
+  trackingOrigin = 'home',
+  trackingOriginId,
 }: CategoryListProps) => {
   const mobileMinWidth = useMobileFontScaleToDisplay({
     default: MOBILE_MIN_WIDTH,
@@ -49,14 +55,32 @@ export const CategoryListModule = ({
     RemoteStoreFeatureFlags.WIP_NEW_CATEGORY_BLOCKS_HOME
   )
 
-  useEffect(() => {
-    void analytics.logModuleDisplayedOnHomepage({
-      moduleId: id,
-      moduleType: ContentTypes.CATEGORY_LIST,
-      index,
-      homeEntryId,
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (trackingOrigin === 'home' && homeEntryId) {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId: id,
+          moduleType: ContentTypes.CATEGORY_LIST,
+          index,
+          homeEntryId,
+        })
+      }
+    },
+    [id, homeEntryId, index, trackingOrigin]
+  )
+
+  const logCategoryBlockClicked = (item: CategoryBlockData) => {
+    const entryId = trackingOrigin === 'home' ? homeEntryId : trackingOriginId
+    if (!entryId) return
+
+    void analytics.logCategoryBlockClicked({
+      moduleId: item.id,
+      moduleListID: id,
+      entryId,
+      toEntryId: item.homeEntryId,
+      ...(trackingOrigin === 'home' ? {} : { from: trackingOrigin }),
     })
-  }, [id, homeEntryId, index])
+  }
 
   return (
     <Container>
@@ -80,14 +104,7 @@ export const CategoryListModule = ({
               mobileMinWidth={mobileMinWidth}
               fillColor={fillFromDesignSystem || categoryColorMapping.fill}
               borderColor={borderFromDesignSystem || categoryColorMapping.border}
-              onBeforeNavigate={() => {
-                void analytics.logCategoryBlockClicked({
-                  moduleId: item.id,
-                  moduleListID: id,
-                  entryId: homeEntryId,
-                  toEntryId: item.homeEntryId,
-                })
-              }}
+              onBeforeNavigate={() => logCategoryBlockClicked(item)}
               navigateTo={{
                 screen: 'ThematicHome',
                 params: {
@@ -112,14 +129,7 @@ export const CategoryListModule = ({
               mobileMinWidth={mobileMinWidth}
               fillColor={fillFromDesignSystem || categoryColorMapping.fill}
               borderColor={borderFromDesignSystem || categoryColorMapping.border}
-              onBeforeNavigate={() => {
-                void analytics.logCategoryBlockClicked({
-                  moduleId: item.id,
-                  moduleListID: id,
-                  entryId: homeEntryId,
-                  toEntryId: item.homeEntryId,
-                })
-              }}
+              onBeforeNavigate={() => logCategoryBlockClicked(item)}
               navigateTo={{
                 screen: 'ThematicHome',
                 params: {

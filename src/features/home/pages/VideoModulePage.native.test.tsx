@@ -1,6 +1,8 @@
 import React from 'react'
+import { PLAYER_STATES } from 'react-native-youtube-iframe'
 
 import { navigate, useRoute } from '__mocks__/@react-navigation/native'
+import MockedYouTubePlayer from '__mocks__/react-native-youtube-iframe'
 import { SubcategoriesResponseModelv2 } from 'api/gen'
 import { VideoModulePage } from 'features/home/pages/VideoModulePage'
 import { useVideoOffersQuery } from 'features/home/queries/useVideoOffersQuery'
@@ -11,7 +13,7 @@ import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategories
 import { offersFixture } from 'shared/offer/offer.fixture'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { render, screen, userEvent } from 'tests/utils'
+import { render, screen, userEvent, waitFor } from 'tests/utils'
 
 jest.mock('libs/firebase/analytics/analytics')
 
@@ -83,6 +85,27 @@ describe('VideoModulePage', () => {
       await user.press(await screen.findByText('Voir la transcription'))
 
       expect(await screen.findByText(mockTranscription)).toBeOnTheScreen()
+    })
+
+    it('should use the tracking origin when logging video consultation', async () => {
+      useRoute.mockReturnValueOnce({
+        params: {
+          ...mockParams,
+          homeEntryId: 'home-entry',
+          youtubeVideoId: 'video-id',
+          trackingOrigin: 'search',
+        },
+      })
+      mockUseVideoOffersQuery.mockReturnValueOnce({ offers: [...offersFixture] })
+      MockedYouTubePlayer.setPlayerState(PLAYER_STATES.UNSTARTED)
+
+      render(reactQueryProviderHOC(<VideoModulePage />))
+
+      await waitFor(() => {
+        expect(analytics.logConsultVideo).toHaveBeenCalledWith(
+          expect.objectContaining({ from: 'search', moduleId: 'module-123' })
+        )
+      })
     })
 
     it('should trigger ClickSeeVideoTranscription log when pressing see transcription button', async () => {

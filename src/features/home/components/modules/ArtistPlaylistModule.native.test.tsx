@@ -2,7 +2,7 @@ import mockdate from 'mockdate'
 import React from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent } from 'react-native'
 
-import { navigate, useRoute } from '__mocks__/@react-navigation/native'
+import { navigate } from '__mocks__/@react-navigation/native'
 import { api } from 'api/api'
 import { mockArtist } from 'features/artist/fixtures/mockArtist'
 import {
@@ -11,11 +11,13 @@ import {
 } from 'features/home/components/modules/ArtistPlaylistModule'
 import { OffersModuleParameters, HomepageModuleType } from 'features/home/types'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
+import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { ThemeProvider } from 'libs/styled'
 import { ColorScheme } from 'libs/styled/useColorScheme'
+import * as ObservedPlaylistModule from 'shared/ObservedPlaylist/ObservedPlaylist'
 import { Offer } from 'shared/offer/types'
 import { VerticalPlaylist } from 'shared/verticalPlaylist/enums'
 import { computedTheme } from 'tests/computedTheme'
@@ -165,13 +167,7 @@ describe('ArtistPlaylistModule', () => {
       expect(analytics.logAllTilesSeen).toHaveBeenCalledTimes(1)
     })
 
-    describe('When route is Home', () => {
-      beforeEach(() => {
-        useRoute.mockReturnValue({
-          name: 'Home',
-        })
-      })
-
+    describe('When tracking origin is home', () => {
       it('should trigger logEvent "ModuleDisplayedOnHomepage" when shouldModuleBeDisplayed is true', async () => {
         renderArtistPlaylistModule()
 
@@ -186,6 +182,31 @@ describe('ArtistPlaylistModule', () => {
           homeEntryId: props.homeEntryId,
           offers: ['102280', '102272'],
         })
+      })
+
+      it('should log ViewItem with the home module context when an offer is viewed', async () => {
+        const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
+        renderArtistPlaylistModule()
+        await screen.findByLabelText('Module title')
+
+        observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
+          key: '102280',
+          index: 0,
+          item: mockHitsItems[0],
+        })
+
+        expect(analytics.logViewItem).toHaveBeenCalledWith({
+          origin: 'home',
+          playlistIndex: 0,
+          index: 0,
+          type: 'offer',
+          id: '102280',
+          playlistId: props.moduleId,
+          originId: props.homeEntryId,
+          callId: undefined,
+        })
+
+        observedPlaylistSpy.mockRestore()
       })
 
       it('should trigger analytics with from param as home when we click on "Voir tout" button', async () => {
@@ -220,15 +241,9 @@ describe('ArtistPlaylistModule', () => {
       })
     })
 
-    describe('When route is Artist', () => {
-      beforeEach(() => {
-        useRoute.mockReturnValue({
-          name: 'Artist',
-        })
-      })
-
+    describe('When tracking origin is artist', () => {
       it('should trigger logEvent "ModuleDisplayed" when shouldModuleBeDisplayed is true', async () => {
-        renderArtistPlaylistModule()
+        renderArtistPlaylistModule({ trackingOrigin: 'artist' })
 
         await screen.findByLabelText('Module title')
 
@@ -237,11 +252,13 @@ describe('ArtistPlaylistModule', () => {
           displayedOn: 'artist',
           moduleId: props.moduleId,
         })
+        expect(analytics.logModuleDisplayedOnHomepage).not.toHaveBeenCalled()
       })
 
       it('should trigger analytics with from param as artist when we click on "Voir tout" button', async () => {
         renderArtistPlaylistModule({
           data: { playlistItems: mockHitsItems, nbPlaylistResults: 10, moduleId: 'fakeModuleId' },
+          trackingOrigin: 'artist',
         })
 
         await user.press(await screen.findByText('Voir tout'))
@@ -252,6 +269,93 @@ describe('ArtistPlaylistModule', () => {
           moduleId: 'fakeModuleId',
           moduleName: 'Module title',
         })
+      })
+
+      it('should log ViewItem with the artist context when an offer is viewed', async () => {
+        const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
+        renderArtistPlaylistModule({ trackingOrigin: 'artist' })
+        await screen.findByLabelText('Module title')
+
+        observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
+          key: '102280',
+          index: 0,
+          item: mockHitsItems[0],
+        })
+
+        expect(analytics.logViewItem).toHaveBeenCalledWith({
+          origin: 'artist',
+          originId: mockArtist.id,
+          playlistIndex: props.index,
+          index: 0,
+          type: 'offer',
+          id: '102280',
+          playlistId: props.moduleId,
+          callId: undefined,
+        })
+
+        observedPlaylistSpy.mockRestore()
+      })
+    })
+
+    describe('When tracking origin is search', () => {
+      it('should not log homepage or artist module impressions', async () => {
+        renderArtistPlaylistModule({ trackingOrigin: 'search' })
+
+        await screen.findByLabelText('Module title')
+
+        expect(analytics.logModuleDisplayedOnHomepage).not.toHaveBeenCalled()
+        expect(analytics.logModuleDisplayed).not.toHaveBeenCalled()
+      })
+
+      it('should use the tracking origin for interactions', async () => {
+        renderArtistPlaylistModule({ trackingOrigin: 'search' })
+
+        await user.press(await screen.findByText('Voir tout'))
+
+        expect(analytics.logClickSeeAll).toHaveBeenCalledWith({
+          from: 'search',
+          type: 'offers',
+          moduleId: props.moduleId,
+          moduleName: props.displayParameters.title,
+        })
+      })
+
+      it('should use the tracking origin when the artist is pressed', async () => {
+        renderArtistPlaylistModule({ trackingOrigin: 'search' })
+
+        await user.press(await screen.findByLabelText('Accéder à la page artiste de Avril Lavigne'))
+
+        expect(analytics.logConsultArtist).toHaveBeenCalledWith({
+          artistId: mockArtist.id,
+          artistName: mockArtist.name,
+          from: 'search',
+          originDetails: 'artistRecommendation',
+        })
+      })
+
+      it('should log ViewItem with the search context when an offer is viewed', async () => {
+        const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
+        renderArtistPlaylistModule({
+          trackingOrigin: 'search',
+          trackingOriginId: asSearchId('search-id'),
+        })
+        await screen.findByLabelText('Module title')
+
+        observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
+          key: '102280',
+          index: 0,
+          item: mockHitsItems[0],
+        })
+
+        expect(analytics.logViewItem).toHaveBeenCalledWith(
+          expect.objectContaining({
+            origin: 'search',
+            originId: 'search-id',
+            type: 'offer',
+          })
+        )
+
+        observedPlaylistSpy.mockRestore()
       })
     })
 

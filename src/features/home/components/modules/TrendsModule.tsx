@@ -5,9 +5,10 @@ import styled, { useTheme } from 'styled-components/native'
 
 import { Trend } from 'features/home/components/Trend'
 import { TrendBlock, TrendNavigationProps } from 'features/home/types'
-import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
+import { Referrals, UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { useShouldDisplayVenueMap } from 'features/venueMap/hook/useShouldDisplayVenueMap'
 import { removeSelectedVenue } from 'features/venueMap/store/venueMapStore'
+import { SearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { LocationMode } from 'libs/location/types'
@@ -15,13 +16,22 @@ import { LocationMode } from 'libs/location/types'
 type Trends = {
   index: number
   moduleId: string
-  homeEntryId: string
+  homeEntryId: string | undefined
   items: TrendBlock[]
+  trackingOrigin?: Referrals
+  trackingOriginId?: SearchId
 }
 
 const isWeb = Platform.OS === 'web'
 
-export const TrendsModule = ({ index, moduleId, homeEntryId, items }: Trends) => {
+export const TrendsModule = ({
+  index,
+  moduleId,
+  homeEntryId,
+  items,
+  trackingOrigin = 'home',
+  trackingOriginId,
+}: Trends) => {
   const { width } = useWindowDimensions()
   const { selectedLocationMode } = useShouldDisplayVenueMap()
   const { designSystem } = useTheme()
@@ -30,23 +40,33 @@ export const TrendsModule = ({ index, moduleId, homeEntryId, items }: Trends) =>
   const isSmallScreen = width < 375
   const shouldOpenMapDirectly = selectedLocationMode !== LocationMode.EVERYWHERE && !isWeb
 
-  useEffect(() => {
-    void analytics.logModuleDisplayedOnHomepage({
-      moduleId,
-      moduleType: ContentTypes.TRENDS,
-      index,
-      homeEntryId,
-    })
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (trackingOrigin === 'home' && homeEntryId) {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId,
+          moduleType: ContentTypes.TRENDS,
+          index,
+          homeEntryId,
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    []
+  )
 
-  const handleLogTrendsBlockClicked = (props: TrendBlock) =>
-    analytics.logTrendsBlockClicked({
+  const handleLogTrendsBlockClicked = (props: TrendBlock) => {
+    const entryId = trackingOrigin === 'home' ? homeEntryId : trackingOriginId
+    if (!entryId) return
+
+    return analytics.logTrendsBlockClicked({
       moduleListID: moduleId,
-      entryId: homeEntryId,
+      entryId,
       moduleId: props.id,
       toEntryId: props.homeEntryId ?? '',
+      ...(trackingOrigin === 'home' ? {} : { from: trackingOrigin }),
     })
+  }
 
   const getNavigationProps = (props: TrendBlock): TrendNavigationProps => {
     if (props.type === ContentTypes.VENUE_MAP_BLOCK && !isWeb) {

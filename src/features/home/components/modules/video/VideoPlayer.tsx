@@ -9,6 +9,7 @@ import {
 } from 'features/home/components/helpers/getVideoPlayerDimensions'
 import { VideoEndView } from 'features/home/components/modules/video/VideoEndView'
 import { VideoErrorView } from 'features/home/components/modules/video/VideoErrorView'
+import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
 import { Offer } from 'shared/offer/types'
 
@@ -21,11 +22,12 @@ type VideoPlayerNativeProps = {
   offer?: Offer
   moduleId: string
   moduleName: string
-  homeEntryId: string
+  homeEntryId: string | undefined
   onPressSeeOffer: () => void
   isPlaying: boolean
   onPlay: () => void
   onPause: () => void
+  trackingOrigin?: Referrals
 }
 
 const isWeb = Platform.OS === 'web'
@@ -41,6 +43,7 @@ export const VideoPlayer: React.FC<VideoPlayerNativeProps> = ({
   onPressSeeOffer,
   onPlay,
   onPause,
+  trackingOrigin = 'home',
 }) => {
   const { appBarHeight } = useTheme()
   const { top } = useSafeAreaInsets()
@@ -58,24 +61,27 @@ export const VideoPlayer: React.FC<VideoPlayerNativeProps> = ({
   })
 
   // Make sure the video stop playing when app is not in an active state (eg: background/inactive)
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', (nextAppState) => {
-      if (nextAppState !== 'active') {
-        onPause()
-      }
-    })
+  useEffect(
+    function pauseVideoWhenAppBecomesInactive() {
+      const subscription = AppState.addEventListener('change', (nextAppState) => {
+        if (nextAppState !== 'active') {
+          onPause()
+        }
+      })
 
-    return () => {
-      subscription.remove()
-    }
-  }, [onPause])
+      return () => {
+        subscription.remove()
+      }
+    },
+    [onPause]
+  )
 
   const playVideo = () => {
     onPlay()
     void analytics.logConsultVideo({
-      from: 'home',
+      from: trackingOrigin,
       moduleId,
-      homeEntryId,
+      ...(homeEntryId ? { homeEntryId } : {}),
       offerId: offer?.objectID,
     })
   }

@@ -5,7 +5,12 @@ import { VenueTile } from 'features/home/components/modules/venues/VenueTile'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import { HomepageModuleType, ModuleData, VenuesModuleParameters } from 'features/home/types'
 import { VenueHit } from 'libs/algolia/types'
-import { asHomeEntryId, asVenueId } from 'libs/analytics/helpers/logViewItem'
+import {
+  asHomeEntryId,
+  asVenueId,
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
@@ -22,6 +27,8 @@ type VenuesModuleProps = {
   homeEntryId: string | undefined
   index: number
   data?: ModuleData
+  trackingOrigin?: 'home' | 'search'
+  trackingOriginId?: SearchId
 }
 
 const ITEM_HEIGHT = LENGTH_S
@@ -36,6 +43,8 @@ export const VenuesModule = ({
   index,
   homeEntryId,
   data,
+  trackingOrigin = 'home',
+  trackingOriginId,
 }: VenuesModuleProps) => {
   const moduleName = displayParameters.title
   const { playlistItems = [] } = data ?? { playlistItems: [] }
@@ -50,9 +59,10 @@ export const VenuesModule = ({
         width={width}
         height={height}
         originDetails={isExclusiveVolunteering ? 'volunteeringPlaylist' : undefined}
+        trackingOrigin={trackingOrigin}
       />
     ),
-    [moduleName, moduleId, homeEntryId, isExclusiveVolunteering]
+    [moduleName, moduleId, homeEntryId, isExclusiveVolunteering, trackingOrigin]
   )
 
   const shouldModuleBeDisplayed = playlistItems.length > displayParameters.minOffers
@@ -68,23 +78,26 @@ export const VenuesModule = ({
     [homeEntryId, index, shouldModuleBeDisplayed]
   )
 
-  useEffect(() => {
-    if (shouldModuleBeDisplayed) {
-      void analytics.logModuleDisplayedOnHomepage({
-        moduleId,
-        moduleType: ContentTypes.VENUES_PLAYLIST,
-        index,
-        homeEntryId,
-        venues: (playlistItems as VenueHit[]).map((item) => String(item.id)),
-      })
-    }
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (shouldModuleBeDisplayed && trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId,
+          moduleType: ContentTypes.VENUES_PLAYLIST,
+          index,
+          homeEntryId,
+          venues: (playlistItems as VenueHit[]).map((item) => String(item.id)),
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shouldModuleBeDisplayed])
+    [shouldModuleBeDisplayed, trackingOrigin]
+  )
 
   if (!shouldModuleBeDisplayed) return null
 
   const onBeforeNavigate = () =>
-    void analytics.logClickSeeAll({ type: 'venues', moduleName, moduleId, from: 'home' })
+    void analytics.logClickSeeAll({ type: 'venues', moduleName, moduleId, from: trackingOrigin })
 
   const navigateToVerticalPlaylist = {
     screen: 'VerticalPlaylistVenues' as const,
@@ -104,15 +117,19 @@ export const VenuesModule = ({
     <Container gap={4}>
       <ObservedPlaylist
         onItemViewed={({ index: itemIndex, item }) => {
-          if (!homeEntryId) return
+          const viewItemOrigin = getHomeOrSearchViewItemOrigin(
+            trackingOrigin,
+            homeEntryId,
+            trackingOriginId
+          )
+          if (!viewItemOrigin) return
           void analytics.logViewItem({
-            origin: 'home',
+            ...viewItemOrigin,
             playlistIndex,
             index: itemIndex,
             type: 'venue',
             id: asVenueId(item.id.toString()),
             playlistId: asHomeEntryId(moduleId),
-            originId: asHomeEntryId(homeEntryId),
           })
         }}>
         {({ listRef, handleViewableItemsChanged }) => (

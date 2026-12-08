@@ -5,10 +5,12 @@ import { useRoute } from '__mocks__/@react-navigation/native'
 import { SubcategoriesResponseModelv2 } from 'api/gen'
 import * as showSkeletonAPI from 'features/home/api/useShowSkeleton'
 import {
+  formattedCategoryListModule,
   formattedVenuesModule,
   highlightHeaderFixture,
 } from 'features/home/fixtures/homepage.fixture'
 import { GenericHome, type GenericHomeScrollHandler } from 'features/home/pages/GenericHome'
+import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
@@ -17,9 +19,10 @@ import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategories
 // Removed: old tracking system import
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, fireEvent, render, screen, waitFor } from 'tests/utils'
+import { act, fireEvent, render, screen, userEvent, waitFor } from 'tests/utils'
 import { Typo } from 'ui/theme'
 const useShowSkeletonSpy = jest.spyOn(showSkeletonAPI, 'useShowSkeleton').mockReturnValue(false)
+const user = userEvent.setup()
 
 const mockUseNetInfoContext = jest.spyOn(useNetInfoContextDefault, 'useNetInfoContext') as jest.Mock
 
@@ -201,6 +204,40 @@ describe('GenericHome page - Analytics', () => {
     })
   })
 
+  it('should not trigger Home completion events when tracking origin is not home', async () => {
+    renderGenericHome({
+      trackingOrigin: 'search',
+      trackingOriginId: asSearchId('search-id'),
+    })
+    const scrollView = await screen.findByTestId('homeBodyScrollView')
+
+    await act(async () => {
+      scrollView.props.onScroll(scrollEventBottom)
+      jest.advanceTimersByTime(100)
+    })
+
+    expect(analytics.logAllModulesSeen).not.toHaveBeenCalled()
+    expect(BatchProfile.trackEvent).not.toHaveBeenCalled()
+  })
+
+  it('should use the SearchId as the category module tracking entry', async () => {
+    renderGenericHome({
+      modules: [formattedCategoryListModule],
+      trackingOrigin: 'search',
+      trackingOriginId: asSearchId('search-id'),
+    })
+
+    await user.press(await screen.findByText('LIVRES'))
+
+    expect(analytics.logCategoryBlockClicked).toHaveBeenCalledWith({
+      moduleId: '3tCepzu3UqlaZbeEFJROta',
+      moduleListID: formattedCategoryListModule.id,
+      entryId: 'search-id',
+      toEntryId: '6DCThxvbPFKAo04SVRZtwY',
+      from: 'search',
+    })
+  })
+
   it('should trigger logEvent "AllModulesSeen" only once', async () => {
     renderGenericHome({})
     const scrollView = await screen.findByTestId('homeBodyScrollView')
@@ -251,14 +288,24 @@ describe('GenericHome page - Analytics', () => {
 function renderGenericHome({
   modules = defaultModules,
   thematicHeader,
+  trackingOrigin,
+  trackingOriginId,
 }: Partial<ComponentProps<typeof GenericHome>>) {
+  const trackingProps =
+    trackingOrigin === 'search'
+      ? {
+          trackingOrigin,
+          trackingOriginId: trackingOriginId ?? asSearchId('search-id'),
+        }
+      : { trackingOrigin: 'home' as const, homeId }
+
   return render(
     reactQueryProviderHOC(
       <GenericHome
         modules={modules}
         Header={Header}
-        homeId={homeId}
         thematicHeader={thematicHeader}
+        {...trackingProps}
       />
     )
   )

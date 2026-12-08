@@ -6,6 +6,7 @@ import { RecommendationApiParams, SubcategoriesResponseModelv2 } from 'api/gen'
 import { RecommendedOffersParameters } from 'features/home/types'
 import { PlaylistType } from 'features/offer/enums'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
+import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -152,6 +153,28 @@ describe('RecommendationModule', () => {
     observedPlaylistSpy.mockRestore()
   })
 
+  it('should log ViewItem with the search context when an offer is viewed', async () => {
+    const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
+    renderRecommendationModule(undefined, undefined, 'search', asSearchId('search-id'))
+    await screen.findByLabelText('Tes offres recommandées')
+
+    observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
+      key: '102280',
+      index: 0,
+      item: mockedAlgoliaResponse.hits[0],
+    })
+
+    expect(analytics.logViewItem).toHaveBeenCalledWith(
+      expect.objectContaining({
+        origin: 'search',
+        originId: 'search-id',
+        type: 'offer',
+      })
+    )
+
+    observedPlaylistSpy.mockRestore()
+  })
+
   it('should navigate to offer without playlist type when module is not the QPI playlist', async () => {
     renderRecommendationModule(displayParameters, { isQPI: false })
 
@@ -166,7 +189,9 @@ describe('RecommendationModule', () => {
 
 const renderRecommendationModule = (
   additionalDisplayParams?: DisplayParametersFields,
-  recommendationParameters?: RecommendedOffersParameters
+  recommendationParameters?: RecommendedOffersParameters,
+  trackingOrigin?: 'search',
+  trackingOriginId?: ReturnType<typeof asSearchId>
 ) =>
   render(
     reactQueryProviderHOC(
@@ -176,6 +201,8 @@ const renderRecommendationModule = (
         homeEntryId="xyz"
         displayParameters={additionalDisplayParams || displayParameters}
         recommendationParameters={recommendationParameters}
+        trackingOrigin={trackingOrigin}
+        trackingOriginId={trackingOriginId}
       />
     )
   )

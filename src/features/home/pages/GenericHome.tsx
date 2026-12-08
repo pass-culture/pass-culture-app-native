@@ -31,6 +31,7 @@ import {
 } from 'features/home/types'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { isCloseToBottom } from 'libs/analytics'
+import { SearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import useFunctionOnce from 'libs/hooks/useFunctionOnce'
 import { useNetInfoContext } from 'libs/network/NetInfoWrapper'
@@ -51,11 +52,10 @@ import { getScreenSeenCount, ScreenSeenCount } from '../helpers/getScreenSeenCou
 
 export type GenericHomeScrollHandler = (event: NativeSyntheticEvent<NativeScrollEvent>) => void
 
-type GenericHomeProps = {
+type GenericHomeBaseProps = {
   Header: React.JSX.Element
   HomeBanner?: React.JSX.Element
   modules: HomepageModule[]
-  homeId: string
   thematicHeader?: ThematicHeader
   shouldDisplayScrollToTop?: boolean
   onScroll?: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => void
@@ -63,26 +63,38 @@ type GenericHomeProps = {
   statusBar?: React.JSX.Element
   footer?: React.JSX.Element
   screenPerformance?: string
-} & (
-  | { scrollMode?: 'self'; parentScrollHandlerRef?: never }
-  | {
-      scrollMode: 'parent'
-      parentScrollHandlerRef: React.RefObject<GenericHomeScrollHandler | undefined>
-    }
-)
+}
+
+type GenericHomeTrackingProps =
+  | { trackingOrigin?: 'home'; trackingOriginId?: never; homeId: string }
+  | { trackingOrigin: 'search'; trackingOriginId: SearchId; homeId?: never }
+
+export type GenericHomeProps = GenericHomeBaseProps &
+  GenericHomeTrackingProps &
+  (
+    | { scrollMode?: 'self'; parentScrollHandlerRef?: never }
+    | {
+        scrollMode: 'parent'
+        parentScrollHandlerRef: React.RefObject<GenericHomeScrollHandler | undefined>
+      }
+  )
 
 const keyExtractor = (item: HomepageModule, index: number) => item.id + index
 
 const renderModule = (
   { item, index }: { item: HomepageModule; index: number },
-  homeId: string,
-  videoModuleId?: string
+  homeId: string | undefined,
+  videoModuleId?: string,
+  trackingOrigin: 'home' | 'search' = 'home',
+  trackingOriginId?: SearchId
 ) => {
   return (
     <HomeModule
       item={item}
       index={index}
-      homeEntryId={homeId}
+      homeEntryId={trackingOrigin === 'home' ? homeId : undefined}
+      trackingOrigin={trackingOrigin}
+      trackingOriginId={trackingOriginId}
       data={
         isOffersModule(item) || isArtistPlaylistModule(item) || isVenuesModule(item)
           ? item.data
@@ -153,7 +165,6 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   Header,
   HomeBanner,
   modules,
-  homeId,
   thematicHeader,
   shouldDisplayScrollToTop,
   onScroll: givenOnScroll,
@@ -161,6 +172,9 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   statusBar,
   footer,
   screenPerformance = ScreenPerformance.HOME,
+  trackingOrigin = 'home',
+  trackingOriginId,
+  homeId,
   scrollMode = 'self',
   parentScrollHandlerRef,
 }) {
@@ -176,6 +190,8 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   )
 
   const trackEventHasSeenAllModules = useFunctionOnce(() => {
+    if (!homeId) return
+
     const attributes = new BatchEventAttributes()
     attributes.put('home_id', homeId)
     attributes.put(
@@ -215,6 +231,7 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
         }
       }
       if (
+        trackingOrigin === 'home' &&
         scrollMode === 'self' &&
         isCloseToBottom(nativeEvent) &&
         enrichedModules.length === modules.length
@@ -224,13 +241,15 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [modules.length, enrichedModules.length, scrollMode]
+    [modules.length, enrichedModules.length, scrollMode, trackingOrigin]
   )
   const { height } = useWindowDimensions()
   const { isLoggedIn } = useAuthContext()
   const { current: triggerStorage } = useRef(createInMemoryScreenSeenCountTriggerStorage())
 
   const triggerHasSeenEnoughHomeContent = (screenSeenCount: ScreenSeenCount) => {
+    if (!homeId) return
+
     const attributes = new BatchEventAttributes()
     attributes.put('screen_seen_count', screenSeenCount)
     attributes.put('home_id', homeId)
@@ -251,11 +270,11 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   const scrollListener = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       if (givenOnScroll) givenOnScroll(event)
-      if (scrollMode === 'self') {
+      if (scrollMode === 'self' && trackingOrigin === 'home') {
         void checkTrigger(event.nativeEvent.contentOffset.y)
       }
     },
-    [givenOnScroll, checkTrigger, scrollMode]
+    [givenOnScroll, checkTrigger, scrollMode, trackingOrigin]
   )
 
   const { onScroll, scrollButtonTransition } = useOnScroll(scrollListenerToThrottle, scrollListener)
@@ -299,8 +318,8 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
 
   const renderItem = useCallback(
     ({ item, index }: { item: HomepageModule; index: number }) =>
-      renderModule({ item, index }, homeId, videoModuleId),
-    [homeId, videoModuleId]
+      renderModule({ item, index }, homeId, videoModuleId, trackingOrigin, trackingOriginId),
+    [homeId, trackingOrigin, trackingOriginId, videoModuleId]
   )
 
   const modulesToDisplayHandlingVideoCarousel: HomepageModule[] =

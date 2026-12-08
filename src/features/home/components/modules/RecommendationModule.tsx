@@ -7,7 +7,12 @@ import { HomepageModuleType, RecommendedOffersParameters } from 'features/home/t
 import { getSearchPropConfig } from 'features/navigation/navigators/SearchStackNavigator/getSearchPropConfig'
 import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileWrapper'
 import { PlaylistType } from 'features/offer/enums'
-import { asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
+import {
+  asHomeEntryId,
+  asOfferId,
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { getPlaylistItemDimensionsFromLayout } from 'libs/contentful/getPlaylistItemDimensionsFromLayout'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
@@ -25,12 +30,22 @@ type RecommendationModuleProps = {
   index: number
   recommendationParameters?: RecommendedOffersParameters
   homeEntryId: string | undefined
+  trackingOrigin?: 'home' | 'search'
+  trackingOriginId?: SearchId
 }
 
 const keyExtractor = (item: Offer) => item.objectID
 
 export const RecommendationModule = (props: RecommendationModuleProps) => {
-  const { displayParameters, index, recommendationParameters, moduleId, homeEntryId } = props
+  const {
+    displayParameters,
+    index,
+    recommendationParameters,
+    moduleId,
+    homeEntryId,
+    trackingOrigin = 'home',
+    trackingOriginId,
+  } = props
   const position = useUserLocation()
   const { user: profile } = useAuthContext()
   const { offers, recommendationApiParams } = useHomeRecommendedOffers(
@@ -62,21 +77,24 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
   const searchParams = { hitsPerPage: 20 }
   const searchTabConfig = getSearchPropConfig('SearchResults', searchParams)
   const onBeforeNavigate = () =>
-    analytics.logClickSeeAll({ type: 'offers', moduleName, moduleId, from: 'home' })
+    analytics.logClickSeeAll({ type: 'offers', moduleName, moduleId, from: trackingOrigin })
 
-  useEffect(() => {
-    if (shouldModuleBeDisplayed) {
-      void analytics.logModuleDisplayedOnHomepage({
-        call_id: recommendationApiParams?.callId,
-        moduleId,
-        moduleType: ContentTypes.RECOMMENDATION,
-        index,
-        homeEntryId,
-        offers: offers.map((offer) => offer.objectID),
-      })
-    }
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (shouldModuleBeDisplayed && trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          call_id: recommendationApiParams?.callId,
+          moduleId,
+          moduleType: ContentTypes.RECOMMENDATION,
+          index,
+          homeEntryId,
+          offers: offers.map((offer) => offer.objectID),
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shouldModuleBeDisplayed])
+    [shouldModuleBeDisplayed, trackingOrigin]
+  )
 
   const renderItem: CustomListRenderItem<Offer> = useCallback(
     ({ item, width, height }) => (
@@ -89,10 +107,10 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
         homeEntryId={homeEntryId}
         apiRecoParams={recommendationApiParams}
         playlistType={playlistType}
-        analyticsFrom="home"
+        analyticsFrom={trackingOrigin}
       />
     ),
-    [moduleId, moduleName, recommendationApiParams, homeEntryId, playlistType]
+    [moduleId, moduleName, homeEntryId, recommendationApiParams, playlistType, trackingOrigin]
   )
 
   const { itemWidth, itemHeight } = getPlaylistItemDimensionsFromLayout(displayParameters.layout)
@@ -115,15 +133,19 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
   return (
     <ObservedPlaylist
       onItemViewed={({ index: itemIndex, item }) => {
-        if (!homeEntryId) return
+        const viewItemOrigin = getHomeOrSearchViewItemOrigin(
+          trackingOrigin,
+          homeEntryId,
+          trackingOriginId
+        )
+        if (!viewItemOrigin) return
         void analytics.logViewItem({
-          origin: 'home',
+          ...viewItemOrigin,
           playlistIndex,
           index: itemIndex,
           type: 'offer',
           id: asOfferId(item.objectID),
           playlistId: asHomeEntryId(moduleId),
-          originId: asHomeEntryId(homeEntryId),
           callId: recommendationApiParams?.callId ?? undefined,
         })
       }}>

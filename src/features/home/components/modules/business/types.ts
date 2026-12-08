@@ -1,4 +1,5 @@
 import { LocationCircleArea } from 'features/home/types'
+import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 
 export interface BusinessModuleProps {
   homeEntryId: string | undefined
@@ -14,4 +15,5 @@ export interface BusinessModuleProps {
   localizationArea?: LocationCircleArea
   callToAction?: string
   date?: string
+  trackingOrigin?: Referrals
 }

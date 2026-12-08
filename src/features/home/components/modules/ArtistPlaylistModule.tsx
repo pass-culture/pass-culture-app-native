@@ -1,4 +1,3 @@
-import { useRoute } from '@react-navigation/native'
 import { useQueryClient } from '@tanstack/react-query'
 import React, { useCallback, useEffect } from 'react'
 import { Platform } from 'react-native'
@@ -16,7 +15,13 @@ import { getSearchPropConfig } from 'features/navigation/navigators/SearchStackN
 import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileWrapper'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { useAdaptOffersPlaylistParameters } from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/useAdaptOffersPlaylistParameters'
-import { asArtistId, asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
+import {
+  asArtistId,
+  asHomeEntryId,
+  asOfferId,
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { getPlaylistItemDimensionsFromLayout } from 'libs/contentful/getPlaylistItemDimensionsFromLayout'
 import { ContentTypes } from 'libs/contentful/types'
@@ -47,6 +52,8 @@ export type ArtistPlaylistModuleProps = {
   homeEntryId: string | undefined
   data: ModuleData | undefined
   disableArtistNavigation?: boolean
+  trackingOrigin?: 'home' | 'search' | 'artist'
+  trackingOriginId?: SearchId
 }
 
 const keyExtractor = (item: Offer) => item.objectID
@@ -61,11 +68,12 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
     homeEntryId,
     data,
     disableArtistNavigation,
+    trackingOrigin = 'home',
+    trackingOriginId,
   } = props
-  const route = useRoute()
-  const isHomeScreen = route.name === 'Home'
-  const isArtistScreen = route.name === 'Artist'
-  const from: Referrals = isArtistScreen ? 'artist' : 'home'
+  const from: Referrals = trackingOrigin
+  const fromHome = trackingOrigin === 'home'
+  const fromArtist = trackingOrigin === 'artist'
 
   const { designSystem } = useTheme()
   const adaptedPlaylistParameters = useAdaptOffersPlaylistParameters()
@@ -160,7 +168,7 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
   )
 
   const triggerLogModuleDisplayedOnHomepage = useCallback(() => {
-    if (shouldModuleBeDisplayed && isHomeScreen) {
+    if (shouldModuleBeDisplayed && fromHome) {
       void analytics.logModuleDisplayedOnHomepage({
         moduleId,
         moduleType: ContentTypes.ARTIST_PLAYLIST,
@@ -169,17 +177,17 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
         offers: (playlistItems as Offer[]).map((item) => item.objectID),
       })
     }
-  }, [homeEntryId, index, isHomeScreen, moduleId, playlistItems, shouldModuleBeDisplayed])
+  }, [fromHome, homeEntryId, index, moduleId, playlistItems, shouldModuleBeDisplayed])
 
   const triggerModuleDisplayed = useCallback(() => {
-    if (shouldModuleBeDisplayed && isArtistScreen) {
+    if (shouldModuleBeDisplayed && fromArtist) {
       void analytics.logModuleDisplayed({
         moduleId,
         displayedOn: 'artist',
         artistId,
       })
     }
-  }, [artistId, isArtistScreen, moduleId, shouldModuleBeDisplayed])
+  }, [artistId, moduleId, shouldModuleBeDisplayed, fromArtist])
 
   const triggerModuleBeDisplayed = useCallback(() => {
     triggerLogModuleDisplayedOnHomepage()
@@ -266,7 +274,7 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
           id: asOfferId(item.objectID),
           playlistId: asHomeEntryId(moduleId),
         }
-        if (isArtistScreen) {
+        if (fromArtist) {
           void analytics.logViewItem({
             origin: 'artist',
             originId: asArtistId(artistId),
@@ -274,10 +282,13 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
           })
           return
         }
-        if (!homeEntryId) return
+        const viewItemOrigin =
+          trackingOrigin === 'home' || trackingOrigin === 'search'
+            ? getHomeOrSearchViewItemOrigin(trackingOrigin, homeEntryId, trackingOriginId)
+            : undefined
+        if (!viewItemOrigin) return
         void analytics.logViewItem({
-          origin: 'home',
-          originId: asHomeEntryId(homeEntryId),
+          ...viewItemOrigin,
           ...itemParams,
           playlistIndex: homePlaylistIndex,
         })

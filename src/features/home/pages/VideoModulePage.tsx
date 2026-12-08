@@ -41,6 +41,7 @@ export const VideoModulePage: FunctionComponent = () => {
     transcription,
     thematicHomeEntryId,
     thematicHomeTitle,
+    trackingOrigin,
   } = params
   const { goBack } = useGoBack(...homeNavigationConfig)
   const theme = useTheme()
@@ -58,7 +59,7 @@ export const VideoModulePage: FunctionComponent = () => {
     moduleId,
     moduleName,
     from: 'videoModal',
-    homeEntryId,
+    ...(homeEntryId ? { homeEntryId } : {}),
   }
 
   const hasThematicHomeEntry = !!(thematicHomeEntryId && thematicHomeTitle)
@@ -87,7 +88,11 @@ export const VideoModulePage: FunctionComponent = () => {
 
   const handleTranscriptionButtonPress = () => {
     setIsPlayingVideo(false)
-    void analytics.logClickSeeVideoTranscription({ from: 'videoModal', moduleId, homeEntryId })
+    void analytics.logClickSeeVideoTranscription({
+      from: 'videoModal',
+      moduleId,
+      ...(homeEntryId ? { homeEntryId } : {}),
+    })
     if (playerRef.current?.pauseVideo) {
       playerRef.current.pauseVideo()
     }
@@ -118,6 +123,7 @@ export const VideoModulePage: FunctionComponent = () => {
           isPlaying={isPlayingVideo}
           onPlay={() => setIsPlayingVideo(true)}
           onPause={() => setIsPlayingVideo(false)}
+          trackingOrigin={trackingOrigin}
         />
 
         <TranscriptionButtonContainer>

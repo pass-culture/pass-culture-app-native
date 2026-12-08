@@ -6,7 +6,7 @@ import { VideoModuleDesktop } from 'features/home/components/modules/video/Video
 import { VideoModuleMobile } from 'features/home/components/modules/video/VideoModuleMobile'
 import { useVideoOffersQuery } from 'features/home/queries/useVideoOffersQuery'
 import { VideoModuleProps, VideoModule as VideoModuleType } from 'features/home/types'
-import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
+import { Referrals, UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
 import { OfferAnalyticsParams } from 'libs/analytics/types'
 import { ContentTypes } from 'libs/contentful/types'
@@ -14,8 +14,9 @@ import { InternalNavigationProps } from 'ui/components/touchableLink/types'
 
 interface VideoModuleBaseProps extends VideoModuleType {
   index: number
-  homeEntryId: string
+  homeEntryId: string | undefined
   shouldShowModal: boolean
+  trackingOrigin?: Referrals
 }
 
 const VideoModuleContent: FunctionComponent<VideoModuleProps> = (props) => {
@@ -41,33 +42,37 @@ export const VideoModule: FunctionComponent<VideoModuleBaseProps> = (props) => {
 
   const shouldModuleBeDisplayed = offers.length > 0
   const isMultiOffer = offers.length > 1
+  const from = props.trackingOrigin ?? 'home'
 
-  useEffect(() => {
-    if (shouldModuleBeDisplayed) {
-      void analytics.logModuleDisplayedOnHomepage({
-        moduleId: props.id,
-        moduleType: ContentTypes.VIDEO,
-        index: props.index,
-        homeEntryId: props.homeEntryId,
-        offers: offers.length ? offers.map((offer) => offer.objectID) : undefined,
-      })
-    }
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (shouldModuleBeDisplayed && from === 'home' && props.homeEntryId) {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId: props.id,
+          moduleType: ContentTypes.VIDEO,
+          index: props.index,
+          homeEntryId: props.homeEntryId,
+          offers: offers.length ? offers.map((offer) => offer.objectID) : undefined,
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shouldModuleBeDisplayed])
+    [from, shouldModuleBeDisplayed]
+  )
 
   if (!shouldModuleBeDisplayed) return null
 
   const analyticsParams: OfferAnalyticsParams = {
     moduleId: props.id,
     moduleName: props.title,
-    from: 'home',
-    homeEntryId: props.homeEntryId,
+    from,
+    ...(props.homeEntryId ? { homeEntryId: props.homeEntryId } : {}),
   }
 
   const videoModuleNavigateParams = {
     moduleId: props.id,
     moduleName: props.title,
-    homeEntryId: props.homeEntryId,
+    ...(props.homeEntryId ? { homeEntryId: props.homeEntryId } : {}),
     offersModuleParameters: props.offersModuleParameters,
     youtubeVideoId: props.youtubeVideoId,
     isMultiOffer,
@@ -82,6 +87,7 @@ export const VideoModule: FunctionComponent<VideoModuleBaseProps> = (props) => {
     transcription: props.transcription,
     thematicHomeEntryId: props.thematicHomeEntryId,
     thematicHomeTitle: props.thematicHomeTitle,
+    trackingOrigin: props.trackingOrigin,
   }
 
   const navigateToVideoModulePage: InternalNavigationProps['navigateTo'] = {

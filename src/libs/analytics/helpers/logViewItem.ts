@@ -4,9 +4,7 @@ import { PlaylistType } from 'features/offer/enums'
 import { analytics } from 'libs/analytics/provider'
 import { AnalyticsEvent } from 'libs/firebase/analytics/events'
 
-export type ViewItemParams = {
-  origin: 'home' | 'search' | 'offer' | 'artist' | 'venue' | 'venueMap'
-  originId: HomeEntryId | SearchId | OfferId | ArtistId | VenueId | ThematicSearchOriginId
+type ViewItemBaseParams = {
   type: 'offer' | 'venue' | 'artist'
   id: OfferId | VenueId | ArtistId
   playlistId:
@@ -28,6 +26,18 @@ export type ViewItemParams = {
   eventTimestamp?: string
 }
 
+export type ViewItemParams = ViewItemBaseParams &
+  (
+    | { origin: 'home'; originId: HomeEntryId }
+    | { origin: 'search'; originId: SearchId | ThematicSearchOriginId }
+    | { origin: 'offer'; originId: OfferId }
+    | { origin: 'artist'; originId: ArtistId }
+    | { origin: 'venue' | 'venueMap'; originId: VenueId }
+  )
+
+export type HomeOrSearchViewItemOrigin =
+  { origin: 'home'; originId: HomeEntryId } | { origin: 'search'; originId: SearchId }
+
 export type ArtistCategoryPlaylistId =
   | 'artistOffersConcertsFestivals'
   | 'artistOffersSpectacles'
@@ -45,7 +55,7 @@ export type ArtistCategoryPlaylistId =
   | 'artistOffersMediasPresse'
 
 type HomeEntryId = string & { readonly __brand: 'HomeEntryId' }
-type SearchId = string & { readonly __brand: 'SearchId' }
+export type SearchId = string & { readonly __brand: 'SearchId' }
 type OfferId = string & { readonly __brand: 'OfferId' }
 type ArtistId = string & { readonly __brand: 'ArtistId' }
 type VenueId = string & { readonly __brand: 'VenueId' }
@@ -57,6 +67,18 @@ export const asOfferId = (id: string): OfferId => id as OfferId
 export const asArtistId = (id: string): ArtistId => id as ArtistId
 export const asVenueId = (id: string): VenueId => id as VenueId
 export const asOfferPagePlaylistId = (id: string): OfferPagePlaylistId => id as OfferPagePlaylistId
+
+export const getHomeOrSearchViewItemOrigin = (
+  origin: 'home' | 'search',
+  homeEntryId: string | undefined,
+  searchId: SearchId | undefined
+): HomeOrSearchViewItemOrigin | undefined => {
+  if (origin === 'home') {
+    return homeEntryId ? { origin, originId: asHomeEntryId(homeEntryId) } : undefined
+  }
+
+  return searchId ? { origin, originId: searchId } : undefined
+}
 
 export const THEMATIC_SEARCH_ORIGIN_ID_BY_CATEGORY = {
   [SearchGroupNameEnumv2.CINEMA]: 'thematicSearchCinema',

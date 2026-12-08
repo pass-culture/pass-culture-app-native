@@ -3,6 +3,7 @@ import React from 'react'
 import { navigate } from '__mocks__/@react-navigation/native'
 import { CategoryListModule } from 'features/home/components/modules/categories/CategoryListModule'
 import { categoryBlockList } from 'features/home/fixtures/categoryBlockList.fixture'
+import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -56,6 +57,30 @@ describe('CategoryListModule', () => {
       moduleListID: '123',
       entryId: 'homeEntryId',
       toEntryId: '6DCThxvbPFKAo04SVRZtwY',
+    })
+  })
+
+  it('should include the search origin when a categoryBlock is clicked from search', async () => {
+    render(
+      <CategoryListModule
+        id="123"
+        title="module"
+        categoryBlockList={categoryBlockList}
+        index={1}
+        homeEntryId="homeEntryId"
+        trackingOrigin="search"
+        trackingOriginId={asSearchId('search-id')}
+      />
+    )
+
+    await user.press(screen.getByText('Toto au cinéma'.toUpperCase()))
+
+    expect(analytics.logCategoryBlockClicked).toHaveBeenCalledWith({
+      moduleId: '2',
+      moduleListID: '123',
+      entryId: 'search-id',
+      toEntryId: '6DCThxvbPFKAo04SVRZtwY',
+      from: 'search',
     })
   })
 

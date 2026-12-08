@@ -31,6 +31,7 @@ const UnmemoizedBusinessModule = (props: BusinessModuleProps) => {
     moduleId,
     localizationArea,
     callToAction,
+    trackingOrigin = 'home',
   } = props
   const isDisabled = !url
   const { isLoggedIn, user } = useAuthContext()
@@ -44,16 +45,23 @@ const UnmemoizedBusinessModule = (props: BusinessModuleProps) => {
 
   const logAndOpenUrl = async (finalUrl: string) => {
     setShouldRedirect(false)
-    void analytics.logBusinessBlockClicked({ moduleName: analyticsTitle, moduleId, homeEntryId })
+    void analytics.logBusinessBlockClicked({
+      moduleName: analyticsTitle,
+      moduleId,
+      ...(trackingOrigin === 'home' ? { homeEntryId } : { from: trackingOrigin }),
+    })
     await openUrl(finalUrl)
   }
 
-  useEffect(() => {
-    if (!url || !shouldRedirect) return
-    const businessUrl = getBusinessUrl(url, user?.email)
-    if (businessUrl) void logAndOpenUrl(businessUrl)
+  useEffect(
+    function redirectToBusinessUrl() {
+      if (!url || !shouldRedirect) return
+      const businessUrl = getBusinessUrl(url, user?.email)
+      if (businessUrl) void logAndOpenUrl(businessUrl)
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [url, user, shouldRedirect])
+    [url, user, shouldRedirect]
+  )
 
   const shouldModuleBeDisplayed = useShouldDisplayBusinessModule(
     targetNotConnectedUsersOnly,
@@ -63,7 +71,7 @@ const UnmemoizedBusinessModule = (props: BusinessModuleProps) => {
 
   useEffect(
     function logModuleDisplayed() {
-      if (shouldModuleBeDisplayed)
+      if (shouldModuleBeDisplayed && trackingOrigin === 'home')
         void analytics.logModuleDisplayedOnHomepage({
           moduleId,
           moduleType: ContentTypes.BUSINESS,
@@ -72,7 +80,7 @@ const UnmemoizedBusinessModule = (props: BusinessModuleProps) => {
         })
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [shouldModuleBeDisplayed]
+    [shouldModuleBeDisplayed, trackingOrigin]
   )
 
   const editorialCardInfo = useMemo(

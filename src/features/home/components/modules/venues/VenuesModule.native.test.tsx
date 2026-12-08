@@ -3,9 +3,11 @@ import React from 'react'
 import { VenuesModule } from 'features/home/components/modules/venues/VenuesModule'
 import { ModuleData } from 'features/home/types'
 import { venuesSearchFixture } from 'libs/algolia/fixtures/venuesSearchFixture'
+import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { DisplayParametersFields } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import * as ObservedPlaylistModule from 'shared/ObservedPlaylist/ObservedPlaylist'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent } from 'tests/utils'
 
@@ -84,8 +86,38 @@ describe('VenuesModule component', () => {
       homeEntryId: props.homeEntryId,
     })
   })
+
+  it('should log ViewItem with the search context when a venue is viewed', async () => {
+    const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
+    renderVenuesModule({
+      trackingOrigin: 'search',
+      trackingOriginId: asSearchId('search-id'),
+    })
+
+    await screen.findByTestId('offersModuleList')
+    observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
+      key: '1',
+      index: 0,
+      item: venuesSearchFixture.hits[0],
+    })
+
+    expect(analytics.logViewItem).toHaveBeenCalledWith(
+      expect.objectContaining({
+        origin: 'search',
+        originId: 'search-id',
+        type: 'venue',
+      })
+    )
+
+    observedPlaylistSpy.mockRestore()
+  })
 })
 
 const renderVenuesModule = (
-  additionalProps: { data?: ModuleData; displayParameters?: DisplayParametersFields } = {}
+  additionalProps: {
+    data?: ModuleData
+    displayParameters?: DisplayParametersFields
+    trackingOrigin?: 'search'
+    trackingOriginId?: ReturnType<typeof asSearchId>
+  } = {}
 ) => render(reactQueryProviderHOC(<VenuesModule {...props} {...additionalProps} />))

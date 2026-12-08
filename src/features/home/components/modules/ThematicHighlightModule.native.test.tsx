@@ -6,6 +6,7 @@ import {
   ThematicHighlightModuleProps,
 } from 'features/home/components/modules/ThematicHighlightModule'
 import { formattedThematicHighlightModule } from 'features/home/fixtures/homepage.fixture'
+import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { render, screen, userEvent } from 'tests/utils'
 
@@ -31,6 +32,24 @@ describe('ThematicHighlightModule', () => {
       moduleId: id,
       entryId: homeEntryId,
       toEntryId: toThematicHomeEntryId,
+    })
+  })
+
+  it('should include the search context when logging a highlight click', async () => {
+    renderThematicHighlightModule({
+      index: 0,
+      ...baseThematicHighlightModule,
+      trackingOrigin: 'search',
+      trackingOriginId: asSearchId('search-id'),
+    })
+
+    await userEvent.press(screen.getByText(baseThematicHighlightModule.title))
+
+    expect(analytics.logHighlightBlockClicked).toHaveBeenNthCalledWith(1, {
+      moduleId: id,
+      entryId: 'search-id',
+      toEntryId: toThematicHomeEntryId,
+      from: 'search',
     })
   })
 })

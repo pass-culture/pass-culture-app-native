@@ -221,7 +221,7 @@ type ClubAdvicesParams = {
 type VideoModulePageParams = {
   moduleId: string
   moduleName: string
-  homeEntryId: string
+  homeEntryId?: string
   offersModuleParameters: OffersModuleParameters[]
   youtubeVideoId: string
   isMultiOffer: boolean
@@ -236,6 +236,7 @@ type VideoModulePageParams = {
   transcription: string
   thematicHomeEntryId?: string
   thematicHomeTitle?: string
+  trackingOrigin?: Referrals
 }
 
 type LoginParams = {

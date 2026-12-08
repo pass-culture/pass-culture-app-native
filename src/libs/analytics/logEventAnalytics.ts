@@ -190,6 +190,7 @@ export const logEventAnalytics = {
     moduleName: string
     moduleId: string
     homeEntryId?: string
+    from?: Referrals
   }) => analytics.logEvent({ firebase: AnalyticsEvent.BUSINESS_BLOCK_CLICKED }, params),
   logCampaignTrackerEnabled: () =>
     analytics.logEvent({ firebase: AnalyticsEvent.CAMPAIGN_TRACKER_ENABLED }),
@@ -207,6 +208,7 @@ export const logEventAnalytics = {
     moduleListID: string
     entryId: string
     toEntryId: string
+    from?: Referrals
   }) => analytics.logEvent({ firebase: AnalyticsEvent.CATEGORY_BLOCK_CLICKED }, params),
   logChangeOrientationToggle: (enabled: boolean) =>
     analytics.logEvent({ firebase: AnalyticsEvent.CHANGE_ORIENTATION_TOGGLE }, { enabled }),
@@ -526,8 +528,12 @@ export const logEventAnalytics = {
     analytics.logEvent({
       firebase: AnalyticsEvent.HELP_CENTER_CONTACT_SIGNUP_CONFIRMATION_EMAIL_SENT,
     }),
-  logHighlightBlockClicked: (params: { moduleId: string; entryId: string; toEntryId: string }) =>
-    analytics.logEvent({ firebase: AnalyticsEvent.HIGHLIGHT_BLOCK_CLICKED }, params),
+  logHighlightBlockClicked: (params: {
+    moduleId: string
+    entryId: string
+    toEntryId: string
+    from?: Referrals
+  }) => analytics.logEvent({ firebase: AnalyticsEvent.HIGHLIGHT_BLOCK_CLICKED }, params),
   logIdentityCheckAbort: (params: {
     method: IdentityCheckMethod
     reason: string | null
@@ -722,6 +728,7 @@ export const logEventAnalytics = {
     moduleListID: string
     entryId: string
     toEntryId: string
+    from?: Referrals
   }) => analytics.logEvent({ firebase: AnalyticsEvent.TRENDS_BLOCK_CLICKED }, params),
   logTrySelectDeposit: (age: number) =>
     analytics.logEvent({ firebase: AnalyticsEvent.TRY_SELECT_DEPOSIT }, { age }),
