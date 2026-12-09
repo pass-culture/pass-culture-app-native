@@ -103,6 +103,57 @@ describe('useSortedSearchCategories', () => {
   })
 
   describe('Category has a ThematicSearch', () => {
+    const originalContentfulEnvironment = env.CONTENTFUL_ENVIRONMENT
+
+    afterEach(() => {
+      env.CONTENTFUL_ENVIRONMENT = originalContentfulEnvironment
+    })
+
+    it('should navigate to SearchResults when the Contentful home is not configured for the environment', () => {
+      env.CONTENTFUL_ENVIRONMENT = 'unknown'
+      setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
+      const { result } = renderHook(useSortedSearchCategories)
+      const category = result.current.find((item) => item.label === 'Musées et visites')
+
+      expect(category?.navigateTo.params).toEqual(
+        expect.objectContaining({
+          params: expect.objectContaining({ screen: 'SearchResults' }),
+        })
+      )
+    })
+
+    it.each(['Spectacles', 'Musées et visites', 'Arts et loisirs créatifs'])(
+      'should navigate to ThematicSearch for %s',
+      (label) => {
+        env.CONTENTFUL_ENVIRONMENT = 'master'
+        setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
+        const { result } = renderHook(useSortedSearchCategories)
+        const category = result.current.find((item) => item.label === label)
+
+        expect(category?.navigateTo.params).toEqual(
+          expect.objectContaining({
+            params: expect.objectContaining({ screen: 'ThematicSearch' }),
+          })
+        )
+      }
+    )
+
+    it.each(['Spectacles', 'Musées et visites', 'Arts et loisirs créatifs'])(
+      'should navigate to SearchResults for %s when the new thematic search FF is off',
+      (label) => {
+        env.CONTENTFUL_ENVIRONMENT = 'master'
+        setFeatureFlags()
+        const { result } = renderHook(useSortedSearchCategories)
+        const category = result.current.find((item) => item.label === label)
+
+        expect(category?.navigateTo.params).toEqual(
+          expect.objectContaining({
+            params: expect.objectContaining({ screen: 'SearchResults' }),
+          })
+        )
+      }
+    )
+
     it('should navigate to ThematicSearch when FF on', () => {
       setFeatureFlags([RemoteStoreFeatureFlags.WIP_THEMATIC_SEARCH_CONCERTS_AND_FESTIVALS])
       const { result } = renderHook(useSortedSearchCategories)

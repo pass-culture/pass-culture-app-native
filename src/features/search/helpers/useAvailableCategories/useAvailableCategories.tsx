@@ -1,9 +1,9 @@
-import { hasAThematicSearch } from 'features/navigation/navigators/SearchStackNavigator/types'
 import { CategoryCriteria, NewCategoryCriteria } from 'features/search/enums'
 import {
   availableCategories,
   newAvailableCategories,
 } from 'features/search/helpers/availableCategories/availableCategories'
+import { useHasAThematicPageList } from 'features/search/helpers/useHasAThematicPageList/useHasAThematicPageList'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useSubcategoriesQuery } from 'queries/subcategories/useSubcategoriesQuery'
@@ -21,7 +21,8 @@ export const useAvailableCategories = (): CategoryCriteria[] | NewCategoryCriter
 }
 
 export const useAvailableThematicSearchCategories = (): CategoryCriteria[] => {
+  const hasAThematicSearch = useHasAThematicPageList()
   return Object.values(availableCategories).filter((category) =>
-    hasAThematicSearch.find((thematicSearch) => thematicSearch === category.facetFilter)
+    hasAThematicSearch.includes(category.facetFilter)
   )
 }

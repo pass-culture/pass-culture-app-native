@@ -15,7 +15,7 @@ const CONTENTFUL_HOME_ID_BY_CATEGORY_BY_ENVIRONMENT: Partial<Record<string, Home
   testing: {
     [SearchGroupNameEnumv2.SPECTACLES]: '3S4UGnN2tfPIV1ANpdUYs6',
     [SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES]: '4GvvsxMbNmTHMh5gXtRMk1',
-    [SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS]: '2oJB7P984lwH2sFjjMCcp8',
+    [SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS]: '2rz5aBkPnIKA7ckjDKYUwj',
   },
 }
 
