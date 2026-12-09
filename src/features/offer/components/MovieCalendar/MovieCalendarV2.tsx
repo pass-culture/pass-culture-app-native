@@ -138,6 +138,7 @@ const FadeComponent = styled(LinearGradient)(
   top: 0;
   bottom: ${theme.designSystem.size.spacing.xs}px;
   width: ${getSpacing(20)}px;
+  pointer-events: none;
 `
 )
 
