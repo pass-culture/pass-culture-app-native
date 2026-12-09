@@ -40,6 +40,19 @@ describe('getStateFromPath()', () => {
     expect(state).toEqual(expectedState)
   })
 
+  it.each`
+    path                                         | expectedParams
+    ${'avis-du-club/777?from=chronicles'}        | ${{ offerId: 777, from: 'chronicles' }}
+    ${'avis-du-club/777?adviceId=12'}            | ${{ offerId: 777, adviceId: 12 }}
+    ${'avis-du-club/777/12'}                     | ${{ offerId: 777, adviceId: 12 }}
+    ${'clubAdvices/777/12'}                      | ${{ offerId: 777, adviceId: 12 }}
+    ${'ClubAdvices?offerId=777&from=chronicles'} | ${{ offerId: 777, from: 'chronicles' }}
+  `('should open ClubAdvices for path $path', ({ path, expectedParams }) => {
+    const state = customGetStateFromPath(path, linking.config)
+
+    expect(getNestedNavigationFromState(state)).toEqual(['ClubAdvices', expectedParams])
+  })
+
   // These paths are sent by the backend in emails (pass-culture-main EmailChangeAction)
   it.each`
     path                                | screen

@@ -1,5 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import React from 'react'
+import { Platform } from 'react-native'
 import styled from 'styled-components/native'
 
 import { LOCATION_TITLE_MAX_WIDTH } from 'features/location/components/LocationWidget'
@@ -80,10 +81,13 @@ const LocationPointerDefault = styled(LocationPointer).attrs(({ theme }) => ({
   color: theme.designSystem.color.icon.default,
 }))``
 
-const LocationTitle = styled(Typo.BodyAccentXs)(({ theme }) => ({
+const LocationTitle = styled(Typo.BodyAccentXs)(({ theme, numberOfLines }) => ({
   marginLeft: theme.designSystem.size.spacing.xs,
   maxWidth: LOCATION_TITLE_MAX_WIDTH,
   color: theme.designSystem.color.text.default,
+  ...(Platform.OS === 'web' && numberOfLines === 1
+    ? { display: 'block', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }
+    : {}),
 }))
 
 const LocationButton = styled(TouchableOpacity)(({ theme }) => ({

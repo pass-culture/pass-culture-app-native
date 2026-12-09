@@ -186,6 +186,14 @@ describe('ClubAdvices', () => {
       expect(mockGoBack).toHaveBeenCalledTimes(1)
     })
 
+    it('should go back to the offer when there is no previous screen', async () => {
+      render(reactQueryProviderHOC(<ClubAdvices />))
+
+      await screen.findByText('Tous les avis du ciné club')
+
+      expect(useGoBack.useGoBack).toHaveBeenCalledWith('Offer', { id: offerResponseSnap.id })
+    })
+
     it('should not scroll to selected advice on layout', async () => {
       render(reactQueryProviderHOC(<ClubAdvices />))
 
