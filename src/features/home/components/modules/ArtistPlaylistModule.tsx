@@ -3,10 +3,6 @@ import React, { useCallback, useEffect } from 'react'
 import { Platform } from 'react-native'
 import { styled, useTheme } from 'styled-components/native'
 
-import {
-  getHomeOrSearchViewItemOrigin,
-  SearchId,
-} from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { getOffersModuleQueryKey } from 'features/home/queries/useGetOffersDataQuery'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import {
@@ -51,7 +47,6 @@ export type ArtistPlaylistModuleProps = {
   data: ModuleData | undefined
   disableArtistNavigation?: boolean
   trackingOrigin?: 'home' | 'search' | 'artist'
-  trackingOriginId?: SearchId
 }
 
 const keyExtractor = (item: Offer) => item.objectID
@@ -67,7 +62,6 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
     data,
     disableArtistNavigation,
     trackingOrigin = 'home',
-    trackingOriginId,
   } = props
   const from: Referrals = trackingOrigin
   const fromHome = trackingOrigin === 'home'
@@ -280,13 +274,10 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
           })
           return
         }
-        const viewItemOrigin =
-          trackingOrigin === 'home' || trackingOrigin === 'search'
-            ? getHomeOrSearchViewItemOrigin(trackingOrigin, homeEntryId, trackingOriginId)
-            : undefined
-        if (!viewItemOrigin) return
+        if (!homeEntryId) return
         void analytics.logViewItem({
-          ...viewItemOrigin,
+          origin: 'home',
+          originId: asHomeEntryId(homeEntryId),
           ...itemParams,
           playlistIndex: homePlaylistIndex,
         })

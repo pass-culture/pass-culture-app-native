@@ -2,10 +2,6 @@ import React, { useCallback, useEffect } from 'react'
 import { styled } from 'styled-components/native'
 
 import { VenueTile } from 'features/home/components/modules/venues/VenueTile'
-import {
-  getHomeOrSearchViewItemOrigin,
-  SearchId,
-} from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import { HomepageModuleType, ModuleData, VenuesModuleParameters } from 'features/home/types'
 import { VenueHit } from 'libs/algolia/types'
@@ -23,11 +19,10 @@ type VenuesModuleProps = {
   moduleId: string
   displayParameters: DisplayParametersFields
   venuesParameters: VenuesModuleParameters
-  homeEntryId: string | undefined
+  homeEntryId: string
   index: number
   data?: ModuleData
   trackingOrigin?: 'home' | 'search'
-  trackingOriginId?: SearchId
 }
 
 const ITEM_HEIGHT = LENGTH_S
@@ -43,7 +38,6 @@ export const VenuesModule = ({
   homeEntryId,
   data,
   trackingOrigin = 'home',
-  trackingOriginId,
 }: VenuesModuleProps) => {
   const moduleName = displayParameters.title
   const { playlistItems = [] } = data ?? { playlistItems: [] }
@@ -116,19 +110,15 @@ export const VenuesModule = ({
     <Container gap={4}>
       <ObservedPlaylist
         onItemViewed={({ index: itemIndex, item }) => {
-          const viewItemOrigin = getHomeOrSearchViewItemOrigin(
-            trackingOrigin,
-            homeEntryId,
-            trackingOriginId
-          )
-          if (!viewItemOrigin) return
+          if (!homeEntryId) return
           void analytics.logViewItem({
-            ...viewItemOrigin,
+            origin: trackingOrigin,
             playlistIndex,
             index: itemIndex,
             type: 'venue',
             id: asVenueId(item.id.toString()),
             playlistId: asHomeEntryId(moduleId),
+            originId: asHomeEntryId(homeEntryId),
           })
         }}>
         {({ listRef, handleViewableItemsChanged }) => (

@@ -3,9 +3,7 @@ import styled, { useTheme } from 'styled-components/native'
 
 import { AccessibleTitle } from 'features/home/components/AccessibleTitle'
 import { getCategoryBlockColor } from 'features/home/helpers/getCategoryColor'
-import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { CategoryBlock as CategoryBlockData } from 'features/home/types'
-import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { getCategoryLabelParts } from 'features/search/helpers/getCategoryLabelParts/getCategoryLabelParts'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
@@ -23,9 +21,8 @@ type CategoryListProps = {
   title: string
   categoryBlockList: CategoryBlockData[]
   index: number
-  homeEntryId: string | undefined
-  trackingOrigin?: Referrals
-  trackingOriginId?: SearchId
+  homeEntryId: string
+  trackingOrigin?: 'home' | 'search'
 }
 
 const BLOCK_HEIGHT = getSpacing(25)
@@ -42,7 +39,6 @@ export const CategoryListModule = ({
   index,
   homeEntryId,
   trackingOrigin = 'home',
-  trackingOriginId,
 }: CategoryListProps) => {
   const mobileMinWidth = useMobileFontScaleToDisplay({
     default: MOBILE_MIN_WIDTH,
@@ -57,7 +53,7 @@ export const CategoryListModule = ({
 
   useEffect(
     function logModuleDisplayedOnHomepage() {
-      if (trackingOrigin === 'home' && homeEntryId) {
+      if (trackingOrigin === 'home') {
         void analytics.logModuleDisplayedOnHomepage({
           moduleId: id,
           moduleType: ContentTypes.CATEGORY_LIST,
@@ -70,15 +66,12 @@ export const CategoryListModule = ({
   )
 
   const logCategoryBlockClicked = (item: CategoryBlockData) => {
-    const entryId = trackingOrigin === 'home' ? homeEntryId : trackingOriginId
-    if (!entryId) return
-
     void analytics.logCategoryBlockClicked({
       moduleId: item.id,
       moduleListID: id,
-      entryId,
+      entryId: homeEntryId,
       toEntryId: item.homeEntryId,
-      ...(trackingOrigin === 'home' ? {} : { from: trackingOrigin }),
+      from: trackingOrigin,
     })
   }
 

@@ -11,7 +11,6 @@ import {
 } from 'features/home/components/modules/ArtistPlaylistModule'
 import { OffersModuleParameters, HomepageModuleType } from 'features/home/types'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
-import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -331,31 +330,6 @@ describe('ArtistPlaylistModule', () => {
           from: 'search',
           originDetails: 'artistRecommendation',
         })
-      })
-
-      it('should log ViewItem with the search context when an offer is viewed', async () => {
-        const observedPlaylistSpy = jest.spyOn(ObservedPlaylistModule, 'ObservedPlaylist')
-        renderArtistPlaylistModule({
-          trackingOrigin: 'search',
-          trackingOriginId: asSearchId('search-id'),
-        })
-        await screen.findByLabelText('Module title')
-
-        observedPlaylistSpy.mock.lastCall?.[0].onItemViewed?.({
-          key: '102280',
-          index: 0,
-          item: mockHitsItems[0],
-        })
-
-        expect(analytics.logViewItem).toHaveBeenCalledWith(
-          expect.objectContaining({
-            origin: 'search',
-            originId: 'search-id',
-            type: 'offer',
-          })
-        )
-
-        observedPlaylistSpy.mockRestore()
       })
     })
 

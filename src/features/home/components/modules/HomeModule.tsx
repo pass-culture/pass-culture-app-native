@@ -12,7 +12,6 @@ import { TrendsModule } from 'features/home/components/modules/TrendsModule'
 import { VenueMapModule } from 'features/home/components/modules/VenueMapModule'
 import { VenuesModule } from 'features/home/components/modules/venues/VenuesModule'
 import { VideoModule } from 'features/home/components/modules/video/VideoModule'
-import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { HomepageModule, HomepageModuleType, ModuleData } from 'features/home/types'
 
 const modules = {
@@ -37,15 +36,13 @@ const UnmemoizedModule = ({
   data,
   videoModuleId,
   trackingOrigin = 'home',
-  trackingOriginId,
 }: {
   item: HomepageModule
   index: number
-  homeEntryId: string | undefined
+  homeEntryId: string
   data?: ModuleData
   videoModuleId?: string
   trackingOrigin?: 'home' | 'search'
-  trackingOriginId?: SearchId
 }) => {
   /* eslint-disable @typescript-eslint/no-explicit-any */
   const ComponentModule: any = modules[item.type]
@@ -60,7 +57,6 @@ const UnmemoizedModule = ({
       data={data}
       shouldShowModal={item.id === videoModuleId}
       trackingOrigin={trackingOrigin}
-      trackingOriginId={trackingOriginId}
     />
   )
 }

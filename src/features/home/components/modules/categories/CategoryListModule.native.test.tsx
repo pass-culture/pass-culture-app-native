@@ -3,7 +3,6 @@ import React from 'react'
 import { navigate } from '__mocks__/@react-navigation/native'
 import { CategoryListModule } from 'features/home/components/modules/categories/CategoryListModule'
 import { categoryBlockList } from 'features/home/fixtures/categoryBlockList.fixture'
-import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -56,6 +55,7 @@ describe('CategoryListModule', () => {
       moduleId: '2',
       moduleListID: '123',
       entryId: 'homeEntryId',
+      from: 'home',
       toEntryId: '6DCThxvbPFKAo04SVRZtwY',
     })
   })
@@ -69,7 +69,6 @@ describe('CategoryListModule', () => {
         index={1}
         homeEntryId="homeEntryId"
         trackingOrigin="search"
-        trackingOriginId={asSearchId('search-id')}
       />
     )
 
@@ -78,7 +77,7 @@ describe('CategoryListModule', () => {
     expect(analytics.logCategoryBlockClicked).toHaveBeenCalledWith({
       moduleId: '2',
       moduleListID: '123',
-      entryId: 'search-id',
+      entryId: 'homeEntryId',
       toEntryId: '6DCThxvbPFKAo04SVRZtwY',
       from: 'search',
     })

@@ -9,7 +9,6 @@ import {
 } from 'features/home/components/helpers/getVideoPlayerDimensions'
 import { VideoEndView } from 'features/home/components/modules/video/VideoEndView'
 import { VideoErrorView } from 'features/home/components/modules/video/VideoErrorView'
-import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
 import { Offer } from 'shared/offer/types'
 
@@ -22,12 +21,12 @@ type VideoPlayerNativeProps = {
   offer?: Offer
   moduleId: string
   moduleName: string
-  homeEntryId: string | undefined
+  homeEntryId: string
   onPressSeeOffer: () => void
   isPlaying: boolean
   onPlay: () => void
   onPause: () => void
-  trackingOrigin?: Referrals
+  trackingOrigin?: 'home' | 'search'
 }
 
 const isWeb = Platform.OS === 'web'

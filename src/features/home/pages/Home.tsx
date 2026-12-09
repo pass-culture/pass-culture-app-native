@@ -94,6 +94,7 @@ export const Home: FunctionComponent = () => {
         HomeBanner={<HomeBanner isLoggedIn={isLoggedIn} />}
         videoModuleId={params?.videoModuleId}
         statusBar={<StatusBarBlurredBackground />}
+        trackingOrigin="home"
       />
       <OnboardingSubscriptionModal
         visible={onboardingSubscriptionModalVisible}

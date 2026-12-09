@@ -4,8 +4,6 @@ import styled from 'styled-components/native'
 
 import { computeDateRangeDisplay } from 'features/home/components/helpers/computeDateRangeDisplay'
 import { MarketingBlockHighlight } from 'features/home/components/modules/marketing/MarketingBlockHighlight'
-import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
-import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 
@@ -18,9 +16,8 @@ export type ThematicHighlightModuleProps = {
   endingDate: Date
   toThematicHomeEntryId: string
   index: number
-  homeEntryId: string | undefined
-  trackingOrigin?: Referrals
-  trackingOriginId?: SearchId
+  homeEntryId: string
+  trackingOrigin?: 'home' | 'search'
 }
 
 export const ThematicHighlightModule: FunctionComponent<ThematicHighlightModuleProps> = ({
@@ -34,7 +31,6 @@ export const ThematicHighlightModule: FunctionComponent<ThematicHighlightModuleP
   index,
   homeEntryId,
   trackingOrigin = 'home',
-  trackingOriginId,
 }) => {
   const isAlreadyEnded = isBefore(endingDate, new Date())
   const shouldHideModule = isAlreadyEnded
@@ -60,14 +56,11 @@ export const ThematicHighlightModule: FunctionComponent<ThematicHighlightModuleP
   const dateRange = computeDateRangeDisplay(beginningDate, endingDate)
 
   const sendAnalyticsOnPress = () => {
-    const entryId = trackingOrigin === 'home' ? homeEntryId : trackingOriginId
-    if (!entryId) return
-
     void analytics.logHighlightBlockClicked({
       moduleId: id,
-      entryId,
+      entryId: homeEntryId,
       toEntryId: toThematicHomeEntryId,
-      ...(trackingOrigin === 'home' ? {} : { from: trackingOrigin }),
+      from: trackingOrigin,
     })
   }
 

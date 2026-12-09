@@ -4,10 +4,6 @@ import { Platform } from 'react-native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { useHomeRecommendedOffers } from 'features/home/api/useHomeRecommendedOffers'
-import {
-  getHomeOrSearchViewItemOrigin,
-  SearchId,
-} from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { getOffersModuleQueryKey } from 'features/home/queries/useGetOffersDataQuery'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import {
@@ -40,11 +36,10 @@ export type OffersModuleProps = {
   displayParameters: OffersModuleType['displayParameters']
   moduleId: string
   index: number
-  homeEntryId: string | undefined
+  homeEntryId: string
   data: ModuleData | undefined
   recommendationParameters?: RecommendedOffersParameters
   trackingOrigin?: 'home' | 'search'
-  trackingOriginId?: SearchId
 }
 
 const keyExtractor = (item: Offer) => item.objectID
@@ -58,7 +53,6 @@ export const OffersModule: FC<OffersModuleProps> = ({
   data,
   recommendationParameters,
   trackingOrigin = 'home',
-  trackingOriginId,
 }) => {
   const adaptedPlaylistParameters = useAdaptOffersPlaylistParameters()
   const queryClient = useQueryClient()
@@ -212,19 +206,15 @@ export const OffersModule: FC<OffersModuleProps> = ({
   return (
     <ObservedPlaylist
       onItemViewed={({ index: itemIndex, item }) => {
-        const viewItemOrigin = getHomeOrSearchViewItemOrigin(
-          trackingOrigin,
-          homeEntryId,
-          trackingOriginId
-        )
-        if (!viewItemOrigin) return
+        if (!homeEntryId) return
         void analytics.logViewItem({
-          ...viewItemOrigin,
+          origin: trackingOrigin,
           playlistIndex,
           index: itemIndex,
           type: 'offer',
           id: asOfferId(item.objectID),
           playlistId: asHomeEntryId(moduleId),
+          originId: asHomeEntryId(homeEntryId),
           callId: recommendationParameters
             ? (recommendationApiParams?.callId ?? undefined)
             : undefined,

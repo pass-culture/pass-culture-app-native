@@ -4,9 +4,8 @@ import { Platform, useWindowDimensions } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { Trend } from 'features/home/components/Trend'
-import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { TrendBlock, TrendNavigationProps } from 'features/home/types'
-import { Referrals, UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
+import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { useShouldDisplayVenueMap } from 'features/venueMap/hook/useShouldDisplayVenueMap'
 import { removeSelectedVenue } from 'features/venueMap/store/venueMapStore'
 import { analytics } from 'libs/analytics/provider'
@@ -16,10 +15,9 @@ import { LocationMode } from 'libs/location/types'
 type Trends = {
   index: number
   moduleId: string
-  homeEntryId: string | undefined
+  homeEntryId: string
   items: TrendBlock[]
-  trackingOrigin?: Referrals
-  trackingOriginId?: SearchId
+  trackingOrigin?: 'home' | 'search'
 }
 
 const isWeb = Platform.OS === 'web'
@@ -30,7 +28,6 @@ export const TrendsModule = ({
   homeEntryId,
   items,
   trackingOrigin = 'home',
-  trackingOriginId,
 }: Trends) => {
   const { width } = useWindowDimensions()
   const { selectedLocationMode } = useShouldDisplayVenueMap()
@@ -56,12 +53,9 @@ export const TrendsModule = ({
   )
 
   const handleLogTrendsBlockClicked = (props: TrendBlock) => {
-    const entryId = trackingOrigin === 'home' ? homeEntryId : trackingOriginId
-    if (!entryId) return
-
-    return analytics.logTrendsBlockClicked({
+    void analytics.logTrendsBlockClicked({
       moduleListID: moduleId,
-      entryId,
+      entryId: homeEntryId,
       moduleId: props.id,
       toEntryId: props.homeEntryId ?? '',
       from: trackingOrigin,

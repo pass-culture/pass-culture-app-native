@@ -4,7 +4,6 @@ import { navigate } from '__mocks__/@react-navigation/native'
 import { TrendsModule } from 'features/home/components/modules/TrendsModule'
 import { formattedTrendsModule } from 'features/home/fixtures/homepage.fixture'
 import * as useVenueMapStore from 'features/venueMap/store/venueMapStore'
-import { asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -129,12 +128,7 @@ describe('TrendsModule', () => {
   it('should include the search context when logging a trend click', async () => {
     render(
       reactQueryProviderHOC(
-        <TrendsModule
-          {...formattedTrendsModule}
-          {...trackingProps}
-          trackingOrigin="search"
-          trackingOriginId={asSearchId('search-id')}
-        />
+        <TrendsModule {...formattedTrendsModule} {...trackingProps} trackingOrigin="search" />
       )
     )
 
@@ -142,7 +136,7 @@ describe('TrendsModule', () => {
 
     expect(analytics.logTrendsBlockClicked).toHaveBeenCalledWith({
       moduleListID: formattedTrendsModule.id,
-      entryId: 'search-id',
+      entryId: '4Fs4egA8G2z3fHgU2XQj3h',
       moduleId: '16ZgVwnOXvVc0N8ko9Kius',
       toEntryId: '7qcfqY5zFesLVO5fMb4cqm',
       from: 'search',
