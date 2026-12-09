@@ -14,6 +14,8 @@ describe('getScreenPath()', () => {
     ${'TabNavigator'}                  | ${{ screen: 'Profile' }}                        | ${'/profil'}
     ${'TabNavigator'}                  | ${SearchStack}                                  | ${'/recherche/accueil'}
     ${'Offer'}                         | ${{ id: 666, from: 'offer' }}                   | ${'/offre/666?from=offer'}
+    ${'ClubAdvices'}                   | ${{ offerId: 666, from: 'chronicles' }}         | ${'/avis-du-club/666?from=chronicles'}
+    ${'ClubAdvices'}                   | ${{ offerId: 666, adviceId: 12 }}               | ${'/avis-du-club/666?adviceId=12'}
     ${'UnknownScreen'}                 | ${undefined}                                    | ${'/UnknownScreen'}
     ${'ProfileStackNavigator'}         | ${{ screen: 'Accessibility' }}                  | ${'/accessibilite'}
     ${'OnboardingStackNavigator'}      | ${{ screen: 'OnboardingGeneralPublicWelcome' }} | ${'/bienvenue-grand-public'}
