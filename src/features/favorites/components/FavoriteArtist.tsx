@@ -79,7 +79,12 @@ export const FavoriteArtist: FunctionComponent<Props> = ({ favorite }) => {
             rounded={false}
             borderRadius={designSystem.size.borderRadius.pill}>
             {artist.image ? (
-              <ArtistImage url={artist.image} testID="ArtistImage" />
+              <ArtistImage
+                url={artist.image}
+                width={designSystem.size.image['2xs']}
+                height={designSystem.size.image['2xs']}
+                testID="ArtistImage"
+              />
             ) : (
               <DefaultAvatar testID="defaultArtistAvatar" />
             )}

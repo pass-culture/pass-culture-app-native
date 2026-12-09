@@ -1,5 +1,5 @@
 import React from 'react'
-import styled from 'styled-components/native'
+import styled, { useTheme } from 'styled-components/native'
 
 import { Artist } from 'features/venue/types'
 import { FastImage } from 'libs/resizing-image-on-demand/FastImage'
@@ -8,7 +8,6 @@ import { Avatar } from 'ui/components/Avatar/Avatar'
 import { DefaultAvatar } from 'ui/components/Avatar/DefaultAvatar'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { Typo } from 'ui/theme'
-import { AVATAR_SMALL } from 'ui/theme/constants'
 
 type ArtistItemProps = {
   artist: Artist
@@ -16,11 +15,18 @@ type ArtistItemProps = {
 }
 
 export const HorizontalArtistTile = ({ artist, onBeforeNavigate }: ArtistItemProps) => {
+  const { designSystem } = useTheme()
+
   const content = (
     <Container>
-      <Avatar size={AVATAR_SMALL} {...artist}>
+      <Avatar size={designSystem.size.image['2xs']} {...artist}>
         {artist.image ? (
-          <StyledImage url={artist.image} testID="artistAvatar" />
+          <StyledImage
+            url={artist.image}
+            width={designSystem.size.image['2xs']}
+            height={designSystem.size.image['2xs']}
+            testID="artistAvatar"
+          />
         ) : (
           <DefaultAvatar testID="defaultArtistAvatar" />
         )}

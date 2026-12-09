@@ -34,7 +34,6 @@ import { PassPlaylist } from 'ui/components/PassPlaylist'
 import { CustomListRenderItem } from 'ui/components/Playlist'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { RightFilled } from 'ui/svg/icons/RightFilled'
-import { AVATAR_SMALL } from 'ui/theme/constants'
 
 const isWeb = Platform.OS === 'web'
 
@@ -220,14 +219,19 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
     <StyledInfoHeader
       title={artist?.name}
       subtitle="te partage ses pépites"
-      defaultThumbnailSize={AVATAR_SMALL}
+      defaultThumbnailSize={designSystem.size.image['2xs']}
       thumbnailComponent={
         <Avatar
-          size={AVATAR_SMALL}
+          size={designSystem.size.image['2xs']}
           rounded={false}
           borderRadius={designSystem.size.borderRadius.pill}>
           {artist?.image ? (
-            <ArtistImage url={artist.image} testID="ArtistImage" />
+            <ArtistImage
+              url={artist.image}
+              width={designSystem.size.image['2xs']}
+              height={designSystem.size.image['2xs']}
+              testID="ArtistImage"
+            />
           ) : (
             <DefaultAvatar testID="defaultArtistAvatar" />
           )}
@@ -309,11 +313,7 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
 const ArtistImage = styled(FastImage)(({ theme }) => ({
   width: '100%',
   height: '100%',
-  alignItems: 'center',
-  justifyContent: 'center',
   backgroundColor: theme.designSystem.color.background.subtle,
-  borderWidth: 1,
-  borderColor: theme.designSystem.color.border.subtle,
 }))
 
 const StyledInfoHeader = styled(InfoHeader)(({ theme }) => ({
