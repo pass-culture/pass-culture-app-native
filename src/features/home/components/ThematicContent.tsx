@@ -34,6 +34,7 @@ type Props = {
   locationScreenOrigin: ScreenOrigin
   trackingOrigin: 'home' | 'search'
   screenPerformance?: ScreenPerformance
+  isInsideMainLandmark?: boolean
   videoModuleId?: string
 }
 
@@ -43,6 +44,7 @@ export const ThematicContent: FunctionComponent<Props> = ({
   locationScreenOrigin,
   trackingOrigin,
   screenPerformance,
+  isInsideMainLandmark,
   videoModuleId,
 }) => {
   useSpectacleVivantAdjustEvents(homeId)
@@ -85,6 +87,7 @@ export const ThematicContent: FunctionComponent<Props> = ({
         footer={Footer}
         trackingOrigin={trackingOrigin}
         screenPerformance={screenPerformance}
+        isInsideMainLandmark={isInsideMainLandmark}
       />
 
       {/* ThematicHomeHeader is called after Body to implement the BlurView for iOS */}

@@ -17,13 +17,17 @@ import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQue
 import { useTopArtistsPlaylistQuery } from 'features/search/queries/useTopArtistsPlaylistQuery/useTopArtistsPlaylistQuery'
 import { BooksNativeCategoriesEnum, SearchState, SearchView } from 'features/search/types'
 import { analytics } from 'libs/analytics/provider'
+import { CONTENTFUL_BASE_URL } from 'libs/contentful/constants'
+import { homepageEntriesAPIResponse } from 'libs/contentful/fixtures/homepageEntriesAPIResponse'
 import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { LocationMode } from 'libs/location/types'
 import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
+import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
 import { QueryKeys } from 'libs/queryKeys'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
+import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent } from 'tests/utils'
 
@@ -312,6 +316,107 @@ describe('<ThematicSearch/>', () => {
       await screen.findByText('Festivals')
 
       expect(screen.queryByLabelText('GTL playlist')).not.toBeOnTheScreen()
+    })
+  })
+
+  describe('contentful playlists', () => {
+    const originalContentfulEnvironment = env.CONTENTFUL_ENVIRONMENT
+    const CONTENTFUL_HEADER_SUBTITLE =
+      'Unsoustitretroplongquidépassebeaucoupbeaucoupbeaucoupbeaucoupbeaucoupbeaucoup'
+
+    jest
+      .spyOn(useNetInfoContextDefault, 'useNetInfoContext')
+      .mockReturnValue({ isConnected: true } as ReturnType<
+        typeof useNetInfoContextDefault.useNetInfoContext
+      >)
+
+    const mockContentfulHome = (homeId: string) =>
+      mockServer.universalGet(`${CONTENTFUL_BASE_URL}/entries?sys.id=${homeId}`, {
+        responseOptions: {
+          data: {
+            ...homepageEntriesAPIResponse,
+            items: homepageEntriesAPIResponse.items.slice(1, 2),
+          },
+        },
+      })
+
+    beforeEach(() => {
+      env.CONTENTFUL_ENVIRONMENT = 'master'
+      setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
+    })
+
+    afterEach(() => {
+      env.CONTENTFUL_ENVIRONMENT = originalContentfulEnvironment
+    })
+
+    it.each([
+      [SearchGroupNameEnumv2.SPECTACLES, '3g0blWv0UfxJC2XQ2KSkcG'],
+      [SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES, '60KiOCRejS0ge5QfALB7wH'],
+      [SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS, '2oJB7P984lwH2sFjjMCcp8'],
+    ])('should render the contentful home of `%s`', async (category, homeId) => {
+      mockContentfulHome(homeId)
+      mockOfferCategoriesParams({ offerCategories: [category] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      expect(await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)).toBeOnTheScreen()
+    })
+
+    it('should use the home of the current Contentful environment', async () => {
+      env.CONTENTFUL_ENVIRONMENT = 'testing'
+      mockContentfulHome('3S4UGnN2tfPIV1ANpdUYs6')
+      mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      expect(await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)).toBeOnTheScreen()
+    })
+
+    it('should not run the search queries nor render the search header', async () => {
+      mockUseSearchOffersQuery.mockClear()
+      mockContentfulHome('3g0blWv0UfxJC2XQ2KSkcG')
+      mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)
+
+      expect(mockUseSearchOffersQuery).not.toHaveBeenCalled()
+      expect(screen.queryByTestId('searchInput')).not.toBeOnTheScreen()
+    })
+
+    it('should display the location badge of the thematic home', async () => {
+      mockContentfulHome('3g0blWv0UfxJC2XQ2KSkcG')
+      mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)
+
+      expect(screen.getByLabelText(/Ouvrir la modale de localisation/)).toBeOnTheScreen()
+    })
+
+    it('should display the search page when the contentful home is not configured for the current environment', async () => {
+      env.CONTENTFUL_ENVIRONMENT = 'unknown'
+      mockOfferCategoriesParams({
+        offerCategories: [SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES],
+      })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      expect(await screen.findByTestId('searchInput')).toBeOnTheScreen()
+      expect(screen.queryByText(CONTENTFUL_HEADER_SUBTITLE)).not.toBeOnTheScreen()
+    })
+
+    it('should display the search page when the new thematic search FF is off', async () => {
+      setFeatureFlags()
+      mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      expect(await screen.findByTestId('searchInput')).toBeOnTheScreen()
+      expect(screen.queryByText(CONTENTFUL_HEADER_SUBTITLE)).not.toBeOnTheScreen()
+    })
+
+    it('should display the search page of a category without contentful home', async () => {
+      mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.CINEMA] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      expect(await screen.findByText('Films à l’affiche')).toBeOnTheScreen()
     })
   })
 
