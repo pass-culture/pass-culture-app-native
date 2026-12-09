@@ -238,7 +238,6 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
           visible
           dismissModal={() => setOfferToBook(null)}
           offerId={offerToBook.id}
-          shouldLogClickBookOffer={false}
         />
       ) : null}
       {showSortButton ? <SortButton /> : null}

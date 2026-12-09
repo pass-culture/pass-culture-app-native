@@ -99,19 +99,12 @@ jest.mock('features/favorites/components/FavoriteArtist', () => ({
 }))
 
 jest.mock('features/bookOffer/pages/BookingOfferModal', () => ({
-  BookingOfferModal({
-    dismissModal,
-    shouldLogClickBookOffer,
-  }: {
-    dismissModal: () => void
-    shouldLogClickBookOffer?: boolean
-  }) {
+  BookingOfferModal({ dismissModal }: { dismissModal: () => void }) {
     const Text = MockText
     const View = MockView
     return (
       <View>
         <Text>BookingOfferModalMock</Text>
-        <Text>{`shouldLogClickBookOffer: ${String(shouldLogClickBookOffer)}`}</Text>
         <Text onPress={dismissModal}>Fermer la modale</Text>
       </View>
     )
@@ -242,14 +235,6 @@ describe('FavoritesResults component', () => {
       offerId: 146193,
       from: 'favorites',
     })
-  })
-
-  it('should open booking modal without letting it log ClickBookOffer again', async () => {
-    renderFavoritesResults()
-
-    await user.press(await screen.findByText('Réserver Spectacle une seule date'))
-
-    expect(await screen.findByText('shouldLogClickBookOffer: false')).toBeOnTheScreen()
   })
 
   it('should log a new ClickBookOffer when pressing in-app booking CTA again after closing the modal', async () => {
