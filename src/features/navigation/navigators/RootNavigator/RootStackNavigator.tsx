@@ -63,6 +63,8 @@ import { Offer } from 'features/offer/pages/Offer/Offer'
 import { OfferPreview } from 'features/offer/pages/OfferPreview/OfferPreview'
 import { OfferVideoPreview } from 'features/offer/pages/OfferVideoPreview/OfferVideoPreview'
 import { SpecialEventFAQWebview } from 'features/offer/pages/SpecialEventFAQWebview/SpecialEventFAQWebview'
+import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
+import { PreviewInstallModal } from 'features/preview/pages/PreviewInstallModal'
 import { ChangeEmailExpiredLink } from 'features/profile/pages/ChangeEmail/ChangeEmailExpiredLink'
 import { MandatoryUpdatePersonalData } from 'features/profile/pages/MandatoryUpdatePersonalData/MandatoryUpdatePersonalData'
 import { SearchFilter } from 'features/search/pages/SearchFilter/SearchFilter'
@@ -508,6 +510,20 @@ const rootScreens: RouteConfig[] = [
     component: SpecialEventFAQWebview,
     options: { title: 'FAQ Pass Culture' },
   },
+  ...(isPreviewEnvironment()
+    ? [
+        {
+          name: 'PreviewInstallModal' as const,
+          component: PreviewInstallModal,
+          options: {
+            title: 'Installation preview',
+            presentation: 'modal' as const,
+            animation: 'slide_from_bottom' as const,
+            headerShown: false,
+          },
+        },
+      ]
+    : []),
 ]
 
 // For some reason, inlining "withAsyncErrorBoundary" directly in the Screen's component prop causes unexpected behavior with a Youtube player when pressing fullscreen button
