@@ -6,6 +6,10 @@ on:
       ENV:
         type: string
         required: true
+    outputs:
+      testing_uri:
+        description: Firebase App Distribution tester link (preview builds)
+        value: ${{ jobs.sentry_and_deploy.outputs.testing_uri }}
 
 permissions: {}
 
@@ -19,6 +23,8 @@ jobs:
       id-token: write # GCP authentication (Workload Identity Federation)
     environment:
       name: app-native-${{ inputs.ENV }}
+    outputs:
+      testing_uri: ${{ steps.deploy.outputs.testing_uri }}
     steps:
       - name: Disk usage (for debugging purposes)
         run: df -h
@@ -139,6 +145,7 @@ jobs:
           ANDROID_PLAYSTORE_SERVICE_ACCOUNT: ${{ steps.secrets.outputs.ANDROID_PLAYSTORE_SERVICE_ACCOUNT }}
 
       - name: Deploy hard android for ${{ inputs.ENV }}
+        id: deploy
         env:
           LC_ALL: en_US.UTF-8
           LANG: en_US.UTF-8

@@ -370,6 +370,10 @@ export type RootStackParamList = {
     openedFrom: Referrals
   }
   GeolocationActivationModal: undefined
+  PreviewInstallModal: {
+    platform?: 'ios' | 'android'
+    downloadUrl?: string
+  }
 } & TrustedDeviceRootStackParamList
 
 export type AllNavParamList = RootStackParamList &

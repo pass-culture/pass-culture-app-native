@@ -63,6 +63,8 @@ import { Offer } from 'features/offer/pages/Offer/Offer'
 import { OfferPreview } from 'features/offer/pages/OfferPreview/OfferPreview'
 import { OfferVideoPreview } from 'features/offer/pages/OfferVideoPreview/OfferVideoPreview'
 import { SpecialEventFAQWebview } from 'features/offer/pages/SpecialEventFAQWebview/SpecialEventFAQWebview'
+import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
+import { PreviewInstallModal } from 'features/preview/pages/PreviewInstallModal'
 import { ChangeEmailExpiredLink } from 'features/profile/pages/ChangeEmail/ChangeEmailExpiredLink'
 import { MandatoryUpdatePersonalData } from 'features/profile/pages/MandatoryUpdatePersonalData/MandatoryUpdatePersonalData'
 import { SearchFilter } from 'features/search/pages/SearchFilter/SearchFilter'
@@ -114,6 +116,14 @@ const FORM_SHEET_MODAL_OPTIONS: NativeStackNavigationOptions = {
   sheetAllowedDetents: 'fitToContents',
   sheetCornerRadius: 8,
 }
+
+const previewScreens: RouteConfig[] = [
+  {
+    name: 'PreviewInstallModal',
+    component: PreviewInstallModal,
+    options: { ...MODAL_SCREEN_OPTIONS, title: 'Installation preview' },
+  },
+]
 
 const rootScreens: RouteConfig[] = [
   {
@@ -508,6 +518,7 @@ const rootScreens: RouteConfig[] = [
     component: SpecialEventFAQWebview,
     options: { title: 'FAQ Pass Culture' },
   },
+  ...(isPreviewEnvironment() ? previewScreens : []),
 ]
 
 // For some reason, inlining "withAsyncErrorBoundary" directly in the Screen's component prop causes unexpected behavior with a Youtube player when pressing fullscreen button

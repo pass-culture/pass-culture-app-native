@@ -1,0 +1,41 @@
+name: '2 [on_workflow/PR] Update preview builds comment'
+
+on:
+  workflow_call:
+    inputs:
+      platform:
+        description: 'web, android or ios. When empty, only resets the platforms whose preview label was removed'
+        type: string
+        default: ''
+      status:
+        description: 'building, ready or failed'
+        type: string
+        default: ''
+      download_url:
+        description: 'Where to get the build, required when status is ready'
+        type: string
+        default: ''
+
+jobs:
+  update_comment:
+    name: Update sticky preview comment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: preview-qr-comment-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - name: Update sticky preview comment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PLATFORM: ${{ inputs.platform }}
+          STATUS: ${{ inputs.status }}
+          DOWNLOAD_URL: ${{ inputs.download_url }}
+        run: python3 scripts/ci/update_preview_qr_comment.py
