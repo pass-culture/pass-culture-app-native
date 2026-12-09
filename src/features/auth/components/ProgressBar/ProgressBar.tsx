@@ -15,7 +15,7 @@ export const ProgressBar = ({ currentStep, totalStep }: Props) => {
   const barRef = useRef<AnimatedViewRefType>(null)
   const isComplete = currentStep === totalStep
   const isNotInRange = totalStep < 1 || currentStep > totalStep
-  const progressionRatio = isNotInRange ? 0 : (currentStep / totalStep) * 100
+  const progressionRatio = isNotInRange ? 0 : ((currentStep - 1) / (totalStep - 1)) * 100
   const accessibilityText = `Étape ${currentStep} sur ${totalStep}`
 
   useEffect(
@@ -31,7 +31,7 @@ export const ProgressBar = ({ currentStep, totalStep }: Props) => {
       accessibilityLabel={accessibilityText}
       accessibilityRole={AccessibilityRole.PROGRESSBAR}
       accessibilityValue={{
-        min: 1,
+        min: 0,
         max: totalStep,
         now: currentStep,
         text: accessibilityText,
