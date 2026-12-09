@@ -12,8 +12,8 @@ import { TrendsModule } from 'features/home/components/modules/TrendsModule'
 import { VenueMapModule } from 'features/home/components/modules/VenueMapModule'
 import { VenuesModule } from 'features/home/components/modules/venues/VenuesModule'
 import { VideoModule } from 'features/home/components/modules/video/VideoModule'
+import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { HomepageModule, HomepageModuleType, ModuleData } from 'features/home/types'
-import { SearchId } from 'libs/analytics/helpers/logViewItem'
 
 const modules = {
   [HomepageModuleType.ArtistHighlightingModule]: ArtistHighlightingModule,

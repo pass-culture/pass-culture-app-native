@@ -59,7 +59,7 @@ export const VideoModulePage: FunctionComponent = () => {
     moduleId,
     moduleName,
     from: 'videoModal',
-    ...(homeEntryId ? { homeEntryId } : {}),
+    homeEntryId,
   }
 
   const hasThematicHomeEntry = !!(thematicHomeEntryId && thematicHomeTitle)
@@ -91,7 +91,7 @@ export const VideoModulePage: FunctionComponent = () => {
     void analytics.logClickSeeVideoTranscription({
       from: 'videoModal',
       moduleId,
-      ...(homeEntryId ? { homeEntryId } : {}),
+      homeEntryId,
     })
     if (playerRef.current?.pauseVideo) {
       playerRef.current.pauseVideo()

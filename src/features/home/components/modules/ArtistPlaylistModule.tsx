@@ -3,6 +3,10 @@ import React, { useCallback, useEffect } from 'react'
 import { Platform } from 'react-native'
 import { styled, useTheme } from 'styled-components/native'
 
+import {
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { getOffersModuleQueryKey } from 'features/home/queries/useGetOffersDataQuery'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import {
@@ -15,13 +19,7 @@ import { getSearchPropConfig } from 'features/navigation/navigators/SearchStackN
 import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileWrapper'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { useAdaptOffersPlaylistParameters } from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/useAdaptOffersPlaylistParameters'
-import {
-  asArtistId,
-  asHomeEntryId,
-  asOfferId,
-  getHomeOrSearchViewItemOrigin,
-  SearchId,
-} from 'libs/analytics/helpers/logViewItem'
+import { asArtistId, asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { getPlaylistItemDimensionsFromLayout } from 'libs/contentful/getPlaylistItemDimensionsFromLayout'
 import { ContentTypes } from 'libs/contentful/types'

@@ -2,17 +2,16 @@ import React, { useCallback, useEffect } from 'react'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { useHomeRecommendedOffers } from 'features/home/api/useHomeRecommendedOffers'
+import {
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import { HomepageModuleType, RecommendedOffersParameters } from 'features/home/types'
 import { getSearchPropConfig } from 'features/navigation/navigators/SearchStackNavigator/getSearchPropConfig'
 import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileWrapper'
 import { PlaylistType } from 'features/offer/enums'
-import {
-  asHomeEntryId,
-  asOfferId,
-  getHomeOrSearchViewItemOrigin,
-  SearchId,
-} from 'libs/analytics/helpers/logViewItem'
+import { asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { getPlaylistItemDimensionsFromLayout } from 'libs/contentful/getPlaylistItemDimensionsFromLayout'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'

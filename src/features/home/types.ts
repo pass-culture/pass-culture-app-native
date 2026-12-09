@@ -367,7 +367,7 @@ export type VideoModule = {
 
 export interface VideoModuleProps extends VideoModule {
   index: number
-  homeEntryId: string | undefined
+  homeEntryId?: string
   shouldShowModal: boolean
   isMultiOffer: boolean
   analyticsParams: OfferAnalyticsParams

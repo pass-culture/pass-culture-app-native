@@ -4,11 +4,11 @@ import { Platform, useWindowDimensions } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { Trend } from 'features/home/components/Trend'
+import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { TrendBlock, TrendNavigationProps } from 'features/home/types'
 import { Referrals, UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { useShouldDisplayVenueMap } from 'features/venueMap/hook/useShouldDisplayVenueMap'
 import { removeSelectedVenue } from 'features/venueMap/store/venueMapStore'
-import { SearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { LocationMode } from 'libs/location/types'
@@ -42,7 +42,7 @@ export const TrendsModule = ({
 
   useEffect(
     function logModuleDisplayedOnHomepage() {
-      if (trackingOrigin === 'home' && homeEntryId) {
+      if (trackingOrigin === 'home') {
         void analytics.logModuleDisplayedOnHomepage({
           moduleId,
           moduleType: ContentTypes.TRENDS,
@@ -64,7 +64,7 @@ export const TrendsModule = ({
       entryId,
       moduleId: props.id,
       toEntryId: props.homeEntryId ?? '',
-      ...(trackingOrigin === 'home' ? {} : { from: trackingOrigin }),
+      from: trackingOrigin,
     })
   }
 

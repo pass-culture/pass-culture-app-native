@@ -81,7 +81,7 @@ export const VideoPlayer: React.FC<VideoPlayerNativeProps> = ({
     void analytics.logConsultVideo({
       from: trackingOrigin,
       moduleId,
-      ...(homeEntryId ? { homeEntryId } : {}),
+      homeEntryId,
       offerId: offer?.objectID,
     })
   }

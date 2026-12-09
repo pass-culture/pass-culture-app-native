@@ -46,7 +46,7 @@ export const VideoModule: FunctionComponent<VideoModuleBaseProps> = (props) => {
 
   useEffect(
     function logModuleDisplayedOnHomepage() {
-      if (shouldModuleBeDisplayed && from === 'home' && props.homeEntryId) {
+      if (shouldModuleBeDisplayed && from === 'home') {
         void analytics.logModuleDisplayedOnHomepage({
           moduleId: props.id,
           moduleType: ContentTypes.VIDEO,
@@ -66,13 +66,13 @@ export const VideoModule: FunctionComponent<VideoModuleBaseProps> = (props) => {
     moduleId: props.id,
     moduleName: props.title,
     from,
-    ...(props.homeEntryId ? { homeEntryId: props.homeEntryId } : {}),
+    homeEntryId: props.homeEntryId,
   }
 
   const videoModuleNavigateParams = {
     moduleId: props.id,
     moduleName: props.title,
-    ...(props.homeEntryId ? { homeEntryId: props.homeEntryId } : {}),
+    homeEntryId: props.homeEntryId,
     offersModuleParameters: props.offersModuleParameters,
     youtubeVideoId: props.youtubeVideoId,
     isMultiOffer,

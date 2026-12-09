@@ -120,6 +120,7 @@ describe('TrendsModule', () => {
     expect(analytics.logTrendsBlockClicked).toHaveBeenCalledWith({
       moduleListID: 'g6VpeYbOosfALeqR55Ah6',
       entryId: '4Fs4egA8G2z3fHgU2XQj3h',
+      from: 'home',
       moduleId: '16ZgVwnOXvVc0N8ko9Kius',
       toEntryId: '7qcfqY5zFesLVO5fMb4cqm',
     })
@@ -156,6 +157,7 @@ describe('TrendsModule', () => {
     expect(analytics.logTrendsBlockClicked).toHaveBeenCalledWith({
       moduleListID: 'g6VpeYbOosfALeqR55Ah6',
       entryId: '4Fs4egA8G2z3fHgU2XQj3h',
+      from: 'home',
       moduleId: '6dn0unOv4tRBNfOebVHOOy',
       toEntryId: '7qcfqY5zFesLVO5fMb4cqm',
     })

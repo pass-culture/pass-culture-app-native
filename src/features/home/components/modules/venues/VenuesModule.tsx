@@ -2,15 +2,14 @@ import React, { useCallback, useEffect } from 'react'
 import { styled } from 'styled-components/native'
 
 import { VenueTile } from 'features/home/components/modules/venues/VenueTile'
+import {
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import { HomepageModuleType, ModuleData, VenuesModuleParameters } from 'features/home/types'
 import { VenueHit } from 'libs/algolia/types'
-import {
-  asHomeEntryId,
-  asVenueId,
-  getHomeOrSearchViewItemOrigin,
-  SearchId,
-} from 'libs/analytics/helpers/logViewItem'
+import { asHomeEntryId, asVenueId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes, DisplayParametersFields } from 'libs/contentful/types'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'

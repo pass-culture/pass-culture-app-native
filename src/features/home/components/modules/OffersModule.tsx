@@ -4,6 +4,10 @@ import { Platform } from 'react-native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { useHomeRecommendedOffers } from 'features/home/api/useHomeRecommendedOffers'
+import {
+  getHomeOrSearchViewItemOrigin,
+  SearchId,
+} from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { getOffersModuleQueryKey } from 'features/home/queries/useGetOffersDataQuery'
 import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/homePlaylists.store'
 import {
@@ -17,12 +21,7 @@ import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileW
 import { PlaylistType } from 'features/offer/enums'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { useAdaptOffersPlaylistParameters } from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/useAdaptOffersPlaylistParameters'
-import {
-  asHomeEntryId,
-  asOfferId,
-  getHomeOrSearchViewItemOrigin,
-  SearchId,
-} from 'libs/analytics/helpers/logViewItem'
+import { asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { getPlaylistItemDimensionsFromLayout } from 'libs/contentful/getPlaylistItemDimensionsFromLayout'
 import { ContentTypes } from 'libs/contentful/types'

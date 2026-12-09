@@ -20,6 +20,7 @@ import { useShowSkeleton } from 'features/home/api/useShowSkeleton'
 import { HomeBodyPlaceholder } from 'features/home/components/HomeBodyPlaceholder'
 import { HomeModule } from 'features/home/components/modules/HomeModule'
 import { enrichModulesWithData } from 'features/home/helpers/enrichModulesWithData'
+import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { useOnScroll } from 'features/home/pages/helpers/useOnScroll'
 import { useGetOffersDataQuery } from 'features/home/queries/useGetOffersDataQuery'
 import {
@@ -31,7 +32,6 @@ import {
 } from 'features/home/types'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { isCloseToBottom } from 'libs/analytics'
-import { SearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import useFunctionOnce from 'libs/hooks/useFunctionOnce'
 import { useNetInfoContext } from 'libs/network/NetInfoWrapper'
@@ -83,7 +83,7 @@ const keyExtractor = (item: HomepageModule, index: number) => item.id + index
 
 const renderModule = (
   { item, index }: { item: HomepageModule; index: number },
-  homeId: string | undefined,
+  homeId?: string,
   videoModuleId?: string,
   trackingOrigin: 'home' | 'search' = 'home',
   trackingOriginId?: SearchId

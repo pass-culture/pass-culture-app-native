@@ -4,8 +4,8 @@ import styled from 'styled-components/native'
 
 import { computeDateRangeDisplay } from 'features/home/components/helpers/computeDateRangeDisplay'
 import { MarketingBlockHighlight } from 'features/home/components/modules/marketing/MarketingBlockHighlight'
+import { SearchId } from 'features/home/helpers/getHomeOrSearchViewItemOrigin'
 import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
-import { SearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 
@@ -41,15 +41,14 @@ export const ThematicHighlightModule: FunctionComponent<ThematicHighlightModuleP
 
   useEffect(
     function logModuleDisplayedOnHomepage() {
-      !shouldHideModule &&
-        trackingOrigin === 'home' &&
-        homeEntryId &&
+      if (!shouldHideModule && trackingOrigin === 'home') {
         void analytics.logModuleDisplayedOnHomepage({
           moduleId: id,
           moduleType: ContentTypes.THEMATIC_HIGHLIGHT,
           index,
           homeEntryId,
         })
+      }
     },
     // should send analytics event only once
     // eslint-disable-next-line react-hooks/exhaustive-deps
