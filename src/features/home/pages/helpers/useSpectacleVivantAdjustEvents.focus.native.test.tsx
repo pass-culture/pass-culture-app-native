@@ -2,10 +2,9 @@ import { NavigationContainer, createNavigationContainerRef } from '@react-naviga
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import React from 'react'
 
-import { ConsentState, CookieNameEnum } from 'features/cookies/enums'
-import { useCookiesConsentStore } from 'features/cookies/store/cookiesConsentStore'
 import { useSpectacleVivantAdjustEvents } from 'features/home/pages/helpers/useSpectacleVivantAdjustEvents'
 import { Adjust } from 'libs/adjust/adjust'
+import { adjustActions } from 'libs/adjust/store/adjustStore'
 import { env } from 'libs/environment/env'
 import { AdjustEvents } from 'shared/adjust/adjustEvents'
 import { act, render } from 'tests/utils'
@@ -54,23 +53,19 @@ const renderNavigation = () =>
     </NavigationContainer>
   )
 
-const acceptAdjustCookies = () =>
-  useCookiesConsentStore.getState().setCookiesConsentState({
-    state: ConsentState.HAS_CONSENT,
-    value: { mandatory: [], accepted: [CookieNameEnum.ADJUST], refused: [] },
-  })
+// libs/adjust sets it once the SDK can receive events: after the Adjust cookies consent and the SDK init
+const setAdjustReady = () => adjustActions.setIsReady(true)
 
 describe('useSpectacleVivantAdjustEvents with the navigation', () => {
   beforeEach(() => {
     env.CONTENTFUL_ENVIRONMENT = 'testing'
-    useCookiesConsentStore.getState().setCookiesConsentState({ state: ConsentState.UNKNOWN })
   })
 
-  it('should log spectacleVivant once the home is focused again when the Adjust cookies are accepted from another screen', () => {
+  it('should log spectacleVivant once the home is focused again when Adjust becomes ready on another screen', () => {
     renderNavigation()
     act(() => navigationRef.navigate('OtherScreen'))
 
-    act(acceptAdjustCookies)
+    act(setAdjustReady)
 
     expect(AdjustMock.logEvent).not.toHaveBeenCalled()
 
@@ -81,7 +76,7 @@ describe('useSpectacleVivantAdjustEvents with the navigation', () => {
   })
 
   it('should log spectacleVivant at each arrival on the home, Adjust counting the unique users', () => {
-    acceptAdjustCookies()
+    setAdjustReady()
     renderNavigation()
     act(() => navigationRef.navigate('OtherScreen'))
 

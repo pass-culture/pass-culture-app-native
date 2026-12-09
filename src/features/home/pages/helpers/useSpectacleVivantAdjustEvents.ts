@@ -1,12 +1,8 @@
 import { useFocusEffect } from '@react-navigation/native'
 import { useCallback } from 'react'
 
-import { CookieNameEnum } from 'features/cookies/enums'
-import {
-  selectHasAcceptedCookie,
-  useCookiesConsentStore,
-} from 'features/cookies/store/cookiesConsentStore'
 import { Adjust } from 'libs/adjust/adjust'
+import { useIsAdjustReady } from 'libs/adjust/store/adjustStore'
 import { env } from 'libs/environment/env'
 import { AdjustEvents } from 'shared/adjust/adjustEvents'
 
@@ -17,17 +13,15 @@ const SPECTACLE_VIVANT_HOME_ID: Record<string, string | undefined> = {
 }
 
 export const useSpectacleVivantAdjustEvents = (homeId: string) => {
-  const hasAcceptedAdjustCookies = useCookiesConsentStore(
-    selectHasAcceptedCookie(CookieNameEnum.ADJUST)
-  )
+  const isAdjustReady = useIsAdjustReady()
 
   useFocusEffect(
     useCallback(() => {
-      // the Adjust SDK drops the events sent before its initialization, which follows the Adjust cookies consent
-      // (at launch, a few milliseconds after it: handled by PC-44427)
-      if (!hasAcceptedAdjustCookies) return
+      // The Adjust SDK drops the events sent before its initialization, which follows the Adjust cookies consent
+      // (at launch, a few milliseconds after it): isAdjustReady covers both and re-runs the effect once ready
+      if (!isAdjustReady) return
       if (homeId !== SPECTACLE_VIVANT_HOME_ID[env.CONTENTFUL_ENVIRONMENT]) return
       Adjust.logEvent(AdjustEvents.SPECTACLE_VIVANT)
-    }, [homeId, hasAcceptedAdjustCookies])
+    }, [homeId, isAdjustReady])
   )
 }
