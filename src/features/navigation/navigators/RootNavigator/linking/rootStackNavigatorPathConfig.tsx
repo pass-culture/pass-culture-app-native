@@ -147,6 +147,11 @@ const rootStackNavigatorPathDefinition: PathConfigMap<RootStackParamList> = {
     path: 'artiste/wikipedia/:id',
     alias: ['artist/wikipedia/:id'],
   },
+  ClubAdvices: {
+    path: 'avis-du-club/:offerId',
+    parse: screenParamsParser.ClubAdvices,
+    alias: ['avis-du-club/:offerId/:adviceId', 'clubAdvices/:offerId/:adviceId', 'ClubAdvices'],
+  },
   // Offer
   Offer: {
     path: 'offre/:id',

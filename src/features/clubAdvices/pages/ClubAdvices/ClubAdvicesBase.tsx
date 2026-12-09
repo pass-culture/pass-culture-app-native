@@ -43,7 +43,7 @@ export const ClubAdvicesBase: FunctionComponent<Props> = ({
   const { contentPage, appBarHeight, isDesktopViewport, designSystem } = useTheme()
   const { top } = useSafeAreaInsets()
   const headerHeight = appBarHeight + top
-  const { goBack } = useGoBack('Offer')
+  const { goBack } = useGoBack('Offer', { id: offerId })
 
   const { headerTransition, onScroll } = useOpacityTransition()
   const { visible, showModal, hideModal } = useModal(false)
