@@ -62,10 +62,6 @@ jobs:
       - name: Yarn install
         run: yarn install
 
-      - uses: ruby/setup-ruby@89f90524b88a01fe6e0b732220432cc6142926af #v1.313.0
-        with:
-          bundler-cache: true
-
       - name: Authentification to Google
         uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
         with:

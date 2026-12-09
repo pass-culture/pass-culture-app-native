@@ -58,7 +58,7 @@ Une montée majeure peut casser, mais aussi une montée mineure d'un package en 
 
 Où tester, depuis la branche Dependabot :
 
-- web : ajouter le label `preview` à la PR (déploiement de la PR sur Firebase, environnement testing), ou en local `yarn build:testing && yarn vite preview --mode=testing` ;
+- web : ajouter le label `preview web` à la PR (déploiement de la PR sur Firebase, environnement testing), ou en local `yarn build:testing && yarn vite preview --mode=testing` ;
 - iOS et Android : `yarn install`, puis `yarn ios:testing` / `yarn android:testing`.
 
 Tester les parcours qui utilisent la dépendance (trouvés à l'étape 3). Si tu ne sais pas comment tester une partie du code, demande sur le canal Slack `dev-mobile`.

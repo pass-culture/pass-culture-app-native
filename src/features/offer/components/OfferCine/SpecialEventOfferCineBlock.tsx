@@ -9,6 +9,7 @@ import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types
 import { MovieCalendarProvider } from 'features/offer/components/MoviesScreeningCalendar/MovieCalendarContext'
 import { SpecialEventOfferCineContent } from 'features/offer/components/OfferCine/SpecialEventOfferCineContent'
 import { useOfferCTA } from 'features/offer/components/OfferContent/OfferCTAProvider'
+import { analytics } from 'libs/analytics/provider'
 import { getDates } from 'shared/date/getDates'
 import { AppThemeType } from 'theme'
 import { Anchor } from 'ui/components/anchor/Anchor'
@@ -46,6 +47,14 @@ export const SpecialEventOfferCineBlock: FC<Props> = ({ title, onSeeVenuePress, 
   useEffect(setCinemaCTAButton, [scrollToAnchor, setButton])
   const next15Dates = getDates(new Date(), 15)
 
+  const onBeforeNavigate = () => {
+    void analytics.logConsultDetails({
+      featureName: 'SpecialMovieScreening',
+      origin: 'offer',
+      offerId: offer.id,
+    })
+  }
+
   const handleLayout = useCallback(() => {
     if (from === 'chronicles') {
       scrollToAnchor(AnchorNames.OFFER_CINE_AVAILABILITIES)
@@ -67,7 +76,8 @@ export const SpecialEventOfferCineBlock: FC<Props> = ({ title, onSeeVenuePress, 
       <MovieCalendarProvider
         initialDates={next15Dates}
         containerStyle={getCalendarStyle(theme)}
-        specialEventBannerTitle="Des séances spéciales sont disponibles pour ce film.">
+        specialEventBannerTitle="Des séances spéciales sont disponibles pour ce film."
+        specialEventBannerOnBeforeNavigate={onBeforeNavigate}>
         <SpecialEventOfferCineContent offer={offer} onSeeVenuePress={onSeeVenuePress} />
       </MovieCalendarProvider>
     </Container>

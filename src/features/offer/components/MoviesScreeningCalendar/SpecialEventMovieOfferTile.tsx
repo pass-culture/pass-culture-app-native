@@ -11,8 +11,8 @@ import {
   getDateString,
   getMovieScreenings,
 } from 'features/offer/helpers/getMovieScreenings/getMovieScreenings'
+import { getStockIdAtDate } from 'features/offer/helpers/getStockIdAtDate'
 import { VenueOffers } from 'features/venue/types'
-import { triggerConsultOfferLog } from 'libs/analytics/helpers/triggerLogConsultOffer/triggerConsultOfferLog'
 import { useSubcategoriesMapping } from 'libs/subcategories'
 
 type SpecialEventMovieOfferTileProps = {
@@ -35,10 +35,12 @@ export const SpecialEventMovieOfferTile: FC<SpecialEventMovieOfferTileProps> = (
 
   const subcategoriesMapping = useSubcategoriesMapping()
 
-  const { bookingData, selectedDateScreenings } = useSelectedDateSpecialEventScreening(
+  const { bookingData, selectedDateScreenings } = useSelectedDateSpecialEventScreening({
     selectedScreeningStock,
-    offer.isExternalBookingsDisabled
-  )
+    offerId: offer.id,
+    origin: 'venue',
+    isExternalBookingsDisabled: offer.isExternalBookingsDisabled,
+  })
 
   const {
     onPress: onPressOfferCTA,
@@ -54,11 +56,6 @@ export const SpecialEventMovieOfferTile: FC<SpecialEventMovieOfferTileProps> = (
     offer.venue.id,
     () => {
       onPressOfferCTA()
-      triggerConsultOfferLog({
-        offerId: Number(offerScreeningOnSelectedDates?.objectID),
-        from: 'venue',
-        venueId: offer.venue.id,
-      })
     },
     movieScreeningUserData
   )
@@ -66,6 +63,9 @@ export const SpecialEventMovieOfferTile: FC<SpecialEventMovieOfferTileProps> = (
   const offerScreeningOnSelectedDates = venueOffers.hits.find(
     (item) => Number(item.objectID) === offer.id
   )
+  const nextStockId = nextScreeningDate
+    ? getStockIdAtDate(offer.stocks, nextScreeningDate)
+    : undefined
 
   return (
     <MovieOfferTileLayout
@@ -74,6 +74,9 @@ export const SpecialEventMovieOfferTile: FC<SpecialEventMovieOfferTileProps> = (
       nextScreeningDate={nextScreeningDate}
       onPressOfferCTA={onPressOfferCTA}
       goToDate={goToDate}
+      consultStock={
+        nextStockId ? { offerId: offer.id, stockId: nextStockId, origin: 'venue' } : undefined
+      }
       screeningList={<CinemaScreeningCardList screenings={eventCardData} />}
       CTAOfferModal={CTAOfferModal}
       isLast={isLast}

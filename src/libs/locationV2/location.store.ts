@@ -101,9 +101,7 @@ export const locationStore = createStore({
               geolocation,
             },
           },
-          ...(followsDefaultLocationMode(state) && {
-            locationMode: geolocation ? LocationMode.AROUND_ME : LocationMode.EVERYWHERE,
-          }),
+          ...getLocationModeForGeolocation(state, geolocation),
         })),
       setGeolocationError: (error: GeolocationError | null) => set({ geolocationError: error }),
       setPermissionState: (permissionState: GeolocPermissionState | null) => {
@@ -169,6 +167,22 @@ const isRejected = (permission: GeolocPermissionState | null) => {
 const followsDefaultLocationMode = (state: LocationState) =>
   !state.hasChosenLocationMode &&
   (state.locationMode === LocationMode.AROUND_ME || state.locationMode === LocationMode.EVERYWHERE)
+
+/**
+ * Without a position (device location disabled, timeout…), "Ma position" falls back to
+ * "France entière" even if the user chose it, and follows the geolocation again once available.
+ */
+const getLocationModeForGeolocation = (
+  state: LocationState,
+  geolocation: GeoCoordinates | null
+): Partial<LocationState> | undefined => {
+  if (!geolocation) {
+    return state.locationMode === LocationMode.AROUND_ME
+      ? { locationMode: LocationMode.EVERYWHERE, hasChosenLocationMode: false }
+      : undefined
+  }
+  return followsDefaultLocationMode(state) ? { locationMode: LocationMode.AROUND_ME } : undefined
+}
 
 export const locationActions = locationStore.actions
 export const locationSelectors = locationStore.selectors

@@ -5,7 +5,7 @@ import { useTheme } from 'styled-components/native'
 
 import { ApiError } from 'api/ApiError'
 import { isApiError } from 'api/apiHelpers'
-import { RecommendationApiParams, SubcategoryIdEnum } from 'api/gen'
+import { RecommendationApiParams } from 'api/gen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { BookingOfferModalFooter } from 'features/bookOffer/components/BookingOfferModalFooter'
 import { BookingOfferModalHeader } from 'features/bookOffer/components/BookingOfferModalHeader'
@@ -32,11 +32,21 @@ import { useModal } from 'ui/components/modals/useModal'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { useCustomSafeInsets } from 'ui/theme/useCustomSafeInsets'
 
-export type BookingOfferModalComponentProps = {
+type BookingOfferModalProps = {
   visible: boolean
   offerId: number
   isEndedUsedBooking?: boolean
   bookingDataMovieScreening?: MovieScreeningBookingData
+  dismissModal: () => void
+  shouldLogClickBookOffer?: boolean
+}
+
+type BookingOfferModalComponentProps = {
+  offerId: number
+  isEndedUsedBooking?: boolean
+  bookingDataMovieScreening?: MovieScreeningBookingData
+  onCancel: () => void
+  shouldLogClickBookOffer: boolean
 }
 
 const errorCodeToMessage: Record<string, string> = {
@@ -49,14 +59,15 @@ const errorCodeToMessage: Record<string, string> = {
   PROVIDER_SHOW_DOES_NOT_EXIST: 'Oups, cette offre n’est plus disponible\u00a0!',
 }
 
-export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProps> = ({
-  visible,
+const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProps> = ({
   offerId,
   isEndedUsedBooking,
   bookingDataMovieScreening,
+  onCancel,
+  shouldLogClickBookOffer,
 }) => {
   const { data: offer } = useOfferQuery({ offerId })
-  const { dismissModal, dispatch, bookingState } = useBookingContext()
+  const { dismissModal, bookingState } = useBookingContext()
   const { step } = bookingState
   const { navigate } = useNavigation<UseNavigationType>()
   const route = useRoute<UseRouteType<'Offer'>>()
@@ -68,10 +79,6 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
     ? JSON.parse(route.params?.apiRecoParams)
     : undefined
   const playlistType = route.params?.playlistType
-
-  const { user: { id: userId = 0 } = {} } = useAuthContext()
-
-  const isQualtricsSurveyEnabled = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_QUALTRICS_SURVEY)
 
   const onBookOfferSuccess = ({ bookingId }: { bookingId: number }) => {
     dismissModal()
@@ -88,11 +95,6 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
       if (isFromSearch && algoliaOfferId) {
         const currentQueryID = algoliaAnalyticsSelectors.selectCurrentQueryID()
         void logOfferConversion({ objectID: algoliaOfferId, queryID: currentQueryID })
-      }
-      if (offer?.subcategoryId === SubcategoryIdEnum.SEANCE_CINE) {
-        void analytics.logHasBookedCineScreeningOffer({
-          offerId,
-        })
       }
       runAfterInteractionsMobile(() => {
         navigate('BookingConfirmation', { offerId, bookingId })
@@ -151,54 +153,28 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
     onLeftIconPress,
   } as ModalLeftIconProps
 
-  useEffect(() => {
-    dispatch({ type: 'SET_OFFER_ID', payload: offerId })
-    if (!bookingDataMovieScreening) {
-      return
-    }
-    dispatch({
-      type: 'SELECT_DATE',
-      payload: bookingDataMovieScreening.date,
-    })
-    dispatch({ type: 'CHANGE_STEP', payload: Step.DUO })
-    dispatch({ type: 'SELECT_STOCK', payload: bookingDataMovieScreening.stockId })
-  }, [offerId, dispatch, bookingDataMovieScreening])
-
-  const {
-    visible: qualtricsSurveyModalVisible,
-    showModal: showQualtricsSurveyModal,
-    hideModal: hideQualtricsSurveyModal,
-  } = useModal(false)
-
-  useEffect(() => {
-    if (visible) {
-      void analytics.logClickBookOffer({ offerId })
-    }
-  }, [visible, offerId])
+  useEffect(
+    function logClickBookOfferOnOpen() {
+      if (shouldLogClickBookOffer) {
+        void analytics.logClickBookOffer({ offerId })
+      }
+    },
+    [offerId, shouldLogClickBookOffer]
+  )
 
   const shouldAddSpacerBetweenHeaderAndContent = step === Step.CONFIRMATION
 
   const onClose = useCallback(async () => {
     dismissModal()
-    await checkHasAlreadySeenSurvey(showQualtricsSurveyModal, !!offer?.isEvent, 'cancelled')
-    if (bookingState.offerId !== offerId) dispatch({ type: 'SET_OFFER_ID', payload: offerId })
-    dispatch({ type: 'RESET' })
+    await checkHasAlreadySeenSurvey(onCancel, !!offer?.isEvent, 'cancelled')
     void analytics.logCancelBookingFunnel(step, offerId)
-  }, [
-    dismissModal,
-    showQualtricsSurveyModal,
-    offer?.isEvent,
-    bookingState.offerId,
-    offerId,
-    dispatch,
-    step,
-  ])
+  }, [dismissModal, onCancel, offer?.isEvent, offerId, step])
 
-  return visible ? (
+  return (
     <AppModal
       testID="modalWithPricesByCategories"
       noPadding
-      visible={visible}
+      visible
       title={title}
       maxHeight={height - top}
       modalSpacing={modal.spacing.MD}
@@ -215,20 +191,50 @@ export const BookingOfferModalComponent: React.FC<BookingOfferModalComponentProp
       shouldAddSpacerBetweenHeaderAndContent={shouldAddSpacerBetweenHeaderAndContent}>
       {children}
     </AppModal>
-  ) : (
-    <BookingCanceledSurveyModal
-      userId={userId}
-      offerId={offerId}
-      visible={isQualtricsSurveyEnabled && qualtricsSurveyModalVisible}
-      hideModal={hideQualtricsSurveyModal}
-    />
   )
 }
 
-export const BookingOfferModal: React.FC<
-  BookingOfferModalComponentProps & { dismissModal: () => void }
-> = ({ dismissModal, ...props }) => (
-  <BookingWrapper dismissModal={dismissModal}>
-    <BookingOfferModalComponent {...props} />
-  </BookingWrapper>
-)
+export const BookingOfferModal: React.FC<BookingOfferModalProps> = ({
+  visible,
+  offerId,
+  isEndedUsedBooking,
+  bookingDataMovieScreening,
+  dismissModal,
+  shouldLogClickBookOffer = true,
+}) => {
+  const { user } = useAuthContext()
+  const isQualtricsSurveyEnabled = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_QUALTRICS_SURVEY)
+  const {
+    visible: qualtricsSurveyModalVisible,
+    showModal: showQualtricsSurveyModal,
+    hideModal: hideQualtricsSurveyModal,
+  } = useModal(false)
+
+  if (!user) return null
+
+  return (
+    <React.Fragment>
+      {visible ? (
+        <BookingWrapper
+          key={offerId}
+          dismissModal={dismissModal}
+          offerId={offerId}
+          bookingDataMovieScreening={bookingDataMovieScreening}>
+          <BookingOfferModalComponent
+            offerId={offerId}
+            isEndedUsedBooking={isEndedUsedBooking}
+            bookingDataMovieScreening={bookingDataMovieScreening}
+            onCancel={showQualtricsSurveyModal}
+            shouldLogClickBookOffer={shouldLogClickBookOffer}
+          />
+        </BookingWrapper>
+      ) : null}
+      <BookingCanceledSurveyModal
+        userId={user.id}
+        offerId={offerId}
+        visible={isQualtricsSurveyEnabled && qualtricsSurveyModalVisible}
+        hideModal={hideQualtricsSurveyModal}
+      />
+    </React.Fragment>
+  )
+}

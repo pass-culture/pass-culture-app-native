@@ -6,6 +6,7 @@ import { homePlaylistsActions, useHomePlaylistRank } from 'features/home/store/h
 import { HomepageModuleType, RecommendedOffersParameters } from 'features/home/types'
 import { getSearchPropConfig } from 'features/navigation/navigators/SearchStackNavigator/getSearchPropConfig'
 import { OfferTileWrapper } from 'features/offer/components/OfferTile/OfferTileWrapper'
+import { PlaylistType } from 'features/offer/enums'
 import { asHomeEntryId, asOfferId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { getPlaylistItemDimensionsFromLayout } from 'libs/contentful/getPlaylistItemDimensionsFromLayout'
@@ -53,6 +54,7 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
   )
 
   const moduleName = displayParameters.title
+  const playlistType = recommendationParameters?.isQPI ? PlaylistType.QPI_PLAYLIST : undefined
   const logHasSeenAllTilesOnce = useFunctionOnce(() =>
     analytics.logAllTilesSeen({ moduleName, numberOfTiles: nbOffers, ...recommendationApiParams })
   )
@@ -86,10 +88,11 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
         moduleName={moduleName}
         homeEntryId={homeEntryId}
         apiRecoParams={recommendationApiParams}
+        playlistType={playlistType}
         analyticsFrom="home"
       />
     ),
-    [moduleId, moduleName, recommendationApiParams, homeEntryId]
+    [moduleId, moduleName, recommendationApiParams, homeEntryId, playlistType]
   )
 
   const { itemWidth, itemHeight } = getPlaylistItemDimensionsFromLayout(displayParameters.layout)

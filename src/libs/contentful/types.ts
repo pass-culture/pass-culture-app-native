@@ -232,12 +232,13 @@ export interface AlgoliaFields {
   recommendationParameters?: RecommendationParameters
 }
 
-interface ArtistEditorialFields {
+export interface ArtistEditorialFields {
   title: string
   artistId: string
   color: Color
   illustration: CategoryButtonIllustrationName
   algoliaParameters: AlgoliaParameters
+  additionalAlgoliaParameters?: AlgoliaParameters[]
 }
 
 interface ArtistHighlightingFields {
@@ -605,29 +606,22 @@ export const isVenueMapBlockContentModel = (
 ): module is VenueMapBlockContentModel =>
   module.sys.contentType?.sys.id === ContentTypes.VENUE_MAP_BLOCK
 
-//TODO(PC-42568): remove old wordings (with esperluette) after next forced app update
 export type ContentfulLabelCategories =
-  | 'Arts & loisirs créatifs'
+  | 'Arts et loisirs créatifs'
   | 'Cartes jeunes'
   | 'CD, vinyles, musique en ligne'
   | 'Cinéma'
-  | 'Concerts & festivals'
-  | 'Conférences & rencontres'
+  | 'Concerts et festivals'
+  | 'Conférences et rencontres'
   | 'Évènements en ligne'
   | 'Films, documentaires et séries'
   | 'Instruments de musique'
-  | 'Jeux & jeux vidéos'
-  | 'Livres'
-  | 'Médias & presse'
-  | 'Musées & visites culturelles'
-  | 'Musique'
-  | 'Spectacles'
-  | 'Arts et loisirs créatifs'
-  | 'Concerts et festivals'
-  | 'Conférences et rencontres'
   | 'Jeux et jeux vidéos'
+  | 'Livres'
   | 'Médias et presse'
   | 'Musées et visites'
+  | 'Musique'
+  | 'Spectacles'
 
 export const isVideoContentModel = (module: HomepageNatifModule): module is VideoContentModel =>
   module.sys.contentType?.sys.id === ContentTypes.VIDEO

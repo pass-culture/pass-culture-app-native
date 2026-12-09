@@ -23,6 +23,7 @@ export const BatchUser = {
 export const BatchPush = {
   requestNotificationAuthorization: jest.fn(),
   refreshToken: jest.fn(),
+  getInitialURL: jest.fn().mockResolvedValue(null),
 }
 
 export const BatchMessaging = {

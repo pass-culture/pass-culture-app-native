@@ -28,7 +28,12 @@ export const GeolocationBanner: FunctionComponent<Props> = ({
   const onPressGeolocationBanner = () => {
     onPress?.()
     void requestGeolocPermission({
-      onSuccess: () => locationStore.actions.setLocationMode(LocationMode.AROUND_ME),
+      onSuccess: () => {
+        // Permission granted but device location disabled: "Ma position" has no position to use
+        if (locationStore.selectors.selectIsGeolocated()) {
+          locationStore.actions.setLocationMode(LocationMode.AROUND_ME)
+        }
+      },
     })
   }
 

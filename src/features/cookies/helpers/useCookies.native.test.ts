@@ -565,6 +565,27 @@ describe('useCookies', () => {
           expect(mockStartTrackingAcceptedCookies).toHaveBeenCalledWith(ALL_OPTIONAL_COOKIES, false)
         })
       })
+
+      it('should not call startTrackingAcceptedCookies when the consent in storage has expired', async () => {
+        await storage.saveObject(COOKIES_CONSENT_KEY, {
+          buildVersion,
+          deviceId,
+          choiceDatetime: EXACTLY_SIX_MONTHS_AGO.toISOString(),
+          consent: {
+            mandatory: COOKIES_BY_CATEGORY.essential,
+            accepted: ALL_OPTIONAL_COOKIES,
+            refused: [],
+          },
+        })
+
+        const { result } = renderUseCookies()
+
+        await waitFor(() => {
+          expect(result.current.cookiesConsent).toEqual({ state: ConsentState.UNKNOWN })
+        })
+
+        expect(mockStartTrackingAcceptedCookies).not.toHaveBeenCalled()
+      })
     })
 
     it('should call startTrackingAcceptedCookies with accepted cookies and calledBecauseOfNewConsents to true when set consent', async () => {

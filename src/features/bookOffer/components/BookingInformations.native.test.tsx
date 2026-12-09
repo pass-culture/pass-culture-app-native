@@ -123,6 +123,7 @@ describe('<BookingInformations />', () => {
       dismissModal: () => null,
     }))
     mockedUseBookingStock.mockImplementation(() => stock)
+    mockOffersStocks()
   })
 
   it('should return empty component when no offer', () => {

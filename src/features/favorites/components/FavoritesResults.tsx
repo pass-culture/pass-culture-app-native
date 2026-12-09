@@ -114,12 +114,17 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
     [isFocused, isReady, selectedTab, favoritesByTab, markFavoritesViewed]
   )
 
+  const onInAppBooking = useCallback((offer: FavoriteOfferResponse) => {
+    void analytics.logClickBookOffer({ offerId: offer.id, from: 'favorites' })
+    setOfferToBook(offer)
+  }, [])
+
   const renderOffer = useCallback<ListRenderItem<FavoriteOfferResponseV2>>(
     ({ item }) => {
       if (!user || !credit) return <FavoriteOfferHitPlaceholder />
-      return <FavoriteOffer favorite={item} user={user} onInAppBooking={setOfferToBook} />
+      return <FavoriteOffer favorite={item} user={user} onInAppBooking={onInAppBooking} />
     },
-    [user, credit]
+    [user, credit, onInAppBooking]
   )
 
   const renderVenue = useCallback<ListRenderItem<FavoriteVenueResponse>>(
@@ -233,6 +238,7 @@ const UnmemoizedFavoritesResults: FunctionComponent = () => {
           visible
           dismissModal={() => setOfferToBook(null)}
           offerId={offerToBook.id}
+          shouldLogClickBookOffer={false}
         />
       ) : null}
       {showSortButton ? <SortButton /> : null}

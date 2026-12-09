@@ -20,7 +20,7 @@ import { useNavigateToSearch } from 'features/search/helpers/useNavigateToSearch
 import { useSearchSuggestionsAccessibility } from 'features/search/helpers/useSearchSuggestionsAccessibility'
 import { SuggestionsSnapshot } from 'features/search/store/searchSuggestionsAccessibility.store'
 import { CreateHistoryItem, Highlighted, HistoryItem, SearchState } from 'features/search/types'
-import { buildSearchVenuePosition } from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/buildSearchVenuePosition'
+import { buildSearchVenuePosition } from 'libs/algolia/fetchAlgolia/fetchSearchVenues/helpers/buildSearchVenuePosition'
 import { getCurrentVenuesIndex } from 'libs/algolia/fetchAlgolia/helpers/getCurrentVenuesIndex'
 import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'

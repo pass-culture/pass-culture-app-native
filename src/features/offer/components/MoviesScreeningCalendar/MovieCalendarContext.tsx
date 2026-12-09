@@ -28,7 +28,6 @@ type MovieCalendarContextType = {
   disableDates: (dates: Date[]) => void
   dates: Date[]
   displaySpecialEventBanner: (shouldDisplaySpecialEventBanner: boolean) => void
-  specialEventBannerTitle?: string
 }
 
 const MovieCalendarContext = createContext<MovieCalendarContextType | undefined>(undefined)
@@ -38,7 +37,14 @@ export const MovieCalendarProvider: React.FC<{
   containerStyle?: ViewStyle
   initialDates?: Date[]
   specialEventBannerTitle?: string
-}> = ({ containerStyle, children, initialDates = [], specialEventBannerTitle }) => {
+  specialEventBannerOnBeforeNavigate?: VoidFunction
+}> = ({
+  containerStyle,
+  children,
+  initialDates = [],
+  specialEventBannerTitle,
+  specialEventBannerOnBeforeNavigate,
+}) => {
   const { dates, selectedDate, setSelectedDate, setDates } = useDaysSelector(initialDates)
   const [disabledDates, setDisabledDates] = useState<Date[]>([])
   const flatListRef = useRef<FlashListRef<Date> | null>(null)
@@ -125,6 +131,7 @@ export const MovieCalendarProvider: React.FC<{
               onItemLayout={onItemLayout}
               shouldDisplaySpecialEventBanner={shouldDisplaySpecialEventBanner}
               specialEventBannerTitle={specialEventBannerTitle}
+              specialEventBannerOnBeforeNavigate={specialEventBannerOnBeforeNavigate}
             />
           </Anchor>
         </View>

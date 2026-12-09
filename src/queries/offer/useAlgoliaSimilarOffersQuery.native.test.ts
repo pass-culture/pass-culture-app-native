@@ -45,15 +45,14 @@ describe('useAlgoliaSimilarOffersQuery', () => {
     })
   })
 
-  it('should return undefined when algolia does not return any hit', async () => {
+  it('should return an empty list when algolia does not return any hit', async () => {
     jest.spyOn(fetchOffersByIdsAPI, 'fetchOffersByIds').mockResolvedValueOnce([])
     const { result } = renderHook(() => useAlgoliaSimilarOffersQuery(ids), {
       wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
-    await waitFor(() => {
-      expect(result.current).toBeUndefined()
-      expect(filterAlgoliaHitSpy).not.toHaveBeenCalled()
-    })
+    await waitFor(() => expect(result.current).toEqual([]))
+
+    expect(filterAlgoliaHitSpy).not.toHaveBeenCalled()
   })
 
   it('should return undefined when ids are not provided', async () => {

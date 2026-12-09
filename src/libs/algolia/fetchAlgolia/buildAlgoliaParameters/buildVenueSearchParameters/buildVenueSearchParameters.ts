@@ -2,7 +2,7 @@ import { DisabilitiesProperties } from 'features/accessibility/types'
 import { Venue } from 'features/venue/types'
 import { VENUES_FACETS_ENUM } from 'libs/algolia/enums/facetsEnums'
 import { BuildLocationParameterParams } from 'libs/algolia/fetchAlgolia/buildAlgoliaParameters/buildLocationParameter'
-import { buildSearchVenuePosition } from 'libs/algolia/fetchAlgolia/fetchSearchResults/helpers/buildSearchVenuePosition'
+import { buildSearchVenuePosition } from 'libs/algolia/fetchAlgolia/fetchSearchVenues/helpers/buildSearchVenuePosition'
 import { FiltersArray } from 'libs/algolia/types'
 
 export const buildVenueSearchParameters = (

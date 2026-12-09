@@ -9,20 +9,24 @@ import { SearchGroupNameEnumv2 } from 'api/gen'
 import { useAccessibilityFiltersContext } from 'features/accessibility/context/AccessibilityFiltersWrapper'
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { ThematicSearchCategories } from 'features/navigation/navigators/SearchStackNavigator/types'
-import { useSearchInfiniteQuery } from 'features/search/api/useSearchResults/useSearchResults'
-import { VenuePlaylist } from 'features/search/components/VenuePlaylist/VenuePlaylist'
+import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { TOP_ARTISTS_PLAYLIST_SEARCH_GROUP } from 'features/search/constants'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getSearchVenuePlaylistTitle } from 'features/search/helpers/getSearchVenuePlaylistTitle/getSearchVenuePlaylistTitle'
 import { convertAlgoliaVenue2AlgoliaVenueOfferListItem } from 'features/search/helpers/searchList/getReconciledVenues'
 import { usePrevious } from 'features/search/helpers/usePrevious'
+import { VenuePlaylist } from 'features/search/pages/SearchResults/components/SearchPlaylists/VenuesPlaylist'
 import { BookPlaylists } from 'features/search/pages/ThematicSearch/Book/BookPlaylists'
 import { CinemaPlaylists } from 'features/search/pages/ThematicSearch/Cinema/CinemaPlaylists'
 import { ConcertsAndFestivalsPlaylists } from 'features/search/pages/ThematicSearch/ConcertsAndFestivals/ConcertsAndFestivalsPlaylists'
 import { FilmsPlaylists } from 'features/search/pages/ThematicSearch/Films/FilmsPlaylists'
 import { MusicPlaylists } from 'features/search/pages/ThematicSearch/Music/MusicPlaylists'
 import { ThematicSearchBar } from 'features/search/pages/ThematicSearch/ThematicSearchBar'
+import { selectSearchOffersNbHits } from 'features/search/queries/useSearchOffersQuery/selectors/selectSearchOffersNbHits'
+import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
+import { selectSearchVenues } from 'features/search/queries/useSearchVenuesQuery/selectors/selectSearchVenues'
+import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { useTopArtistsPlaylistQuery } from 'features/search/queries/useTopArtistsPlaylistQuery/useTopArtistsPlaylistQuery'
 import { SearchState, SearchView } from 'features/search/types'
 import { getShouldDisplayGtlPlaylist } from 'features/venue/pages/Venue/getShouldDisplayGtlPlaylist'
@@ -31,8 +35,13 @@ import {
   THEMATIC_SEARCH_ORIGIN_ID_BY_CATEGORY,
 } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
+import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { LocationMode } from 'libs/location/types'
-import { useLocationMode } from 'libs/locationV2/location.store'
+import {
+  useLocationConfiguration,
+  useLocationMode,
+  useUserLocation,
+} from 'libs/locationV2/location.store'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
@@ -54,7 +63,13 @@ export const ThematicSearch: React.FC = () => {
 
   const isWeb = Platform.OS === 'web'
   const { disabilities } = useAccessibilityFiltersContext()
+  const userLocation = useUserLocation()
   const selectedLocationMode = useLocationMode()
+  const { radius: aroundPlaceRadius } = useLocationConfiguration(LocationMode.AROUND_PLACE)
+  const { radius: aroundMeRadius, geolocation: geolocPosition } = useLocationConfiguration(
+    LocationMode.AROUND_ME
+  )
+  const isUserUnderage = useIsUserUnderage()
   const [fallbackSearchId] = useState(() => uuidv4())
   const currentSearchId = params?.searchId ?? fallbackSearchId
   const isLandscape = useIsLandscape()
@@ -69,11 +84,30 @@ export const ThematicSearch: React.FC = () => {
   }, [params, searchState.locationFilter])
 
   const {
-    hits: { venues },
-    venuesUserData,
-    nbHits,
-    isLoading,
-  } = useSearchInfiniteQuery(thematicSearchState)
+    data: { aroundPrecision },
+  } = useRemoteConfigQuery()
+
+  const queryParameters = {
+    parameters: { page: 0, ...thematicSearchState },
+    buildLocationParameterParams: {
+      userLocation,
+      selectedLocationMode,
+      aroundPlaceRadius,
+      aroundMeRadius,
+      geolocPosition,
+    },
+    aroundPrecision,
+    disabilitiesProperties: disabilities,
+    isUserUnderage,
+  }
+
+  const { data: venuesData } = useSearchVenuesQuery(queryParameters, { select: selectSearchVenues })
+  const venues = venuesData?.venues ?? []
+  const venuesUserData = venuesData?.venuesUserData
+
+  const { data: nbHits = 0, isLoading } = useSearchOffersQuery(queryParameters, {
+    select: selectSearchOffersNbHits,
+  })
 
   const isFocused = useIsFocused()
 
@@ -123,8 +157,7 @@ export const ThematicSearch: React.FC = () => {
   )
     ? offerCategory
     : undefined
-  const { data } = useTopArtistsPlaylistQuery({ searchGroupName })
-  const shouldDisplayArtistsPlaylist = !!data?.artists?.length
+  const { data, isLoading: isTopArtistLoading } = useTopArtistsPlaylistQuery({ searchGroupName })
 
   const handleArtistPlaylistItemPress = (id: string, name: string) => {
     void analytics.logConsultArtist({
@@ -185,28 +218,26 @@ export const ThematicSearch: React.FC = () => {
     <React.Fragment>
       <SubcategoryButtonListWrapper offerCategory={offerCategory} />
 
-      {shouldDisplayArtistsPlaylist ? (
-        <StyledHorizontalArtistsPlaylist
-          artists={data.artists}
-          onItemPress={handleArtistPlaylistItemPress}
-          title="Les personnalités du moment"
-          isLoading={isLoading}
-          seeAllData={{
-            onBeforeNavigate: onBeforeNavigateArtistPlaylistItem,
-            navigateToVerticalPlaylist: {
-              screen: 'VerticalPlaylistArtists',
-              params: {
-                title: ARTIST_PLAYLIST_TITLE,
-                subtitle: undefined,
-                originDetails: 'topArtistsPlaylist',
-                searchGroupName: offerCategory,
-              },
+      <StyledHorizontalArtistsPlaylist
+        artists={data?.artists || []}
+        onItemPress={handleArtistPlaylistItemPress}
+        title="Les personnalités du moment"
+        isLoading={isTopArtistLoading}
+        seeAllData={{
+          onBeforeNavigate: onBeforeNavigateArtistPlaylistItem,
+          navigateToVerticalPlaylist: {
+            screen: 'VerticalPlaylistArtists',
+            params: {
+              title: ARTIST_PLAYLIST_TITLE,
+              subtitle: undefined,
+              originDetails: 'topArtistsPlaylist',
+              searchGroupName: offerCategory,
             },
-            hideSearchSeeAll: true,
-          }}
-          itemConfig={{ size: AVATAR_MEDIUM, rounded: true }}
-        />
-      ) : null}
+          },
+          hideSearchSeeAll: true,
+        }}
+        itemConfig={{ size: AVATAR_MEDIUM, rounded: true }}
+      />
 
       {shouldDisplayVenuesPlaylist ? (
         <ObservedPlaylist

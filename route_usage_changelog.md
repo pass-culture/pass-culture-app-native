@@ -1,4 +1,4 @@
-# v1.419.0
+# v1.420.0
 To find the diff, use `git diff tag_min_required_version tag_current_version -- route_usage_changelog.md`
 ## Used routes:
 - /native/v1/me/reminders/{reminder_id}
@@ -7,7 +7,7 @@ To find the diff, use `git diff tag_min_required_version tag_current_version -- 
 - /native/v2/me/favorites/venues/{favorite_id}
 - /native/v1/account/suspend/token_validation/{token}
 - /native/v1/artists/{artist_id}
-Pathname not found for getNativeV1ArtistsartistIdSimilar
+- /native/v1/artists/{artist_id}/similar
 - /native/v1/banner
 - /native/v1/venue/{venue_id}/movie/calendar
 - /native/v1/countries

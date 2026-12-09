@@ -13,6 +13,7 @@ import {
 import { ThematicHome } from 'features/home/pages/ThematicHome'
 import { useFetchHomepageByIdQuery } from 'features/home/queries/useGetHomepageQuery'
 import { Color, Homepage, ThematicHeaderType } from 'features/home/types'
+import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import * as useGoBack from 'features/navigation/useGoBack'
 import * as useMapSubscriptionHomeIdsToThematic from 'features/subscription/helpers/useMapSubscriptionHomeIdsToThematic'
 import { SubscriptionTheme } from 'features/subscription/types'
@@ -91,13 +92,8 @@ const modules = [formattedVenuesModule]
 
 jest.mock('libs/firebase/analytics/analytics')
 
-jest.spyOn(useGoBack, 'useGoBack').mockReturnValue({
-  goBack: jest.fn(),
-  canGoBack: jest.fn(() => true),
-})
-
 const mockGoBack = jest.fn()
-jest.spyOn(useGoBack, 'useGoBack').mockReturnValue({
+const useGoBackSpy = jest.spyOn(useGoBack, 'useGoBack').mockReturnValue({
   goBack: mockGoBack,
   canGoBack: jest.fn(() => true),
 })
@@ -113,7 +109,7 @@ jest.useFakeTimers()
 const user = userEvent.setup()
 
 describe('ThematicHome', () => {
-  useRoute.mockReturnValue({ params: { entryId: 'fakeEntryId' } })
+  useRoute.mockReturnValue({ params: { homeId: 'fakeEntryId' } })
 
   mockUseHomepageData.mockReturnValue({
     ...mockUseFetchHomepageByIdQueryValue,
@@ -145,9 +141,26 @@ describe('ThematicHome', () => {
   it('should render correctly', async () => {
     renderThematicHome()
 
-    await screen.findByText('Suivre')
+    await screen.findByLabelText('Suivre le thème')
 
+    expect(mockUseHomepageData).toHaveBeenCalledWith('fakeEntryId')
     expect(screen).toMatchSnapshot()
+  })
+
+  it('should use Home as the fallback route for back navigation', () => {
+    renderThematicHome()
+
+    expect(useGoBackSpy).toHaveBeenCalledWith(...homeNavigationConfig)
+  })
+
+  it('should display the location badge below the thematic header', async () => {
+    renderThematicHome()
+
+    await screen.findByLabelText('Suivre le thème')
+
+    expect(
+      screen.getByLabelText('Ma position - Ouvrir la modale de localisation')
+    ).toBeOnTheScreen()
   })
 
   describe('header', () => {
@@ -238,7 +251,7 @@ describe('ThematicHome', () => {
     it('should execute go back when pressing back button and url has chronicles from parameter', async () => {
       useRoute.mockReturnValueOnce({
         params: {
-          entryId: 'fakeEntryId',
+          homeId: 'fakeEntryId',
           from: 'chronicles',
         },
       })
@@ -252,7 +265,7 @@ describe('ThematicHome', () => {
     it('should execute go back when pressing back button and url has deeplink from parameter', async () => {
       useRoute.mockReturnValueOnce({
         params: {
-          entryId: 'fakeEntryId',
+          homeId: 'fakeEntryId',
           from: 'deeplink',
         },
       })
@@ -264,7 +277,7 @@ describe('ThematicHome', () => {
     })
 
     it('should execute go back when pressing back button without from parameter', async () => {
-      useRoute.mockReturnValueOnce({ params: { entryId: 'fakeEntryId' } })
+      useRoute.mockReturnValueOnce({ params: { homeId: 'fakeEntryId' } })
 
       renderThematicHome()
 
@@ -278,7 +291,7 @@ describe('ThematicHome', () => {
     it('should log ConsultThematicHome', async () => {
       renderThematicHome()
 
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         homeEntryId: 'fakeEntryId',
@@ -288,7 +301,7 @@ describe('ThematicHome', () => {
     it('should log ConsultThematicHome when coming from category block', async () => {
       useRoute.mockReturnValueOnce({
         params: {
-          entryId: 'fakeEntryId',
+          homeId: 'fakeEntryId',
           from: 'category_block',
           moduleId: 'moduleId',
           moduleListId: 'moduleListId',
@@ -296,7 +309,7 @@ describe('ThematicHome', () => {
       })
       renderThematicHome()
 
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         homeEntryId: 'fakeEntryId',
@@ -309,13 +322,13 @@ describe('ThematicHome', () => {
     it('should log ConsultThematicHome when coming from highlight thematic block', async () => {
       useRoute.mockReturnValueOnce({
         params: {
-          entryId: 'fakeEntryId',
+          homeId: 'fakeEntryId',
           from: 'highlight_thematic_block',
           moduleId: 'moduleId',
         },
       })
       renderThematicHome()
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         homeEntryId: 'fakeEntryId',
@@ -331,7 +344,7 @@ describe('ThematicHome', () => {
         },
       })
       renderThematicHome()
-      await screen.findByText('Suivre')
+      await screen.findByLabelText('Suivre le thème')
 
       expect(analytics.logConsultThematicHome).toHaveBeenNthCalledWith(1, {
         from: 'deeplink',
@@ -343,42 +356,16 @@ describe('ThematicHome', () => {
     })
   })
 
-  it('should not show geolocation banner when user is geolocated or located', async () => {
-    renderThematicHome()
-
-    await screen.findByText('Suivre')
-
-    expect(screen.queryByText('Géolocalise-toi')).not.toBeOnTheScreen()
-  })
-
-  it('should show system banner when user is not geolocated or located', async () => {
-    useLocationV2.setState(defaultLocationState)
-    locationActions.setPermissionState(null)
-    renderThematicHome()
-
-    await screen.findByText('Suivre')
-
-    expect(screen.getByTestId('systemBanner')).toBeOnTheScreen()
-  })
-
-  it('should not show system banner when user is geolocated or located', async () => {
-    renderThematicHome()
-
-    await screen.findByText('Suivre')
-
-    expect(screen.queryByText('Géolocalise-toi')).not.toBeOnTheScreen()
-  })
-
   it('should set the location if present in url parameters', async () => {
     const latitude = 12
     const longitude = 14
 
     useRoute.mockReturnValueOnce({
-      params: { entryId: 'fakeEntryId', latitude, longitude },
+      params: { homeId: 'fakeEntryId', latitude, longitude },
     })
     renderThematicHome()
 
-    await screen.findByText('Suivre')
+    await screen.findByLabelText('Suivre le thème')
 
     expect(setLocationModeSpy).toHaveBeenCalledWith(LocationMode.AROUND_PLACE)
 

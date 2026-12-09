@@ -13,13 +13,11 @@ import {
 import * as MovieCalendarContextV2 from 'features/offer/components/MoviesScreeningCalendarV2/MovieCalendarContextV2'
 import { MovieCalendarProviderV2 } from 'features/offer/components/MoviesScreeningCalendarV2/MovieCalendarContextV2'
 import { MovieOfferTileV2 } from 'features/offer/components/MoviesScreeningCalendarV2/MovieOfferTileV2'
-import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { render, screen, userEvent } from 'tests/utils'
+import { render, screen } from 'tests/utils'
 import { AnchorProvider } from 'ui/components/anchor/AnchorContext'
 
-jest.mock('libs/firebase/analytics/analytics')
 jest.mock('react-native/Libraries/Animated/createAnimatedComponent', () => {
   return function createAnimatedComponent(Component: unknown) {
     return Component
@@ -125,7 +123,6 @@ jest.mock('features/offer/components/OfferCTAButton/useOfferCTAButton', () => ({
 }))
 
 jest.useFakeTimers()
-const user = userEvent.setup()
 
 describe('MovieOfferTileV2', () => {
   beforeEach(() => {
@@ -144,21 +141,6 @@ describe('MovieOfferTileV2', () => {
 
       expect(await screen.findByText('Harry Potter')).toBeOnTheScreen()
     })
-  })
-
-  it('should send log ConsultOffer event when on venue page and user clicks on an eventCard', async () => {
-    renderMovieOfferTile({ movieScreenings: mockMovieScreenings, venueId: 12 })
-    const eventCard = await screen.findByLabelText('14h47 - VO - 10,10 €')
-    await user.press(eventCard)
-
-    expect(analytics.logConsultOffer).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({
-        offerId: '113',
-        from: 'venue',
-        venueId: 12,
-      })
-    )
   })
 
   describe('without screening on selected date', () => {

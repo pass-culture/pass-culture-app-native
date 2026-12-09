@@ -15,7 +15,7 @@ describe('getDisplayedCinemaScreeningFeatures', () => {
       {
         ...defaultFeatures,
         specialEventType: 'CINE_DEBAT',
-        video: '4DX',
+        video: 'FOUR_DX',
         audio: 'ATMOS',
         accessibility: { audio: [], mental: [], motor: ['PMR'], visual: ['AD_GRETA'] },
       }

@@ -56,7 +56,7 @@ exports[`ThematicHome should render correctly 1`] = `
           <View
             testID="listHeader"
           >
-            <ThematicHeaderWithGeolocBanner
+            <ThematicHomeListHeader
               homeId="fakeEntryId"
               thematicHeader={
                 {
@@ -165,6 +165,102 @@ exports[`ThematicHome should render correctly 1`] = `
                   }
                 }
               />
+              <View
+                style={
+                  {
+                    "flexDirection": "row",
+                    "marginBottom": 24,
+                    "marginHorizontal": 24,
+                  }
+                }
+              >
+                <View
+                  highlighted={true}
+                  style={
+                    {
+                      "backgroundColor": "#f1f1f4",
+                      "borderBottomLeftRadius": 16,
+                      "borderBottomRightRadius": 16,
+                      "borderColor": "#161617",
+                      "borderTopLeftRadius": 16,
+                      "borderTopRightRadius": 16,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "minHeight": 32,
+                      "paddingHorizontal": 8,
+                    }
+                  }
+                >
+                  <View
+                    accessibilityLabel="Ma position - Ouvrir la modale de localisation"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
+                    accessible={true}
+                    collapsable={false}
+                    focusable={true}
+                    onClick={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "marginLeft": 4,
+                        "opacity": 1,
+                        "userSelect": "auto",
+                      }
+                    }
+                    testID="Ma position - Ouvrir la modale de localisation"
+                  >
+                    <View
+                      height={16}
+                      testID="location pointer highlighted"
+                      width={16}
+                    >
+                      <Text>
+                        location pointer highlighted-SVG-Mock
+                      </Text>
+                    </View>
+                    <Text
+                      accessibilityLevel="p"
+                      accessibilityRole="text"
+                      numberOfLines={1}
+                      style={
+                        {
+                          "color": "#161617",
+                          "fontFamily": "Montserrat-SemiBold",
+                          "fontSize": 12,
+                          "lineHeight": 19.2,
+                          "marginLeft": 4,
+                          "maxWidth": 100,
+                        }
+                      }
+                    >
+                      Ma position
+                    </Text>
+                  </View>
+                </View>
+              </View>
               <View
                 style={
                   {
@@ -513,13 +609,111 @@ exports[`ThematicHome should render correctly 1`] = `
           </Text>
         </Text>
       </View>
-      <View
-        style={
-          {
-            "width": 40,
+      <View>
+        <View
+          onLayout={[Function]}
+          style={
+            {
+              "alignSelf": "flex-start",
+              "position": "relative",
+            }
           }
-        }
-      />
+        >
+          <View
+            accessibilityLabel="Suivre le thème"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#ffffff",
+                "borderBottomLeftRadius": 8,
+                "borderBottomRightRadius": 8,
+                "borderColor": "#90949d",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 8,
+                "borderTopRightRadius": 8,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "justifyContent": "center",
+                "opacity": 1,
+                "paddingBottom": 8,
+                "paddingLeft": 12,
+                "paddingRight": 12,
+                "paddingTop": 8,
+                "userSelect": "auto",
+                "width": "auto",
+              }
+            }
+            testID="Suivre le thème"
+          >
+            <View
+              gap={0}
+              hasIcon={true}
+              isMultiline={false}
+              style={
+                {
+                  "alignItems": "center",
+                  "columnGap": 0,
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "flexShrink": 0,
+                    },
+                    {
+                      "transform": [
+                        {
+                          "rotate": "0deg",
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <View
+                  height={22}
+                  width={22}
+                >
+                  <Text>
+                    undefined-SVG-Mock
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
     </View>
   </View>
   <View
@@ -554,124 +748,104 @@ exports[`ThematicHome should render correctly 1`] = `
       }
     >
       <View
-        backgroundColor="#20c5e9"
         style={
           {
-            "backgroundColor": "#20c5e9",
             "height": 212,
-            "overflow": "hidden",
+            "overflow": "visible",
+            "position": "relative",
           }
         }
         testID="CategoryThematicHomeHeaderV2"
       >
         <View
+          backgroundColor="#20c5e9"
+          collapsable={false}
           style={
             [
               {
+                "backgroundColor": "#20c5e9",
+                "borderBottomRightRadius": 48,
+                "left": 0,
                 "overflow": "hidden",
-              },
-              {
-                "aspectRatio": 1.5,
                 "position": "absolute",
                 "right": 0,
                 "top": 0,
-                "width": 320,
+              },
+              {
+                "height": 212,
               },
             ]
           }
         >
-          <FastImageView
-            accessible={false}
-            collapsable={false}
-            defaultSource={null}
-            resizeMode="contain"
-            source={
-              {
-                "uri": "url.com/image",
-              }
-            }
-            style={
-              {
-                "bottom": 0,
-                "left": 0,
-                "position": "absolute",
-                "right": 0,
-                "top": 0,
-              }
-            }
-            testID="categoryHeaderIllustration"
-          />
-        </View>
-        <View
-          collapsable={false}
-          style={
-            {
-              "alignItems": "flex-end",
-              "bottom": 24,
-              "flexDirection": "row",
-              "gap": 8,
-              "justifyContent": "space-between",
-              "left": 24,
-              "position": "absolute",
-              "right": 24,
-              "transform": [
-                {
-                  "translateY": 0,
-                },
-              ],
-            }
-          }
-        >
           <View
             style={
+              [
+                {
+                  "overflow": "hidden",
+                },
+                [
+                  {
+                    "aspectRatio": 1.5,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                    "width": 320,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "translateY": 0,
+                      },
+                    ],
+                  },
+                ],
+              ]
+            }
+          >
+            <FastImageView
+              accessible={false}
+              collapsable={false}
+              defaultSource={null}
+              resizeMode="contain"
+              source={
+                {
+                  "uri": "url.com/image",
+                }
+              }
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              testID="categoryHeaderIllustration"
+            />
+          </View>
+          <View
+            collapsable={false}
+            style={
               {
-                "alignItems": "flex-start",
-                "flexShrink": 1,
-                "maxWidth": "58%",
+                "bottom": 24,
+                "left": 24,
+                "position": "absolute",
+                "right": 24,
               }
             }
           >
-            <Text
-              accessibilityLevel="h4"
-              accessibilityRole="header"
-              numberOfLines={1}
-              style={
-                {
-                  "backgroundColor": "#ffffff",
-                  "borderBottomLeftRadius": 4,
-                  "borderBottomRightRadius": 4,
-                  "borderTopLeftRadius": 4,
-                  "borderTopRightRadius": 4,
-                  "color": "#161617",
-                  "fontFamily": "Montserrat-Bold",
-                  "fontSize": 17,
-                  "lineHeight": 27.2,
-                  "marginBottom": 4,
-                  "maxWidth": "100%",
-                  "paddingHorizontal": 4,
-                  "paddingVertical": 2,
-                }
-              }
-            >
-              HeaderSubtitle
-            </Text>
             <View
-              accessibilityLabel="HeaderTitle"
               style={
                 {
                   "alignItems": "flex-start",
-                  "gap": 4,
-                  "maxWidth": "100%",
-                  "transform": [
-                    {
-                      "rotate": "-3deg",
-                    },
-                  ],
+                  "flexShrink": 1,
+                  "maxWidth": "58%",
                 }
               }
             >
               <Text
-                accessibilityLevel="h3"
+                accessibilityLevel="h4"
                 accessibilityRole="header"
                 numberOfLines={1}
                 style={
@@ -683,155 +857,57 @@ exports[`ThematicHome should render correctly 1`] = `
                     "borderTopRightRadius": 4,
                     "color": "#161617",
                     "fontFamily": "Montserrat-Bold",
-                    "fontSize": 19,
-                    "lineHeight": 30.4,
+                    "fontSize": 17,
+                    "lineHeight": 27.2,
+                    "marginBottom": 4,
                     "maxWidth": "100%",
-                    "paddingBottom": 2,
-                    "paddingLeft": 4,
-                    "paddingRight": 4,
-                    "paddingTop": 2,
+                    "paddingHorizontal": 4,
+                    "paddingVertical": 2,
                   }
                 }
               >
-                HeaderTitle
+                HeaderSubtitle
               </Text>
-            </View>
-          </View>
-          <View
-            style={
-              {
-                "flexShrink": 0,
-              }
-            }
-          >
-            <View>
               <View
-                onLayout={[Function]}
+                accessibilityLabel="HeaderTitle"
                 style={
                   {
-                    "alignSelf": "flex-start",
-                    "position": "relative",
+                    "alignItems": "flex-start",
+                    "gap": 4,
+                    "maxWidth": "100%",
+                    "transform": [
+                      {
+                        "rotate": "-3deg",
+                      },
+                    ],
                   }
                 }
               >
-                <View
-                  accessibilityLabel="Suivre le thème"
-                  accessibilityRole="button"
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": false,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
+                <Text
+                  accessibilityLevel="h3"
+                  accessibilityRole="header"
+                  numberOfLines={1}
                   style={
                     {
-                      "alignItems": "center",
                       "backgroundColor": "#ffffff",
-                      "borderBottomLeftRadius": 8,
-                      "borderBottomRightRadius": 8,
-                      "borderColor": "#90949d",
-                      "borderStyle": "solid",
-                      "borderTopLeftRadius": 8,
-                      "borderTopRightRadius": 8,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "justifyContent": "center",
-                      "opacity": 1,
-                      "paddingBottom": 8,
-                      "paddingLeft": 12,
-                      "paddingRight": 12,
-                      "paddingTop": 8,
-                      "userSelect": "auto",
-                      "width": "auto",
+                      "borderBottomLeftRadius": 4,
+                      "borderBottomRightRadius": 4,
+                      "borderTopLeftRadius": 4,
+                      "borderTopRightRadius": 4,
+                      "color": "#161617",
+                      "fontFamily": "Montserrat-Bold",
+                      "fontSize": 19,
+                      "lineHeight": 30.4,
+                      "maxWidth": "100%",
+                      "paddingBottom": 2,
+                      "paddingLeft": 4,
+                      "paddingRight": 4,
+                      "paddingTop": 2,
                     }
                   }
-                  testID="Suivre le thème"
                 >
-                  <View
-                    gap={8}
-                    hasIcon={true}
-                    isMultiline={false}
-                    style={
-                      {
-                        "alignItems": "center",
-                        "columnGap": 8,
-                        "flexDirection": "row",
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        [
-                          {
-                            "flexShrink": 0,
-                          },
-                          {
-                            "transform": [
-                              {
-                                "rotate": "0deg",
-                              },
-                            ],
-                          },
-                        ]
-                      }
-                    >
-                      <View
-                        height={14}
-                        width={14}
-                      >
-                        <Text>
-                          undefined-SVG-Mock
-                        </Text>
-                      </View>
-                    </View>
-                    <Text
-                      accessibilityLevel="p"
-                      accessibilityRole="text"
-                      style={
-                        [
-                          {
-                            "color": "#161617",
-                            "fontFamily": "Montserrat-SemiBold",
-                            "fontSize": 14,
-                            "lineHeight": 14,
-                          },
-                          {
-                            "color": "#161617",
-                            "flexBasis": undefined,
-                            "flexGrow": undefined,
-                            "flexShrink": 1,
-                            "maxWidth": "100%",
-                            "minWidth": 0,
-                            "textAlign": undefined,
-                          },
-                        ]
-                      }
-                    >
-                      Suivre
-                    </Text>
-                  </View>
-                </View>
+                  HeaderTitle
+                </Text>
               </View>
             </View>
           </View>

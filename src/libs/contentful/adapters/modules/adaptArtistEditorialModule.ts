@@ -8,7 +8,8 @@ export const adaptArtistEditorialModule = (
   // if a mandatory module is unpublished/deleted, we can't handle the module, so we return null
   if (module.fields === undefined) return null
 
-  const offersList = buildOffersParams(module.fields.algoliaParameters, [])
+  const additionalAlgoliaParameters = module.fields.additionalAlgoliaParameters ?? []
+  const offersList = buildOffersParams(module.fields.algoliaParameters, additionalAlgoliaParameters)
 
   if (offersList.length === 0) return null
 

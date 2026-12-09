@@ -4,7 +4,6 @@ import React, { FunctionComponent } from 'react'
 import { Animated } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
-import { SubscribeButtonWithModals } from 'features/home/components/SubscribeButtonWithModals'
 import { getCategoryHeaderBackgroundColor } from 'features/home/helpers/getCategoryColor'
 import { CategoryThematicHeader } from 'features/home/types'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
@@ -15,9 +14,7 @@ const CATEGORY_HEADER_ILLUSTRATION_WIDTH = getSpacing(80)
 const CATEGORY_HEADER_ILLUSTRATION_ASPECT_RATIO = 3 / 2
 const CATEGORY_HEADER_TEXT_MAX_WIDTH = '58%'
 
-type Props = Omit<CategoryThematicHeader, 'type'> & {
-  homeId: string
-}
+type Props = Omit<CategoryThematicHeader, 'type'>
 
 export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
   title,
@@ -25,8 +22,7 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
   subtitle,
   imageUrl,
   color,
-  gradientTranslation,
-  homeId,
+  imageAnimatedHeight,
 }) => {
   const { designSystem } = useTheme()
   const backgroundColor = getCategoryHeaderBackgroundColor(color, designSystem.color.illustration)
@@ -35,41 +31,57 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
     at200PercentZoom: true,
   })
   const titlePartsToDisplay = shouldUseAccessibleLayout ? [title] : (titleParts ?? [title])
+  const backgroundHeight = imageAnimatedHeight ?? getSpacing(CATEGORY_HEADER_HEIGHT)
+  const illustrationTranslation = imageAnimatedHeight
+    ? Animated.subtract(imageAnimatedHeight, getSpacing(CATEGORY_HEADER_HEIGHT))
+    : 0
 
   return (
-    <Container backgroundColor={backgroundColor} testID="CategoryThematicHomeHeaderV2">
-      {imageUrl && !shouldUseAccessibleLayout ? (
-        <AnimatedIllustration
-          accessible={false}
-          source={{ uri: imageUrl }}
-          resizeMode="contain"
-          testID="categoryHeaderIllustration"
-        />
-      ) : null}
-      <AnimatedContent style={{ transform: [{ translateY: gradientTranslation || 0 }] }}>
-        <TextContainer>
-          {subtitle ? <Subtitle numberOfLines={1}>{subtitle}</Subtitle> : null}
-          <TitleContainer accessibilityLabel={title}>
-            {titlePartsToDisplay.map((titlePart, index) => (
-              <Title key={`${titlePart}-${index}`} numberOfLines={1}>
-                {titlePart}
-              </Title>
-            ))}
-          </TitleContainer>
-        </TextContainer>
-        <SubscribeButtonContainer>
-          <SubscribeButtonWithModals homeId={homeId} />
-        </SubscribeButtonContainer>
-      </AnimatedContent>
+    <Container testID="CategoryThematicHomeHeaderV2">
+      <AnimatedBackground backgroundColor={backgroundColor} style={{ height: backgroundHeight }}>
+        {imageUrl && !shouldUseAccessibleLayout ? (
+          <AnimatedIllustration
+            accessible={false}
+            source={{ uri: imageUrl }}
+            resizeMode="contain"
+            style={{ transform: [{ translateY: illustrationTranslation }] }}
+            testID="categoryHeaderIllustration"
+          />
+        ) : null}
+        <AnimatedContent>
+          <TextContainer>
+            {subtitle ? <Subtitle numberOfLines={1}>{subtitle}</Subtitle> : null}
+            <TitleContainer accessibilityLabel={title}>
+              {titlePartsToDisplay.map((titlePart, index) => (
+                <Title key={`${titlePart}-${index}`} numberOfLines={1}>
+                  {titlePart}
+                </Title>
+              ))}
+            </TitleContainer>
+          </TextContainer>
+        </AnimatedContent>
+      </AnimatedBackground>
     </Container>
   )
 }
 
-const Container = styled.View<{ backgroundColor: string }>(({ backgroundColor }) => ({
+const Container = styled.View({
   height: getSpacing(CATEGORY_HEADER_HEIGHT),
+  position: 'relative',
+  overflow: 'visible',
+})
+
+const Background = styled.View<{ backgroundColor: string }>(({ backgroundColor, theme }) => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
   backgroundColor,
   overflow: 'hidden',
+  borderBottomRightRadius: theme.designSystem.size.spacing['4xl'],
 }))
+
+const AnimatedBackground = Animated.createAnimatedComponent(Background)
 
 const Illustration = styled(FastImage)({
   position: 'absolute',
@@ -86,10 +98,6 @@ const AnimatedContent = styled(Animated.View)(({ theme }) => ({
   right: theme.designSystem.size.spacing.xl,
   bottom: theme.designSystem.size.spacing.xl,
   left: theme.designSystem.size.spacing.xl,
-  flexDirection: 'row',
-  alignItems: 'flex-end',
-  justifyContent: 'space-between',
-  gap: theme.designSystem.size.spacing.s,
 }))
 
 const TextContainer = styled.View({
@@ -125,7 +133,3 @@ const Subtitle = styled(Typo.Title4)(({ theme }) => ({
   paddingHorizontal: theme.designSystem.size.spacing.xs,
   paddingVertical: theme.designSystem.size.spacing['2xs'],
 }))
-
-const SubscribeButtonContainer = styled.View({
-  flexShrink: 0,
-})

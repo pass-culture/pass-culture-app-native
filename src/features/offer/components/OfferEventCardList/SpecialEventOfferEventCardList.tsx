@@ -22,10 +22,12 @@ export const SpecialEventOfferEventCardList: FC<Props> = ({ offer, selectedDate 
 
   const { selectedScreeningStock } = useSpecialEventMovieScreeningCalendar(stocks, selectedDate)
 
-  const { bookingData, selectedDateScreenings } = useSelectedDateSpecialEventScreening(
+  const { bookingData, selectedDateScreenings } = useSelectedDateSpecialEventScreening({
     selectedScreeningStock,
-    isExternalBookingsDisabled
-  )
+    offerId: offer.id,
+    origin: 'offer',
+    isExternalBookingsDisabled,
+  })
 
   const {
     onPress: onPressOfferCTA,

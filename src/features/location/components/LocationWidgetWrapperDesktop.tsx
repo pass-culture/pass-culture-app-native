@@ -30,7 +30,7 @@ export const LocationWidgetWrapperDesktop: React.FC<LocationWidgetWrapperDesktop
   const { navigate } = useNavigation<UseNavigationType>()
 
   const locationModalScreen: RootScreenNames =
-    screenOrigin === ScreenOrigin.HOME ? 'HomeLocationModal' : 'SearchLocationModal'
+    screenOrigin === ScreenOrigin.SEARCH ? 'SearchLocationModal' : 'HomeLocationModal'
 
   const onPressLocationButton = () => {
     navigate(locationModalScreen)

@@ -1,6 +1,4 @@
-import { SearchResponse } from 'algoliasearch/lite'
-import React, { ReactNode } from 'react'
-import { ViewToken } from 'react-native'
+import React from 'react'
 
 import {
   GenreType,
@@ -12,14 +10,13 @@ import {
 } from 'api/gen'
 import { DisabilitiesProperties } from 'features/accessibility/types'
 import { DATE_FILTER_OPTIONS } from 'features/search/enums'
-import { Artist, Venue } from 'features/venue/types'
+import { Venue } from 'features/venue/types'
 import { BuildLocationParameterParams } from 'libs/algolia/fetchAlgolia/buildAlgoliaParameters/buildLocationParameter'
-import { AlgoliaVenue, SearchQueryParameters } from 'libs/algolia/types'
+import { SearchQueryParameters } from 'libs/algolia/types'
 import { CustomRemoteConfig } from 'libs/firebase/remoteConfig/remoteConfig.types'
 import { LocationMode } from 'libs/location/types'
 import { SuggestedPlace } from 'libs/place/types'
 import { Range } from 'libs/typesUtils/typeHelpers'
-import { Offer } from 'shared/offer/types'
 import { ColorsType } from 'theme/types'
 import { AccessibleIcon } from 'ui/svg/icons/types'
 interface SelectedDate {
@@ -81,29 +78,6 @@ export type DescriptionContext = {
 type VenueUserTitleRule = { venue_playlist_title: string }
 type VenueUserData = VenueUserTitleRule | undefined
 export type VenuesUserData = VenueUserData[] | undefined
-
-export interface SearchListProps {
-  nbHits: number
-  hits: SearchOfferHits
-  venuesUserData: VenuesUserData
-  renderItem: ({ item, index }: { item: Offer; index: number }) => React.JSX.Element
-  autoScrollEnabled: boolean
-  refreshing: boolean
-  onRefresh: (() => void) | null | undefined
-  onEndReached: () => void
-  userData: SearchResponse<Offer[]>['userData']
-  onScroll?: () => void
-  onPress?: () => void
-  artistSection?: ReactNode
-  numColumns?: number
-  isGridLayout?: boolean
-  shouldDisplayGridList?: boolean
-  setGridListLayout?: React.Dispatch<React.SetStateAction<GridListLayout>>
-  onViewableItemsChanged?: (info: {
-    viewableItems: ViewToken<unknown>[]
-    changed: ViewToken<unknown>[]
-  }) => void
-}
 
 export type CreateHistoryItem = {
   query: string
@@ -168,12 +142,4 @@ export type FetchSearchResultsArgs = {
   isUserUnderage: boolean
   disabilitiesProperties: DisabilitiesProperties
   aroundPrecision?: CustomRemoteConfig['aroundPrecision']
-}
-
-export type SearchOfferHits = {
-  offers: Offer[]
-  venueNotOpenToPublic: AlgoliaVenue[]
-  venues: AlgoliaVenue[]
-  artists: Artist[]
-  duplicatedOffers: Offer[]
 }

@@ -103,6 +103,13 @@ export const useCookies = () => {
 const setConsentAndChoiceDateTime = (cookies: CookiesConsent) => {
   const { setCookiesConsentState } = useCookiesConsentStore.getState()
 
+  // Checked before starting the tracking: an expired consent is no longer a valid acceptance
+  if (cookies.choiceDatetime && isConsentChoiceExpired(new Date(cookies.choiceDatetime))) {
+    void removeCookiesConsentAndChoiceDate(cookies)
+    setCookiesConsentState({ state: ConsentState.UNKNOWN })
+    return
+  }
+
   if (cookies.consent) {
     setCookiesConsentState({
       state: ConsentState.HAS_CONSENT,
@@ -110,11 +117,6 @@ const setConsentAndChoiceDateTime = (cookies: CookiesConsent) => {
     })
     startTrackingAcceptedCookies(cookies.consent.accepted, false)
   } else {
-    setCookiesConsentState({ state: ConsentState.UNKNOWN })
-  }
-
-  if (cookies.choiceDatetime && isConsentChoiceExpired(new Date(cookies.choiceDatetime))) {
-    void removeCookiesConsentAndChoiceDate(cookies)
     setCookiesConsentState({ state: ConsentState.UNKNOWN })
   }
 }
