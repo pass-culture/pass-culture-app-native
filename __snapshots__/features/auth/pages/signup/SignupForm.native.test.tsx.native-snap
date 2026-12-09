@@ -197,7 +197,7 @@ exports[`Signup Form For each step should render correctly for step 1/5 1`] = `
       accessibilityValue={
         {
           "max": 5,
-          "min": 1,
+          "min": 0,
           "now": 1,
           "text": "Étape 1 sur 5",
         }
@@ -206,7 +206,6 @@ exports[`Signup Form For each step should render correctly for step 1/5 1`] = `
       aria-valuemax={5}
       aria-valuemin={1}
       aria-valuenow={1}
-      aria-valuetext="Étape 1 sur 5"
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -229,7 +228,7 @@ exports[`Signup Form For each step should render correctly for step 1/5 1`] = `
             "width": "0%",
           }
         }
-        width={20}
+        width={0}
       />
     </View>
   </View>
@@ -897,7 +896,7 @@ exports[`Signup Form For each step should render correctly for step 2/5 1`] = `
       accessibilityValue={
         {
           "max": 5,
-          "min": 1,
+          "min": 0,
           "now": 2,
           "text": "Étape 2 sur 5",
         }
@@ -906,7 +905,6 @@ exports[`Signup Form For each step should render correctly for step 2/5 1`] = `
       aria-valuemax={5}
       aria-valuemin={1}
       aria-valuenow={2}
-      aria-valuetext="Étape 2 sur 5"
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -926,10 +924,10 @@ exports[`Signup Form For each step should render correctly for step 2/5 1`] = `
             "borderTopRightRadius": 3,
             "height": "100%",
             "overflow": "hidden",
-            "width": "20%",
+            "width": "0%",
           }
         }
-        width={40}
+        width={25}
       />
     </View>
   </View>
@@ -1718,7 +1716,7 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
       accessibilityValue={
         {
           "max": 5,
-          "min": 1,
+          "min": 0,
           "now": 3,
           "text": "Étape 3 sur 5",
         }
@@ -1727,7 +1725,6 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
       aria-valuemax={5}
       aria-valuemin={1}
       aria-valuenow={3}
-      aria-valuetext="Étape 3 sur 5"
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -1747,10 +1744,10 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
             "borderTopRightRadius": 3,
             "height": "100%",
             "overflow": "hidden",
-            "width": "40%",
+            "width": "25%",
           }
         }
-        width={60}
+        width={50}
       />
     </View>
   </View>
@@ -3008,7 +3005,7 @@ exports[`Signup Form For each step should render correctly for step 4/5 1`] = `
       accessibilityValue={
         {
           "max": 5,
-          "min": 1,
+          "min": 0,
           "now": 4,
           "text": "Étape 4 sur 5",
         }
@@ -3017,7 +3014,6 @@ exports[`Signup Form For each step should render correctly for step 4/5 1`] = `
       aria-valuemax={5}
       aria-valuemin={1}
       aria-valuenow={4}
-      aria-valuetext="Étape 4 sur 5"
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -3037,10 +3033,10 @@ exports[`Signup Form For each step should render correctly for step 4/5 1`] = `
             "borderTopRightRadius": 3,
             "height": "100%",
             "overflow": "hidden",
-            "width": "60%",
+            "width": "50%",
           }
         }
-        width={80}
+        width={75}
       />
     </View>
   </View>
