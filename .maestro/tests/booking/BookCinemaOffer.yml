@@ -21,6 +21,10 @@ onFlowComplete:
 - runFlow: ../common/lifecycle/LaunchApp.yml
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 
+- runFlow: ../common/navigation/GoToSearchFromTabBar.yml
+- assertVisible: 'Rechercher'
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
 - openLink: ${output.offerDeeplink}
 - waitForAnimationToEnd
 

@@ -16,6 +16,7 @@ onFlowStart:
 - runFlow: ../common/navigation/GoToSearchFromTabBar.yml
 
 - assertVisible: 'Rechercher'
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
 
 - scrollUntilVisible:
     element:

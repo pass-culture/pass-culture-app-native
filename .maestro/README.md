@@ -139,7 +139,7 @@ Les flows réutilisables sont organisés par catégorie dans `tests/common/` :
 - **`deeplinks/`** — navigation par deeplink vers les écrans principaux. `DeepLink.js` doit toujours être appelé en `onFlowStart`. Les deeplinks utilisent le schéma `URL_PREFIX` du `.env` (`passculturestaging://`, `passculturetesting://`), identique sur iOS et Android : sur iOS, `clearState` réinstalle l'app et les universal links (`https://`) s'ouvrent alors aléatoirement dans Safari. `OpenDeeplink.yml` ouvre le lien passé en `LINK` et valide la popup iOS « Ouvrir dans … ? » affichée au premier lien après installation
 - **`navigation/`** — interactions de navigation récurrentes (tab bar, retour)
 - **`cookies/`** — gestion du bandeau cookies
-- **`helpers/`** — génération de données de test via l'API E2E (`generateUser.js`, `generateOffer.js`, `deactivateOffer.js`, `generateBonusQFResponse.js`, `generateBonusDisabilityResponse.js`, voir sections dédiées)
+- **`helpers/`** — génération de données de test via l'API E2E (`generateUser.js`, `generateOffer.js`, `deactivateOffer.js`, `generateBonusQFResponse.js`, `generateBonusDisabilityResponse.js`, voir sections dédiées), et `SetEverywhereFromSearch.yml` qui remplace « Ma position » par « France entière » dans la modale de localisation de la Recherche
 - **`assertions/`** — assertions réutilisables
 - **`analytics/`** — vérification des events envoyés au serveur mock analytics
 
