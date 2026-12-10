@@ -2,6 +2,7 @@ import React, { memo } from 'react'
 
 import { AttachedOfferCard } from 'features/home/components/AttachedModuleCard/AttachedOfferCard'
 import { MarketingBlock } from 'features/home/components/modules/marketing/MarketingBlock'
+import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { triggerConsultOfferLog } from 'libs/analytics/helpers/triggerLogConsultOffer/triggerConsultOfferLog'
 import { formatBookingAllowedDatetime } from 'libs/parsers/formatDates'
 import { Offer } from 'shared/offer/types'
@@ -13,6 +14,7 @@ type AttachedOfferCardProps = {
   homeEntryId?: string
   backgroundImageUrl?: string
   shouldDisplayBookingAllowedDatetime?: boolean
+  trackingOrigin?: Referrals
 }
 
 const UnmemoizedMarketingBlockExclusivity = ({
@@ -21,12 +23,13 @@ const UnmemoizedMarketingBlockExclusivity = ({
   homeEntryId,
   backgroundImageUrl,
   shouldDisplayBookingAllowedDatetime,
+  trackingOrigin = 'home',
 }: AttachedOfferCardProps) => {
   const logConsultOffer = () => {
     triggerConsultOfferLog({
       offerId: Number.parseInt(offer.objectID),
       venueId: offer.venue.id,
-      from: 'home',
+      from: trackingOrigin,
       homeEntryId,
       moduleName: offer.offer.name,
       moduleId,

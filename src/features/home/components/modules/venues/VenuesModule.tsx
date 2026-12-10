@@ -19,9 +19,10 @@ type VenuesModuleProps = {
   moduleId: string
   displayParameters: DisplayParametersFields
   venuesParameters: VenuesModuleParameters
-  homeEntryId: string | undefined
+  homeEntryId: string
   index: number
   data?: ModuleData
+  trackingOrigin?: 'home' | 'search'
 }
 
 const ITEM_HEIGHT = LENGTH_S
@@ -36,6 +37,7 @@ export const VenuesModule = ({
   index,
   homeEntryId,
   data,
+  trackingOrigin = 'home',
 }: VenuesModuleProps) => {
   const moduleName = displayParameters.title
   const { playlistItems = [] } = data ?? { playlistItems: [] }
@@ -50,9 +52,10 @@ export const VenuesModule = ({
         width={width}
         height={height}
         originDetails={isExclusiveVolunteering ? 'volunteeringPlaylist' : undefined}
+        trackingOrigin={trackingOrigin}
       />
     ),
-    [moduleName, moduleId, homeEntryId, isExclusiveVolunteering]
+    [moduleName, moduleId, homeEntryId, isExclusiveVolunteering, trackingOrigin]
   )
 
   const shouldModuleBeDisplayed = playlistItems.length > displayParameters.minOffers
@@ -68,23 +71,26 @@ export const VenuesModule = ({
     [homeEntryId, index, shouldModuleBeDisplayed]
   )
 
-  useEffect(() => {
-    if (shouldModuleBeDisplayed) {
-      void analytics.logModuleDisplayedOnHomepage({
-        moduleId,
-        moduleType: ContentTypes.VENUES_PLAYLIST,
-        index,
-        homeEntryId,
-        venues: (playlistItems as VenueHit[]).map((item) => String(item.id)),
-      })
-    }
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (shouldModuleBeDisplayed && trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId,
+          moduleType: ContentTypes.VENUES_PLAYLIST,
+          index,
+          homeEntryId,
+          venues: (playlistItems as VenueHit[]).map((item) => String(item.id)),
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shouldModuleBeDisplayed])
+    [shouldModuleBeDisplayed, trackingOrigin]
+  )
 
   if (!shouldModuleBeDisplayed) return null
 
   const onBeforeNavigate = () =>
-    void analytics.logClickSeeAll({ type: 'venues', moduleName, moduleId, from: 'home' })
+    void analytics.logClickSeeAll({ type: 'venues', moduleName, moduleId, from: trackingOrigin })
 
   const navigateToVerticalPlaylist = {
     screen: 'VerticalPlaylistVenues' as const,
@@ -106,7 +112,7 @@ export const VenuesModule = ({
         onItemViewed={({ index: itemIndex, item }) => {
           if (!homeEntryId) return
           void analytics.logViewItem({
-            origin: 'home',
+            origin: trackingOrigin,
             playlistIndex,
             index: itemIndex,
             type: 'venue',

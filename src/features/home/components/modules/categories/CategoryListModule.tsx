@@ -22,6 +22,7 @@ type CategoryListProps = {
   categoryBlockList: CategoryBlockData[]
   index: number
   homeEntryId: string
+  trackingOrigin?: 'home' | 'search'
 }
 
 const BLOCK_HEIGHT = getSpacing(25)
@@ -37,6 +38,7 @@ export const CategoryListModule = ({
   categoryBlockList,
   index,
   homeEntryId,
+  trackingOrigin = 'home',
 }: CategoryListProps) => {
   const mobileMinWidth = useMobileFontScaleToDisplay({
     default: MOBILE_MIN_WIDTH,
@@ -49,14 +51,29 @@ export const CategoryListModule = ({
     RemoteStoreFeatureFlags.WIP_NEW_CATEGORY_BLOCKS_HOME
   )
 
-  useEffect(() => {
-    void analytics.logModuleDisplayedOnHomepage({
-      moduleId: id,
-      moduleType: ContentTypes.CATEGORY_LIST,
-      index,
-      homeEntryId,
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId: id,
+          moduleType: ContentTypes.CATEGORY_LIST,
+          index,
+          homeEntryId,
+        })
+      }
+    },
+    [id, homeEntryId, index, trackingOrigin]
+  )
+
+  const logCategoryBlockClicked = (item: CategoryBlockData) => {
+    void analytics.logCategoryBlockClicked({
+      moduleId: item.id,
+      moduleListID: id,
+      entryId: homeEntryId,
+      toEntryId: item.homeEntryId,
+      from: trackingOrigin,
     })
-  }, [id, homeEntryId, index])
+  }
 
   return (
     <Container>
@@ -80,14 +97,7 @@ export const CategoryListModule = ({
               mobileMinWidth={mobileMinWidth}
               fillColor={fillFromDesignSystem || categoryColorMapping.fill}
               borderColor={borderFromDesignSystem || categoryColorMapping.border}
-              onBeforeNavigate={() => {
-                void analytics.logCategoryBlockClicked({
-                  moduleId: item.id,
-                  moduleListID: id,
-                  entryId: homeEntryId,
-                  toEntryId: item.homeEntryId,
-                })
-              }}
+              onBeforeNavigate={() => logCategoryBlockClicked(item)}
               navigateTo={{
                 screen: 'ThematicHome',
                 params: {
@@ -112,14 +122,7 @@ export const CategoryListModule = ({
               mobileMinWidth={mobileMinWidth}
               fillColor={fillFromDesignSystem || categoryColorMapping.fill}
               borderColor={borderFromDesignSystem || categoryColorMapping.border}
-              onBeforeNavigate={() => {
-                void analytics.logCategoryBlockClicked({
-                  moduleId: item.id,
-                  moduleListID: id,
-                  entryId: homeEntryId,
-                  toEntryId: item.homeEntryId,
-                })
-              }}
+              onBeforeNavigate={() => logCategoryBlockClicked(item)}
               navigateTo={{
                 screen: 'ThematicHome',
                 params: {

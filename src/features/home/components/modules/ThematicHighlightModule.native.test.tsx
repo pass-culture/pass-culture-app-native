@@ -30,7 +30,25 @@ describe('ThematicHighlightModule', () => {
     expect(analytics.logHighlightBlockClicked).toHaveBeenNthCalledWith(1, {
       moduleId: id,
       entryId: homeEntryId,
+      from: 'home',
       toEntryId: toThematicHomeEntryId,
+    })
+  })
+
+  it('should include the search context when logging a highlight click', async () => {
+    renderThematicHighlightModule({
+      index: 0,
+      ...baseThematicHighlightModule,
+      trackingOrigin: 'search',
+    })
+
+    await userEvent.press(screen.getByText(baseThematicHighlightModule.title))
+
+    expect(analytics.logHighlightBlockClicked).toHaveBeenNthCalledWith(1, {
+      moduleId: id,
+      entryId: homeEntryId,
+      toEntryId: toThematicHomeEntryId,
+      from: 'search',
     })
   })
 })

@@ -211,6 +211,7 @@ export const screenParamsParser: ParamsParsers = {
     transcription: identityFn,
     thematicHomeEntryId: identityFn,
     thematicHomeTitle: identityFn,
+    trackingOrigin: identityFn,
   },
 }
 

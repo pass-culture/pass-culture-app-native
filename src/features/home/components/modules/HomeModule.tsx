@@ -35,12 +35,14 @@ const UnmemoizedModule = ({
   homeEntryId,
   data,
   videoModuleId,
+  trackingOrigin = 'home',
 }: {
   item: HomepageModule
   index: number
   homeEntryId: string
   data?: ModuleData
   videoModuleId?: string
+  trackingOrigin?: 'home' | 'search'
 }) => {
   /* eslint-disable @typescript-eslint/no-explicit-any */
   const ComponentModule: any = modules[item.type]
@@ -54,6 +56,7 @@ const UnmemoizedModule = ({
       moduleId={item.id}
       data={data}
       shouldShowModal={item.id === videoModuleId}
+      trackingOrigin={trackingOrigin}
     />
   )
 }

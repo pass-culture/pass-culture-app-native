@@ -7,6 +7,7 @@ import styled from 'styled-components/native'
 import { VenueResponse } from 'api/gen'
 import { ActivityLocationIcon } from 'features/home/components/modules/venues/ActivityLocationIcon'
 import { VenueDetails } from 'features/home/components/modules/venues/VenueDetails'
+import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { VenueHit } from 'libs/algolia/types'
 import { analytics } from 'libs/analytics/provider'
 import { useHandleFocus } from 'libs/hooks/useHandleFocus'
@@ -29,6 +30,7 @@ export interface VenueTileProps {
   width: number
   height: number
   originDetails?: string
+  trackingOrigin?: Referrals
 }
 
 const mergeVenueData =
@@ -63,7 +65,7 @@ const UnmemoizedVenueTile = (props: VenueTileProps) => {
       venueId: venue.id.toString(),
       moduleId: props.moduleId,
       moduleName: props.moduleName,
-      from: 'home',
+      from: props.trackingOrigin ?? 'home',
       homeEntryId: props.homeEntryId,
       originDetails: props.originDetails,
     })

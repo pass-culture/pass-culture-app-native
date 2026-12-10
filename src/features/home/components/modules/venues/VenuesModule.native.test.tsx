@@ -86,6 +86,16 @@ describe('VenuesModule component', () => {
   })
 })
 
-const renderVenuesModule = (
-  additionalProps: { data?: ModuleData; displayParameters?: DisplayParametersFields } = {}
-) => render(reactQueryProviderHOC(<VenuesModule {...props} {...additionalProps} />))
+const renderVenuesModule = ({
+  trackingOrigin = 'home',
+  ...additionalProps
+}: {
+  data?: ModuleData
+  displayParameters?: DisplayParametersFields
+  trackingOrigin?: 'home' | 'search'
+} = {}) =>
+  render(
+    reactQueryProviderHOC(
+      <VenuesModule {...props} {...additionalProps} trackingOrigin={trackingOrigin} />
+    )
+  )

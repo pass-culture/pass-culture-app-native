@@ -17,6 +17,7 @@ export type ThematicHighlightModuleProps = {
   toThematicHomeEntryId: string
   index: number
   homeEntryId: string
+  trackingOrigin?: 'home' | 'search'
 }
 
 export const ThematicHighlightModule: FunctionComponent<ThematicHighlightModuleProps> = ({
@@ -29,32 +30,39 @@ export const ThematicHighlightModule: FunctionComponent<ThematicHighlightModuleP
   toThematicHomeEntryId,
   index,
   homeEntryId,
+  trackingOrigin = 'home',
 }) => {
   const isAlreadyEnded = isBefore(endingDate, new Date())
   const shouldHideModule = isAlreadyEnded
 
-  useEffect(() => {
-    !shouldHideModule &&
-      void analytics.logModuleDisplayedOnHomepage({
-        moduleId: id,
-        moduleType: ContentTypes.THEMATIC_HIGHLIGHT,
-        index,
-        homeEntryId,
-      })
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (!shouldHideModule && trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId: id,
+          moduleType: ContentTypes.THEMATIC_HIGHLIGHT,
+          index,
+          homeEntryId,
+        })
+      }
+    },
     // should send analytics event only once
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    []
+  )
 
   if (shouldHideModule) return null
 
   const dateRange = computeDateRangeDisplay(beginningDate, endingDate)
 
-  const sendAnalyticsOnPress = () =>
-    analytics.logHighlightBlockClicked({
+  const sendAnalyticsOnPress = () => {
+    void analytics.logHighlightBlockClicked({
       moduleId: id,
       entryId: homeEntryId,
       toEntryId: toThematicHomeEntryId,
+      from: trackingOrigin,
     })
+  }
 
   return (
     <Container testID="new-highlight-module-container">

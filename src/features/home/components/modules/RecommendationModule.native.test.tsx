@@ -166,7 +166,8 @@ describe('RecommendationModule', () => {
 
 const renderRecommendationModule = (
   additionalDisplayParams?: DisplayParametersFields,
-  recommendationParameters?: RecommendedOffersParameters
+  recommendationParameters?: RecommendedOffersParameters,
+  trackingOrigin: 'home' | 'search' = 'home'
 ) =>
   render(
     reactQueryProviderHOC(
@@ -176,6 +177,7 @@ const renderRecommendationModule = (
         homeEntryId="xyz"
         displayParameters={additionalDisplayParams || displayParameters}
         recommendationParameters={recommendationParameters}
+        trackingOrigin={trackingOrigin}
       />
     )
   )

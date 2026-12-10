@@ -55,7 +55,31 @@ describe('CategoryListModule', () => {
       moduleId: '2',
       moduleListID: '123',
       entryId: 'homeEntryId',
+      from: 'home',
       toEntryId: '6DCThxvbPFKAo04SVRZtwY',
+    })
+  })
+
+  it('should include the search origin when a categoryBlock is clicked from search', async () => {
+    render(
+      <CategoryListModule
+        id="123"
+        title="module"
+        categoryBlockList={categoryBlockList}
+        index={1}
+        homeEntryId="homeEntryId"
+        trackingOrigin="search"
+      />
+    )
+
+    await user.press(screen.getByText('Toto au cinéma'.toUpperCase()))
+
+    expect(analytics.logCategoryBlockClicked).toHaveBeenCalledWith({
+      moduleId: '2',
+      moduleListID: '123',
+      entryId: 'homeEntryId',
+      toEntryId: '6DCThxvbPFKAo04SVRZtwY',
+      from: 'search',
     })
   })
 

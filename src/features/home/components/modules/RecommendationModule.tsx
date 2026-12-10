@@ -25,12 +25,20 @@ type RecommendationModuleProps = {
   index: number
   recommendationParameters?: RecommendedOffersParameters
   homeEntryId: string | undefined
+  trackingOrigin?: 'home' | 'search'
 }
 
 const keyExtractor = (item: Offer) => item.objectID
 
 export const RecommendationModule = (props: RecommendationModuleProps) => {
-  const { displayParameters, index, recommendationParameters, moduleId, homeEntryId } = props
+  const {
+    displayParameters,
+    index,
+    recommendationParameters,
+    moduleId,
+    homeEntryId,
+    trackingOrigin = 'home',
+  } = props
   const position = useUserLocation()
   const { user: profile } = useAuthContext()
   const { offers, recommendationApiParams } = useHomeRecommendedOffers(
@@ -62,21 +70,24 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
   const searchParams = { hitsPerPage: 20 }
   const searchTabConfig = getSearchPropConfig('SearchResults', searchParams)
   const onBeforeNavigate = () =>
-    analytics.logClickSeeAll({ type: 'offers', moduleName, moduleId, from: 'home' })
+    analytics.logClickSeeAll({ type: 'offers', moduleName, moduleId, from: trackingOrigin })
 
-  useEffect(() => {
-    if (shouldModuleBeDisplayed) {
-      void analytics.logModuleDisplayedOnHomepage({
-        call_id: recommendationApiParams?.callId,
-        moduleId,
-        moduleType: ContentTypes.RECOMMENDATION,
-        index,
-        homeEntryId,
-        offers: offers.map((offer) => offer.objectID),
-      })
-    }
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (shouldModuleBeDisplayed && trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          call_id: recommendationApiParams?.callId,
+          moduleId,
+          moduleType: ContentTypes.RECOMMENDATION,
+          index,
+          homeEntryId,
+          offers: offers.map((offer) => offer.objectID),
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shouldModuleBeDisplayed])
+    [shouldModuleBeDisplayed, trackingOrigin]
+  )
 
   const renderItem: CustomListRenderItem<Offer> = useCallback(
     ({ item, width, height }) => (
@@ -89,10 +100,10 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
         homeEntryId={homeEntryId}
         apiRecoParams={recommendationApiParams}
         playlistType={playlistType}
-        analyticsFrom="home"
+        analyticsFrom={trackingOrigin}
       />
     ),
-    [moduleId, moduleName, recommendationApiParams, homeEntryId, playlistType]
+    [moduleId, moduleName, homeEntryId, recommendationApiParams, playlistType, trackingOrigin]
   )
 
   const { itemWidth, itemHeight } = getPlaylistItemDimensionsFromLayout(displayParameters.layout)
@@ -117,7 +128,7 @@ export const RecommendationModule = (props: RecommendationModuleProps) => {
       onItemViewed={({ index: itemIndex, item }) => {
         if (!homeEntryId) return
         void analytics.logViewItem({
-          origin: 'home',
+          origin: trackingOrigin,
           playlistIndex,
           index: itemIndex,
           type: 'offer',

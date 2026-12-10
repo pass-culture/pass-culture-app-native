@@ -211,6 +211,7 @@ export const ThematicHome: FunctionComponent = () => {
         onScroll={onScroll}
         videoModuleId={videoModuleId}
         footer={Footer}
+        trackingOrigin="home"
       />
 
       {/* ThematicHomeHeader is called after Body to implement the BlurView for iOS */}

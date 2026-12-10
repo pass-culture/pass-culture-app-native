@@ -64,6 +64,18 @@ describe('VideoModule', () => {
     })
   })
 
+  it('should pass tracking origin to the video page', async () => {
+    mockUseVideoOffersQuery.mockReturnValueOnce({ offers: [offerFixture] })
+    renderVideoModule({ trackingOrigin: 'search' })
+
+    await user.press(screen.getByTestId('video-thumbnail'))
+
+    expect(navigate).toHaveBeenCalledWith(
+      'VideoModulePage',
+      expect.objectContaining({ trackingOrigin: 'search' })
+    )
+  })
+
   it('should log ModuleDisplayedOnHomePage event when seeing the module', async () => {
     mockUseVideoOffersQuery.mockReturnValueOnce({ offers: [offerFixture] })
     renderVideoModule({})
@@ -238,6 +250,7 @@ function renderVideoModule({
   isDesktopViewport,
   thematicHomeEntryId,
   thematicHomeTitle,
+  trackingOrigin,
 }: RenderVideoModuleType) {
   render(
     reactQueryProviderHOC(
@@ -248,6 +261,7 @@ function renderVideoModule({
         shouldShowModal={false}
         thematicHomeEntryId={thematicHomeEntryId}
         thematicHomeTitle={thematicHomeTitle}
+        trackingOrigin={trackingOrigin}
       />
     ),
     {

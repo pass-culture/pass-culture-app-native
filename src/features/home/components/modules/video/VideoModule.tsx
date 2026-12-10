@@ -16,6 +16,7 @@ interface VideoModuleBaseProps extends VideoModuleType {
   index: number
   homeEntryId: string
   shouldShowModal: boolean
+  trackingOrigin?: 'home' | 'search'
 }
 
 const VideoModuleContent: FunctionComponent<VideoModuleProps> = (props) => {
@@ -41,26 +42,30 @@ export const VideoModule: FunctionComponent<VideoModuleBaseProps> = (props) => {
 
   const shouldModuleBeDisplayed = offers.length > 0
   const isMultiOffer = offers.length > 1
+  const from = props.trackingOrigin ?? 'home'
 
-  useEffect(() => {
-    if (shouldModuleBeDisplayed) {
-      void analytics.logModuleDisplayedOnHomepage({
-        moduleId: props.id,
-        moduleType: ContentTypes.VIDEO,
-        index: props.index,
-        homeEntryId: props.homeEntryId,
-        offers: offers.length ? offers.map((offer) => offer.objectID) : undefined,
-      })
-    }
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (shouldModuleBeDisplayed && from === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId: props.id,
+          moduleType: ContentTypes.VIDEO,
+          index: props.index,
+          homeEntryId: props.homeEntryId,
+          offers: offers.length ? offers.map((offer) => offer.objectID) : undefined,
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shouldModuleBeDisplayed])
+    [from, shouldModuleBeDisplayed]
+  )
 
   if (!shouldModuleBeDisplayed) return null
 
   const analyticsParams: OfferAnalyticsParams = {
     moduleId: props.id,
     moduleName: props.title,
-    from: 'home',
+    from,
     homeEntryId: props.homeEntryId,
   }
 
@@ -82,6 +87,7 @@ export const VideoModule: FunctionComponent<VideoModuleBaseProps> = (props) => {
     transcription: props.transcription,
     thematicHomeEntryId: props.thematicHomeEntryId,
     thematicHomeTitle: props.thematicHomeTitle,
+    trackingOrigin: props.trackingOrigin,
   }
 
   const navigateToVideoModulePage: InternalNavigationProps['navigateTo'] = {

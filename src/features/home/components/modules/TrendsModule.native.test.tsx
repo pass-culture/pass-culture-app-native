@@ -119,8 +119,27 @@ describe('TrendsModule', () => {
     expect(analytics.logTrendsBlockClicked).toHaveBeenCalledWith({
       moduleListID: 'g6VpeYbOosfALeqR55Ah6',
       entryId: '4Fs4egA8G2z3fHgU2XQj3h',
+      from: 'home',
       moduleId: '16ZgVwnOXvVc0N8ko9Kius',
       toEntryId: '7qcfqY5zFesLVO5fMb4cqm',
+    })
+  })
+
+  it('should include the search context when logging a trend click', async () => {
+    render(
+      reactQueryProviderHOC(
+        <TrendsModule {...formattedTrendsModule} {...trackingProps} trackingOrigin="search" />
+      )
+    )
+
+    await user.press(screen.getByText('Tendance 1'))
+
+    expect(analytics.logTrendsBlockClicked).toHaveBeenCalledWith({
+      moduleListID: formattedTrendsModule.id,
+      entryId: '4Fs4egA8G2z3fHgU2XQj3h',
+      moduleId: '16ZgVwnOXvVc0N8ko9Kius',
+      toEntryId: '7qcfqY5zFesLVO5fMb4cqm',
+      from: 'search',
     })
   })
 
@@ -132,6 +151,7 @@ describe('TrendsModule', () => {
     expect(analytics.logTrendsBlockClicked).toHaveBeenCalledWith({
       moduleListID: 'g6VpeYbOosfALeqR55Ah6',
       entryId: '4Fs4egA8G2z3fHgU2XQj3h',
+      from: 'home',
       moduleId: '6dn0unOv4tRBNfOebVHOOy',
       toEntryId: '7qcfqY5zFesLVO5fMb4cqm',
     })

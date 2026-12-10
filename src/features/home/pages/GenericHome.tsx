@@ -49,31 +49,46 @@ import { Spacer } from 'ui/theme'
 import { createInMemoryScreenSeenCountTriggerStorage } from '../api/inMemoryScreenSeenTriggerStorage'
 import { getScreenSeenCount, ScreenSeenCount } from '../helpers/getScreenSeenCount'
 
-type GenericHomeProps = {
+export type GenericHomeScrollHandler = (event: NativeSyntheticEvent<NativeScrollEvent>) => void
+
+type GenericHomeBaseProps = {
   Header: React.JSX.Element
   HomeBanner?: React.JSX.Element
   modules: HomepageModule[]
-  homeId: string
   thematicHeader?: ThematicHeader
   shouldDisplayScrollToTop?: boolean
   onScroll?: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => void
   videoModuleId?: string
   statusBar?: React.JSX.Element
   footer?: React.JSX.Element
+  screenPerformance?: ScreenPerformance
+  trackingOrigin: 'home' | 'search'
+  homeId: string
 }
+
+export type GenericHomeProps = GenericHomeBaseProps &
+  (
+    | { scrollMode?: 'self'; parentScrollHandlerRef?: never }
+    | {
+        scrollMode: 'parent'
+        parentScrollHandlerRef: React.RefObject<GenericHomeScrollHandler | undefined>
+      }
+  )
 
 const keyExtractor = (item: HomepageModule, index: number) => item.id + index
 
 const renderModule = (
   { item, index }: { item: HomepageModule; index: number },
   homeId: string,
-  videoModuleId?: string
+  videoModuleId?: string,
+  trackingOrigin: 'home' | 'search' = 'home'
 ) => {
   return (
     <HomeModule
       item={item}
       index={index}
       homeEntryId={homeId}
+      trackingOrigin={trackingOrigin}
       data={
         isOffersModule(item) || isArtistPlaylistModule(item) || isVenuesModule(item)
           ? item.data
@@ -88,12 +103,14 @@ const FooterComponent = ({
   hasShownAll,
   isLandscape,
   footer,
+  isEmbedded,
 }: {
   hasShownAll: boolean
   isLandscape: boolean
   footer?: React.JSX.Element
+  isEmbedded?: boolean
 }) => {
-  if (hasShownAll && Platform.OS === 'web') {
+  if (hasShownAll && Platform.OS === 'web' && !isEmbedded) {
     return (
       <StyledFooter>
         <AccessibilityFooter withHorizontalMargin />
@@ -142,15 +159,20 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   Header,
   HomeBanner,
   modules,
-  homeId,
   thematicHeader,
   shouldDisplayScrollToTop,
   onScroll: givenOnScroll,
   videoModuleId,
   statusBar,
   footer,
+  screenPerformance = ScreenPerformance.HOME,
+  trackingOrigin = 'home',
+  homeId,
+  scrollMode = 'self',
+  parentScrollHandlerRef,
 }) {
-  useMeasureScreenPerformanceWhenVisible(ScreenPerformance.HOME)
+  const isHome = trackingOrigin === 'home'
+  useMeasureScreenPerformanceWhenVisible(screenPerformance)
   useMarkScreenInteractive()
   const offersModulesData = useGetOffersDataQuery([
     ...modules.filter(isOffersModule),
@@ -162,6 +184,8 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   )
 
   const trackEventHasSeenAllModules = useFunctionOnce(() => {
+    if (!isHome) return
+
     const attributes = new BatchEventAttributes()
     attributes.put('home_id', homeId)
     attributes.put(
@@ -200,19 +224,26 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
           setMaxIndex(maxIndex + maxToRenderPerBatch)
         }
       }
-      if (isCloseToBottom(nativeEvent) && enrichedModules.length === modules.length) {
+      if (
+        isHome &&
+        scrollMode === 'self' &&
+        isCloseToBottom(nativeEvent) &&
+        enrichedModules.length === modules.length
+      ) {
         trackEventHasSeenAllModules()
         logHasSeenAllModules()
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [modules.length, enrichedModules.length]
+    [modules.length, enrichedModules.length, scrollMode, trackingOrigin]
   )
   const { height } = useWindowDimensions()
   const { isLoggedIn } = useAuthContext()
   const { current: triggerStorage } = useRef(createInMemoryScreenSeenCountTriggerStorage())
 
   const triggerHasSeenEnoughHomeContent = (screenSeenCount: ScreenSeenCount) => {
+    if (!isHome) return
+
     const attributes = new BatchEventAttributes()
     attributes.put('screen_seen_count', screenSeenCount)
     attributes.put('home_id', homeId)
@@ -233,37 +264,56 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   const scrollListener = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       if (givenOnScroll) givenOnScroll(event)
-      void checkTrigger(event.nativeEvent.contentOffset.y)
+      if (scrollMode === 'self' && isHome) {
+        void checkTrigger(event.nativeEvent.contentOffset.y)
+      }
     },
-    [givenOnScroll, checkTrigger]
+    [givenOnScroll, checkTrigger, scrollMode, isHome]
   )
 
   const { onScroll, scrollButtonTransition } = useOnScroll(scrollListenerToThrottle, scrollListener)
 
+  useEffect(
+    function registerParentScrollHandler() {
+      if (scrollMode !== 'parent' || !parentScrollHandlerRef) return
+      parentScrollHandlerRef.current = onScroll
+
+      return () => {
+        if (parentScrollHandlerRef.current === onScroll) {
+          parentScrollHandlerRef.current = undefined
+        }
+      }
+    },
+    [onScroll, parentScrollHandlerRef, scrollMode]
+  )
+
   const onContentSizeChange = () => setIsLoading(false)
 
-  useEffect(() => {
-    // We use this to load more modules, in case the content size doesn't change after the load triggered by onEndReached (i.e. no new modules were shown).
-    modulesIntervalId.current = setInterval(() => {
-      if (maxIndex < modules.length && isLoading) {
-        setMaxIndex(maxIndex + maxToRenderPerBatch)
-      } else {
-        setIsLoading(false)
-      }
-    }, MODULES_TIMEOUT_VALUE_IN_MS)
+  useEffect(
+    function scheduleLoadingMoreModules() {
+      // We use this to load more modules, in case the content size doesn't change after the load triggered by onEndReached (i.e. no new modules were shown).
+      modulesIntervalId.current = setInterval(() => {
+        if (maxIndex < modules.length && isLoading) {
+          setMaxIndex(maxIndex + maxToRenderPerBatch)
+        } else {
+          setIsLoading(false)
+        }
+      }, MODULES_TIMEOUT_VALUE_IN_MS)
 
-    return () => {
-      if (modulesIntervalId.current) {
-        clearInterval(modulesIntervalId.current)
-        modulesIntervalId.current = null
+      return () => {
+        if (modulesIntervalId.current) {
+          clearInterval(modulesIntervalId.current)
+          modulesIntervalId.current = null
+        }
       }
-    }
-  }, [modules.length, isLoading, maxIndex])
+    },
+    [modules.length, isLoading, maxIndex]
+  )
 
   const renderItem = useCallback(
     ({ item, index }: { item: HomepageModule; index: number }) =>
-      renderModule({ item, index }, homeId, videoModuleId),
-    [homeId, videoModuleId]
+      renderModule({ item, index }, homeId, videoModuleId, trackingOrigin),
+    [homeId, trackingOrigin, videoModuleId]
   )
 
   const modulesToDisplayHandlingVideoCarousel: HomepageModule[] =
@@ -278,6 +328,36 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
     ),
     [Header, HomeBanner]
   )
+
+  if (scrollMode === 'parent') {
+    return (
+      <EmbeddedContainer testID="parentScrollHomeContent">
+        {showSkeleton ? (
+          <View>
+            {Header}
+            <HomeBodyPlaceholder />
+            <Spacer.TabBar />
+          </View>
+        ) : (
+          <View accessibilityRole={AccessibilityRole.MAIN} onLayout={onContentSizeChange}>
+            {ListHeader}
+            {modulesToDisplayHandlingVideoCarousel.map((item, index) => (
+              <View key={keyExtractor(item, index)} testID="parentScrollHomeModule">
+                {renderItem({ item, index })}
+              </View>
+            ))}
+            <FooterComponent
+              hasShownAll={enrichedModules.length >= modules.length}
+              isLandscape={isLandscape}
+              footer={footer}
+              isEmbedded
+            />
+          </View>
+        )}
+        {statusBar ?? null}
+      </EmbeddedContainer>
+    )
+  }
 
   const renderMainContent = () => (
     <MainContainer accessibilityRole={AccessibilityRole.MAIN}>
@@ -393,6 +473,10 @@ const Container = styled(Page)({
   flexBasis: 1,
   flexGrow: 1,
   flexShrink: 0,
+})
+
+const EmbeddedContainer = styled.View({
+  width: '100%',
 })
 
 const FooterContainer = styled.View(({ theme }) => ({

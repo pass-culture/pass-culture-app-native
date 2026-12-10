@@ -5,7 +5,7 @@ import styled, { useTheme } from 'styled-components/native'
 import { ArtistAvatar } from 'features/home/components/ArtistHighlightingModule/ArtistAvatar'
 import { ArtistInformation } from 'features/home/components/ArtistHighlightingModule/ArtistInformation'
 import { Color } from 'features/home/types'
-import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
+import { Referrals, UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { useArtistQuery } from 'queries/artist/useArtistQuery'
@@ -23,6 +23,7 @@ export type ArtistHighlightingModuleProps = {
   subtitle: string
   description: string
   color: Color
+  trackingOrigin?: Referrals
 }
 
 export const ArtistHighlightingModule: FunctionComponent<ArtistHighlightingModuleProps> = ({
@@ -33,6 +34,7 @@ export const ArtistHighlightingModule: FunctionComponent<ArtistHighlightingModul
   subtitle,
   description,
   color,
+  trackingOrigin = 'home',
 }) => {
   const { navigate } = useNavigation<UseNavigationType>()
   const {
@@ -47,7 +49,7 @@ export const ArtistHighlightingModule: FunctionComponent<ArtistHighlightingModul
   const shouldModuleBeDisplayed = !isArtistLoading && !hasArtistError && artist
 
   const triggerLogModuleDisplayedOnHomepage = useCallback(() => {
-    if (shouldModuleBeDisplayed) {
+    if (shouldModuleBeDisplayed && trackingOrigin === 'home') {
       void analytics.logModuleDisplayedOnHomepage({
         moduleId,
         moduleType: ContentTypes.ARTIST_HIGHLIGHTING,
@@ -55,7 +57,7 @@ export const ArtistHighlightingModule: FunctionComponent<ArtistHighlightingModul
         homeEntryId,
       })
     }
-  }, [homeEntryId, index, moduleId, shouldModuleBeDisplayed])
+  }, [homeEntryId, index, moduleId, shouldModuleBeDisplayed, trackingOrigin])
 
   useEffect(() => {
     triggerLogModuleDisplayedOnHomepage()
@@ -65,7 +67,7 @@ export const ArtistHighlightingModule: FunctionComponent<ArtistHighlightingModul
 
   const onPress = () => {
     void analytics.logConsultArtist({
-      from: 'home',
+      from: trackingOrigin,
       originDetails: 'artistHighlightModule',
       moduleId,
       homeEntryId,

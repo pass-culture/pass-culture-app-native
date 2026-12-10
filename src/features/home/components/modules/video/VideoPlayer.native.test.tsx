@@ -109,10 +109,22 @@ describe('VideoPlayer', () => {
         })
       })
     })
+
+    it('should use the tracking origin when player is ready', async () => {
+      MockedYouTubePlayer.setPlayerState(PLAYER_STATES.UNSTARTED)
+
+      renderVideoPlayer({ trackingOrigin: 'search' })
+
+      await waitFor(() => {
+        expect(analytics.logConsultVideo).toHaveBeenCalledWith(
+          expect.objectContaining({ from: 'search' })
+        )
+      })
+    })
   })
 })
 
-function renderVideoPlayer() {
+function renderVideoPlayer({ trackingOrigin }: { trackingOrigin?: 'search' } = {}) {
   render(
     reactQueryProviderHOC(
       <VideoPlayer
@@ -126,6 +138,7 @@ function renderVideoPlayer() {
         onPause={jest.fn()}
         onPlay={jest.fn()}
         isPlaying
+        trackingOrigin={trackingOrigin}
       />
     )
   )

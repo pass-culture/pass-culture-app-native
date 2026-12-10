@@ -1,15 +1,16 @@
 import React from 'react'
 import styled from 'styled-components/native'
 
+import { Referrals } from 'features/navigation/navigators/RootNavigator/types'
 import { VenueMapBlock } from 'features/venueMap/components/VenueMapBlock/VenueMapBlock'
 import { useShouldDisplayVenueMap } from 'features/venueMap/hook/useShouldDisplayVenueMap'
 
-export const VenueMapModule = () => {
+export const VenueMapModule = ({ trackingOrigin = 'home' }: { trackingOrigin?: Referrals }) => {
   const { shouldDisplayVenueMap } = useShouldDisplayVenueMap()
 
   return shouldDisplayVenueMap ? (
     <Container>
-      <VenueMapBlock from="home" />
+      <VenueMapBlock from={trackingOrigin} />
     </Container>
   ) : null
 }

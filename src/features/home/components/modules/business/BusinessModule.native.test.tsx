@@ -46,6 +46,17 @@ describe('BusinessModule component', () => {
     })
   })
 
+  it('should log the tracking origin instead of a Home entry when clicked outside Home', async () => {
+    renderModule({ ...businessModuleProps, trackingOrigin: 'search' })
+    await user.press(screen.getByTestId('imageBusiness'))
+
+    expect(analytics.logBusinessBlockClicked).toHaveBeenCalledWith({
+      moduleName: businessModuleProps.analyticsTitle,
+      moduleId: businessModuleProps.moduleId,
+      from: 'search',
+    })
+  })
+
   it('should trigger logEvent "ModuleDisplayedOnHomepage" when shouldModuleBeDisplayed is true', () => {
     renderModule(businessModuleProps)
 

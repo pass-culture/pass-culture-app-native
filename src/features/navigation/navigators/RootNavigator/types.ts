@@ -236,6 +236,7 @@ type VideoModulePageParams = {
   transcription: string
   thematicHomeEntryId?: string
   thematicHomeTitle?: string
+  trackingOrigin?: 'home' | 'search'
 }
 
 type LoginParams = {

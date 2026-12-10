@@ -276,6 +276,7 @@ export const ArtistBody: FunctionComponent<Props> = ({
               data={offersArtistPlaylistModulesData}
               homeEntryId={undefined}
               disableArtistNavigation
+              trackingOrigin="artist"
             />
           ) : null}
           <ArtistSimilarArtists artistId={artist.id} index={visibleModules.length} />

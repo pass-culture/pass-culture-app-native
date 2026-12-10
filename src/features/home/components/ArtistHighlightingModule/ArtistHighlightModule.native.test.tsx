@@ -104,6 +104,19 @@ describe('ArtistHighlightingModule', () => {
       originDetails: 'artistHighlightModule',
     })
   })
+
+  it('should use the tracking origin when pressing the button', async () => {
+    renderModule({ ...defaultProps, trackingOrigin: 'search' })
+
+    await user.press(
+      await screen.findByLabelText(`Découvrir la page artiste de ${mockArtist.name}`)
+    )
+
+    expect(analytics.logConsultArtist).toHaveBeenCalledWith(
+      expect.objectContaining({ from: 'search' })
+    )
+    expect(analytics.logModuleDisplayedOnHomepage).not.toHaveBeenCalled()
+  })
 })
 
 const renderModule = (props: ArtistHighlightingModuleProps, isDesktopViewport?: boolean) =>

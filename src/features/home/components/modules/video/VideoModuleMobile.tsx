@@ -49,7 +49,7 @@ export const VideoModuleMobile: FunctionComponent<VideoModuleMobileProps> = (pro
       type: 'offers',
       moduleId: props.id,
       moduleName: props.title,
-      from: 'home',
+      from: props.analyticsParams.from,
     })
   }
 

@@ -17,11 +17,18 @@ type Trends = {
   moduleId: string
   homeEntryId: string
   items: TrendBlock[]
+  trackingOrigin?: 'home' | 'search'
 }
 
 const isWeb = Platform.OS === 'web'
 
-export const TrendsModule = ({ index, moduleId, homeEntryId, items }: Trends) => {
+export const TrendsModule = ({
+  index,
+  moduleId,
+  homeEntryId,
+  items,
+  trackingOrigin = 'home',
+}: Trends) => {
   const { width } = useWindowDimensions()
   const { selectedLocationMode } = useShouldDisplayVenueMap()
   const { designSystem } = useTheme()
@@ -30,23 +37,30 @@ export const TrendsModule = ({ index, moduleId, homeEntryId, items }: Trends) =>
   const isSmallScreen = width < 375
   const shouldOpenMapDirectly = selectedLocationMode !== LocationMode.EVERYWHERE && !isWeb
 
-  useEffect(() => {
-    void analytics.logModuleDisplayedOnHomepage({
-      moduleId,
-      moduleType: ContentTypes.TRENDS,
-      index,
-      homeEntryId,
-    })
+  useEffect(
+    function logModuleDisplayedOnHomepage() {
+      if (trackingOrigin === 'home') {
+        void analytics.logModuleDisplayedOnHomepage({
+          moduleId,
+          moduleType: ContentTypes.TRENDS,
+          index,
+          homeEntryId,
+        })
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    []
+  )
 
-  const handleLogTrendsBlockClicked = (props: TrendBlock) =>
-    analytics.logTrendsBlockClicked({
+  const handleLogTrendsBlockClicked = (props: TrendBlock) => {
+    void analytics.logTrendsBlockClicked({
       moduleListID: moduleId,
       entryId: homeEntryId,
       moduleId: props.id,
       toEntryId: props.homeEntryId ?? '',
+      from: trackingOrigin,
     })
+  }
 
   const getNavigationProps = (props: TrendBlock): TrendNavigationProps => {
     if (props.type === ContentTypes.VENUE_MAP_BLOCK && !isWeb) {

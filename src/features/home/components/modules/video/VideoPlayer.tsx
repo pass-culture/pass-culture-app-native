@@ -26,6 +26,7 @@ type VideoPlayerNativeProps = {
   isPlaying: boolean
   onPlay: () => void
   onPause: () => void
+  trackingOrigin?: 'home' | 'search'
 }
 
 const isWeb = Platform.OS === 'web'
@@ -41,6 +42,7 @@ export const VideoPlayer: React.FC<VideoPlayerNativeProps> = ({
   onPressSeeOffer,
   onPlay,
   onPause,
+  trackingOrigin = 'home',
 }) => {
   const { appBarHeight } = useTheme()
   const { top } = useSafeAreaInsets()
@@ -58,22 +60,25 @@ export const VideoPlayer: React.FC<VideoPlayerNativeProps> = ({
   })
 
   // Make sure the video stop playing when app is not in an active state (eg: background/inactive)
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', (nextAppState) => {
-      if (nextAppState !== 'active') {
-        onPause()
-      }
-    })
+  useEffect(
+    function pauseVideoWhenAppBecomesInactive() {
+      const subscription = AppState.addEventListener('change', (nextAppState) => {
+        if (nextAppState !== 'active') {
+          onPause()
+        }
+      })
 
-    return () => {
-      subscription.remove()
-    }
-  }, [onPause])
+      return () => {
+        subscription.remove()
+      }
+    },
+    [onPause]
+  )
 
   const playVideo = () => {
     onPlay()
     void analytics.logConsultVideo({
-      from: 'home',
+      from: trackingOrigin,
       moduleId,
       homeEntryId,
       offerId: offer?.objectID,

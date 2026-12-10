@@ -1,4 +1,3 @@
-import { useRoute } from '@react-navigation/native'
 import { useQueryClient } from '@tanstack/react-query'
 import React, { useCallback, useEffect } from 'react'
 import { Platform } from 'react-native'
@@ -46,6 +45,7 @@ export type ArtistPlaylistModuleProps = {
   homeEntryId: string | undefined
   data: ModuleData | undefined
   disableArtistNavigation?: boolean
+  trackingOrigin?: 'home' | 'search' | 'artist'
 }
 
 const keyExtractor = (item: Offer) => item.objectID
@@ -60,11 +60,11 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
     homeEntryId,
     data,
     disableArtistNavigation,
+    trackingOrigin = 'home',
   } = props
-  const route = useRoute()
-  const isHomeScreen = route.name === 'Home'
-  const isArtistScreen = route.name === 'Artist'
-  const from: Referrals = isArtistScreen ? 'artist' : 'home'
+  const from: Referrals = trackingOrigin
+  const fromHome = trackingOrigin === 'home'
+  const fromArtist = trackingOrigin === 'artist'
 
   const { designSystem } = useTheme()
   const adaptedPlaylistParameters = useAdaptOffersPlaylistParameters()
@@ -159,7 +159,7 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
   )
 
   const triggerLogModuleDisplayedOnHomepage = useCallback(() => {
-    if (shouldModuleBeDisplayed && isHomeScreen) {
+    if (shouldModuleBeDisplayed && fromHome) {
       void analytics.logModuleDisplayedOnHomepage({
         moduleId,
         moduleType: ContentTypes.ARTIST_PLAYLIST,
@@ -168,17 +168,17 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
         offers: (playlistItems as Offer[]).map((item) => item.objectID),
       })
     }
-  }, [homeEntryId, index, isHomeScreen, moduleId, playlistItems, shouldModuleBeDisplayed])
+  }, [fromHome, homeEntryId, index, moduleId, playlistItems, shouldModuleBeDisplayed])
 
   const triggerModuleDisplayed = useCallback(() => {
-    if (shouldModuleBeDisplayed && isArtistScreen) {
+    if (shouldModuleBeDisplayed && fromArtist) {
       void analytics.logModuleDisplayed({
         moduleId,
         displayedOn: 'artist',
         artistId,
       })
     }
-  }, [artistId, isArtistScreen, moduleId, shouldModuleBeDisplayed])
+  }, [artistId, moduleId, shouldModuleBeDisplayed, fromArtist])
 
   const triggerModuleBeDisplayed = useCallback(() => {
     triggerLogModuleDisplayedOnHomepage()
@@ -270,7 +270,7 @@ export const ArtistPlaylistModule = (props: ArtistPlaylistModuleProps) => {
           id: asOfferId(item.objectID),
           playlistId: asHomeEntryId(moduleId),
         }
-        if (isArtistScreen) {
+        if (fromArtist) {
           void analytics.logViewItem({
             origin: 'artist',
             originId: asArtistId(artistId),
