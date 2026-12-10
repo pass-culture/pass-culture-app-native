@@ -1,0 +1,10 @@
+appId: ${MAESTRO_APP_ID}
+---
+- runFlow:
+    when:
+      visible: 'Ma position'
+    commands:
+      - tapOn: 'Ma position'
+      - tapOn: '.*France entière.*'
+      - tapOn: 'Valider la localisation'
+      - assertVisible: 'France entière'

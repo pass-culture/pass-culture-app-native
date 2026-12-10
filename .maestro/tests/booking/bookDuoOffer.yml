@@ -21,6 +21,10 @@ onFlowComplete:
 - runFlow: ../common/lifecycle/LaunchApp.yml
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 
+- runFlow: ../common/navigation/GoToSearchFromTabBar.yml
+- assertVisible: 'Rechercher'
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
 - openLink: ${output.offerDeeplink}
 - waitForAnimationToEnd
 
@@ -102,6 +106,7 @@ onFlowComplete:
       - tapOn:
           point: 50%,87%
 
-- assertVisible: 'La réservation a bien été annulée.*'
+- tapOn: 'Onglet 2/2 - Terminées.*'
+- assertVisible: 'Réservation annulée.*${output.offerName}.*'
 
 - runFlow: ../common/lifecycle/StopApp.yml

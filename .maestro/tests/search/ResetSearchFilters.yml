@@ -13,12 +13,7 @@ onFlowStart:
 
 - assertVisible: 'Rechercher'
 
-- runFlow:
-    when:
-      visible: 'Ma position'
-    commands:
-      - tapOn: 'Ma position'
-      - tapOn: 'Localisation – Liste - Élément 3 sur 3 - France entière.*'
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
 
 - tapOn: '.*Cinéma.*'
 - tapOn: "Sous-catégorie Films à l'affiche"

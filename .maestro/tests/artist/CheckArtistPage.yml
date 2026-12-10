@@ -13,7 +13,7 @@ onFlowStart:
 - tapOn: 'Sous-catégorie Mangas'
 
 - assertVisible: 'Rechercher'
-- runFlow: ../common/helpers/SetEverywhere.yml
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
 - swipe:
     from:
       text: Les offres
