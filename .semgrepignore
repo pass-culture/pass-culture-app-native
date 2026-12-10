@@ -1,0 +1,20 @@
+# This file replaces Semgrep's default ignore list: keep its defaults below.
+
+node_modules/
+build/
+dist/
+vendor/
+.env/
+.venv/
+.tox/
+*.min.js
+.npm/
+.yarn/
+test/
+tests/
+*_test.go
+.semgrep
+.semgrep_logs/
+
+# swagger-codegen templates generate TypeScript, not HTML: triple mustaches are required.
+swagger_codegen/gen_templates/
