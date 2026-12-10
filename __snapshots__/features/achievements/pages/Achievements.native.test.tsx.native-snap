@@ -408,7 +408,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -426,7 +426,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -444,7 +444,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -462,7 +462,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -480,7 +480,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -498,7 +498,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -516,7 +516,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -534,7 +534,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],
@@ -552,7 +552,7 @@ exports[`<Achievements/> should match snapshot 1`] = `
                           "attrs": [
                             [Function],
                           ],
-                          "inlineStyle": e {
+                          "inlineStyle": le {
                             "rules": [],
                           },
                           "render": [Function],

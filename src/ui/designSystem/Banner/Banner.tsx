@@ -113,11 +113,11 @@ export const Banner: FunctionComponent<Props> = ({
   const isOnPress = 'onPress' in touchableProps
   const isTouchable = isNavigateTo || isExternalNav || isOnPress
 
-  let TextContainerButton: React.ComponentType<
-    | React.ComponentProps<typeof StyledInternalTouchableLink>
-    | React.ComponentProps<typeof StyledExternalTouchableLink>
-    | React.ComponentProps<typeof StyledTouchableOpacity>
-  >
+  let TextContainerButton:
+    | typeof StyledInternalTouchableLink
+    | typeof StyledExternalTouchableLink
+    | typeof StyledTouchableOpacity
+    | typeof TextContainerView
 
   if (isNavigateTo) TextContainerButton = StyledInternalTouchableLink
   else if (isExternalNav) TextContainerButton = StyledExternalTouchableLink

@@ -16,13 +16,8 @@ type HoverCSSProperties = {
   backgroundColor?: string
 }
 
-export const getHoverStyle = ({
-  isHover,
-  textColor,
-  underlineColor,
-  borderColor,
-  backgroundColor,
-}: HoverStyleOptions) => {
+export const getHoverStyle = (options: HoverStyleOptions) => {
+  const { isHover, textColor, underlineColor, borderColor, backgroundColor } = options
   if (Platform.OS !== 'web') return {}
 
   const hasAtLeastOne = textColor || underlineColor || borderColor || backgroundColor
@@ -48,7 +43,9 @@ export const getHoverStyle = ({
     hoverStyle.backgroundColor = backgroundColor
   }
 
-  if (isHover === undefined) {
+  // Components passing `isHover` track hover in JS and are styled with styled-components/native,
+  // which applies nested selectors (`&:hover`) unconditionally since v6.4
+  if (!('isHover' in options)) {
     return {
       ['&:hover']: {
         ...hoverStyle,

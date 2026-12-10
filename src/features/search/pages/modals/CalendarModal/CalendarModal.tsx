@@ -1,6 +1,6 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { addMonths, addYears, format, parse } from 'date-fns'
-import React, { FunctionComponent, useCallback, useMemo, useRef } from 'react'
+import React, { ComponentProps, FunctionComponent, useCallback, useMemo, useRef } from 'react'
 import { SetValueConfig, useForm } from 'react-hook-form'
 import { Platform, View } from 'react-native'
 import { CalendarList, DateData, LocaleConfig } from 'react-native-calendars'
@@ -291,7 +291,7 @@ export const CalendarModal: FunctionComponent<CalendarModalProps> = ({
         testID="calendar"
         firstDay={1}
         customProps={{ marginTop: designSystem.size.spacing.l }}
-        theme={{
+        calendarTheme={{
           // UX decision: align with disabled background token for the muted state
           textDisabledColor: designSystem.color.background.disabled,
           calendarBackground: designSystem.color.background.default,
@@ -322,11 +322,21 @@ export const CalendarModal: FunctionComponent<CalendarModalProps> = ({
   )
 }
 
-const StyledCalendarList = styled(CalendarList).attrs<{ customProps?: { marginTop: number } }>(
-  ({ customProps }) => ({
-    calendarStyle: {
-      width: '100%',
-    },
-    marginTop: customProps?.marginTop,
-  })
-)``
+// styled-components consumes the `theme` prop and does not forward it, so it is passed under another name
+type CalendarListProps = ComponentProps<typeof CalendarList>
+
+const CalendarListWithTheme = ({
+  calendarTheme,
+  ...props
+}: CalendarListProps & { calendarTheme?: CalendarListProps['theme'] }) => (
+  <CalendarList {...props} theme={calendarTheme} />
+)
+
+const StyledCalendarList = styled(CalendarListWithTheme).attrs<{
+  customProps?: { marginTop: number }
+}>(({ customProps }) => ({
+  calendarStyle: {
+    width: '100%',
+  },
+  marginTop: customProps?.marginTop,
+}))``

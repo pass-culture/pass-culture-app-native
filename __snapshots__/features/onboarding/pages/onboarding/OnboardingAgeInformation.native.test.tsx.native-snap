@@ -179,7 +179,7 @@ exports[`OnboardingAgeInformation should render correctly for 17-year-old 1`] = 
                   "attrs": [
                     [Function],
                   ],
-                  "inlineStyle": e {
+                  "inlineStyle": le {
                     "rules": [],
                   },
                   "render": [Function],
@@ -1185,7 +1185,7 @@ exports[`OnboardingAgeInformation should render correctly for 18-year-old 1`] = 
                   "attrs": [
                     [Function],
                   ],
-                  "inlineStyle": e {
+                  "inlineStyle": le {
                     "rules": [],
                   },
                   "render": [Function],
