@@ -1,7 +1,12 @@
 import { format } from 'date-fns'
 import mockdate from 'mockdate'
 
-import { CURRENT_DATE, SIXTEEN_AGE_DATE, EIGHTEEN_AGE_DATE } from 'features/auth/fixtures/fixtures'
+import {
+  CURRENT_DATE,
+  SEVENTEEN_AGE_DATE,
+  EIGHTEEN_AGE_DATE,
+  FIFTEEN_AGE_DATE,
+} from 'features/auth/fixtures/fixtures'
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
 import {
   logAdjustBeneficiaryEvent,
@@ -20,6 +25,14 @@ jest.mock('libs/adjust/adjust')
 const AdjustMock = Adjust as jest.Mocked<typeof Adjust>
 
 let callbackPromise: Promise<void> | undefined
+
+type AdjustEventName = keyof typeof AdjustEvents
+
+const BIRTH_DATE_BY_AGE: Partial<Record<number, Date>> = {
+  15: FIFTEEN_AGE_DATE,
+  17: SEVENTEEN_AGE_DATE,
+  18: EIGHTEEN_AGE_DATE,
+}
 
 mockdate.set(CURRENT_DATE)
 
@@ -143,139 +156,39 @@ describe('useAdjustBeneficiaryEvent', () => {
       expect(Adjust.logEvent).not.toHaveBeenCalled()
     })
 
-    describe('COMPLETE_BENEFICIARY event', () => {
-      it('should only log COMPLETE_BENEFICIARY and COMPLETE_BENEFICIARY_UNDERAGE event when user is beneficiary and is underage', async () => {
-        logAdjustBeneficiaryEvent({
-          ...beneficiaryUserV2,
-          birthDate: format(SIXTEEN_AGE_DATE, 'yyyy-MM-dd'),
-        })
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY)
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY_UNDERAGE)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY_18)
-      })
-
-      it('should only log COMPLETE_BENEFICIARY and COMPLETE_BENEFICIARY_18 event when user is beneficiary and is 18 or older', async () => {
-        logAdjustBeneficiaryEvent({
-          ...beneficiaryUserV2,
-          birthDate: format(EIGHTEEN_AGE_DATE, 'yyyy-MM-dd'),
-        })
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY)
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY_18)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY_UNDERAGE)
-      })
-    })
-
-    describe('NEW_BENEFICIARY_WITH_REGISTRATION event', () => {
-      it('should not log NEW_BENEFICIARY_WITH_REGISTRATION event when not adjustRegistrationEventAlreadySent', async () => {
-        logAdjustBeneficiaryEvent(beneficiaryUserV2)
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(
-          AdjustEvents.NEW_BENEFICIARY_WITH_REGISTRATION
-        )
-      })
-
-      it('should log NEW_BENEFICIARY_WITH_REGISTRATION event when adjustRegistrationEventAlreadySent', async () => {
-        await storage.saveObject('adjust_events', {
-          adjustRegistrationEventAlreadySent: true,
-        })
-
-        logAdjustBeneficiaryEvent(beneficiaryUserV2)
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_WITH_REGISTRATION)
-      })
-    })
-
-    describe('NEW_BENEFICIARY event', () => {
-      it('should not log NEW_BENEFICIARY event if user is not new beneficiary', async () => {
-        logAdjustBeneficiaryEvent(beneficiaryUserV2)
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY)
-      })
-
-      it('should only log NEW_BENEFICIARY and NEW_FREE_BENEFICIARY event when user is new beneficiary with free credit', async () => {
-        await storage.saveObject('adjust_events', {
-          alreadySeenAsNotBeneficiary: true,
-        })
+    it.each`
+      creditType                       | age          | storedFlags                                                                        | events
+      ${UserCreditType.CREDIT_V3_18}   | ${18}        | ${{}}                                                                              | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_18']}
+      ${UserCreditType.CREDIT_V3_FREE} | ${15}        | ${{ alreadySeenAsNotBeneficiary: true }}                                           | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_UNDERAGE', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY', 'NEW_FREE_BENEFICIARY_15']}
+      ${UserCreditType.CREDIT_V3_FREE} | ${17}        | ${{ alreadySeenAsNotBeneficiary: true, adjustRegistrationEventAlreadySent: true }} | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_UNDERAGE', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY', 'NEW_BENEFICIARY_WITH_REGISTRATION']}
+      ${UserCreditType.CREDIT_V3_FREE} | ${undefined} | ${{ alreadySeenAsNotBeneficiary: true }}                                           | ${['COMPLETE_BENEFICIARY', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY']}
+    `(
+      'should log only $events when beneficiary has $creditType credit, age is $age and stored flags are $storedFlags',
+      async ({
+        creditType,
+        age,
+        storedFlags,
+        events,
+      }: {
+        creditType: UserCreditType
+        age?: number
+        storedFlags: AdjustEventsStorage
+        events: AdjustEventName[]
+      }) => {
+        await storage.saveObject('adjust_events', storedFlags)
+        const birthDate = age === undefined ? undefined : BIRTH_DATE_BY_AGE[age]
 
         logAdjustBeneficiaryEvent({
           ...beneficiaryUserV2,
-          creditType: UserCreditType.CREDIT_V3_FREE,
+          creditType,
+          birthDate: birthDate ? format(birthDate, 'yyyy-MM-dd') : null,
         })
 
         await callbackPromise
 
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY)
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_FREE_BENEFICIARY)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_17)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_18)
-      })
-
-      it('should only log NEW_BENEFICIARY and NEW_BENEFICIARY_17 event when user is new beneficiary with credit v3 17', async () => {
-        await storage.saveObject('adjust_events', {
-          alreadySeenAsNotBeneficiary: true,
-        })
-
-        logAdjustBeneficiaryEvent({
-          ...beneficiaryUserV2,
-          creditType: UserCreditType.CREDIT_V3_17,
-        })
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY)
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_17)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_FREE_BENEFICIARY)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_18)
-      })
-
-      it('should only log NEW_BENEFICIARY and NEW_BENEFICIARY_18 event when user is new beneficiary with credit v3 18', async () => {
-        await storage.saveObject('adjust_events', {
-          alreadySeenAsNotBeneficiary: true,
-        })
-
-        logAdjustBeneficiaryEvent({
-          ...beneficiaryUserV2,
-          creditType: UserCreditType.CREDIT_V3_18,
-        })
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY)
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_18)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_FREE_BENEFICIARY)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_17)
-      })
-
-      it('should only log NEW_BENEFICIARY and NEW_BENEFICIARY_18 event when user is new beneficiary with credit v2 18', async () => {
-        await storage.saveObject('adjust_events', {
-          alreadySeenAsNotBeneficiary: true,
-        })
-
-        logAdjustBeneficiaryEvent({
-          ...beneficiaryUserV2,
-          creditType: UserCreditType.CREDIT_V2_18,
-        })
-
-        await callbackPromise
-
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY)
-        expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_18)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_FREE_BENEFICIARY)
-        expect(Adjust.logEvent).not.toHaveBeenCalledWith(AdjustEvents.NEW_BENEFICIARY_17)
-      })
-    })
+        expect(AdjustMock.logEvent.mock.calls).toEqual(events.map((name) => [AdjustEvents[name]]))
+      }
+    )
   })
 
   // The SDK drops the events received before its init: sent and marked as sent, they would never be sent again

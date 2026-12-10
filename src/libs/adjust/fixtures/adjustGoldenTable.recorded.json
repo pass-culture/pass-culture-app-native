@@ -453,7 +453,8 @@
       "firebase(campaignTrackerEnabled)",
       "event(REGISTRATION)",
       "event(UNDERAGE_REGISTRATION)",
-      "event(REGISTRATION_1518)"
+      "event(REGISTRATION_1518)",
+      "event(REGISTRATION_16)"
     ],
     "markers": {
       "adjustRegistrationEventAlreadySent": true
@@ -593,7 +594,8 @@
       "firebase(campaignTrackerEnabled)",
       "event(REGISTRATION)",
       "event(UNDERAGE_REGISTRATION)",
-      "event(REGISTRATION_1518)"
+      "event(REGISTRATION_1518)",
+      "event(REGISTRATION_15)"
     ],
     "markers": {
       "adjustRegistrationEventAlreadySent": true
@@ -616,7 +618,8 @@
       "firebase(campaignTrackerEnabled)",
       "event(REGISTRATION)",
       "event(UNDERAGE_REGISTRATION)",
-      "event(REGISTRATION_1518)"
+      "event(REGISTRATION_1518)",
+      "event(REGISTRATION_17)"
     ],
     "markers": {
       "adjustRegistrationEventAlreadySent": true
@@ -640,7 +643,8 @@
       "event(COMPLETE_BENEFICIARY)",
       "event(COMPLETE_BENEFICIARY_UNDERAGE)",
       "event(NEW_BENEFICIARY)",
-      "event(NEW_FREE_BENEFICIARY)"
+      "event(NEW_FREE_BENEFICIARY)",
+      "event(NEW_FREE_BENEFICIARY_15)"
     ],
     "markers": {
       "alreadySeenAsNotBeneficiary": true,
@@ -665,7 +669,8 @@
       "event(COMPLETE_BENEFICIARY)",
       "event(COMPLETE_BENEFICIARY_UNDERAGE)",
       "event(NEW_BENEFICIARY)",
-      "event(NEW_FREE_BENEFICIARY)"
+      "event(NEW_FREE_BENEFICIARY)",
+      "event(NEW_FREE_BENEFICIARY_16)"
     ],
     "markers": {
       "alreadySeenAsNotBeneficiary": true,

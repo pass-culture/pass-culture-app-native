@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 
-import { UserCreditType } from 'features/auth/helpers/getCreditType'
+import { getBeneficiaryAdjustEvents } from 'features/auth/helpers/getBeneficiaryAdjustEvents'
 import { UserProfile } from 'features/share/types'
 import { Adjust } from 'libs/adjust/adjust'
 import { adjustSelectors, useIsAdjustReady } from 'libs/adjust/store/adjustStore'
 import { storage } from 'libs/storage'
-import { AdjustEvents, AdjustEventsStorage } from 'shared/adjust/adjustEvents'
+import { AdjustEventsStorage } from 'shared/adjust/adjustEvents'
 import { isCurrentBeneficiary } from 'shared/user/checkStatusType'
 import { getAge } from 'shared/user/getAge'
 
@@ -65,38 +65,13 @@ const logBeneficiaryEvents = async (user: UserProfile) => {
   // Beneficiary events are logged only once per installation (even if Adjust ignores it if resend)
   if (adjustEventsStorage?.adjustBeneficiaryEventAlreadySent) return
 
-  // COMPLETE_BENEFICIARY event
-  const userAge = getAge(user.birthDate)
-  Adjust.logEvent(AdjustEvents.COMPLETE_BENEFICIARY)
-
-  if (userAge && userAge < 18) {
-    Adjust.logEvent(AdjustEvents.COMPLETE_BENEFICIARY_UNDERAGE)
-  }
-
-  if (userAge && userAge >= 18) {
-    Adjust.logEvent(AdjustEvents.COMPLETE_BENEFICIARY_18)
-  }
-
-  // NEW_BENEFICIARY event
-  if (adjustEventsStorage?.alreadySeenAsNotBeneficiary) {
-    Adjust.logEvent(AdjustEvents.NEW_BENEFICIARY)
-
-    if (user.creditType === UserCreditType.CREDIT_V3_FREE) {
-      Adjust.logEvent(AdjustEvents.NEW_FREE_BENEFICIARY)
-    }
-
-    if (user.creditType === UserCreditType.CREDIT_V3_17) {
-      Adjust.logEvent(AdjustEvents.NEW_BENEFICIARY_17)
-    }
-
-    if ([UserCreditType.CREDIT_V3_18, UserCreditType.CREDIT_V2_18].includes(user.creditType)) {
-      Adjust.logEvent(AdjustEvents.NEW_BENEFICIARY_18)
-    }
-  }
-
-  // NEW_BENEFICIARY_WITH_REGISTRATION
-  if (adjustEventsStorage?.adjustRegistrationEventAlreadySent)
-    Adjust.logEvent(AdjustEvents.NEW_BENEFICIARY_WITH_REGISTRATION)
+  getBeneficiaryAdjustEvents({
+    creditType: user.creditType,
+    age: getAge(user.birthDate),
+    isNewBeneficiary: adjustEventsStorage?.alreadySeenAsNotBeneficiary === true,
+    hasRegisteredOnThisInstallation:
+      adjustEventsStorage?.adjustRegistrationEventAlreadySent === true,
+  }).forEach((event) => Adjust.logEvent(event))
 
   // Mark beneficiary event as sent
   const newAdjustEventsStorage: AdjustEventsStorage = {
