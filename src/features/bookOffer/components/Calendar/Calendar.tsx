@@ -26,6 +26,7 @@ import { formatCurrencyFromCents } from 'shared/currency/formatCurrencyFromCents
 import { Currency, useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
 import { DAYS, dayNamesShort } from 'shared/date/days'
 import { CAPITALIZED_MONTHS, CAPITALIZED_SHORT_MONTHS } from 'shared/date/months'
+import { noUnderlineOnHover } from 'ui/components/buttons/noUnderlineOnHover'
 import { styledButton } from 'ui/components/buttons/styledButton'
 import { Touchable } from 'ui/components/touchable/Touchable'
 import { ArrowNext as DefaultArrowNext } from 'ui/svg/icons/ArrowNext'
@@ -287,9 +288,7 @@ const Container = styledButton(Touchable).attrs({ hitSlop })(({ theme }) => ({
     theme.appContentWidth < theme.breakpoints.xs
       ? theme.designSystem.size.spacing['3xl']
       : theme.designSystem.size.spacing['4xl'],
-  '&:hover': {
-    textDecorationLine: 'none',
-  },
+  ...noUnderlineOnHover,
 }))
 
 const ArrowPrevious = styled(DefaultArrowPrevious).attrs(({ theme }) => ({

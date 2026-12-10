@@ -3,6 +3,7 @@ import styled, { useTheme } from 'styled-components/native'
 
 import { extractDateV2 } from 'features/offer/components/MovieCalendar/hooks/useMovieCalendarDayV2'
 import { accessibilityRoleInternalNavigation } from 'shared/accessibility/helpers/accessibilityRoleInternalNavigation'
+import { noUnderlineOnHover } from 'ui/components/buttons/noUnderlineOnHover'
 import { styledButton } from 'ui/components/buttons/styledButton'
 import { Touchable } from 'ui/components/touchable/Touchable'
 import { PlainArrowNext } from 'ui/svg/icons/PlainArrowNext'
@@ -38,9 +39,7 @@ export const NextScreeningButtonV2: FC<Props> = ({ onPress, date }) => {
 }
 
 const StyledTouchable = styledButton(Touchable)({
-  '&:hover': {
-    textDecorationLine: 'none',
-  },
+  ...noUnderlineOnHover,
 })
 
 const Container = styled.View(({ theme }) => ({

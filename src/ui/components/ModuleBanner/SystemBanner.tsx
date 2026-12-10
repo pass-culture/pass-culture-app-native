@@ -102,11 +102,10 @@ export const SystemBanner: FunctionComponent<Props> = ({
       }))``
     : undefined
 
-  let TouchableComponent: React.ComponentType<
-    | React.ComponentProps<typeof StyledInternalTouchableLink>
-    | React.ComponentProps<typeof StyledExternalTouchableLink>
-    | React.ComponentProps<typeof StyledTouchableOpacity>
-  >
+  let TouchableComponent:
+    | typeof StyledInternalTouchableLink
+    | typeof StyledExternalTouchableLink
+    | typeof StyledTouchableOpacity
   if ('navigateTo' in touchableProps) {
     TouchableComponent = StyledInternalTouchableLink
   } else if ('externalNav' in touchableProps) {

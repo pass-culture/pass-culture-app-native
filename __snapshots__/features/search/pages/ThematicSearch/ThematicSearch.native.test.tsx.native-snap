@@ -1975,7 +1975,7 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
                           "width": 16,
                         },
                       ],
-                      "inlineStyle": e {
+                      "inlineStyle": le {
                         "rules": [
                           [Function],
                         ],

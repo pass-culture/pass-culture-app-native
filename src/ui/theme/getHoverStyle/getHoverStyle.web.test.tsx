@@ -6,7 +6,7 @@ const underlineColor = theme.designSystem.color.text.default
 let isHover = true
 
 describe('getHoverStyle', () => {
-  it('should return the inline style if isHover = undefined', () => {
+  it('should return the inline style if isHover is not passed', () => {
     const { result } = renderHook(() => getHoverStyle({ underlineColor }))
 
     expect(result.current).toEqual({
@@ -18,6 +18,12 @@ describe('getHoverStyle', () => {
         },
       },
     })
+  })
+
+  it('should return an empty object if isHover is passed as undefined', () => {
+    const { result } = renderHook(() => getHoverStyle({ underlineColor, isHover: undefined }))
+
+    expect(result.current).toEqual({})
   })
 
   it('should return the textColor', () => {

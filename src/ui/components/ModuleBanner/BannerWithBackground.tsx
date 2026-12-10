@@ -59,9 +59,7 @@ export const BannerWithBackground: FunctionComponent<BannerWithBackgroundProps> 
         size: theme.designSystem.size.icon.m,
       }))``
 
-  let TouchableComponent: React.ComponentType<
-    React.ComponentProps<typeof StyledTouchableLink> | React.ComponentProps<typeof TouchableOpacity>
-  >
+  let TouchableComponent: typeof StyledTouchableLink | typeof TouchableOpacity
   if ('navigateTo' in touchableProps) {
     TouchableComponent = StyledTouchableLink
   } else {

@@ -40,8 +40,20 @@ describe('customWebFocusOutline', () => {
     })
   })
 
-  it('should display the custom outline when isFocus = false', () => {
+  it('should not display the outline when isFocus = false', () => {
     const result = customFocusOutline({ theme: currentTheme, isFocus: false })
+
+    expect(result).toEqual({})
+  })
+
+  it('should not display the outline when isFocus is passed as undefined', () => {
+    const result = customFocusOutline({ theme: currentTheme, isFocus: undefined })
+
+    expect(result).toEqual({})
+  })
+
+  it('should display the custom outline on focus-visible when isFocus is not passed', () => {
+    const result = customFocusOutline({ theme: currentTheme })
 
     expect(result).toEqual({
       '&:active': { outline: 'none', opacity: theme.activeOpacity },
@@ -54,8 +66,8 @@ describe('customWebFocusOutline', () => {
     })
   })
 
-  it('should change the custom outline color when isFocus = false and uses custom color', () => {
-    const result = customFocusOutline({ theme: currentTheme, color, isFocus: false })
+  it('should change the custom outline color when isFocus is not passed and uses custom color', () => {
+    const result = customFocusOutline({ theme: currentTheme, color })
 
     expect(result).toEqual({
       '&:active': { outline: 'none', opacity: theme.activeOpacity },
@@ -68,8 +80,8 @@ describe('customWebFocusOutline', () => {
     })
   })
 
-  it('should change the custom outline width when isFocus = false and uses custom width', () => {
-    const result = customFocusOutline({ theme: currentTheme, width: 1, isFocus: false })
+  it('should change the custom outline width when isFocus is not passed and uses custom width', () => {
+    const result = customFocusOutline({ theme: currentTheme, width: 1 })
 
     expect(result).toEqual({
       '&:active': { outline: 'none', opacity: theme.activeOpacity },

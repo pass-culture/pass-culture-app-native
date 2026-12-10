@@ -96,7 +96,7 @@ export const NewSubcategoryButton = ({
   )
 }
 
-const TouchableContainer: typeof InternalTouchableLink = styled(InternalTouchableLink)<{
+const TouchableContainer = styled(InternalTouchableLink)<{
   onMouseDown: (e: Event) => void
   isFocus?: boolean
   isHover?: boolean
