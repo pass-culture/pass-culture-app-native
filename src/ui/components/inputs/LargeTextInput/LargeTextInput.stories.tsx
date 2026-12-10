@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { LargeTextInput } from './LargeTextInput'
 
 const meta: Meta<typeof LargeTextInput> = {
-  title: 'ui/inputs/LargeTextInput',
+  title: 'UI/inputs/LargeTextInput',
   component: LargeTextInput,
 }
 export default meta

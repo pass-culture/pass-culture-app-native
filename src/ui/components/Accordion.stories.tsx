@@ -8,7 +8,7 @@ import { Typo } from 'ui/theme'
 import { Accordion } from './Accordion'
 
 const meta: Meta<typeof Accordion> = {
-  title: 'ui/Accordion',
+  title: 'UI/Accordion',
   component: Accordion,
 }
 export default meta

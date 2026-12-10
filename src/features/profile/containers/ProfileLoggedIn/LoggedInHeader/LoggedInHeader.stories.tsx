@@ -18,7 +18,7 @@ import { Typo } from 'ui/theme'
 import { BeneficiaryEmptyHeader } from './LoggedInBeneficiaryHeader/BeneficiaryEmptyHeader'
 
 const meta: Meta = {
-  title: 'features/profile/headers/LoggedInHeader',
+  title: 'Features/profile/headers/LoggedInHeader',
 }
 
 export default meta

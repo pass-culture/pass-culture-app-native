@@ -10,7 +10,7 @@ import { Typo } from 'ui/theme'
 import { GenericBanner } from './GenericBanner'
 
 const meta: Meta<typeof GenericBanner> = {
-  title: 'ui/banners/GenericBanner',
+  title: 'UI/banners/GenericBanner',
   component: GenericBanner,
 }
 

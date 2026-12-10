@@ -12,7 +12,7 @@ import { AVATAR_LARGE, AVATAR_MEDIUM, AVATAR_SMALL, AVATAR_XSMALL } from 'ui/the
 import { Avatar } from './Avatar'
 
 const meta: Meta<typeof Avatar> = {
-  title: 'ui/Avatar',
+  title: 'UI/Avatar',
   component: Avatar,
 }
 

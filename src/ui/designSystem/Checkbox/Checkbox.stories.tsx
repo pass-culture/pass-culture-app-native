@@ -14,7 +14,7 @@ import { Typo } from 'ui/theme'
 import { Checkbox } from './Checkbox'
 
 const meta: Meta<typeof Checkbox> = {
-  title: 'design system/inputs/Checkbox',
+  title: 'Design System/inputs/Checkbox',
   component: Checkbox,
 }
 export default meta

@@ -10,7 +10,7 @@ import { Step } from '../Step/Step'
 import { StepList } from './StepList'
 
 const meta: Meta<typeof StepList> = {
-  title: 'features/profile/StepList',
+  title: 'Features/profile/StepList',
   component: StepList,
   args: {
     currentStepIndex: 0,

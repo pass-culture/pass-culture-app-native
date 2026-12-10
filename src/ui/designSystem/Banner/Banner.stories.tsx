@@ -18,7 +18,7 @@ import { LENGTH_S } from 'ui/theme'
 import { Banner } from './Banner'
 
 const meta: Meta<typeof Banner> = {
-  title: 'design system/Banner',
+  title: 'Design System/Banner',
   component: Banner,
   parameters: { chromatic: { viewports: [theme.breakpoints.xs, theme.breakpoints.md] } },
 }

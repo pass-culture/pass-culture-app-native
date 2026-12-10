@@ -8,7 +8,7 @@ import { Highlighted, HistoryItem } from 'features/search/types'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof SearchHistoryItem> = {
-  title: 'features/search/SearchHistoryItem',
+  title: 'Features/search/SearchHistoryItem',
   component: SearchHistoryItem,
   decorators: [(Story) => <Story />],
 }

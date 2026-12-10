@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { InputContainer } from './InputContainer'
 
 const meta: Meta<typeof InputContainer> = {
-  title: 'ui/inputs/InputContainer',
+  title: 'UI/inputs/InputContainer',
   component: InputContainer,
 }
 export default meta

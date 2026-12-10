@@ -7,7 +7,7 @@ import { EditPen } from 'ui/svg/icons/EditPen'
 import { EmailFilled } from 'ui/svg/icons/EmailFilled'
 
 const meta: Meta<typeof SectionRow> = {
-  title: 'ui/sections/SectionRow',
+  title: 'UI/sections/SectionRow',
   component: SectionRow,
   argTypes: {
     icon: {

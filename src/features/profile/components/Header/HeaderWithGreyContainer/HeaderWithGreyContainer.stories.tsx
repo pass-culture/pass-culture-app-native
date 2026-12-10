@@ -9,7 +9,7 @@ import { Typo } from 'ui/theme'
 import { HeaderWithGreyContainer } from './HeaderWithGreyContainer'
 
 const meta: Meta<typeof HeaderWithGreyContainer> = {
-  title: 'features/Profile/HeaderWithGreyContainer',
+  title: 'Features/Profile/HeaderWithGreyContainer',
   component: HeaderWithGreyContainer,
 }
 export default meta

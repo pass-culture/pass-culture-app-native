@@ -12,7 +12,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { SearchInput } from './SearchInput'
 
 const meta: Meta<typeof SearchInput> = {
-  title: 'design system/inputs/SearchInput',
+  title: 'Design System/inputs/SearchInput',
   component: SearchInput,
 }
 export default meta

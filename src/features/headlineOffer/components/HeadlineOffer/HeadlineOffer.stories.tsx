@@ -6,7 +6,7 @@ import { SHARE_APP_IMAGE_SOURCE } from 'features/share/components/shareAppImage'
 import { VariantsTemplate, type Variants } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof HeadlineOffer> = {
-  title: 'ui/HeadlineOffer',
+  title: 'UI/HeadlineOffer',
   component: HeadlineOffer,
 }
 export default meta

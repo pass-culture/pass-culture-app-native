@@ -8,7 +8,7 @@ import { Digital } from 'ui/svg/icons/Digital'
 import { Stock } from 'ui/svg/icons/Stock'
 
 const meta: Meta<typeof OfferSummaryInfoList> = {
-  title: 'features/offer/OfferSummaryInfoList',
+  title: 'Features/offer/OfferSummaryInfoList',
   component: OfferSummaryInfoList,
 }
 export default meta

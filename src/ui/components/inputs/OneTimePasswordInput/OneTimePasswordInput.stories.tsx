@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { OneTimePasswordInput } from './OneTimePasswordInput'
 
 const meta: Meta<typeof OneTimePasswordInput> = {
-  title: 'ui/inputs/OneTimePasswordInput',
+  title: 'UI/inputs/OneTimePasswordInput',
   component: OneTimePasswordInput,
   parameters: { a11y: { options: { rules: { 'duplicate-id-aria': { enabled: false } } } } },
 }

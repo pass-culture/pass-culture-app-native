@@ -10,7 +10,7 @@ import { StepVariant } from '../VerticalStepper/types'
 import { InternalStep } from './InternalStep'
 
 const meta: Meta<typeof InternalStep> = {
-  title: 'features/profile/InternalStep',
+  title: 'Features/profile/InternalStep',
   component: InternalStep,
   argTypes: {},
 }

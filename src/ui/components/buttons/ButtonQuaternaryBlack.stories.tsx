@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { EmailFilled } from 'ui/svg/icons/EmailFilled'
 
 const meta: Meta<typeof ButtonQuaternaryBlack> = {
-  title: 'ui/buttons/ButtonQuaternaryBlack',
+  title: 'UI/buttons/ButtonQuaternaryBlack',
   component: ButtonQuaternaryBlack,
 }
 export default meta

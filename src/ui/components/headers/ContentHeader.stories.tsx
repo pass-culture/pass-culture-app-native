@@ -11,7 +11,7 @@ import { Typo } from 'ui/theme'
 import { ContentHeader } from './ContentHeader'
 
 const meta: Meta<typeof ContentHeader> = {
-  title: 'ui/headers/ContentHeader',
+  title: 'UI/headers/ContentHeader',
   component: ContentHeader,
   parameters: {
     a11y: {

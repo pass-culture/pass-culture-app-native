@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { VolunteerCard } from './VolunteerCard'
 
 const meta: Meta<typeof VolunteerCard> = {
-  title: 'features/venue/VolunteerCard',
+  title: 'Features/venue/VolunteerCard',
   component: VolunteerCard,
 }
 export default meta

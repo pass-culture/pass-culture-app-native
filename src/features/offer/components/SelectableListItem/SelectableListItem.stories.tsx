@@ -9,7 +9,7 @@ import { Typo } from 'ui/theme'
 import { SelectableListItem } from './SelectableListItem'
 
 const meta: Meta<typeof SelectableListItem> = {
-  title: 'features/offer/SelectableListItem',
+  title: 'Features/offer/SelectableListItem',
   component: SelectableListItem,
 
   argTypes: {

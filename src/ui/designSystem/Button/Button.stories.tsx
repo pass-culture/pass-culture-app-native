@@ -15,7 +15,7 @@ import { PlainArrowNext } from 'ui/svg/icons/PlainArrowNext'
 import { Button } from './Button'
 
 const meta: Meta<typeof Button> = {
-  title: 'design system/Button',
+  title: 'Design System/Button',
   component: Button,
 }
 export default meta

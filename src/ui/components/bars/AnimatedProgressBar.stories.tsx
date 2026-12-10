@@ -9,7 +9,7 @@ import { EmailFilled } from 'ui/svg/icons/EmailFilled'
 import { AnimatedProgressBar } from './AnimatedProgressBar'
 
 const meta: Meta<typeof AnimatedProgressBar> = {
-  title: 'ui/AnimatedProgressBar',
+  title: 'UI/AnimatedProgressBar',
   component: AnimatedProgressBar,
 }
 export default meta

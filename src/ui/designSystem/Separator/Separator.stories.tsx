@@ -11,7 +11,7 @@ import { Separator } from 'ui/designSystem/Separator/Separator'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof Separator> = {
-  title: 'design system/Separator',
+  title: 'Design System/Separator',
   component: Separator,
 }
 export default meta

@@ -8,7 +8,7 @@ import { getSpacing } from 'ui/theme'
 import { ImagePlaceholder } from './ImagePlaceholder'
 
 export default {
-  title: 'ui/ImagePlaceholder',
+  title: 'UI/ImagePlaceholder',
   argTypes: {
     Icon: {
       control: false,

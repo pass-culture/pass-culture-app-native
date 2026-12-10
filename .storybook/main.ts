@@ -4,7 +4,7 @@ import path from 'path'
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
-  storySorts: [{ order: ['Design System', 'Fondations', 'ui', 'Features'] }],
+  storySorts: [{ order: ['Design System', 'Fondations', 'UI', 'Features'] }],
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-a11y',

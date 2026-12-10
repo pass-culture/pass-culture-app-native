@@ -8,7 +8,7 @@ import { Typo } from 'ui/theme'
 import { displayOnFocus } from './displayOnFocus'
 
 const meta: Meta = {
-  title: 'ui/accessibility/displayOnFocus',
+  title: 'UI/accessibility/displayOnFocus',
 }
 export default meta
 

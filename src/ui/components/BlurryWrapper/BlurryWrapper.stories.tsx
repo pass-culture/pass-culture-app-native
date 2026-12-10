@@ -8,7 +8,7 @@ import { Button } from 'ui/designSystem/Button/Button'
 import { BlurryWrapper } from './BlurryWrapper'
 
 const meta: Meta<typeof BlurryWrapper> = {
-  title: 'ui/BlurryWrapper',
+  title: 'UI/BlurryWrapper',
   component: BlurryWrapper,
 }
 

@@ -7,7 +7,7 @@ import { Variants, VariantsStory, VariantsTemplate } from 'ui/storybook/Variants
 import { CategoryListModule } from './CategoryListModule'
 
 const meta: Meta<typeof CategoryListModule> = {
-  title: 'features/home/CategoryListModule',
+  title: 'Features/home/CategoryListModule',
   component: CategoryListModule,
 }
 export default meta

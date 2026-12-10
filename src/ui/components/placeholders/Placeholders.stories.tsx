@@ -13,7 +13,7 @@ import {
 import { VariantsTemplate } from 'ui/storybook/VariantsTemplate'
 
 export default {
-  title: 'ui/Placeholders',
+  title: 'UI/Placeholders',
 }
 
 export const Template = {

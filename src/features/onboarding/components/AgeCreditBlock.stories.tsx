@@ -10,7 +10,7 @@ import { AgeCreditBlock } from './AgeCreditBlock'
 
 const ANIMATION_DELAY = 2
 const meta: Meta<typeof AgeCreditBlock> = {
-  title: 'features/tutorial/AgeCreditBlock',
+  title: 'Features/tutorial/AgeCreditBlock',
   component: AgeCreditBlock,
   parameters: {
     // Wait for animation to finish before snapshot

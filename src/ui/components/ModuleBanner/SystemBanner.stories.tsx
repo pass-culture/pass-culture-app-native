@@ -7,7 +7,7 @@ import { Variants, VariantsStory, VariantsTemplate } from 'ui/storybook/Variants
 import { Everywhere } from 'ui/svg/icons/Everywhere'
 
 const meta: Meta<typeof SystemBanner> = {
-  title: 'ui/banners/SystemBanner',
+  title: 'UI/banners/SystemBanner',
   component: SystemBanner,
 }
 

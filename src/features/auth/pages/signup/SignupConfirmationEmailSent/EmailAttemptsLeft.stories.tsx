@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants } from 'ui/storybook/VariantsTemplate'
 import { EmailAttemptsLeft } from './EmailAttemptsLeft'
 
 const meta: Meta<typeof EmailAttemptsLeft> = {
-  title: 'features/auth/EmailAttemptsLeft',
+  title: 'Features/auth/EmailAttemptsLeft',
   component: EmailAttemptsLeft,
 }
 export default meta

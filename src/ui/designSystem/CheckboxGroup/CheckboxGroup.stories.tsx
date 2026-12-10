@@ -15,7 +15,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { CheckboxGroup } from './CheckboxGroup'
 
 const meta: Meta<typeof CheckboxGroup> = {
-  title: 'design system/inputs/CheckboxGroup',
+  title: 'Design System/inputs/CheckboxGroup',
   component: CheckboxGroup,
 }
 export default meta

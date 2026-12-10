@@ -5,7 +5,7 @@ import { Network } from 'libs/share/types'
 import { ShareMessagingApp } from 'ui/components/ShareMessagingApp'
 
 const meta: Meta<typeof ShareMessagingApp> = {
-  title: 'ui/share/ShareMessagingApp',
+  title: 'UI/share/ShareMessagingApp',
   component: ShareMessagingApp,
 }
 export default meta

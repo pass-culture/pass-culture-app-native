@@ -8,7 +8,7 @@ import { Typo } from 'ui/theme'
 import { SectionWithDivider } from './SectionWithDivider'
 
 const meta: Meta<typeof SectionWithDivider> = {
-  title: 'ui/sections/SectionWithDivider',
+  title: 'UI/sections/SectionWithDivider',
   component: SectionWithDivider,
 }
 export default meta

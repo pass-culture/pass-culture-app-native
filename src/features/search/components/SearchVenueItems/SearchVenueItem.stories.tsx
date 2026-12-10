@@ -9,7 +9,7 @@ import { LENGTH_XS, LENGTH_XXS } from 'ui/theme'
 import { SearchVenueItem } from './SearchVenueItem'
 
 const meta: Meta<typeof SearchVenueItem> = {
-  title: 'features/search/SearchVenueItem',
+  title: 'Features/search/SearchVenueItem',
   component: SearchVenueItem,
 }
 export default meta

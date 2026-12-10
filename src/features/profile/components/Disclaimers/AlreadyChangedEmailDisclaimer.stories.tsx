@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { AlreadyChangedEmailDisclaimer } from './AlreadyChangedEmailDisclaimer'
 
 const meta: Meta<typeof AlreadyChangedEmailDisclaimer> = {
-  title: 'features/profile/disclaimers/AlreadyChangedEmailDisclaimer',
+  title: 'Features/profile/disclaimers/AlreadyChangedEmailDisclaimer',
   component: AlreadyChangedEmailDisclaimer,
 }
 export default meta

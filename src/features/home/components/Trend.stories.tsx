@@ -9,7 +9,7 @@ import { formattedTrendsModule } from 'features/home/fixtures/homepage.fixture'
 import { Trend } from './Trend'
 
 const meta: Meta<typeof Trend> = {
-  title: 'features/home/Trend',
+  title: 'Features/home/Trend',
   component: Trend,
 }
 

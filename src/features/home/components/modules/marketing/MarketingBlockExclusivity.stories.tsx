@@ -9,7 +9,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { MarketingBlockExclusivity } from './MarketingBlockExclusivity'
 
 const meta: Meta<typeof MarketingBlockExclusivity> = {
-  title: 'features/home/MarketingBlock/MarketingBlockExclusivity',
+  title: 'Features/home/MarketingBlock/MarketingBlockExclusivity',
   component: MarketingBlockExclusivity,
 
   parameters: {

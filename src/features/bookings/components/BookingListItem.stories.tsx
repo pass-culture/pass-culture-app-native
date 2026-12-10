@@ -7,7 +7,7 @@ import { theme } from 'theme'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof BookingListItem> = {
-  title: 'features/booking/BookingListItem',
+  title: 'Features/booking/BookingListItem',
   component: BookingListItem,
 }
 export default meta

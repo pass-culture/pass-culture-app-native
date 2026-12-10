@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { EmailInput } from './EmailInput'
 
 const meta: Meta<typeof EmailInput> = {
-  title: 'ui/inputs/EmailInput',
+  title: 'UI/inputs/EmailInput',
   component: EmailInput,
   // Disabled this rule because id and data-testid is not duplicate ID
   parameters: { a11y: { options: { rules: { 'duplicate-id-aria': { enabled: false } } } } },

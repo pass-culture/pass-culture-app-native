@@ -17,7 +17,7 @@ const createScreening = (
 })
 
 const meta: Meta<typeof CinemaScreeningCardList> = {
-  title: 'features/offer/CinemaScreeningCardList',
+  title: 'Features/offer/CinemaScreeningCardList',
   component: CinemaScreeningCardList,
   args: {
     screenings: [

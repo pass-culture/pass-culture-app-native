@@ -9,7 +9,7 @@ import { ArrowRight } from 'ui/svg/icons/ArrowRight'
 
 import { AttachedCardDisplay } from './AttachedCardDisplay'
 const meta: Meta<typeof AttachedCardDisplay> = {
-  title: 'ui/AttachedCardDisplay',
+  title: 'UI/AttachedCardDisplay',
   component: AttachedCardDisplay,
 }
 export default meta

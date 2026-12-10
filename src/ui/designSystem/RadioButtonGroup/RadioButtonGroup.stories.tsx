@@ -11,7 +11,7 @@ import { RadioButtonGroupOption } from 'ui/designSystem/RadioButtonGroup/types'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof RadioButtonGroup> = {
-  title: 'design system/inputs/RadioButtonGroup',
+  title: 'Design System/inputs/RadioButtonGroup',
   component: RadioButtonGroup,
 }
 export default meta

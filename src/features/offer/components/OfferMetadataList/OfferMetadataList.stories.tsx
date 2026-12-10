@@ -5,7 +5,7 @@ import { OfferMetadataList } from 'features/offer/components/OfferMetadataList/O
 import { getOfferMetadata } from 'features/offer/helpers/getOfferMetadata/getOfferMetadata'
 
 const meta: Meta<typeof OfferMetadataList> = {
-  title: 'features/offer/OfferMetadataList',
+  title: 'Features/offer/OfferMetadataList',
   component: OfferMetadataList,
 }
 export default meta

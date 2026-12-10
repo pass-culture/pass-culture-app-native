@@ -4,7 +4,7 @@ import React from 'react'
 import { EventCard } from './EventCard'
 
 const meta: Meta<typeof EventCard> = {
-  title: 'ui/EventCard/EventCard',
+  title: 'UI/EventCard/EventCard',
   component: EventCard,
 }
 export default meta

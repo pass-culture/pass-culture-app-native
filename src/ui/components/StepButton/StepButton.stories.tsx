@@ -16,7 +16,7 @@ const DisabledIdCardIcon: React.FC<AccessibleIcon> = () => (
 )
 
 const meta: Meta<typeof StepButton> = {
-  title: 'ui/StepButton',
+  title: 'UI/StepButton',
   component: StepButton,
 }
 export default meta

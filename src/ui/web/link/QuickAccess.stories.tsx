@@ -7,7 +7,7 @@ import { Typo } from 'ui/theme'
 import { QuickAccess } from './QuickAccess'
 
 const meta: Meta<typeof QuickAccess> = {
-  title: 'ui/accessibility/QuickAccess',
+  title: 'UI/accessibility/QuickAccess',
   component: QuickAccess,
 }
 export default meta

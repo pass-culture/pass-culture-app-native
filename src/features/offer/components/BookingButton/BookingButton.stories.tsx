@@ -5,7 +5,7 @@ import { BookingButton } from 'features/offer/components/BookingButton/BookingBu
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof BookingButton> = {
-  title: 'features/offer/BookingButton',
+  title: 'Features/offer/BookingButton',
   component: BookingButton,
 }
 export default meta

@@ -7,7 +7,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { RightButtonText } from './RightButtonText'
 
 const meta: Meta<typeof RightButtonText> = {
-  title: 'ui/RightButtonText',
+  title: 'UI/RightButtonText',
   component: RightButtonText,
 }
 export default meta

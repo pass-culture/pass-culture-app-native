@@ -11,7 +11,7 @@ import { VariantsTemplate, type Variants } from 'ui/storybook/VariantsTemplate'
 import { BookClubCertification } from 'ui/svg/BookClubCertification'
 
 const meta: Meta<typeof AdviceCard> = {
-  title: 'ui/AdviceCard',
+  title: 'UI/AdviceCard',
   component: AdviceCard,
 }
 export default meta

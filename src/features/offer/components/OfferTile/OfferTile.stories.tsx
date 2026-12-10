@@ -9,7 +9,7 @@ import { ClockFilled } from 'ui/svg/icons/ClockFilled'
 import { OfferTile } from './OfferTile'
 
 const meta: Meta<typeof OfferTile> = {
-  title: 'ui/tiles/OfferTile',
+  title: 'UI/tiles/OfferTile',
   component: OfferTile,
 }
 export default meta

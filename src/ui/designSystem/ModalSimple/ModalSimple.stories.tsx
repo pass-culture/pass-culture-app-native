@@ -11,7 +11,7 @@ import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations
 import { ModalSimple } from './ModalSimple'
 
 const meta: Meta<typeof ModalSimple> = {
-  title: 'design system/ModalSimple',
+  title: 'Design System/ModalSimple',
   component: ModalSimple,
 }
 export default meta

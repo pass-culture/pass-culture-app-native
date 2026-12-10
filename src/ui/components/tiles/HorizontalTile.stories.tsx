@@ -10,7 +10,7 @@ import { Typo } from 'ui/theme'
 import { HorizontalTile } from './HorizontalTile'
 
 const meta: Meta<typeof HorizontalTile> = {
-  title: 'ui/tiles/HorizontalTile',
+  title: 'UI/tiles/HorizontalTile',
   component: HorizontalTile,
 }
 export default meta

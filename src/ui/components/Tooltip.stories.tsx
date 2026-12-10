@@ -9,7 +9,7 @@ import { FADE_IN_DURATION, Tooltip } from './Tooltip'
 const TOOLTIP_WIDTH = getSpacing(58)
 
 const meta: Meta<typeof Tooltip> = {
-  title: 'ui/Tooltip',
+  title: 'UI/Tooltip',
   component: Tooltip,
 }
 export default meta

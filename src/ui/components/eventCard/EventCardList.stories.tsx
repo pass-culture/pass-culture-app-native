@@ -7,7 +7,7 @@ import { theme } from 'theme'
 import { EventCardList } from './EventCardList'
 
 const meta: Meta<typeof EventCardList> = {
-  title: 'ui/EventCard/EventCardList',
+  title: 'UI/EventCard/EventCardList',
   component: EventCardList,
 }
 export default meta

@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { OpeningHoursStatus } from './OpeningHoursStatus'
 
 const meta: Meta<typeof OpeningHoursStatus> = {
-  title: 'features/venue/OpeningHoursStatus',
+  title: 'Features/venue/OpeningHoursStatus',
   component: OpeningHoursStatus,
 }
 export default meta
