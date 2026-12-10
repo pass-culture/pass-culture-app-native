@@ -36,7 +36,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_ios.yml
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_ios.yml
     with:
       upload_name_prefix: '[PR]'
 
@@ -49,6 +49,6 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_android.yml
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_android.yml
     with:
       upload_name_prefix: '[PR]'

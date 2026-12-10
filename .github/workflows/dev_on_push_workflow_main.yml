@@ -23,13 +23,13 @@ jobs:
   yarn-install:
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_install.yml
+    uses: $/.github/workflows/dev_on_workflow_install.yml
   check-proxy-version-staging:
     name: Check staging proxy tag
     if: startsWith(github.ref, 'refs/tags/hotfix-staging') || startsWith(github.ref, 'refs/tags/patch') || startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_check_proxy_version.yml
+    uses: $/.github/workflows/dev_on_workflow_check_proxy_version.yml
     with:
       WEBAPP_URL: https://app.staging.passculture.team
   check-proxy-version-production:
@@ -37,7 +37,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/prod-hard-deploy') || startsWith(github.ref, 'refs/tags/hotfix-production')
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_check_proxy_version.yml
+    uses: $/.github/workflows/dev_on_workflow_check_proxy_version.yml
     with:
       WEBAPP_URL: https://passculture.app
   check-server-folder-changes:
@@ -45,7 +45,7 @@ jobs:
     if: ${{ ! (startsWith(github.ref, 'refs/tags/hotfix-staging') || startsWith(github.ref, 'refs/tags/patch') || startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/prod-hard-deploy') || startsWith(github.ref, 'refs/tags/hotfix-production')) }}
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_check_folder_change.yml
+    uses: $/.github/workflows/dev_on_workflow_check_folder_change.yml
     with:
       folder: server/**
   check-server-folder-changes-staging:
@@ -53,7 +53,7 @@ jobs:
     needs: check-proxy-version-staging
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_check_folder_change.yml
+    uses: $/.github/workflows/dev_on_workflow_check_folder_change.yml
     with:
       base_sha: ${{ needs.check-proxy-version-staging.outputs.proxy_base_tag }}
       folder: server/**
@@ -63,7 +63,7 @@ jobs:
     needs: check-proxy-version-production
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_check_folder_change.yml
+    uses: $/.github/workflows/dev_on_workflow_check_folder_change.yml
     with:
       base_sha: ${{ needs.check-proxy-version-production.outputs.proxy_base_tag }}
       folder: server/**
@@ -73,7 +73,7 @@ jobs:
     if: ${{ ! startsWith(github.ref, 'refs/tags') }}
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_check_folder_change.yml
+    uses: $/.github/workflows/dev_on_workflow_check_folder_change.yml
     with:
       folder: |
         .storybook/**
@@ -82,18 +82,18 @@ jobs:
     needs: yarn-install
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_linter_ts.yml
+    uses: $/.github/workflows/dev_on_workflow_linter_ts.yml
   check-deadcode:
     needs: yarn-install
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_check_deadcode.yml
+    uses: $/.github/workflows/dev_on_workflow_check_deadcode.yml
   yarn-tester:
     needs: yarn-linter
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_tester.yml
+    uses: $/.github/workflows/dev_on_workflow_tester.yml
     with:
       HAS_BREAKING_CHANGE_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'breaking change') }}
     secrets:
@@ -103,7 +103,7 @@ jobs:
     needs: [yarn-linter, check-storybook-folder-changes]
     permissions:
       contents: read
-    uses: ./.github/workflows/dev_on_workflow_chromatic.yml
+    uses: $/.github/workflows/dev_on_workflow_chromatic.yml
     if: needs.check-storybook-folder-changes.outputs.folder_changed == 'true'
     secrets:
       CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
@@ -113,7 +113,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_environment_soft_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_environment_soft_deploy.yml
     with:
       ENV: testing
   hard-deploy-android-testing:
@@ -122,7 +122,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_environment_android_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
     with:
       ENV: testing
   hard-deploy-ios-testing:
@@ -131,7 +131,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_environment_ios_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
     with:
       ENV: testing
   hard-deploy-android-staging:
@@ -140,7 +140,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_environment_android_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
     with:
       ENV: staging
   hard-deploy-ios-staging:
@@ -149,7 +149,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_environment_ios_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
     with:
       ENV: staging
   hard-deploy-android-production:
@@ -158,7 +158,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_environment_android_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
     with:
       ENV: production
   hard-deploy-ios-production:
@@ -167,7 +167,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_environment_ios_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
     with:
       ENV: production
   deploy-web-testing:
@@ -177,7 +177,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_deploy.yml
     with:
       ENV: testing
       BUCKET_NAME: passculture-metier-ehp-testing-decliweb
@@ -187,7 +187,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_deploy.yml
     with:
       ENV: staging
       BUCKET_NAME: passculture-metier-ehp-staging-decliweb
@@ -197,7 +197,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_proxy_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_proxy_deploy.yml
     with:
       ENV: testing
   deploy-web-proxy-staging:
@@ -206,7 +206,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_proxy_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_proxy_deploy.yml
     with:
       ENV: staging
   deploy-web-integration:
@@ -215,7 +215,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_deploy.yml
     with:
       ENV: integration
       BUCKET_NAME: passculture-metier-ehp-integration-decliweb
@@ -230,7 +230,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_proxy_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_proxy_deploy.yml
     with:
       ENV: integration
   deploy-web-production:
@@ -239,7 +239,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_deploy.yml
     with:
       ENV: production
       BUCKET_NAME: passculture-metier-prod-production-decliweb
@@ -254,7 +254,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_web_proxy_deploy.yml
+    uses: $/.github/workflows/dev_on_workflow_web_proxy_deploy.yml
     with:
       ENV: production
   update-jira-issues:
@@ -262,16 +262,16 @@ jobs:
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_update_jira_issues.yml
+    uses: $/.github/workflows/dev_on_workflow_update_jira_issues.yml
   run-e2e-tests-android:
     needs: hard-deploy-android-staging
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_run_e2e_android.yml
+    uses: $/.github/workflows/dev_on_workflow_run_e2e_android.yml
   run-e2e-tests-ios:
     needs: hard-deploy-ios-staging
     permissions:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_ios.yml
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_ios.yml

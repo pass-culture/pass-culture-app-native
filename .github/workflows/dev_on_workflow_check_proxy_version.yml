@@ -45,21 +45,18 @@ jobs:
           WEBAPP_URL: ${{ inputs.WEBAPP_URL }}
         run: echo proxy_version="$(curl -sS "$WEBAPP_URL/version.txt")" >> "$GITHUB_OUTPUT"
 
-      # The rollback protection use semver-compare-cli from npmregistry, exemple of comparaison
-      #
-      # semver-compare 1.0.0 ge 1.0.1 => exit 1
-      # semver-compare 1.0.1 ge 1.0.0 => exit 0
-      # semver-compare 1.0.0 ge 1.0.0 => exit 0
-      #
-      # Last exemple shows it is OK to redeploy the same version, this features will be used to support hotfix deployment.
-      # Hotfix deployment in passculture-app-native are version such as 1.0.0-1 (hotfix #1 for version 1.0.0)
+      # Rollback protection via semver-compare-cli (server/package.json, locked).
+      # Examples: 1.0.0 ge 1.0.1 => 1 | 1.0.1 ge 1.0.0 => 0 | 1.0.0 ge 1.0.0 => 0
+      # Same version is OK (redeploy / hotfix tags like hotfix-staging-1.0.0-1).
       - id: proxy-rollback-protection
         if: inputs.WEBAPP_URL
         name: Compare deployed proxy version with the current deployment to prevent rollback
+        working-directory: server
         run: |
-          npm install -g semver-compare-cli
-          current_version="$(jq -r .version server/package.json)"
-          is_greater_or_equal_version="$(npx semver-compare "${current_version}" ge "$PROXY_VERSION" && echo true || echo false)"
+          corepack enable
+          yarn install --immutable
+          current_version="$(jq -r .version package.json)"
+          is_greater_or_equal_version="$(yarn semver-compare "${current_version}" ge "$PROXY_VERSION" && echo true || echo false)"
           echo "is_greater_or_equal_version=$is_greater_or_equal_version" >> "$GITHUB_OUTPUT"
           echo "proxy version is $PROXY_VERSION"
           echo "current version is ${current_version}"

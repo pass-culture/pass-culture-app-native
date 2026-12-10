@@ -2373,6 +2373,7 @@ __metadata:
     node-dev: "npm:^8.0.0"
     nodemon: "npm:^3.1.14"
     prettier: "npm:^3.8.3"
+    semver-compare-cli: "npm:2.0.0"
     ts-jest: "npm:^29.4.11"
     ts-node: "npm:^10.9.2"
     typescript: "npm:5.0.4"
@@ -7734,6 +7735,24 @@ __metadata:
   version: 2.1.2
   resolution: "safer-buffer@npm:2.1.2"
   checksum: 10/7eaf7a0cf37cc27b42fb3ef6a9b1df6e93a1c6d98c6c6702b02fe262d5fcbd89db63320793b99b21cb5348097d0a53de81bd5f4e8b86e20cc9412e3f1cfb4e83
+  languageName: node
+  linkType: hard
+
+"semver-compare-cli@npm:2.0.0":
+  version: 2.0.0
+  resolution: "semver-compare-cli@npm:2.0.0"
+  dependencies:
+    semver-compare: "npm:^1.0.0"
+  bin:
+    semver-compare: cli.js
+  checksum: 10/edeb53e241f6ded0d31a41aa90db482da0c454e496b08dbf5cda731d787ed7a4a86506e6e5b8b4a3ae36bfed0760c4be9d3fdff765aada11152f175b033bf50a
+  languageName: node
+  linkType: hard
+
+"semver-compare@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "semver-compare@npm:1.0.0"
+  checksum: 10/75f9c7a7786d1756f64b1429017746721e07bd7691bdad6368f7643885d3a98a27586777e9699456564f4844b407e9f186cc1d588a3f9c0be71310e517e942c3
   languageName: node
   linkType: hard
 
