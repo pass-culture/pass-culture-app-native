@@ -1,4 +1,4 @@
-# This file replaces Semgrep's default ignore list: keep its defaults below.
+# This file replaces Semgrep's default ignore list: keep its defaults below
 
 node_modules/
 build/
@@ -16,5 +16,8 @@ tests/
 .semgrep
 .semgrep_logs/
 
-# swagger-codegen templates generate TypeScript, not HTML: triple mustaches are required.
+# swagger-codegen templates generate TypeScript, not HTML: triple mustaches are required
 swagger_codegen/gen_templates/
+
+# Local ESLint rules: resolve repository paths, no user input
+eslint-custom-rules/
