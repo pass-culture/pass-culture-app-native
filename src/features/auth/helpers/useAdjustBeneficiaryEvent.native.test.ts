@@ -12,7 +12,7 @@ import {
   logAdjustBeneficiaryEvent,
   useAdjustBeneficiaryEvent,
 } from 'features/auth/helpers/useAdjustBeneficiaryEvent'
-import { beneficiaryUserV2, nonBeneficiaryUserV2 } from 'fixtures/user'
+import { beneficiaryUserV2, exBeneficiaryUserV2, nonBeneficiaryUserV2 } from 'fixtures/user'
 import { Adjust } from 'libs/adjust/adjust'
 import { adjustActions } from 'libs/adjust/store/adjustStore'
 import { storage } from 'libs/storage'
@@ -157,21 +157,27 @@ describe('useAdjustBeneficiaryEvent', () => {
     })
 
     it.each`
-      creditType                       | age          | storedFlags                                                                        | events
-      ${UserCreditType.CREDIT_V3_18}   | ${18}        | ${{}}                                                                              | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_18']}
-      ${UserCreditType.CREDIT_V3_FREE} | ${15}        | ${{ alreadySeenAsNotBeneficiary: true }}                                           | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_UNDERAGE', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY', 'NEW_FREE_BENEFICIARY_15']}
-      ${UserCreditType.CREDIT_V3_FREE} | ${17}        | ${{ alreadySeenAsNotBeneficiary: true, adjustRegistrationEventAlreadySent: true }} | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_UNDERAGE', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY', 'NEW_BENEFICIARY_WITH_REGISTRATION']}
-      ${UserCreditType.CREDIT_V3_FREE} | ${undefined} | ${{ alreadySeenAsNotBeneficiary: true }}                                           | ${['COMPLETE_BENEFICIARY', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY']}
+      creditType                       | age          | activatedCredit | storedFlags                                                                        | events
+      ${UserCreditType.CREDIT_V3_18}   | ${18}        | ${18}           | ${{}}                                                                              | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_18']}
+      ${UserCreditType.CREDIT_V3_FREE} | ${15}        | ${undefined}    | ${{ alreadySeenAsNotBeneficiary: true }}                                           | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_UNDERAGE', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY', 'NEW_FREE_BENEFICIARY_15']}
+      ${UserCreditType.CREDIT_V3_FREE} | ${17}        | ${undefined}    | ${{ alreadySeenAsNotBeneficiary: true, adjustRegistrationEventAlreadySent: true }} | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_UNDERAGE', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY', 'NEW_BENEFICIARY_WITH_REGISTRATION']}
+      ${UserCreditType.CREDIT_V3_FREE} | ${undefined} | ${undefined}    | ${{ alreadySeenAsNotBeneficiary: true }}                                           | ${['COMPLETE_BENEFICIARY', 'NEW_BENEFICIARY', 'NEW_FREE_BENEFICIARY']}
+      ${UserCreditType.CREDIT_V3_17}   | ${17}        | ${17}           | ${{ alreadySeenAsNotBeneficiary: true, alreadySeenWithoutCredit17: true }}         | ${['COMPLETE_BENEFICIARY', 'COMPLETE_BENEFICIARY_UNDERAGE', 'NEW_BENEFICIARY', 'NEW_BENEFICIARY_17', 'ACTIVATION_CREDIT_17']}
+      ${UserCreditType.CREDIT_V3_17}   | ${17}        | ${17}           | ${{ adjustBeneficiaryEventAlreadySent: true, alreadySeenWithoutCredit17: true }}   | ${['ACTIVATION_CREDIT_17']}
+      ${UserCreditType.CREDIT_V3_17}   | ${17}        | ${17}           | ${{ adjustBeneficiaryEventAlreadySent: true }}                                     | ${[]}
+      ${UserCreditType.CREDIT_V3_18}   | ${18}        | ${18}           | ${{ adjustBeneficiaryEventAlreadySent: true, alreadySeenWithoutCredit18: true }}   | ${['ACTIVATION_CREDIT_18']}
     `(
-      'should log only $events when beneficiary has $creditType credit, age is $age and stored flags are $storedFlags',
+      'should log only $events when beneficiary has $creditType credit, age is $age, activated credit is $activatedCredit and stored flags are $storedFlags',
       async ({
         creditType,
         age,
+        activatedCredit,
         storedFlags,
         events,
       }: {
         creditType: UserCreditType
         age?: number
+        activatedCredit?: 17 | 18
         storedFlags: AdjustEventsStorage
         events: AdjustEventName[]
       }) => {
@@ -182,6 +188,8 @@ describe('useAdjustBeneficiaryEvent', () => {
           ...beneficiaryUserV2,
           creditType,
           birthDate: birthDate ? format(birthDate, 'yyyy-MM-dd') : null,
+          hasActivatedCredit17: activatedCredit === 17,
+          hasActivatedCredit18: activatedCredit === 18,
         })
 
         await callbackPromise
@@ -189,6 +197,89 @@ describe('useAdjustBeneficiaryEvent', () => {
         expect(AdjustMock.logEvent.mock.calls).toEqual(events.map((name) => [AdjustEvents[name]]))
       }
     )
+
+    // The roles stay once the credit expires: a former beneficiary is not an activation
+    it('should not log the credit 18 activation of a former beneficiary', async () => {
+      await storage.saveObject('adjust_events', { alreadySeenWithoutCredit18: true })
+
+      logAdjustBeneficiaryEvent({ ...exBeneficiaryUserV2, hasActivatedCredit18: true })
+
+      await callbackPromise
+
+      expect(Adjust.logEvent).not.toHaveBeenCalled()
+    })
+
+    // Criterion: a beneficiary of the free credit seen on this phone gets the credit 17 activation once
+    it('should log the credit 17 activation once after the free credit and keep the other stored flags', async () => {
+      await storage.saveObject('adjust_events', { alreadySeenAsNotBeneficiary: true })
+      const freeBeneficiary = {
+        ...beneficiaryUserV2,
+        creditType: UserCreditType.CREDIT_V3_FREE,
+        hasActivatedCredit17: false,
+        hasActivatedCredit18: false,
+      }
+      const credit17Beneficiary = {
+        ...beneficiaryUserV2,
+        creditType: UserCreditType.CREDIT_V3_17,
+        hasActivatedCredit17: true,
+        hasActivatedCredit18: false,
+      }
+
+      logAdjustBeneficiaryEvent(freeBeneficiary)
+      await callbackPromise
+      jest.clearAllMocks()
+      logAdjustBeneficiaryEvent(credit17Beneficiary)
+      await callbackPromise
+      logAdjustBeneficiaryEvent(credit17Beneficiary)
+      await callbackPromise
+
+      expect(AdjustMock.logEvent.mock.calls).toEqual([[AdjustEvents.ACTIVATION_CREDIT_17]])
+      expect(await storage.readObject<AdjustEventsStorage>('adjust_events')).toEqual({
+        alreadySeenAsNotBeneficiary: true,
+        adjustBeneficiaryEventAlreadySent: true,
+        alreadySeenWithoutCredit17: true,
+        alreadySeenWithoutCredit18: true,
+        adjustActivationCredit17EventAlreadySent: true,
+      })
+    })
+
+    // Criterion: the credit 15-17 moved by the backend to a GRANT_17_18 deposit at 17 is not an activation
+    it('should not log the credit 17 activation of a pre-reform underage beneficiary', async () => {
+      const preReformUnderageBeneficiary = {
+        ...beneficiaryUserV2,
+        creditType: UserCreditType.CREDIT_V2_15_17,
+        hasActivatedCredit17: false,
+        hasActivatedCredit18: false,
+        hasPreReformUnderageCredit: true,
+      }
+
+      logAdjustBeneficiaryEvent(preReformUnderageBeneficiary)
+      await callbackPromise
+      jest.clearAllMocks()
+      logAdjustBeneficiaryEvent({
+        ...preReformUnderageBeneficiary,
+        creditType: UserCreditType.CREDIT_V3_17,
+        hasActivatedCredit17: true,
+        hasPreReformUnderageCredit: false,
+      })
+      await callbackPromise
+
+      expect(Adjust.logEvent).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('not beneficiary user seen without credit', () => {
+    it('should mark the credits 17 and 18 as seen without activation', async () => {
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+
+      await callbackPromise
+
+      expect(await storage.readObject<AdjustEventsStorage>('adjust_events')).toEqual({
+        alreadySeenAsNotBeneficiary: true,
+        alreadySeenWithoutCredit17: true,
+        alreadySeenWithoutCredit18: true,
+      })
+    })
   })
 
   // The SDK drops the events received before its init: sent and marked as sent, they would never be sent again

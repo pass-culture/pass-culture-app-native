@@ -12,6 +12,7 @@ import {
   disableDeferredDeeplinkOpeningMock,
   setAttConsentWaitingIntervalMock,
 } from '__mocks__/react-native-adjust'
+import { UserRole } from 'api/gen'
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
 import { UserStatusType } from 'features/auth/helpers/getStatusType'
 import * as BeneficiaryEvent from 'features/auth/helpers/useAdjustBeneficiaryEvent'
@@ -206,7 +207,32 @@ const freeBeneficiary = (birthDate: string): UserProfile => ({
   birthDate,
   creditType: UserCreditType.CREDIT_V3_FREE,
   statusType: UserStatusType.ELIGIBLE_AND_FREE_BENEFICIARY,
+  roles: [UserRole.FREE_BENEFICIARY],
+  hasActivatedCredit17: false,
+  hasActivatedCredit18: false,
+  hasPreReformUnderageCredit: false,
 })
+
+// Beneficiary of the credit 17 (GRANT_17_18 deposit and UNDERAGE_BENEFICIARY role), 17 years old on NOW
+const credit17Beneficiary: UserProfile = {
+  ...beneficiaryUserV2,
+  birthDate: '2009-06-01',
+  creditType: UserCreditType.CREDIT_V3_17,
+  statusType: UserStatusType.ELIGIBLE_AND_BENEFICIARY,
+  roles: [UserRole.UNDERAGE_BENEFICIARY],
+  hasActivatedCredit17: true,
+  hasActivatedCredit18: false,
+  hasPreReformUnderageCredit: false,
+}
+
+// Beneficiary of the credit 15-17 granted before the 2025 reform (GRANT_15_17 deposit), 16 years old on NOW
+const preReformUnderageBeneficiary: UserProfile = {
+  ...credit17Beneficiary,
+  birthDate: '2010-06-01',
+  creditType: UserCreditType.CREDIT_V2_15_17,
+  hasActivatedCredit17: false,
+  hasPreReformUnderageCredit: true,
+}
 
 // A campaign link carries the Adjust tracker; a password reset link carries a token and must never reach Adjust
 const LINKS = {
@@ -302,6 +328,9 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
           beneficiaryAgain: { ...beneficiaryUserV2 },
           freeBeneficiary15: freeBeneficiary('2011-06-01'),
           freeBeneficiary16: freeBeneficiary('2010-06-01'),
+          credit17: credit17Beneficiary,
+          credit17Again: { ...credit17Beneficiary },
+          preReformUnderage: preReformUnderageBeneficiary,
           notBeneficiary: nonBeneficiaryUserV2,
         }[step.profile]
         rerender(reactQueryProviderHOC(<App homeId={homeId} user={user} onCookies={onCookies} />))

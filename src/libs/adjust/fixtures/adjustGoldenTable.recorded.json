@@ -326,11 +326,15 @@
       "event(COMPLETE_BENEFICIARY)",
       "event(COMPLETE_BENEFICIARY_18)",
       "event(NEW_BENEFICIARY)",
-      "event(NEW_BENEFICIARY_18)"
+      "event(NEW_BENEFICIARY_18)",
+      "event(ACTIVATION_CREDIT_18)"
     ],
     "markers": {
       "alreadySeenAsNotBeneficiary": true,
-      "adjustBeneficiaryEventAlreadySent": true
+      "alreadySeenWithoutCredit17": true,
+      "alreadySeenWithoutCredit18": true,
+      "adjustBeneficiaryEventAlreadySent": true,
+      "adjustActivationCredit18EventAlreadySent": true
     },
     "pending": {
       "isEnabledAnswers": 0,
@@ -648,7 +652,9 @@
     ],
     "markers": {
       "alreadySeenAsNotBeneficiary": true,
-      "adjustBeneficiaryEventAlreadySent": true
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit17": true,
+      "alreadySeenWithoutCredit18": true
     },
     "pending": {
       "isEnabledAnswers": 0,
@@ -674,7 +680,166 @@
     ],
     "markers": {
       "alreadySeenAsNotBeneficiary": true,
-      "adjustBeneficiaryEventAlreadySent": true
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit17": true,
+      "alreadySeenWithoutCredit18": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
+  "E23": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "event(COMPLETE_BENEFICIARY)",
+      "event(COMPLETE_BENEFICIARY_UNDERAGE)",
+      "event(NEW_BENEFICIARY)",
+      "event(NEW_FREE_BENEFICIARY)",
+      "event(NEW_FREE_BENEFICIARY_16)",
+      "event(ACTIVATION_CREDIT_17)"
+    ],
+    "markers": {
+      "alreadySeenAsNotBeneficiary": true,
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit17": true,
+      "alreadySeenWithoutCredit18": true,
+      "adjustActivationCredit17EventAlreadySent": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
+  "E24": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "event(COMPLETE_BENEFICIARY)",
+      "event(COMPLETE_BENEFICIARY_UNDERAGE)",
+      "event(ACTIVATION_CREDIT_18)"
+    ],
+    "markers": {
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit18": true,
+      "adjustActivationCredit18EventAlreadySent": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
+  "E25": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "event(COMPLETE_BENEFICIARY)",
+      "event(COMPLETE_BENEFICIARY_UNDERAGE)",
+      "event(NEW_BENEFICIARY)",
+      "event(NEW_BENEFICIARY_17)",
+      "event(ACTIVATION_CREDIT_17)"
+    ],
+    "markers": {
+      "alreadySeenAsNotBeneficiary": true,
+      "alreadySeenWithoutCredit17": true,
+      "alreadySeenWithoutCredit18": true,
+      "adjustBeneficiaryEventAlreadySent": true,
+      "adjustActivationCredit17EventAlreadySent": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
+  "E26": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "measurementConsent(true)",
+      "event(COMPLETE_BENEFICIARY)",
+      "event(COMPLETE_BENEFICIARY_UNDERAGE)"
+    ],
+    "markers": {
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit18": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
+  "E27": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "event(COMPLETE_BENEFICIARY)",
+      "event(COMPLETE_BENEFICIARY_UNDERAGE)",
+      "event(ACTIVATION_CREDIT_17)"
+    ],
+    "markers": {
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit17": true,
+      "alreadySeenWithoutCredit18": true,
+      "adjustActivationCredit17EventAlreadySent": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
+  "E28": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "event(COMPLETE_BENEFICIARY)",
+      "event(COMPLETE_BENEFICIARY_UNDERAGE)"
+    ],
+    "markers": {
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit18": true
     },
     "pending": {
       "isEnabledAnswers": 0,

@@ -30,6 +30,7 @@ import RECORDED from './adjustGoldenTable.recorded.json'
 // E22 only (REGISTRATION_15/16/17, NEW_FREE_BENEFICIARY_15/16), re-recorded with:
 //   GOLDEN_RECORD=1 TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable \
 //     -t "^Adjust golden table (E12|E19|E20|E21|E22) "
+// PC-44656 changed E5, E21 and E22 (ACTIVATION_CREDIT_18, seen without credit markers) and added E23 to E28.
 //   TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable
 //
 // To compare with another version: restore its production files (src, outside the tests and these fixtures), run with
@@ -47,7 +48,8 @@ export type GoldenStep =
   | { do: 'refuse' } // all cookies refused
   | { do: 'wait'; ms: number }
   // profile received by AuthWrapper; beneficiaryAgain: the same beneficiary in a new object (fresh after cached);
-  // freeBeneficiary15/16: beneficiary of the free credit at 15/16
+  // freeBeneficiary15/16: beneficiary of the free credit at 15/16; credit17: beneficiary of the credit 17 at 17,
+  // credit17Again: the same in a new object (refetch); preReformUnderage: credit 15-17 granted before the 2025 reform
   | {
       do: 'loadProfile'
       profile:
@@ -55,6 +57,9 @@ export type GoldenStep =
         | 'beneficiaryAgain'
         | 'freeBeneficiary15'
         | 'freeBeneficiary16'
+        | 'credit17'
+        | 'credit17Again'
+        | 'preReformUnderage'
         | 'notBeneficiary'
     }
   | { do: 'signup'; age: number }
@@ -71,7 +76,7 @@ export type GoldenOutput = {
 export type GoldenRow = {
   id: string
   title: string
-  ticket: 'PC-44471' | 'PC-44427' | 'existing'
+  ticket: 'PC-44471' | 'PC-44427' | 'PC-44656' | 'existing'
   given: {
     storedConsent: GoldenStoredConsent
     sdkOnDisk: 'none' | 'enabled' | 'disabled' // state saved by the SDK at a previous launch
@@ -290,7 +295,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
       { do: 'answerIsEnabled' },
       { do: 'answerIsEnabled' },
     ],
-    'PC-44427, fix: with the two runs interleaved, master and PC-44471 alone lose NEW_BENEFICIARY (the not beneficiary marker is overwritten); the lock and the replay keep it'
+    'PC-44427, fix: with the two runs interleaved, master and PC-44471 alone lose NEW_BENEFICIARY (the not beneficiary marker is overwritten); the lock and the replay keep it; PC-44656, wanted: adds ACTIVATION_CREDIT_18 (seen without the credit 18 first) and the seen without credit markers'
   ),
   row(
     'E6',
@@ -448,7 +453,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'existing',
     { ...ACCEPTED_AND_ENABLED, storedMarkers: { alreadySeenAsNotBeneficiary: true } },
     [{ do: 'loadProfile', profile: 'freeBeneficiary15' }],
-    'PC-44471, wanted (launch order); PC-44558, wanted: adds NEW_FREE_BENEFICIARY_15'
+    'PC-44471, wanted (launch order); PC-44558, wanted: adds NEW_FREE_BENEFICIARY_15; PC-44656, wanted: adds the seen without credit 17 and 18 markers'
   ),
   row(
     'E22',
@@ -456,7 +461,71 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     'existing',
     { ...ACCEPTED_AND_ENABLED, storedMarkers: { alreadySeenAsNotBeneficiary: true } },
     [{ do: 'loadProfile', profile: 'freeBeneficiary16' }],
-    'PC-44471, wanted (launch order); PC-44558, wanted: adds NEW_FREE_BENEFICIARY_16'
+    'PC-44471, wanted (launch order); PC-44558, wanted: adds NEW_FREE_BENEFICIARY_16; PC-44656, wanted: adds the seen without credit 17 and 18 markers'
+  ),
+  row(
+    'E23',
+    'Free credit beneficiary seen on this phone, then the credit 17',
+    'PC-44656',
+    { ...ACCEPTED_AND_ENABLED, storedMarkers: { alreadySeenAsNotBeneficiary: true } },
+    [
+      { do: 'loadProfile', profile: 'freeBeneficiary16' },
+      { do: 'loadProfile', profile: 'credit17' },
+    ],
+    'PC-44656, wanted: ACTIVATION_CREDIT_17 after the free credit events (nothing was sent at the credit 17 before)'
+  ),
+  row(
+    'E24',
+    'Credit 17 beneficiary, then the credit 18',
+    'PC-44656',
+    ACCEPTED_AND_ENABLED,
+    [
+      { do: 'loadProfile', profile: 'credit17' },
+      { do: 'loadProfile', profile: 'beneficiary' },
+    ],
+    'PC-44656, wanted: ACTIVATION_CREDIT_18 only (the credit 17 was already there when first seen)'
+  ),
+  row(
+    'E25',
+    'Not beneficiary, then the credit 17',
+    'PC-44656',
+    ACCEPTED_AND_ENABLED,
+    [
+      { do: 'loadProfile', profile: 'notBeneficiary' },
+      { do: 'loadProfile', profile: 'credit17' },
+    ],
+    'PC-44656, wanted: ACTIVATION_CREDIT_17 also for a new beneficiary, after NEW_BENEFICIARY_17'
+  ),
+  row(
+    'E26',
+    'Credit 17 beneficiary without consent, accepts later',
+    'PC-44656',
+    { storedConsent: 'none' },
+    [{ do: 'loadProfile', profile: 'credit17' }, { do: 'accept' }],
+    'PC-44656, wanted: no ACTIVATION_CREDIT_17, the credit was not seen missing before (no catch-up)'
+  ),
+  row(
+    'E27',
+    'Free credit beneficiary, then the credit 17 profile loaded twice (refetch)',
+    'PC-44656',
+    ACCEPTED_AND_ENABLED,
+    [
+      { do: 'loadProfile', profile: 'freeBeneficiary16' },
+      { do: 'loadProfile', profile: 'credit17' },
+      { do: 'loadProfile', profile: 'credit17Again' },
+    ],
+    'PC-44656, wanted: ACTIVATION_CREDIT_17 sent once (the app is rerendered, not relaunched: the stored marker is what blocks a relaunch, see the hook test)'
+  ),
+  row(
+    'E28',
+    'Pre-reform credit 15-17, moved by the backend to the credit 17',
+    'PC-44656',
+    ACCEPTED_AND_ENABLED,
+    [
+      { do: 'loadProfile', profile: 'preReformUnderage' },
+      { do: 'loadProfile', profile: 'credit17' },
+    ],
+    'PC-44656, wanted: no ACTIVATION_CREDIT_17, the young person did not activate anything'
   ),
   // Deep links (useAdjustDeeplinkAttribution)
   row(

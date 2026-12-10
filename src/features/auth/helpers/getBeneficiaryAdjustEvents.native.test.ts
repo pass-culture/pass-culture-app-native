@@ -1,6 +1,11 @@
-import { getBeneficiaryAdjustEvents } from 'features/auth/helpers/getBeneficiaryAdjustEvents'
+import {
+  getActivationCreditAdjustEvents,
+  getBeneficiaryAdjustEvents,
+  getSentBeneficiaryEventMarkers,
+  getSeenWithoutCreditMarkers,
+} from 'features/auth/helpers/getBeneficiaryAdjustEvents'
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
-import { AdjustEvents } from 'shared/adjust/adjustEvents'
+import { AdjustEvents, AdjustEventsStorage } from 'shared/adjust/adjustEvents'
 
 type AdjustEventName = keyof typeof AdjustEvents
 
@@ -81,5 +86,75 @@ describe('getBeneficiaryAdjustEvents', () => {
         ).toEqual(toAdjustEvents(events))
       }
     )
+  })
+})
+
+describe('getActivationCreditAdjustEvents', () => {
+  it.each`
+    hasActivatedCredit17 | hasActivatedCredit18 | storedFlags                                                                             | events
+    ${true}              | ${false}             | ${{ alreadySeenWithoutCredit17: true }}                                                 | ${['ACTIVATION_CREDIT_17']}
+    ${false}             | ${true}              | ${{ alreadySeenWithoutCredit18: true }}                                                 | ${['ACTIVATION_CREDIT_18']}
+    ${true}              | ${false}             | ${{}}                                                                                   | ${[]}
+    ${false}             | ${true}              | ${{ alreadySeenWithoutCredit17: true }}                                                 | ${[]}
+    ${true}              | ${false}             | ${{ alreadySeenWithoutCredit17: true, adjustActivationCredit17EventAlreadySent: true }} | ${[]}
+    ${false}             | ${true}              | ${{ alreadySeenWithoutCredit18: true, adjustActivationCredit18EventAlreadySent: true }} | ${[]}
+    ${false}             | ${false}             | ${{ alreadySeenWithoutCredit17: true, alreadySeenWithoutCredit18: true }}               | ${[]}
+  `(
+    'should return $events when credit 17 is $hasActivatedCredit17, credit 18 is $hasActivatedCredit18 and stored flags are $storedFlags',
+    ({
+      hasActivatedCredit17,
+      hasActivatedCredit18,
+      storedFlags,
+      events,
+    }: {
+      hasActivatedCredit17: boolean
+      hasActivatedCredit18: boolean
+      storedFlags: AdjustEventsStorage
+      events: AdjustEventName[]
+    }) => {
+      expect(
+        getActivationCreditAdjustEvents({
+          hasActivatedCredit17,
+          hasActivatedCredit18,
+          adjustEventsStorage: storedFlags,
+        })
+      ).toEqual(toAdjustEvents(events))
+    }
+  )
+})
+
+describe('getSeenWithoutCreditMarkers', () => {
+  it.each`
+    hasActivatedCredit17 | hasActivatedCredit18 | hasPreReformUnderageCredit | markers
+    ${false}             | ${false}             | ${false}                   | ${{ alreadySeenWithoutCredit17: true, alreadySeenWithoutCredit18: true }}
+    ${true}              | ${false}             | ${false}                   | ${{ alreadySeenWithoutCredit18: true }}
+    ${false}             | ${true}              | ${false}                   | ${{}}
+    ${false}             | ${false}             | ${true}                    | ${{ alreadySeenWithoutCredit18: true }}
+  `(
+    'should return $markers when credit 17 is $hasActivatedCredit17, credit 18 is $hasActivatedCredit18 and pre-reform credit is $hasPreReformUnderageCredit',
+    ({
+      markers,
+      ...activatedCredits
+    }: {
+      hasActivatedCredit17: boolean
+      hasActivatedCredit18: boolean
+      hasPreReformUnderageCredit: boolean
+      markers: AdjustEventsStorage
+    }) => {
+      expect(getSeenWithoutCreditMarkers(activatedCredits)).toEqual(markers)
+    }
+  )
+})
+
+describe('getSentBeneficiaryEventMarkers', () => {
+  it.each`
+    beneficiaryEvents                      | activationEvents                                                          | markers
+    ${[]}                                  | ${[]}                                                                     | ${{}}
+    ${[AdjustEvents.COMPLETE_BENEFICIARY]} | ${[]}                                                                     | ${{ adjustBeneficiaryEventAlreadySent: true }}
+    ${[]}                                  | ${[AdjustEvents.ACTIVATION_CREDIT_17]}                                    | ${{ adjustActivationCredit17EventAlreadySent: true }}
+    ${[]}                                  | ${[AdjustEvents.ACTIVATION_CREDIT_18]}                                    | ${{ adjustActivationCredit18EventAlreadySent: true }}
+    ${[AdjustEvents.COMPLETE_BENEFICIARY]} | ${[AdjustEvents.ACTIVATION_CREDIT_17, AdjustEvents.ACTIVATION_CREDIT_18]} | ${{ adjustBeneficiaryEventAlreadySent: true, adjustActivationCredit17EventAlreadySent: true, adjustActivationCredit18EventAlreadySent: true }}
+  `('marks only events that were sent', ({ beneficiaryEvents, activationEvents, markers }) => {
+    expect(getSentBeneficiaryEventMarkers(beneficiaryEvents, activationEvents)).toEqual(markers)
   })
 })

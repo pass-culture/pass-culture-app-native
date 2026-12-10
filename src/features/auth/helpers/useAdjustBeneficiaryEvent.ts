@@ -1,6 +1,12 @@
+import { isEqual } from 'lodash'
 import { useEffect } from 'react'
 
-import { getBeneficiaryAdjustEvents } from 'features/auth/helpers/getBeneficiaryAdjustEvents'
+import {
+  getActivationCreditAdjustEvents,
+  getBeneficiaryAdjustEvents,
+  getSentBeneficiaryEventMarkers,
+  getSeenWithoutCreditMarkers,
+} from 'features/auth/helpers/getBeneficiaryAdjustEvents'
 import { UserProfile } from 'features/share/types'
 import { Adjust } from 'libs/adjust/adjust'
 import { adjustSelectors, useIsAdjustReady } from 'libs/adjust/store/adjustStore'
@@ -50,34 +56,39 @@ const logBeneficiaryEvents = async (user: UserProfile) => {
   // The consent may have been refused while waiting: disable() makes isReady false at once
   if (!adjustSelectors.selectIsReady()) return
 
-  if (!isCurrentBeneficiary(user)) {
+  const isBeneficiary = isCurrentBeneficiary(user)
+  // Beneficiary events are logged only once per installation (even if Adjust ignores it if resend)
+  const beneficiaryEvents =
+    !isBeneficiary || adjustEventsStorage?.adjustBeneficiaryEventAlreadySent
+      ? []
+      : getBeneficiaryAdjustEvents({
+          creditType: user.creditType,
+          age: getAge(user.birthDate),
+          isNewBeneficiary: adjustEventsStorage?.alreadySeenAsNotBeneficiary === true,
+          hasRegisteredOnThisInstallation:
+            adjustEventsStorage?.adjustRegistrationEventAlreadySent === true,
+        })
+  const activationEvents = isBeneficiary
+    ? getActivationCreditAdjustEvents({
+        hasActivatedCredit17: user.hasActivatedCredit17,
+        hasActivatedCredit18: user.hasActivatedCredit18,
+        adjustEventsStorage,
+      })
+    : []
+
+  beneficiaryEvents.forEach((event) => Adjust.logEvent(event))
+  activationEvents.forEach((event) => Adjust.logEvent(event))
+
+  // One write for all the markers, so that none overwrites another. The markers only become true.
+  const newMarkers: AdjustEventsStorage = {
     // We use alreadySeenAsNotBeneficiary to know if the user has just become a beneficiary,
     // or if it is an existing beneficiary simply changing phones and detected here as a beneficiary
-    const newAdjustEventsStorage: AdjustEventsStorage = {
-      ...adjustEventsStorage,
-      alreadySeenAsNotBeneficiary: true,
-    }
-    await storage.saveObject('adjust_events', newAdjustEventsStorage)
-
-    return
+    ...(isBeneficiary ? {} : { alreadySeenAsNotBeneficiary: true }),
+    ...getSentBeneficiaryEventMarkers(beneficiaryEvents, activationEvents),
+    ...getSeenWithoutCreditMarkers(user),
   }
-
-  // Beneficiary events are logged only once per installation (even if Adjust ignores it if resend)
-  if (adjustEventsStorage?.adjustBeneficiaryEventAlreadySent) return
-
-  getBeneficiaryAdjustEvents({
-    creditType: user.creditType,
-    age: getAge(user.birthDate),
-    isNewBeneficiary: adjustEventsStorage?.alreadySeenAsNotBeneficiary === true,
-    hasRegisteredOnThisInstallation:
-      adjustEventsStorage?.adjustRegistrationEventAlreadySent === true,
-  }).forEach((event) => Adjust.logEvent(event))
-
-  // Mark beneficiary event as sent
-  const newAdjustEventsStorage: AdjustEventsStorage = {
-    ...adjustEventsStorage,
-    adjustBeneficiaryEventAlreadySent: true,
-  }
+  const newAdjustEventsStorage: AdjustEventsStorage = { ...adjustEventsStorage, ...newMarkers }
+  if (isEqual(newAdjustEventsStorage, adjustEventsStorage)) return
   await storage.saveObject('adjust_events', newAdjustEventsStorage)
 }
 

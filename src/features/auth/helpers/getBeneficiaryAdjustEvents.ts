@@ -1,5 +1,6 @@
+import { ActivatedCredits } from 'features/auth/helpers/getActivatedCredits'
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
-import { AdjustEvents } from 'shared/adjust/adjustEvents'
+import { AdjustEvents, AdjustEventsStorage } from 'shared/adjust/adjustEvents'
 
 type BeneficiaryAdjustEventsParams = {
   creditType: UserCreditType
@@ -53,3 +54,50 @@ export const getBeneficiaryAdjustEvents = ({
   ...(isNewBeneficiary ? getNewBeneficiaryEvents(creditType, age) : []),
   ...(hasRegisteredOnThisInstallation ? [AdjustEvents.NEW_BENEFICIARY_WITH_REGISTRATION] : []),
 ]
+
+// An activation counts only if this installation saw the young person without the credit before, with Adjust ready
+// (the ticket: "avoir ouvert l'app sans avoir déjà activé son crédit"). A credit activated before is never sent.
+export const getSeenWithoutCreditMarkers = ({
+  hasActivatedCredit17,
+  hasActivatedCredit18,
+  hasPreReformUnderageCredit,
+}: ActivatedCredits): AdjustEventsStorage => ({
+  ...(hasActivatedCredit17 || hasActivatedCredit18 || hasPreReformUnderageCredit
+    ? {}
+    : { alreadySeenWithoutCredit17: true }),
+  ...(hasActivatedCredit18 ? {} : { alreadySeenWithoutCredit18: true }),
+})
+
+// Unlike the events above, each activation event has its own markers: a young person already counted as a beneficiary
+// (free credit, credit 17) still sends the activation of the next credit
+export const getActivationCreditAdjustEvents = ({
+  hasActivatedCredit17,
+  hasActivatedCredit18,
+  adjustEventsStorage,
+}: Pick<ActivatedCredits, 'hasActivatedCredit17' | 'hasActivatedCredit18'> & {
+  adjustEventsStorage: AdjustEventsStorage | null
+}): AdjustEvents[] => [
+  ...(hasActivatedCredit17 &&
+  adjustEventsStorage?.alreadySeenWithoutCredit17 &&
+  !adjustEventsStorage.adjustActivationCredit17EventAlreadySent
+    ? [AdjustEvents.ACTIVATION_CREDIT_17]
+    : []),
+  ...(hasActivatedCredit18 &&
+  adjustEventsStorage?.alreadySeenWithoutCredit18 &&
+  !adjustEventsStorage.adjustActivationCredit18EventAlreadySent
+    ? [AdjustEvents.ACTIVATION_CREDIT_18]
+    : []),
+]
+
+export const getSentBeneficiaryEventMarkers = (
+  beneficiaryEvents: AdjustEvents[],
+  activationEvents: AdjustEvents[]
+): AdjustEventsStorage => ({
+  ...(beneficiaryEvents.length > 0 ? { adjustBeneficiaryEventAlreadySent: true } : {}),
+  ...(activationEvents.includes(AdjustEvents.ACTIVATION_CREDIT_17)
+    ? { adjustActivationCredit17EventAlreadySent: true }
+    : {}),
+  ...(activationEvents.includes(AdjustEvents.ACTIVATION_CREDIT_18)
+    ? { adjustActivationCredit18EventAlreadySent: true }
+    : {}),
+})

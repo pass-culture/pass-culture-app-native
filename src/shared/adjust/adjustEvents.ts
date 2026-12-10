@@ -13,6 +13,8 @@ export enum AdjustEvents {
   NEW_FREE_BENEFICIARY = 'sumnv3',
   NEW_FREE_BENEFICIARY_15 = 'ooax19',
   NEW_FREE_BENEFICIARY_16 = 'fhfl72',
+  ACTIVATION_CREDIT_17 = 'rhf693',
+  ACTIVATION_CREDIT_18 = '1y2u89',
   COMPLETE_BENEFICIARY = 'xkve12',
   COMPLETE_BENEFICIARY_UNDERAGE = '2ddds5',
   COMPLETE_BENEFICIARY_18 = '4bn26d',
@@ -24,4 +26,8 @@ export interface AdjustEventsStorage {
   adjustRegistrationEventAlreadySent?: boolean
   adjustBeneficiaryEventAlreadySent?: boolean
   alreadySeenAsNotBeneficiary?: boolean
+  alreadySeenWithoutCredit17?: boolean
+  alreadySeenWithoutCredit18?: boolean
+  adjustActivationCredit17EventAlreadySent?: boolean
+  adjustActivationCredit18EventAlreadySent?: boolean
 }
