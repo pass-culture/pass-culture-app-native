@@ -42,7 +42,7 @@ export const CheckAddress = () => {
             type="submit"
             wording="Valider mon adresse"
             onPress={onValidate}
-            disabled={honorStatement && !isChecked}
+            disabled={!address || (honorStatement && !isChecked)}
             isLoading={isLoading}
           />
           <Button
