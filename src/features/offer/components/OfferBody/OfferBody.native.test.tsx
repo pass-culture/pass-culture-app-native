@@ -2,6 +2,7 @@ import * as reactNavigation from '@react-navigation/native'
 import React, { ComponentProps } from 'react'
 
 import {
+  ArtistType,
   CategoryIdEnum,
   HomepageLabelNameEnumv2,
   NativeCategoryIdEnumv2,
@@ -511,6 +512,42 @@ describe('<OfferBody />', () => {
     })
 
     expect(screen.getByText('Écrivains')).toBeOnTheScreen()
+  })
+
+  it('should not display artists with a hidden role', () => {
+    const offer: OfferResponse = {
+      ...offerResponseSnap,
+      subcategoryId: SubcategoryIdEnum.LIVRE_PAPIER,
+      artists: [
+        { id: '1', name: 'J. K. Rowling', role: ArtistType.author },
+        { id: '2', name: 'Jean-François Ménard', role: ArtistType.translator },
+        { id: '3', name: 'Préfacier Anonyme', role: ArtistType.preface_author },
+      ],
+    }
+
+    renderOfferBody({
+      offer,
+      subcategory: mockSubcategoryBook,
+    })
+
+    expect(screen.getByText('J. K. Rowling')).toBeOnTheScreen()
+    expect(screen.getByText('Jean-François Ménard')).toBeOnTheScreen()
+    expect(screen.queryByText('Préfacier Anonyme')).not.toBeOnTheScreen()
+  })
+
+  it('should not display artist section when all artists have a hidden role', () => {
+    const offer: OfferResponse = {
+      ...offerResponseSnap,
+      subcategoryId: SubcategoryIdEnum.LIVRE_PAPIER,
+      artists: [{ id: '1', name: 'Préfacier Anonyme', role: ArtistType.preface_author }],
+    }
+
+    renderOfferBody({
+      offer,
+      subcategory: mockSubcategoryBook,
+    })
+
+    expect(screen.queryByText('Écrivain')).not.toBeOnTheScreen()
   })
 
   it('should trigger ConsultArtist log when pressing artist playlist item and offer has several artists', async () => {

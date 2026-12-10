@@ -205,4 +205,58 @@ describe('<OfferArtistsSection />', () => {
       })
     })
   })
+
+  describe('When book artists with new roles', () => {
+    const mockAuthor = { id: '1', name: 'J. K. Rowling', role: ArtistType.author }
+    const mockIllustrator = { id: '2', name: 'Jean-Claude Götting', role: ArtistType.illustrator }
+    const mockTranslator = { id: '3', name: 'Jean-François Ménard', role: ArtistType.translator }
+
+    it('should display each artist role label', () => {
+      renderOfferArtistsSection([mockAuthor, mockIllustrator, mockTranslator])
+
+      expect(screen.getByLabelText('J. K. Rowling - Auteur')).toBeOnTheScreen()
+      expect(screen.getByLabelText('Jean-Claude Götting - Illustrateur')).toBeOnTheScreen()
+      expect(screen.getByLabelText('Jean-François Ménard - Traducteur')).toBeOnTheScreen()
+    })
+
+    it('should display a filter button per role', () => {
+      renderOfferArtistsSection([mockAuthor, mockIllustrator, mockTranslator])
+
+      expect(
+        screen.getByRole('button', { name: 'Auteur : Filtre non sélectionné' })
+      ).toBeOnTheScreen()
+      expect(
+        screen.getByRole('button', { name: 'Illustrateur : Filtre non sélectionné' })
+      ).toBeOnTheScreen()
+      expect(
+        screen.getByRole('button', { name: 'Traducteur : Filtre non sélectionné' })
+      ).toBeOnTheScreen()
+    })
+
+    it('should announce the selected state of a filter button', async () => {
+      renderOfferArtistsSection([mockAuthor, mockIllustrator, mockTranslator])
+
+      await user.press(screen.getByRole('button', { name: 'Traducteur : Filtre non sélectionné' }))
+
+      expect(
+        screen.getByRole('button', { name: 'Traducteur : Filtre sélectionné' })
+      ).toBeOnTheScreen()
+    })
+
+    it('should display plural filter label when several artists have the same role', () => {
+      renderOfferArtistsSection([
+        mockAuthor,
+        mockTranslator,
+        { id: '4', name: 'Other Translator', role: ArtistType.translator },
+      ])
+
+      expect(screen.getByLabelText('Traducteurs : Filtre non sélectionné')).toBeOnTheScreen()
+    })
+
+    it('should display default role label when role undefined', () => {
+      renderOfferArtistsSection([mockAuthor, { id: '4', name: 'Unknown Role' }])
+
+      expect(screen.getByLabelText('Unknown Role - Artiste')).toBeOnTheScreen()
+    })
+  })
 })
