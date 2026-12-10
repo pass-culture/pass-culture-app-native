@@ -20,9 +20,9 @@ const meta: Meta<typeof OfferImage> = {
     },
   },
   parameters: {
-    axe: {
+    a11y: {
       // Our images do not need alt because they are illustrative
-      disabledRules: ['image-alt'],
+      options: { rules: { 'image-alt': { enabled: false } } },
     },
     useQuery: {
       settings: { enableFrontImageResizing: false },
