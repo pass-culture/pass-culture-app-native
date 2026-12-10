@@ -18,6 +18,8 @@ onFlowStart:
             text: 'Catégorie Spectacles'
       - tapOn: 'Catégorie Spectacles'
 
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
 - assertVisible: 'Voir la carte'
 - tapOn: 'Voir la carte'
 
