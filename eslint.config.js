@@ -399,6 +399,7 @@ module.exports = [
             '**/jest.*.ts',
             'dangerfile.ts',
             'eslint-*.js',
+            'vitest.config.ts',
           ],
         },
       ],

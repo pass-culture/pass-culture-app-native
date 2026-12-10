@@ -4,7 +4,13 @@ import path from 'path'
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
-  addons: ['@storybook/addon-links', '@storybook/addon-a11y', '@storybook/addon-docs'],
+  storySorts: [{ order: ['Design System', 'Fondations', 'ui', 'Features'] }],
+  addons: [
+    '@storybook/addon-links',
+    '@storybook/addon-a11y',
+    '@storybook/addon-docs',
+    '@storybook/addon-vitest',
+  ],
   framework: {
     name:
       // @storybook/react-native-web-vite should be used for both production and developpment
@@ -19,9 +25,6 @@ const config: StorybookConfig = {
         },
       },
     },
-  },
-  typescript: {
-    reactDocgen: 'react-docgen-typescript',
   },
   viteFinal: (config) => {
     const excludePlugins = ['vite:html', 'sentry-noop-plugin']

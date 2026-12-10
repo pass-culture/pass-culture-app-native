@@ -14,16 +14,18 @@ To run the **storybook** on your browser (testing environment), simply run:
 
 ### Tests
 
-[@storybook/test-runner](https://github.com/storybookjs/test-runner) runs every story in a browser and fails the CI if:
+[@storybook/addon-vitest](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon) turns every story into a [Vitest](https://vitest.dev) test, run in a headless Chromium (Vitest browser mode with Playwright). A test fails, and so does the CI, if:
 
 - the story throws while rendering, or its `play` function fails
 - [axe-core](https://github.com/dequelabs/axe-core) finds an accessibility violation (`a11y.test: 'error'` in `.storybook/preview.tsx`)
 
-To run them locally, start the storybook (`yarn storybook`), then run:
+To run them locally (no need to start the storybook):
 
 - `yarn test:storybook`
 
-The script is limited to 2 workers: the Vite dev server serves stories module by module and becomes the bottleneck, so more workers only make each story slower until it times out.
+The configuration lives in `vitest.config.ts`: it reuses `vite.config.js` (aliases, env, defines) and only runs the stories, unit tests stay on Jest. If Chromium is missing, install it with `npx playwright install chromium`.
+
+You can also run the tests from the storybook UI (testing widget at the bottom of the sidebar), or run a single file with `yarn test:storybook src/ui/components/Tooltip.stories.tsx`.
 
 To disable a rule for a story or a component, use the axe `options.rules` object (not `config.rules`: arrays are not merged with the global parameters):
 

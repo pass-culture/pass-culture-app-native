@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { userEvent, screen } from '@storybook/testing-library'
 import React, { Fragment, PropsWithChildren } from 'react'
+import { userEvent, screen } from 'storybook/test'
 import styled from 'styled-components'
 
 import { Typo } from 'ui/theme'
@@ -53,6 +53,6 @@ export const Default: Story = {
   play: async () => {
     await screen.findByRole('button') // wait first render
 
-    userEvent.tab()
+    await userEvent.tab()
   },
 }

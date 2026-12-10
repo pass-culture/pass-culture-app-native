@@ -44,7 +44,4 @@ jobs:
           storybookBuildDir: ${{ env.BUILD_DIR }}
           onlyChanged: true
       - name: Run storybook tests 🧪
-        run: |
-          python3 -m http.server 6006 --bind 127.0.0.1 --directory "$BUILD_DIR" > /dev/null 2>&1 &
-          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:6006/index.json
-          TZ=UTC yarn test-storybook --index-json --url http://127.0.0.1:6006
+        run: yarn test:storybook

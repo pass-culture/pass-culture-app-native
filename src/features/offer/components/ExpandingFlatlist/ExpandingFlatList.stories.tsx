@@ -13,11 +13,9 @@ const meta: Meta<typeof ExpandingFlatList> = {
   argTypes: {
     isLoading: {
       control: 'boolean',
-      defaultValue: false,
     },
     skeletonListLength: {
       control: 'number',
-      defaultValue: 3,
     },
   },
 }

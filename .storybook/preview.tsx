@@ -12,11 +12,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { NavigationContainer } from '@react-navigation/native'
 
 const preview: Preview = {
+  initialGlobals: {
+    colorScheme: ColorScheme.LIGHT,
+  },
   globalTypes: {
     colorScheme: {
       name: 'Color scheme',
       description: 'Switch between light and dark theme',
-      defaultValue: ColorScheme.LIGHT,
       toolbar: {
         icon: 'mirror',
         items: [
@@ -27,11 +29,6 @@ const preview: Preview = {
     },
   },
   parameters: {
-    options: {
-      storySort: {
-        order: ['Design System', 'Fondations', 'ui', 'Features'],
-      },
-    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

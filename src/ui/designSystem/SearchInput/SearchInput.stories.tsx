@@ -4,8 +4,8 @@
  */
 
 import type { Meta } from '@storybook/react-vite'
-import { screen, userEvent } from '@storybook/testing-library'
 import React, { ComponentProps, useState } from 'react'
+import { screen, userEvent } from 'storybook/test'
 
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
