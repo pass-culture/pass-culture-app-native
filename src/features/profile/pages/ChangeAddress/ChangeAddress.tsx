@@ -91,6 +91,7 @@ export const ChangeAddress = () => {
       fixedBottomChildren={
         <Button
           type="submit"
+          accessibilityLabel="Continuer vers le récapitulatif"
           onPress={handleSubmit(onSubmit)}
           wording={buttonWording}
           disabled={!isValid}

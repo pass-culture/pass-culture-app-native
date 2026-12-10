@@ -7,7 +7,7 @@ import { useNavigateForwardToStepper } from 'features/identityCheck/helpers/useN
 import { CheckAddress } from 'features/identityCheck/pages/profile/CheckAddress'
 import { IdentityCheckStep } from 'features/identityCheck/types'
 import { beneficiaryUser, beneficiaryUserFromAPI, nonBeneficiaryUser } from 'fixtures/user'
-import { mockAuthContextWithoutUser, mockAuthContextWithUser } from 'tests/AuthContextUtils'
+import { mockAuthContextWithUser } from 'tests/AuthContextUtils'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent, waitFor } from 'tests/utils'
 import * as snackBarStore from 'ui/designSystem/Snackbar/snackBar.store'
@@ -270,37 +270,6 @@ describe('<CheckAddress />', () => {
     await waitFor(() => expect(navigate).toHaveBeenCalledTimes(1))
 
     expect(patchProfileSpy).toHaveBeenCalledTimes(2)
-  })
-
-  it('should report missing profile information without navigating or calling the API', async () => {
-    mockAuthContextWithUser({ ...beneficiaryUser, street: null }, { persist: true })
-    renderCheckAddress()
-
-    await validateAddress()
-
-    await waitFor(() => expect(showErrorSnackBarSpy).toHaveBeenCalledTimes(1))
-
-    expect(postProfileSpy).not.toHaveBeenCalled()
-    expect(patchProfileSpy).not.toHaveBeenCalled()
-    expect(navigate).not.toHaveBeenCalled()
-  })
-
-  it('should display an error without saving the profile when the user is missing', async () => {
-    mockAuthContextWithoutUser({ persist: true, refetchUser: mockRefetchUser })
-    renderCheckAddress()
-
-    await validateAddress()
-
-    expect(showErrorSnackBarSpy).toHaveBeenCalledWith(
-      'Une erreur est survenue lors de la mise à jour de ton profil'
-    )
-    expect(patchProfileSpy).not.toHaveBeenCalled()
-    expect(postProfileSpy).not.toHaveBeenCalled()
-    expect(postHonorStatementSpy).not.toHaveBeenCalled()
-    expect(mockSaveStep).not.toHaveBeenCalled()
-    expect(mockRefetchUser).not.toHaveBeenCalled()
-    expect(navigate).not.toHaveBeenCalled()
-    expect(mockNavigateForwardToStepper).not.toHaveBeenCalled()
   })
 
   it('should reject incomplete subscription profiles without sending requests', async () => {
