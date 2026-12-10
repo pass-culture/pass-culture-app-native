@@ -43,8 +43,8 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: ${{ env.BUILD_DIR }}
           onlyChanged: true
-      - name: Run storybook accessibility tests 🧪
+      - name: Run storybook tests 🧪
         run: |
-          yarn http-server "$BUILD_DIR" --port 6006 --silent &
-          yarn wait-on tcp:127.0.0.1:6006
+          python3 -m http.server 6006 --bind 127.0.0.1 --directory "$BUILD_DIR" > /dev/null 2>&1 &
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:6006/index.json
           TZ=UTC yarn test-storybook --index-json --url http://127.0.0.1:6006

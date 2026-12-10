@@ -12,13 +12,16 @@ To run the **storybook** on your browser (testing environment), simply run:
 
 - [addon-a11y](https://storybook.js.org/addons/@storybook/addon-a11y): Test component compliance with web accessibility standards - Works fine on Firefox only 🦊
 
-### Accessibility tests
+### Tests
 
-Every story is checked with [axe-core](https://github.com/dequelabs/axe-core) by [@storybook/test-runner](https://github.com/storybookjs/test-runner) (`a11y.test: 'error'` in `.storybook/preview.tsx`): any violation fails the CI.
+[@storybook/test-runner](https://github.com/storybookjs/test-runner) runs every story in a browser and fails the CI if:
+
+- the story throws while rendering, or its `play` function fails
+- [axe-core](https://github.com/dequelabs/axe-core) finds an accessibility violation (`a11y.test: 'error'` in `.storybook/preview.tsx`)
 
 To run them locally, start the storybook (`yarn storybook`), then run:
 
-- `yarn test:storybook:accessibility`
+- `yarn test:storybook`
 
 The script is limited to 2 workers: the Vite dev server serves stories module by module and becomes the bottleneck, so more workers only make each story slower until it times out.
 
