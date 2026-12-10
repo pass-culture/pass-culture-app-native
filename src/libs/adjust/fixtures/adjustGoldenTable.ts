@@ -30,7 +30,7 @@ import RECORDED from './adjustGoldenTable.recorded.json'
 // E22 only (REGISTRATION_15/16/17, NEW_FREE_BENEFICIARY_15/16), re-recorded with:
 //   GOLDEN_RECORD=1 TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable \
 //     -t "^Adjust golden table (E12|E19|E20|E21|E22) "
-// PC-44656 changed E5, E21 and E22 (ACTIVATION_CREDIT_18, seen without credit markers) and added E23 to E28.
+// PC-44656 changed E5, E21 and E22 (ACTIVATION_CREDIT_18, seen without credit markers) and added E23 to E29.
 //   TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable
 //
 // To compare with another version: restore its production files (src, outside the tests and these fixtures), run with
@@ -526,6 +526,18 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
       { do: 'loadProfile', profile: 'credit17' },
     ],
     'PC-44656, wanted: no ACTIVATION_CREDIT_17, the young person did not activate anything'
+  ),
+  row(
+    'E29',
+    'Pre-reform credit 15-17, moved to the credit 17, then the credit 18',
+    'PC-44656',
+    ACCEPTED_AND_ENABLED,
+    [
+      { do: 'loadProfile', profile: 'preReformUnderage' },
+      { do: 'loadProfile', profile: 'credit17' },
+      { do: 'loadProfile', profile: 'beneficiary' },
+    ],
+    'PC-44656, current: ACTIVATION_CREDIT_18, right if the young person validates the credit 18, wrong if the backend recredit gives it alone (question to the backend in PC-44656)'
   ),
   // Deep links (useAdjustDeeplinkAttribution)
   row(
