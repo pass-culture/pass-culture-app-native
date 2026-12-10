@@ -8,6 +8,8 @@ updates:
       template: 'dependabot/{dependency}-{version}'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
     labels:
       - 'e2e'
     ignore:
@@ -28,6 +30,8 @@ updates:
       template: 'dependabot/{dependency}-{version}'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
     labels:
       - 'e2e'
     commit-message:
@@ -41,6 +45,8 @@ updates:
       template: 'dependabot/{dependency}-{version}'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
     labels:
       - 'e2e'
     groups:
@@ -58,6 +64,8 @@ updates:
       template: 'dependabot/{dependency}-{version}'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
     labels:
       - 'e2e'
     groups:
