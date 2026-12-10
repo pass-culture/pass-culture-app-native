@@ -3,10 +3,15 @@ name: '4 [on_workflow] Check no dead code is introduced'
 on:
   workflow_call:
 
+permissions: {}
+
 jobs:
   check-deadcode:
+    name: Check dead code
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - name: Enable Corepack
         run: corepack enable

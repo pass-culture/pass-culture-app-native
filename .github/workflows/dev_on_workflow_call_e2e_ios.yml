@@ -13,15 +13,16 @@ on:
         required: false
         type: string
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
 jobs:
   build_e2e:
     name: 'Build iOS staging and upload to Maestro Cloud'
     runs-on: macos-26-xlarge
     timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
         with:

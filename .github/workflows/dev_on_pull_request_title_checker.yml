@@ -11,8 +11,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   check:
+    name: Check PR title
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

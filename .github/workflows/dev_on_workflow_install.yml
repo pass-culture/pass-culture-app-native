@@ -3,11 +3,15 @@ name: '4 [on_workflow] Install dependencies'
 on:
   workflow_call:
 
+permissions: {}
+
 jobs:
   yarn-install:
     name: 'Install yarn dependencies'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - name: Enable Corepack
         run: corepack enable
@@ -49,6 +53,8 @@ jobs:
     name: 'Install runtime environment'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
         with:

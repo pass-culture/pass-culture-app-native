@@ -16,10 +16,7 @@ on:
         required: false
         type: string
 
-permissions:
-  contents: write
-  id-token: write
-  actions: write
+permissions: {}
 
 jobs:
   create_and_push_staging_tag:
@@ -27,6 +24,8 @@ jobs:
     if: inputs.versionType == 'minor'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - name: 'Check commit hash'
         if: inputs.commitHash == ''
@@ -84,6 +83,8 @@ jobs:
     name: 'Create and push testing tag'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
         with:
@@ -171,9 +172,9 @@ jobs:
         env:
           CURRENT_VERSION: ${{ steps.package-version.outputs.current-version }}
       - name: 'Update build number in package.json'
-        uses: sergeysova/jq-action@a3f0d4ff59cc1dddf023fc0b325dd75b10deec58 #v2.3.0
-        with:
-          cmd: jq '.build = ${{ steps.build-number.outputs.build_number }}' package.json > tmp && mv tmp package.json
+        run: jq --argjson build "$BUILD_NUMBER" '.build = $build' package.json > tmp && mv tmp package.json
+        env:
+          BUILD_NUMBER: ${{ steps.build-number.outputs.build_number }}
       - name: 'Get routes used by app version'
         run: |
           TESTING_VERSION="$CURRENT_VERSION"

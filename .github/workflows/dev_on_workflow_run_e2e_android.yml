@@ -3,6 +3,11 @@ name: '4 [on_workflow] Build and upload to Maestro Cloud (Android)'
 on:
   workflow_call:
 
+permissions: {}
+
 jobs:
   e2e-tests:
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     uses: ./.github/workflows/dev_on_workflow_call_e2e_android.yml

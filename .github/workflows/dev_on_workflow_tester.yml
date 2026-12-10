@@ -18,11 +18,15 @@ concurrency:
 env:
   JEST_JUNIT_OUTPUT_DIR: ./reports/junit/
 
+permissions: {}
+
 jobs:
   yarn_test_web:
     name: 'Run Web unit tests'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -62,6 +66,8 @@ jobs:
     name: 'Run native unit tests'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:

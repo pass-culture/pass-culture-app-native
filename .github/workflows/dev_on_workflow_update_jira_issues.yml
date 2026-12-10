@@ -10,8 +10,14 @@ env:
   REPOSITORY_FIELD: customfield_10085
   JIRA_BASE_URL: https://passculture.atlassian.net/
 
+permissions: {}
+
 jobs:
   issue-number:
+    name: Get Jira issue number
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     outputs:
       status: ${{ steps.issue-check.outputs.status }}
       commit-hash: ${{ steps.get_commit_info.outputs.commit-hash }}
@@ -80,8 +86,12 @@ jobs:
 
   # run only if previous job issue-number has set his output to the issue number
   update-jira-issues:
+    name: Update Jira issues
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     needs: issue-number
     if: needs.issue-number.outputs.status != null
     continue-on-error: true
