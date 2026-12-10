@@ -5,6 +5,7 @@ import styled from 'styled-components/native'
 
 import { CategoryIdEnum, OfferResponse } from 'api/gen'
 import { AdviceCardData, AdviceVariantInfo } from 'features/advices/types'
+import { getDisplayedArtists } from 'features/artist/helpers/getDisplayedArtists'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { OfferAbout } from 'features/offer/components/OfferAbout/OfferAbout'
@@ -80,7 +81,7 @@ export const OfferBody: FunctionComponent<Props> = ({
 
   const extraData = offer.extraData ?? undefined
   const tags = getOfferTags(subcategory.appLabel, extraData)
-  const artists = offer.artists
+  const artists = getDisplayedArtists(offer.artists)
   const prices = getOfferPrices(offer.stocks)
 
   const displayedPrice = getDisplayedPrice(

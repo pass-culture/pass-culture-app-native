@@ -131,6 +131,24 @@ export const artistRoleLabelMapping: Record<ArtistType, ArtistRoleLabelConfig> =
     },
   },
 }
+
+// Roles not displayed in the offer artists section for now (product decision)
+export const HIDDEN_ARTIST_ROLES: ReadonlySet<ArtistType> = new Set([
+  ArtistType.adapter,
+  ArtistType.afterword_author,
+  ArtistType.cartographer,
+  ArtistType.collection_director,
+  ArtistType.editorial_coordinator,
+  ArtistType.foreword_author,
+  ArtistType.introduction_author,
+  ArtistType.main_subject,
+  ArtistType.posthumous_completer,
+  ArtistType.preface_author,
+  ArtistType.revised_translator,
+  ArtistType.thesis_director,
+  ArtistType.volume_editor,
+])
+
 export const ARTIST_SECTION_TITLES = {
   artist: { singular: 'Artiste', plural: 'Artistes' },
   distribution: { singular: 'Distribution', plural: 'Distribution' },
