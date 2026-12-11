@@ -6,7 +6,6 @@ import {
   ENTITY_METAS_CONFIG_MAP,
   EntityKeys,
   MetaConfig,
-  NestedMetadata,
   Metadata,
 } from '../services/entities/types'
 
@@ -145,11 +144,11 @@ export async function replaceHtmlMetas(
     })
 
     if (entity['metadata']) {
-      const metadata = recursiveEncode(entity['metadata'])
+      const jsonLd = serializeJsonForScriptTag(entity['metadata'])
 
       html = html.replace(
         '</head>',
-        `  <script type="application/ld+json">${JSON.stringify(metadata)}</script>\n  </head>`
+        () => `  <script type="application/ld+json">${jsonLd}</script>\n  </head>`
       )
     }
 
@@ -160,22 +159,11 @@ export async function replaceHtmlMetas(
   }
 }
 
-const encodeWhateverType = (value: NestedMetadata): NestedMetadata => {
-  switch (typeof value) {
-    case 'object':
-      if (Array.isArray(value)) {
-        return value.map((item) => encode(item))
-      }
-      return recursiveEncode(value)
-    case 'string':
-      return encode(value)
-    default:
-      return value
-  }
-}
+const SCRIPT_UNSAFE_CHARACTERS = /[<>&\u2028\u2029]/g
 
-const recursiveEncode = (entityMetadata: Metadata): Metadata => {
-  return Object.entries(entityMetadata)
-    .map<[string, NestedMetadata]>(([key, value]) => [key, encodeWhateverType(value)])
-    .reduce((newMetadata, [key, value]) => ({ ...newMetadata, [key]: value }), {})
-}
+// Keeps JSON valid while preventing `</script>` or `<!--` from breaking out of the script tag
+export const serializeJsonForScriptTag = (value: Metadata): string =>
+  JSON.stringify(value).replace(
+    SCRIPT_UNSAFE_CHARACTERS,
+    (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`
+  )
