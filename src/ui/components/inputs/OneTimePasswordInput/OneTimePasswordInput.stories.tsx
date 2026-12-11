@@ -8,7 +8,6 @@ import { OneTimePasswordInput } from './OneTimePasswordInput'
 const meta: Meta<typeof OneTimePasswordInput> = {
   title: 'UI/inputs/OneTimePasswordInput',
   component: OneTimePasswordInput,
-  parameters: { a11y: { options: { rules: { 'duplicate-id-aria': { enabled: false } } } } },
 }
 
 export default meta

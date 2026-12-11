@@ -37,16 +37,6 @@ const preview: Preview = {
     },
     a11y: {
       test: 'error',
-      // Use `options.rules` (object) rather than `config.rules` (array): Storybook replaces arrays
-      // instead of merging them, so story-level rules would silently drop these global ones.
-      options: {
-        rules: {
-          // Page-level rules that don't apply to isolated components (`region` is already disabled by addon-a11y)
-          bypass: { enabled: false },
-          'landmark-one-main': { enabled: false },
-          'page-has-heading-one': { enabled: false },
-        },
-      },
     },
   },
   decorators: [
