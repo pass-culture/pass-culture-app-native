@@ -174,7 +174,6 @@ describe('AppleSSOCallback (web)', () => {
 
       const onFailure = getOnFailure()
       onFailure({
-        isSuccess: false,
         provider: Provider.APPLE,
         content: {
           code: 'SSO_EMAIL_NOT_FOUND',
@@ -200,7 +199,6 @@ describe('AppleSSOCallback (web)', () => {
 
       const onFailure = getOnFailure()
       onFailure({
-        isSuccess: false,
         provider: Provider.APPLE,
         content: {
           code: 'SSO_EMAIL_NOT_FOUND',

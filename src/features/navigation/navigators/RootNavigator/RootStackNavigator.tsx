@@ -18,7 +18,8 @@ import { ResetPasswordExpiredLink } from 'features/auth/pages/forgottenPassword/
 import { Login } from 'features/auth/pages/login/Login'
 import { LoginMethods } from 'features/auth/pages/login/LoginMethods'
 import { LoginMethodsWithLastLoginInfo } from 'features/auth/pages/login/LoginMethodsWithLastLoginInfo'
-import { LoginWithOneTimePassword } from 'features/auth/pages/login/LoginWithOneTimePassword'
+import { LoginWithOneTimePassword } from 'features/auth/pages/login/LoginWithOneTimePassword/LoginWithOneTimePassword'
+import { OneTimePasswordLimit } from 'features/auth/pages/login/OneTimePasswordLimit'
 import { AccountCreated } from 'features/auth/pages/signup/AccountCreated/AccountCreated'
 import { AfterSignupEmailValidationBuffer } from 'features/auth/pages/signup/AfterSignupEmailValidationBuffer/AfterSignupEmailValidationBuffer'
 import { NotYetUnderageEligibility } from 'features/auth/pages/signup/NotYetUnderageEligibility/NotYetUnderageEligibility'
@@ -289,7 +290,12 @@ const rootScreens: RouteConfig[] = [
   {
     name: 'LoginWithOneTimePassword',
     component: LoginWithOneTimePassword,
-    options: { title: 'Méthodes de connexion avec code unique' },
+    options: { title: 'Connexion avec code unique' },
+  },
+  {
+    name: 'OneTimePasswordLimit',
+    component: OneTimePasswordLimit,
+    options: { title: 'Limite d’essais par code unique atteinte' },
   },
   {
     name: 'BannedCountryError',

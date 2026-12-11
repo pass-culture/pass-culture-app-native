@@ -247,6 +247,18 @@ type LoginParams = {
   venueId?: number
 }
 
+type LoginWithOneTimePasswordParams = {
+  mfaToken: string
+  offerId?: number
+  from?: StepperOrigin
+  artistId?: string
+  venueId?: number
+}
+
+type OneTimePasswordLimitParams = {
+  banExpirationTimestamp: number
+}
+
 type FakeDoorModalParams = {
   surveyKey: StorageKey
   surveyUrl: string
@@ -295,7 +307,8 @@ export type RootStackParamList = {
   Login?: LoginParams
   LoginMethods?: LoginParams
   LoginMethodsWithLastLoginInfo?: LoginParams
-  LoginWithOneTimePassword?: undefined
+  LoginWithOneTimePassword?: LoginWithOneTimePasswordParams
+  OneTimePasswordLimit?: OneTimePasswordLimitParams
   Maintenance: undefined
   MandatoryUpdatePersonalData: undefined
   MovieCalendar: undefined
