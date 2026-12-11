@@ -196,6 +196,8 @@ jobs:
           FLOWS_FILE: ${{ runner.temp }}/flows.txt
           SHARD_INDEX: ${{ matrix.shard }}
           RETRIES: ${{ inputs.retries }}
+          # Keep iOS default simulator settings (maestro-runner turns Reduce Motion on otherwise), as on Maestro Cloud
+          DEVICELAB_IOS_SIM_PREFS: '0'
         run: bash scripts/maestro_runner_ci.sh
 
       - name: Upload shard report
