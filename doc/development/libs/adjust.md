@@ -42,6 +42,24 @@ Une troisième famille, les événements d'activation (`ACTIVATION_CREDIT_17`, `
 
 Si le crédit est accordé hors de l'app, se déconnecter puis se reconnecter pour recharger le profil.
 
+### Rejouer les événements d'activation
+
+Chaque scénario part d'une installation sans marqueur : se déconnecter, vider `adjust_events`, relancer l'app, accepter les cookies Adjust.
+
+1. Se connecter avec un compte qui n'a **pas encore** le crédit visé, et laisser le profil se charger : c'est ce qui pose le marqueur « vu sans crédit ». Si l'app affiche un profil en cache, elle le recharge d'elle-même avant de poser le marqueur.
+2. Obtenir le crédit dans l'app, ou hors de l'app puis se déconnecter et se reconnecter.
+3. Vérifier dans la console de test Adjust (ci-dessous), puis relancer l'app : rien ne doit repartir.
+
+| L'app voit d'abord le compte… | Puis il obtient… | Événement d'activation attendu |
+| --- | --- | --- |
+| avec le crédit gratuit | le crédit 17 | `ACTIVATION_CREDIT_17`, une fois |
+| sans crédit, à 17 ans | le crédit 17 | `ACTIVATION_CREDIT_17`, une fois |
+| avec le crédit 17 | le crédit 18 | `ACTIVATION_CREDIT_18`, une fois |
+| sans crédit, à 18 ans | le crédit 18 | `ACTIVATION_CREDIT_18`, une fois |
+| déjà avec le crédit, dès la première ouverture | rien de plus | aucun événement d'activation |
+
+Les événements bénéficiaire (`COMPLETE_BENEFICIARY*`, `NEW_BENEFICIARY*`) peuvent partir en plus, selon ce que l'app a vu avant : ils suivent leurs propres règles, décrites plus haut. La console affiche les événements sous leur jeton : voir `AdjustEvents` dans `src/shared/adjust/adjustEvents.ts`.
+
 ### [Vérifier dans la console de test Adjust](https://help.adjust.com/fr/article/testing-console)
 
 - Se connecter au compte dev Adjust.
