@@ -67,18 +67,7 @@ describe('GenericHome', () => {
     })
 
     it('should only keep the end of the list above the system bar when the home is outside the tab navigator', async () => {
-      render(
-        reactQueryProviderHOC(
-          <BottomTabBarHeightContext.Provider value={undefined}>
-            <GenericHome
-              modules={defaultModules}
-              Header={Header}
-              trackingOrigin="home"
-              homeId={homeId}
-            />
-          </BottomTabBarHeightContext.Provider>
-        )
-      )
+      renderGenericHome({}, { isInTabNavigator: false })
       await act(async () => {})
 
       expect(screen.getByTestId('homeBottomSpacer')).toHaveStyle({
@@ -300,20 +289,27 @@ describe('GenericHome page - Analytics', () => {
   })
 })
 
-function renderGenericHome({
-  modules = defaultModules,
-  thematicHeader,
-  trackingOrigin = 'home',
-}: Partial<ComponentProps<typeof GenericHome>>) {
+function renderGenericHome(
+  {
+    modules = defaultModules,
+    thematicHeader,
+    trackingOrigin = 'home',
+  }: Partial<ComponentProps<typeof GenericHome>>,
+  { isInTabNavigator = true }: { isInTabNavigator?: boolean } = {}
+) {
   return render(
     reactQueryProviderHOC(
-      <GenericHome
-        modules={modules}
-        Header={Header}
-        thematicHeader={thematicHeader}
-        trackingOrigin={trackingOrigin}
-        homeId={homeId}
-      />
+      // The bottom tab navigator provides its height, undefined outside of it (like ThematicHome)
+      <BottomTabBarHeightContext.Provider
+        value={isInTabNavigator ? theme.tabBar.height : undefined}>
+        <GenericHome
+          modules={modules}
+          Header={Header}
+          thematicHeader={thematicHeader}
+          trackingOrigin={trackingOrigin}
+          homeId={homeId}
+        />
+      </BottomTabBarHeightContext.Provider>
     )
   )
 }
