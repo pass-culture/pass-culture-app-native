@@ -895,6 +895,37 @@
       "eventsWaitingForAdjust": 0
     }
   },
+  "E31": {
+    "calls": [
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "config(appToken, sandbox)",
+      "attConsentWaitingInterval(60)",
+      "disableDeferredDeeplinkOpening",
+      "initSdk",
+      "attStatus?",
+      "attRequest",
+      "firebase(campaignTrackerEnabled)",
+      "measurementConsent(false)",
+      "thirdPartySharing(false)",
+      "thirdPartySharing(true, google_dma.eea=1, google_dma.ad_personalization=0, google_dma.ad_user_data=1)",
+      "enable",
+      "measurementConsent(true)",
+      "event(COMPLETE_BENEFICIARY)",
+      "event(COMPLETE_BENEFICIARY_UNDERAGE)",
+      "event(NEW_BENEFICIARY)",
+      "event(NEW_BENEFICIARY_17)"
+    ],
+    "markers": {
+      "alreadySeenAsNotBeneficiary": true,
+      "adjustBeneficiaryEventAlreadySent": true,
+      "alreadySeenWithoutCredit18": true
+    },
+    "pending": {
+      "isEnabledAnswers": 0,
+      "eventsWaitingForAdjust": 0
+    }
+  },
   "D1": {
     "calls": [
       "processDeeplink(campaign, kept until init)",

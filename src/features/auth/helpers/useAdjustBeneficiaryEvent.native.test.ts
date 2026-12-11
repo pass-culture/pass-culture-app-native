@@ -10,6 +10,7 @@ import {
 } from 'features/auth/fixtures/fixtures'
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
 import {
+  forgetSeenWithoutCreditMarkers,
   logAdjustBeneficiaryEvent,
   useAdjustBeneficiaryEvent,
 } from 'features/auth/helpers/useAdjustBeneficiaryEvent'
@@ -550,5 +551,39 @@ describe('useAdjustBeneficiaryEvent', () => {
 
     expect(Adjust.logEvent).not.toHaveBeenCalled()
     expect(await storage.readObject('adjust_events')).toBeNull()
+  })
+
+  // Decision 11/12: an activation made while the cookies are refused is never counted
+  describe('cookies refused', () => {
+    it('should forget the seen without credit markers and keep the others', async () => {
+      await storage.saveObject('adjust_events', {
+        alreadySeenAsNotBeneficiary: true,
+        alreadySeenWithoutCredit17: true,
+        alreadySeenWithoutCredit18: true,
+        adjustBeneficiaryEventAlreadySent: true,
+      })
+
+      await forgetSeenWithoutCreditMarkers()
+
+      expect(await storage.readObject<AdjustEventsStorage>('adjust_events')).toEqual({
+        alreadySeenAsNotBeneficiary: true,
+        adjustBeneficiaryEventAlreadySent: true,
+      })
+    })
+
+    it('should forget them after a run in progress, which would write them back', async () => {
+      let answerIsEnabled: ((enabled: boolean) => Promise<void>) | undefined
+      AdjustMock.isEnabled.mockImplementationOnce((callback) => {
+        answerIsEnabled = callback as (enabled: boolean) => Promise<void>
+      })
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
+
+      await forgetSeenWithoutCreditMarkers()
+      await answerIsEnabled?.(true)
+
+      expect(await storage.readObject<AdjustEventsStorage>('adjust_events')).toEqual({
+        alreadySeenAsNotBeneficiary: true,
+      })
+    })
   })
 })

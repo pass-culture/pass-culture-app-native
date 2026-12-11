@@ -30,7 +30,7 @@ import RECORDED from './adjustGoldenTable.recorded.json'
 // E22 only (REGISTRATION_15/16/17, NEW_FREE_BENEFICIARY_15/16), re-recorded with:
 //   GOLDEN_RECORD=1 TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable \
 //     -t "^Adjust golden table (E12|E19|E20|E21|E22) "
-// PC-44656 changed E5, E21 and E22 (ACTIVATION_CREDIT_18, seen without credit markers) and added E23 to E30.
+// PC-44656 changed E5, E21 and E22 (ACTIVATION_CREDIT_18, seen without credit markers) and added E23 to E31.
 //   TZ=UTC JEST=true yarn jest src/libs/adjust/adjustGoldenTable
 //
 // To compare with another version: restore its production files (src, outside the tests and these fixtures), run with
@@ -552,6 +552,20 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
       { do: 'loadProfile', profile: 'credit17' },
     ],
     'PC-44656, wanted (decision 11/12): ACTIVATION_CREDIT_17 once, at the activation of the pre-reform credit'
+  ),
+  row(
+    'E31',
+    'Young person seen without credit, cookies refused, credit 17 activated, cookies accepted again',
+    'PC-44656',
+    ACCEPTED_AND_ENABLED,
+    [
+      { do: 'loadProfile', profile: 'notBeneficiary' },
+      { do: 'refuse' },
+      { do: 'loadProfile', profile: 'credit17' },
+      { do: 'accept' },
+      { do: 'wait', ms: 1000 },
+    ],
+    'PC-44656, wanted (decision 11/12): no ACTIVATION_CREDIT_17, an activation made while the cookies are refused is never counted'
   ),
   // Deep links (useAdjustDeeplinkAttribution)
   row(

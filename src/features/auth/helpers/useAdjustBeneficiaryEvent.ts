@@ -27,6 +27,26 @@ let userReceivedWhileLogging:
 export const resetBeneficiaryEventLockForTests = () => {
   isLogging = false
   userReceivedWhileLogging = undefined
+  isForgetRequestedWhileLogging = false
+}
+
+// Decision 11/12 (PC-44656): an activation made while the Adjust cookies are refused is never counted. The refusal
+// forgets the seen without credit markers; a run in progress could write them back, so it forgets them once ended.
+let isForgetRequestedWhileLogging = false
+export const forgetSeenWithoutCreditMarkers = async () => {
+  if (isLogging) {
+    isForgetRequestedWhileLogging = true
+    return
+  }
+  const adjustEventsStorage = await storage.readObject<AdjustEventsStorage>('adjust_events')
+  if (!adjustEventsStorage) return
+  const {
+    alreadySeenWithoutCredit17: _alreadySeenWithoutCredit17,
+    alreadySeenWithoutCredit18: _alreadySeenWithoutCredit18,
+    ...otherMarkers
+  } = adjustEventsStorage
+  if (isEqual(otherMarkers, adjustEventsStorage)) return
+  await storage.saveObject('adjust_events', otherMarkers)
 }
 
 // isFreshProfile: the profile comes from /me during this session, not from the cache restored at launch.
@@ -52,6 +72,10 @@ export const logAdjustBeneficiaryEvent = (
       await logBeneficiaryEvents(user, isFreshProfile, refetchProfile)
     } finally {
       isLogging = false
+      if (isForgetRequestedWhileLogging) {
+        isForgetRequestedWhileLogging = false
+        await forgetSeenWithoutCreditMarkers()
+      }
       const next = userReceivedWhileLogging
       userReceivedWhileLogging = undefined
       if (next) logAdjustBeneficiaryEvent(next.user, next.isFreshProfile, next.refetchProfile)

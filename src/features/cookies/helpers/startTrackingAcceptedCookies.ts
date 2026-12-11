@@ -1,3 +1,4 @@
+import { forgetSeenWithoutCreditMarkers } from 'features/auth/helpers/useAdjustBeneficiaryEvent'
 import { CookieNameEnum } from 'features/cookies/enums'
 import { removeGeneratedStorageKey } from 'features/cookies/helpers/removeGeneratedStorageKey'
 import { Cookies } from 'features/cookies/types'
@@ -43,7 +44,12 @@ export const startTrackingAcceptedCookies = (
   }
 
   const acceptedAdjust = acceptedCookies.includes(CookieNameEnum.ADJUST)
-  acceptedAdjust ? Adjust.initOrEnable(calledBecauseOfNewConsents) : Adjust.disable()
+  if (acceptedAdjust) {
+    Adjust.initOrEnable(calledBecauseOfNewConsents)
+  } else {
+    Adjust.disable()
+    void forgetSeenWithoutCreditMarkers()
+  }
 
   const acceptedAlgoliaInsights = acceptedCookies.includes(CookieNameEnum.ALGOLIA_INSIGHTS)
   if (!acceptedAlgoliaInsights) void removeGeneratedStorageKey('algoliasearch-client-js')
