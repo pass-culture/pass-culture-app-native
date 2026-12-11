@@ -1,178 +1,152 @@
-import { act, renderHook } from 'tests/utils'
+import { renderHook } from 'tests/utils'
 
 import { useOneTimePasswordInput } from './useOneTimePasswordInput'
 
 const EMPTY_CODE = ['', '', '', '']
-const INITIAL_CODE = ['1', '2', '', '']
-const CODE_WITH_VALUE = ['1', '', '', '']
-const CODE_WITH_INVALID_VALUE = ['1', 'A', '', '4']
 
-const createMockInput = () => ({ focus: jest.fn() })
+type HookProps = { code: string[]; numberOfInputs: number }
+
+const renderUseOneTimePasswordInput = (initialProps: HookProps) => {
+  const onCodeChange = jest.fn()
+  const focus = jest.fn()
+
+  const hook = renderHook(
+    (props: HookProps) => useOneTimePasswordInput({ ...props, onCodeChange }),
+    {
+      initialProps,
+    }
+  )
+
+  Array.from({ length: initialProps.numberOfInputs }).forEach((_, index) => {
+    hook.result.current.setInputRef(index, { focus: () => focus(index) } as never)
+  })
+
+  return { ...hook, onCodeChange, focus }
+}
 
 describe('useOneTimePasswordInput', () => {
-  it('should initialize values from code', () => {
-    const onCodeChange = jest.fn()
+  describe('values', () => {
+    it('should fill missing values with empty strings', () => {
+      const { result } = renderUseOneTimePasswordInput({ code: ['1', '2'], numberOfInputs: 4 })
 
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
-        code: INITIAL_CODE,
-        numberOfInputs: 4,
-        onCodeChange,
-      })
-    )
-
-    expect(result.current.values).toEqual(INITIAL_CODE)
-  })
-
-  it('should synchronize values when code changes', () => {
-    const onCodeChange = jest.fn()
-
-    const { result, rerender } = renderHook(
-      ({ code }: { code: string[] }) =>
-        useOneTimePasswordInput({
-          code,
-          numberOfInputs: 4,
-          onCodeChange,
-        }),
-      {
-        initialProps: { code: CODE_WITH_VALUE },
-      }
-    )
-
-    expect(result.current.values).toEqual(CODE_WITH_VALUE)
-
-    rerender({ code: ['1', '2', '3', ''] })
-
-    expect(result.current.values).toEqual(['1', '2', '3', ''])
-  })
-
-  it('should call onCodeChange when a character is entered', () => {
-    const onCodeChange = jest.fn()
-
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
-        code: EMPTY_CODE,
-        numberOfInputs: 4,
-        onCodeChange,
-      })
-    )
-
-    act(() => result.current.handleChangeText('1', 0))
-
-    expect(onCodeChange).toHaveBeenCalledWith(CODE_WITH_VALUE)
-  })
-
-  it('should focus the next input after entering a character', () => {
-    const onCodeChange = jest.fn()
-    const firstInput = createMockInput()
-    const secondInput = createMockInput()
-
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
-        code: EMPTY_CODE,
-        numberOfInputs: 4,
-        onCodeChange,
-      })
-    )
-
-    act(() => {
-      result.current.setInputRef(0, firstInput as never)
-      result.current.setInputRef(1, secondInput as never)
-      result.current.handleChangeText('1', 0)
+      expect(result.current.values).toEqual(['1', '2', '', ''])
     })
 
-    expect(secondInput.focus).toHaveBeenCalledTimes(1)
-  })
-
-  it('should focus the first input after entering a character in the last input', () => {
-    const onCodeChange = jest.fn()
-    const firstInput = createMockInput()
-
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
-        code: EMPTY_CODE,
+    it('should truncate values to the number of inputs', () => {
+      const { result } = renderUseOneTimePasswordInput({
+        code: ['1', '2', '3', '4', '5'],
         numberOfInputs: 4,
-        onCodeChange,
       })
-    )
 
-    act(() => {
-      result.current.setInputRef(0, firstInput as never)
-      result.current.handleChangeText('6', 3)
+      expect(result.current.values).toEqual(['1', '2', '3', '4'])
     })
 
-    expect(firstInput.focus).toHaveBeenCalledTimes(1)
+    it('should expose the indexes of non-digit values', () => {
+      const { result } = renderUseOneTimePasswordInput({
+        code: ['1', 'A', '', '4'],
+        numberOfInputs: 4,
+      })
+
+      expect(result.current.invalidIndexes).toEqual([1])
+    })
   })
 
-  it('should focus the previous input when backspace is pressed on an empty input', () => {
-    const onCodeChange = jest.fn()
-    const previousInput = createMockInput()
-
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
-        code: CODE_WITH_VALUE,
+  describe('handleChangeText', () => {
+    it('should set the character at the given index and focus the next input', () => {
+      const { result, onCodeChange, focus } = renderUseOneTimePasswordInput({
+        code: ['1', '', '', ''],
         numberOfInputs: 4,
-        onCodeChange,
       })
-    )
 
-    act(() => {
-      result.current.setInputRef(0, previousInput as never)
+      result.current.handleChangeText('2', 1)
+
+      expect(onCodeChange).toHaveBeenCalledWith(['1', '2', '', ''])
+      expect(focus).toHaveBeenCalledWith(2)
+    })
+
+    it('should focus the first input after entering a character in the last input', () => {
+      const { result, focus } = renderUseOneTimePasswordInput({
+        code: EMPTY_CODE,
+        numberOfInputs: 4,
+      })
+
+      result.current.handleChangeText('4', 3)
+
+      expect(focus).toHaveBeenCalledWith(0)
+    })
+
+    it('should keep the code and focus unchanged when the value is empty', () => {
+      const { result, onCodeChange, focus } = renderUseOneTimePasswordInput({
+        code: ['1', '2', '', ''],
+        numberOfInputs: 4,
+      })
+
+      result.current.handleChangeText('', 1)
+
+      expect(onCodeChange).toHaveBeenCalledWith(['1', '2', '', ''])
+      expect(focus).not.toHaveBeenCalled()
+    })
+
+    it('should fill the code from the first input and focus the last pasted character when several characters are entered', () => {
+      const { result, onCodeChange, focus } = renderUseOneTimePasswordInput({
+        code: EMPTY_CODE,
+        numberOfInputs: 4,
+      })
+
+      result.current.handleChangeText('12', 2)
+
+      expect(onCodeChange).toHaveBeenCalledWith(['1', '2', '', ''])
+      expect(focus).toHaveBeenCalledWith(1)
+    })
+
+    it('should use the updated number of inputs when pasting', () => {
+      const { result, rerender, onCodeChange } = renderUseOneTimePasswordInput({
+        code: ['', '', '', '', '', ''],
+        numberOfInputs: 6,
+      })
+
+      rerender({ code: ['', '', '', '', '', '', '', ''], numberOfInputs: 8 })
+      result.current.handleChangeText('12345678', 0)
+
+      expect(onCodeChange).toHaveBeenCalledWith(['1', '2', '3', '4', '5', '6', '7', '8'])
+    })
+  })
+
+  describe('handleBackspace', () => {
+    it('should clear the current input without moving focus when it contains a value', () => {
+      const { result, onCodeChange, focus } = renderUseOneTimePasswordInput({
+        code: ['1', '2', '', ''],
+        numberOfInputs: 4,
+      })
+
       result.current.handleBackspace(1)
+
+      expect(onCodeChange).toHaveBeenCalledWith(['1', '', '', ''])
+      expect(focus).not.toHaveBeenCalled()
     })
 
-    expect(previousInput.focus).toHaveBeenCalledTimes(1)
-  })
-
-  it('should focus the last filled input after pasting', () => {
-    const onCodeChange = jest.fn()
-    const fourthInput = createMockInput()
-
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
-        code: EMPTY_CODE,
+    it('should clear and focus the previous input when the current input is empty', () => {
+      const { result, onCodeChange, focus } = renderUseOneTimePasswordInput({
+        code: ['1', '', '', ''],
         numberOfInputs: 4,
-        onCodeChange,
       })
-    )
 
-    act(() => {
-      result.current.setInputRef(3, fourthInput as never)
-      result.current.handleChangeText('1234', 0)
+      result.current.handleBackspace(1)
+
+      expect(onCodeChange).toHaveBeenCalledWith(EMPTY_CODE)
+      expect(focus).toHaveBeenCalledWith(0)
     })
 
-    expect(fourthInput.focus).toHaveBeenCalledTimes(1)
-  })
-
-  it('should update the focused index', () => {
-    const onCodeChange = jest.fn()
-
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
+    it('should keep the code and focus unchanged when the first input is empty', () => {
+      const { result, onCodeChange, focus } = renderUseOneTimePasswordInput({
         code: EMPTY_CODE,
         numberOfInputs: 4,
-        onCodeChange,
       })
-    )
 
-    expect(result.current.focusedIndex).toBeNull()
+      result.current.handleBackspace(0)
 
-    act(() => result.current.setFocusedIndex(2))
-
-    expect(result.current.focusedIndex).toBe(2)
-  })
-
-  it('should expose invalid indexes', () => {
-    const onCodeChange = jest.fn()
-
-    const { result } = renderHook(() =>
-      useOneTimePasswordInput({
-        code: CODE_WITH_INVALID_VALUE,
-        numberOfInputs: 4,
-        onCodeChange,
-      })
-    )
-
-    expect(result.current.invalidIndexes).toEqual([1])
+      expect(onCodeChange).toHaveBeenCalledWith(EMPTY_CODE)
+      expect(focus).not.toHaveBeenCalled()
+    })
   })
 })
