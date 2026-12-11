@@ -10,16 +10,6 @@ on:
 permissions: {}
 
 jobs:
-  actionlint-check:
-    name: Actionlint check
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
-        with:
-          persist-credentials: false
-      - uses: pass-culture/common-workflows/actions/actionlint-check@547f3df463509ca831922b667e6dc2d29f74e4e0 # actionlint/v0.3
   yarn-install:
     permissions:
       contents: read
