@@ -82,6 +82,10 @@ export const withPreReformCredit15To17At16: UserProfileResponse = {
   birthDate: birthDateAtAge(16),
   depositType: DepositType.GRANT_15_17,
 }
+export const withSuspendedCredit17: UserProfileResponse = {
+  ...withCredit17At17,
+  status: { statusType: YoungStatusType.suspended },
+}
 export const withExpiredCredit17: UserProfileResponse = {
   ...withCredit17At17,
   depositExpirationDate: format(subMonths(CURRENT_DATE, 1), 'yyyy-MM-dd'),
@@ -111,10 +115,13 @@ export const fakeAdjustSdk = () => {
 export const numberOfEventsSent = (event: keyof typeof AdjustEvents) =>
   sentEvents.filter((sent) => sent === event).length
 
-export const mockProfileResponse = (profile: UserProfileResponse) =>
+export const mockProfileResponse = (
+  profile: UserProfileResponse,
+  { delayMs = 0 }: { delayMs?: number } = {}
+) =>
   mockServer.getApi<UserProfileResponse>('/v1/me', {
     requestOptions: { persist: true },
-    responseOptions: { data: profile },
+    responseOptions: { data: profile, delay: delayMs },
   })
 
 export const mockProfileRequestFailure = () =>
@@ -122,6 +129,21 @@ export const mockProfileRequestFailure = () =>
     requestOptions: { persist: true },
     responseOptions: { statusCode: 500, data: {} },
   })
+
+// On a device, the app parses the API answers in its own JavaScript realm. Under Jest, the answers of MSW are parsed in
+// the realm of Node: React Query then never keeps the reference of an identical profile, which hides the behaviour of a
+// device. To call in a beforeAll, once MSW has replaced fetch.
+export const parseApiAnswersLikeADevice = () => {
+  const fetchFromMsw = globalThis.fetch
+  globalThis.fetch = async (input: URL | RequestInfo, init?: RequestInit) => {
+    const response = await fetchFromMsw(input, init)
+    response.json = async () => JSON.parse(await response.text())
+    return response
+  }
+  return () => {
+    globalThis.fetch = fetchFromMsw
+  }
+}
 
 export const readMarkers = () => storage.readObject<AdjustEventsStorage>('adjust_events')
 
@@ -170,7 +192,11 @@ export const launchApp = () => {
       persistOptions={{
         persister,
         maxAge: Infinity,
-        dehydrateOptions: { shouldDehydrateQuery: (query) => !!query.meta?.persist },
+        // As the app: only the profiles loaded with success are persisted
+        dehydrateOptions: {
+          shouldDehydrateQuery: (query) =>
+            query.state.status === 'success' && !!query.meta?.persist,
+        },
       }}>
       <NetInfoWrapper>
         <AuthWrapper>

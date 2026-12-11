@@ -1,9 +1,9 @@
-import { Query, useIsRestoring, useQueryClient } from '@tanstack/react-query'
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { AuthContext } from 'features/auth/context/AuthContext'
 import { useAdjustBeneficiaryEvent } from 'features/auth/helpers/useAdjustBeneficiaryEvent'
 import { useConnectServicesRequiringUserId } from 'features/auth/helpers/useConnectServicesRequiringUserId'
+import { useIsFreshUserProfile } from 'features/auth/helpers/useIsFreshUserProfile'
 import { useUserProfileInfoQuery } from 'features/auth/queries/useUserProfileInfoQuery'
 import { navigateFromRef } from 'features/navigation/navigationRef'
 import { useAppStateChange } from 'libs/appState'
@@ -11,7 +11,6 @@ import { getTokenExpirationDate } from 'libs/jwt/getTokenExpirationDate'
 import { computeTokenRemainingLifetimeInMs, getTokenStatus } from 'libs/jwt/jwt'
 import { clearRefreshToken, getRefreshToken } from 'libs/keychain/keychain'
 import { eventMonitoring } from 'libs/monitoring/services'
-import { QueryKeys } from 'libs/queryKeys'
 import { storage } from 'libs/storage'
 const NAVIGATION_DELAY_FOR_EXPIRED_REFRESH_TOKEN_IN_MS = 1000
 
@@ -36,21 +35,7 @@ export const AuthWrapper = memo(function AuthWrapper({
     isLoading: isUserLoading,
   } = useUserProfileInfoQuery(isLoggedIn)
 
-  // Fresh user: loaded from /me during this session. The profile restored from the previous session counts as a load
-  // (dataUpdateCount, isFetchedAfterMount), so the loads are counted from the end of the restoration. The logout
-  // removes the query: the next one is only loaded from /me.
-  const queryClient = useQueryClient()
-  const isRestoring = useIsRestoring()
-  const userQuery = queryClient.getQueryCache().find({ queryKey: [QueryKeys.USER_PROFILE] })
-  const userLoadCount = userQuery?.state.dataUpdateCount ?? 0
-  const [restoredUser, setRestoredUser] = useState<{ query?: Query; loadCount: number }>()
-  useEffect(() => {
-    if (!isRestoring && restoredUser === undefined)
-      setRestoredUser({ query: userQuery, loadCount: userLoadCount })
-  }, [isRestoring, restoredUser, userQuery, userLoadCount])
-  const isFreshUser =
-    restoredUser !== undefined &&
-    userLoadCount > (userQuery === restoredUser.query ? restoredUser.loadCount : 0)
+  const isFreshUser = useIsFreshUserProfile()
 
   // The day backend will return new UserProfile type instead of UserProfileResponse,
   // It would be preferable to call logAdjustBeneficiaryEvent directly within queryfn of useUserProfileInfoQuery.

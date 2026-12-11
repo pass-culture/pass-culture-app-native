@@ -21,6 +21,7 @@ import {
   mockProfileRequestFailure,
   mockProfileResponse,
   numberOfEventsSent,
+  parseApiAnswersLikeADevice,
   persister,
   persistProfileFromPreviousSession,
   readMarkers,
@@ -70,6 +71,14 @@ const validateHonorStatement = async () => {
 }
 
 describe('Adjust activation events, journey of a young person', () => {
+  let restoreFetch: () => void
+
+  beforeAll(() => {
+    restoreFetch = parseApiAnswersLikeADevice()
+  })
+
+  afterAll(() => restoreFetch())
+
   beforeEach(async () => {
     mockdate.set(CURRENT_DATE)
     fakeAdjustSdk()
@@ -172,6 +181,21 @@ describe('Adjust activation events, journey of a young person', () => {
       mockProfileResponse(withoutCreditAt17)
       launchApp()
       await waitForMarker('alreadySeenWithoutCredit17')
+
+      mockProfileResponse(withCredit17At17)
+      await validateHonorStatement()
+
+      await waitFor(() => expect(numberOfEventsSent('ACTIVATION_CREDIT_17')).toBe(1))
+    })
+
+    // An identical profile keeps its reference in React Query: the answer of /me changes no data of the screen
+    it('should send ACTIVATION_CREDIT_17 when the reloaded profile, identical to the cached one, answers late', async () => {
+      await persistProfileFromPreviousSession(withoutCreditAt17)
+      mockProfileResponse(withoutCreditAt17, { delayMs: 2000 })
+      launchApp()
+      await settle()
+
+      expect(meCalls).toHaveBeenCalledTimes(1)
 
       mockProfileResponse(withCredit17At17)
       await validateHonorStatement()
