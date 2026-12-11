@@ -38,6 +38,6 @@ onFlowStart:
           when:
             platform: iOS
           commands:
-            - tapOn: 'Revenir à pass Culture S'
+            - runFlow: ../common/navigation/TapOnBackToAppFromStatusBar.yml
 
 - runFlow: ../common/lifecycle/StopApp.yml
