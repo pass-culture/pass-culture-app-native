@@ -164,6 +164,8 @@ jobs:
     name: Build web
     if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Enable Corepack
         run: corepack enable
@@ -192,12 +194,18 @@ jobs:
   e2e-android:
     if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
     needs: build-web
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     uses: $/.github/workflows/dev_on_workflow_call_e2e_android.yml
     with:
       upload_name_prefix: '[PR]'
   e2e-ios:
     if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
     needs: build-web
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     uses: $/.github/workflows/dev_on_workflow_call_e2e_ios.yml
     with:
       upload_name_prefix: '[PR]'
