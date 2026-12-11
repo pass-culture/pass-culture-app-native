@@ -32,6 +32,7 @@ import {
   useLocationMode,
   useUserLocation,
 } from 'libs/locationV2/location.store'
+import { useCustomSafeInsets } from 'ui/theme/useCustomSafeInsets'
 
 type SearchSuggestionsParams = {
   suggestionsId?: string
@@ -69,6 +70,8 @@ export const SearchSuggestions = ({
     RemoteStoreFeatureFlags.WIP_ARTISTS_SUGGESTIONS_IN_SEARCH
   )
   const { status: searchStatus } = useInstantSearch()
+  // The tab bar overlays the list and includes the bottom inset (Android system bar in edge-to-edge)
+  const { tabBarHeight } = useCustomSafeInsets()
   const accessibility = useSearchSuggestionsAccessibility(suggestionsId)
   const publish = accessibility.publish
   const [suggestions, setSuggestions] = useState<{
@@ -179,7 +182,7 @@ export const SearchSuggestions = ({
   useEffect(() => () => publish(null), [publish])
 
   const content = (
-    <SuggestionsContent>
+    <SuggestionsContent testID="searchSuggestionsContent" tabBarHeight={tabBarHeight}>
       {header}
 
       <SearchSuggestionsListbox suggestionsId={suggestionsId} disabled={queryHistory === ''}>
@@ -230,10 +233,10 @@ export const SearchSuggestions = ({
   )
 }
 
-const SuggestionsContent = styled.View(({ theme }) => ({
+const SuggestionsContent = styled.View<{ tabBarHeight: number }>(({ theme, tabBarHeight }) => ({
   paddingTop: theme.designSystem.size.spacing.l,
   paddingBottom: theme.isMobileViewport
-    ? theme.tabBar.height + theme.designSystem.size.spacing.m
+    ? tabBarHeight + theme.designSystem.size.spacing.m
     : theme.designSystem.size.spacing.m,
   paddingLeft: theme.designSystem.size.spacing.xl,
   paddingRight: theme.designSystem.size.spacing.xl,

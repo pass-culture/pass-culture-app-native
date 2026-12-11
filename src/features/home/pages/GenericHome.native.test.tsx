@@ -1,3 +1,4 @@
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs'
 import React, { ComponentProps } from 'react'
 import { ScrollView } from 'react-native'
 
@@ -18,7 +19,11 @@ import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategories
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, fireEvent, render, screen, waitFor } from 'tests/utils'
+import { theme } from 'theme'
 import { Typo } from 'ui/theme'
+
+// Mocked bottom inset is 16, and useCustomSafeInsets keeps half of it on iOS (default test platform)
+const SAFE_AREA_IOS_BOTTOM_INSET = 8
 const useShowSkeletonSpy = jest.spyOn(showSkeletonAPI, 'useShowSkeleton').mockReturnValue(false)
 
 const mockUseNetInfoContext = jest.spyOn(useNetInfoContextDefault, 'useNetInfoContext') as jest.Mock
@@ -49,6 +54,37 @@ describe('GenericHome', () => {
   beforeEach(() => {
     setFeatureFlags()
     mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', subcategoriesDataTest)
+  })
+
+  describe('bottom spacing', () => {
+    it('should keep the end of the list above the tab bar when the home is in the tab navigator', async () => {
+      renderGenericHome({})
+      await act(async () => {})
+
+      expect(screen.getByTestId('homeBottomSpacer')).toHaveStyle({
+        height: theme.tabBar.height + SAFE_AREA_IOS_BOTTOM_INSET,
+      })
+    })
+
+    it('should only keep the end of the list above the system bar when the home is outside the tab navigator', async () => {
+      render(
+        reactQueryProviderHOC(
+          <BottomTabBarHeightContext.Provider value={undefined}>
+            <GenericHome
+              modules={defaultModules}
+              Header={Header}
+              trackingOrigin="home"
+              homeId={homeId}
+            />
+          </BottomTabBarHeightContext.Provider>
+        )
+      )
+      await act(async () => {})
+
+      expect(screen.getByTestId('homeBottomSpacer')).toHaveStyle({
+        height: SAFE_AREA_IOS_BOTTOM_INSET,
+      })
+    })
   })
 
   describe('With not displayed skeleton by default', () => {

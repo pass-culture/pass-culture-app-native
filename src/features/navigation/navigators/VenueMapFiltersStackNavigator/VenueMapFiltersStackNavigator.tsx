@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import React from 'react'
-import { StatusBar } from 'react-native'
+import { Platform, StatusBar } from 'react-native'
 import { useTheme } from 'styled-components/native'
 
 import { VenueMapFiltersModalStackParamList } from 'features/navigation/navigators/VenueMapFiltersStackNavigator/types'
@@ -13,10 +13,13 @@ export const VenueMapFiltersStackNavigator = () => {
   const { designSystem } = useTheme()
   return (
     <React.Fragment>
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor={designSystem.color.background.lockedInverted}
-      />
+      {/* On Android, the modal is full screen behind the status bar (edge-to-edge): keep the app status bar style */}
+      {Platform.OS === 'ios' ? (
+        <StatusBar
+          barStyle="light-content"
+          backgroundColor={designSystem.color.background.lockedInverted}
+        />
+      ) : null}
       <VenueMapFiltersStack.Navigator screenOptions={{ headerShown: false }}>
         <VenueMapFiltersStack.Screen name="VenueMapFiltersList" component={VenueMapFiltersList} />
         <VenueMapFiltersStack.Screen

@@ -1,4 +1,6 @@
 import React from 'react'
+import { Platform } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import styled from 'styled-components/native'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -24,15 +26,19 @@ export const ModalScreenWrapper = ({
   desktopVariant: _desktopVariant,
 }: ModalScreenWrapperProps) => {
   const titleId = uuidv4()
+  const { top } = useSafeAreaInsets()
+  // On Android, the modal is displayed full screen behind the status bar (edge-to-edge)
+  const topInset = Platform.OS === 'android' ? top : 0
 
   return (
-    <Container accessibilityViewIsModal accessibilityLabel={title}>
+    <Container accessibilityViewIsModal accessibilityLabel={title} topInset={topInset}>
       {children(onClose, titleId)}
     </Container>
   )
 }
 
-const Container = styled.View(({ theme }) => ({
+const Container = styled.View<{ topInset: number }>(({ theme, topInset }) => ({
   flex: 1,
   backgroundColor: theme.designSystem.color.background.default,
+  paddingTop: topInset,
 }))
