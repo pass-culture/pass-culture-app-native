@@ -1,0 +1,38 @@
+name: SonarCloud scan
+description: Authenticate to GCP, read the Sonar token, and scan a project directory. Requires actions/checkout to run first.
+
+inputs:
+  project-base-dir:
+    description: Directory passed to the scanner
+    required: true
+  workload-identity-provider:
+    description: GCP workload identity provider
+    required: true
+  service-account:
+    description: GCP service account used to read the Sonar token
+    required: true
+  github-token:
+    description: Token used by the scanner to decorate the pull request
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: OpenID Connect Authentication
+      uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+      with:
+        workload_identity_provider: ${{ inputs.workload-identity-provider }}
+        service_account: ${{ inputs.service-account }}
+    - name: Get Sonar token
+      id: sonar_secrets
+      uses: google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262 #v3.0.0
+      with:
+        secrets: |-
+          SONAR_TOKEN:pc-native-production/sonar-token
+    - name: SonarCloud scan
+      uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        SONAR_TOKEN: ${{ steps.sonar_secrets.outputs.SONAR_TOKEN }}
+      with:
+        projectBaseDir: ${{ inputs.project-base-dir }}
