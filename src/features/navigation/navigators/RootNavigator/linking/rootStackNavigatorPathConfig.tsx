@@ -78,6 +78,7 @@ const rootStackNavigatorPathDefinition: PathConfigMap<RootStackParamList> = {
   },
   OneTimePasswordLimit: {
     path: 'connexion-avec-code-unique/limite-essais',
+    parse: screenParamsParser.OneTimePasswordLimit,
   },
   ReinitializePassword: {
     path: 'mot-de-passe-perdu',

@@ -26,9 +26,9 @@ export const useSignInMutation = ({
   const onSuccess = useSigninSuccess(
     params,
     analyticsMethod,
+    setErrorMessage,
     analyticsType,
-    doNotNavigateOnSigninSuccess,
-    setErrorMessage
+    doNotNavigateOnSigninSuccess
   )
 
   return useMutation({

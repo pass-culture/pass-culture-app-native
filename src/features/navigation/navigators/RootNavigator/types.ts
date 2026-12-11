@@ -250,8 +250,13 @@ type LoginParams = {
 type LoginWithOneTimePasswordParams = {
   mfaToken: string
   offerId?: number
+  from?: StepperOrigin
   artistId?: string
   venueId?: number
+}
+
+type OneTimePasswordLimitParams = {
+  banExpirationTimestamp: number
 }
 
 type FakeDoorModalParams = {
@@ -303,7 +308,7 @@ export type RootStackParamList = {
   LoginMethods?: LoginParams
   LoginMethodsWithLastLoginInfo?: LoginParams
   LoginWithOneTimePassword?: LoginWithOneTimePasswordParams
-  OneTimePasswordLimit?: undefined
+  OneTimePasswordLimit?: OneTimePasswordLimitParams
   Maintenance: undefined
   MandatoryUpdatePersonalData: undefined
   MovieCalendar: undefined

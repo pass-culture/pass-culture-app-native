@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import { maskEmail } from 'features/auth/helpers/maskEmail'
 import { act, renderHook, waitFor } from 'tests/utils'
 
-import { useOneTimePasswordAttempts } from './useOneTimePasswordAttempts'
+import { useOneTimePassword } from './useOneTimePassword'
 
 jest.mock('features/auth/helpers/maskEmail', () => ({
   maskEmail: jest.fn(() => 'ad*****@mail.com'),
@@ -56,7 +56,7 @@ describe('useOneTimePasswordAttempts', () => {
   })
 
   it('should initialize with default values when storage is empty', async () => {
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => {
       expect(result.current.failedAttempts).toBe(0)
@@ -77,7 +77,7 @@ describe('useOneTimePasswordAttempts', () => {
   it('should reset failed attempts when no cooldown is active', async () => {
     mockStoredValues({ attempts: '2' })
 
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.failedAttempts).toBe(0))
 
@@ -87,7 +87,7 @@ describe('useOneTimePasswordAttempts', () => {
   it('should restore the email from storage', async () => {
     mockStoredValues({ email: EMAIL })
 
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.loginEmail).toBe(EMAIL))
   })
@@ -97,7 +97,7 @@ describe('useOneTimePasswordAttempts', () => {
 
     mockStoredValues({ attempts: '5', cooldown: String(cooldownEnd), email: MASKED_EMAIL })
 
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.hasReachedMaxCodeAttempts).toBe(true))
 
@@ -109,7 +109,7 @@ describe('useOneTimePasswordAttempts', () => {
   it('should remove expired cooldown data during initialization', async () => {
     mockStoredValues({ attempts: '5', cooldown: String(Date.now() - 1000), email: MASKED_EMAIL })
 
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => {
       expect(asyncStorageRemoveItemSpy).toHaveBeenCalledWith(CODE_ATTEMPTS_KEY)
@@ -123,7 +123,7 @@ describe('useOneTimePasswordAttempts', () => {
   })
 
   it('should save and normalize the login email', async () => {
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => {
       expect(result.current.loginEmail).toBeNull()
@@ -139,7 +139,7 @@ describe('useOneTimePasswordAttempts', () => {
   })
 
   it('should register a failed attempt and persist the error', async () => {
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.failedAttempts).toBe(0))
 
@@ -155,7 +155,7 @@ describe('useOneTimePasswordAttempts', () => {
   })
 
   it('should increment failed attempts on each invalid code', async () => {
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.failedAttempts).toBe(0))
 
@@ -171,7 +171,7 @@ describe('useOneTimePasswordAttempts', () => {
   })
 
   it('should indicate when only one attempt remains', async () => {
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.failedAttempts).toBe(0))
 
@@ -187,7 +187,7 @@ describe('useOneTimePasswordAttempts', () => {
   })
 
   it('should lock the account after five failed attempts', async () => {
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.failedAttempts).toBe(0))
 
@@ -227,7 +227,7 @@ describe('useOneTimePasswordAttempts', () => {
   it('should not register another failed attempt while the account is locked', async () => {
     mockStoredValues({ attempts: '5', cooldown: String(Date.now() + 300_000), email: MASKED_EMAIL })
 
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.hasReachedMaxCodeAttempts).toBe(true))
 
@@ -239,7 +239,7 @@ describe('useOneTimePasswordAttempts', () => {
   })
 
   it('should clear the code error', async () => {
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.failedAttempts).toBe(0))
 
@@ -257,7 +257,7 @@ describe('useOneTimePasswordAttempts', () => {
   it('should not indicate the last attempt after the account is locked', async () => {
     mockStoredValues({ attempts: '5', cooldown: String(Date.now() + 300_000) })
 
-    const { result } = renderHook(() => useOneTimePasswordAttempts())
+    const { result } = renderHook(() => useOneTimePassword())
 
     await waitFor(() => expect(result.current.hasReachedMaxCodeAttempts).toBe(true))
 

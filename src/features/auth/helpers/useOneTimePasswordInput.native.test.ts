@@ -1,24 +1,24 @@
 import { act, renderHook } from 'tests/utils'
 
-import { useOneTimePassword } from './useOneTimePassword'
+import { useOneTimePasswordInput } from './useOneTimePasswordInput'
 
 describe('useOneTimePassword', () => {
   it('should initialize an empty code with the given number of inputs', () => {
-    const { result } = renderHook(() => useOneTimePassword({ numberOfInputs: 6 }))
+    const { result } = renderHook(() => useOneTimePasswordInput({ numberOfInputs: 6 }))
 
     expect(result.current.code).toEqual(['', '', '', '', '', ''])
     expect(result.current.isCodeComplete).toBe(false)
   })
 
   it('should initialize an empty code with a custom number of inputs', () => {
-    const { result } = renderHook(() => useOneTimePassword({ numberOfInputs: 4 }))
+    const { result } = renderHook(() => useOneTimePasswordInput({ numberOfInputs: 4 }))
 
     expect(result.current.code).toEqual(['', '', '', ''])
     expect(result.current.isCodeComplete).toBe(false)
   })
 
   it('should update the code', () => {
-    const { result } = renderHook(() => useOneTimePassword({ numberOfInputs: 6 }))
+    const { result } = renderHook(() => useOneTimePasswordInput({ numberOfInputs: 6 }))
 
     act(() => result.current.handleCodeChange(['1', '2', '3', '', '', '']))
 
@@ -27,7 +27,7 @@ describe('useOneTimePassword', () => {
   })
 
   it('should consider the code complete when all inputs contain a digit', () => {
-    const { result } = renderHook(() => useOneTimePassword({ numberOfInputs: 6 }))
+    const { result } = renderHook(() => useOneTimePasswordInput({ numberOfInputs: 6 }))
 
     act(() => result.current.handleCodeChange(['1', '2', '3', '4', '5', '6']))
 
@@ -35,7 +35,7 @@ describe('useOneTimePassword', () => {
   })
 
   it('should consider the code incomplete when an input is empty', () => {
-    const { result } = renderHook(() => useOneTimePassword({ numberOfInputs: 6 }))
+    const { result } = renderHook(() => useOneTimePasswordInput({ numberOfInputs: 6 }))
 
     act(() => result.current.handleCodeChange(['1', '2', '3', '', '5', '6']))
 
@@ -43,7 +43,7 @@ describe('useOneTimePassword', () => {
   })
 
   it('should consider the code incomplete when an input is not numeric', () => {
-    const { result } = renderHook(() => useOneTimePassword({ numberOfInputs: 6 }))
+    const { result } = renderHook(() => useOneTimePasswordInput({ numberOfInputs: 6 }))
 
     act(() => result.current.handleCodeChange(['1', '2', 'A', '4', '5', '6']))
 
@@ -51,7 +51,7 @@ describe('useOneTimePassword', () => {
   })
 
   it('should consider the code incomplete when its length differs from the number of inputs', () => {
-    const { result } = renderHook(() => useOneTimePassword({ numberOfInputs: 6 }))
+    const { result } = renderHook(() => useOneTimePasswordInput({ numberOfInputs: 6 }))
 
     act(() => result.current.handleCodeChange(['1', '2', '3', '4', '5']))
 
