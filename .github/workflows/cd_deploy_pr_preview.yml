@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/cd_update_preview_comment.yml
+    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: web
       status: building
@@ -50,7 +50,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/cd_update_preview_comment.yml
+    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: web
       status: ${{ needs.deploy_web.result == 'success' && 'ready' || 'failed' }}
@@ -65,7 +65,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/cd_update_preview_comment.yml
+    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: android
       status: building
@@ -90,7 +90,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/cd_update_preview_comment.yml
+    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: android
       status: ${{ needs.deploy_android.result == 'success' && 'ready' || 'failed' }}
@@ -105,7 +105,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/cd_update_preview_comment.yml
+    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: ios
       status: building
@@ -130,7 +130,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/cd_update_preview_comment.yml
+    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: ios
       status: ${{ needs.deploy_ios.result == 'success' && 'ready' || 'failed' }}
@@ -142,7 +142,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ./.github/workflows/cd_update_preview_comment.yml
+    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
 
   cancel_removed_preview:
     name: Cancel in-progress preview of the removed label
