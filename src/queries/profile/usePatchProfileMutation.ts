@@ -7,12 +7,7 @@ import { QueryKeys } from 'libs/queryKeys'
 
 type UserProfileResponseWithoutComputedStatus = Omit<
   UserProfile,
-  | 'statusType'
-  | 'creditType'
-  | 'eligibilityType'
-  | 'hasActivatedCredit17'
-  | 'hasActivatedCredit18'
-  | 'hasPreReformUnderageCredit'
+  'statusType' | 'creditType' | 'eligibilityType'
 >
 
 type Options = {

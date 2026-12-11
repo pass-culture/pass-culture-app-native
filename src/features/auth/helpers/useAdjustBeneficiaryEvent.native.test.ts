@@ -1,6 +1,7 @@
 import { format } from 'date-fns'
 import mockdate from 'mockdate'
 
+import { UserRole } from 'api/gen'
 import {
   CURRENT_DATE,
   SEVENTEEN_AGE_DATE,
@@ -35,6 +36,13 @@ const BIRTH_DATE_BY_AGE: Partial<Record<number, Date>> = {
 }
 
 mockdate.set(CURRENT_DATE)
+
+// The credits are read from the roles of the profile, as the API returns them
+const ROLES_BY_ACTIVATED_CREDIT: Record<17 | 18 | 'none', UserRole[]> = {
+  17: [UserRole.UNDERAGE_BENEFICIARY],
+  18: [UserRole.BENEFICIARY],
+  none: [UserRole.FREE_BENEFICIARY],
+}
 
 describe('useAdjustBeneficiaryEvent', () => {
   beforeEach(async () => {
@@ -188,8 +196,7 @@ describe('useAdjustBeneficiaryEvent', () => {
           ...beneficiaryUserV2,
           creditType,
           birthDate: birthDate ? format(birthDate, 'yyyy-MM-dd') : null,
-          hasActivatedCredit17: activatedCredit === 17,
-          hasActivatedCredit18: activatedCredit === 18,
+          roles: ROLES_BY_ACTIVATED_CREDIT[activatedCredit ?? 'none'],
         })
 
         await callbackPromise
@@ -202,7 +209,7 @@ describe('useAdjustBeneficiaryEvent', () => {
     it('should not log the credit 18 activation of a former beneficiary', async () => {
       await storage.saveObject('adjust_events', { alreadySeenWithoutCredit18: true })
 
-      logAdjustBeneficiaryEvent({ ...exBeneficiaryUserV2, hasActivatedCredit18: true })
+      logAdjustBeneficiaryEvent({ ...exBeneficiaryUserV2, roles: [UserRole.BENEFICIARY] })
 
       await callbackPromise
 
@@ -215,14 +222,12 @@ describe('useAdjustBeneficiaryEvent', () => {
       const freeBeneficiary = {
         ...beneficiaryUserV2,
         creditType: UserCreditType.CREDIT_V3_FREE,
-        hasActivatedCredit17: false,
-        hasActivatedCredit18: false,
+        roles: [UserRole.FREE_BENEFICIARY],
       }
       const credit17Beneficiary = {
         ...beneficiaryUserV2,
         creditType: UserCreditType.CREDIT_V3_17,
-        hasActivatedCredit17: true,
-        hasActivatedCredit18: false,
+        roles: [UserRole.UNDERAGE_BENEFICIARY],
       }
 
       logAdjustBeneficiaryEvent(freeBeneficiary)
@@ -244,13 +249,11 @@ describe('useAdjustBeneficiaryEvent', () => {
     })
 
     // Criterion: the credit 15-17 moved by the backend to a GRANT_17_18 deposit at 17 is not an activation
-    it('should not log the credit 17 activation of a pre-reform underage beneficiary', async () => {
+    it('should not log the credit 17 activation when the backend moves a pre-reform credit to the credit 17', async () => {
       const preReformUnderageBeneficiary = {
         ...beneficiaryUserV2,
         creditType: UserCreditType.CREDIT_V2_15_17,
-        hasActivatedCredit17: false,
-        hasActivatedCredit18: false,
-        hasPreReformUnderageCredit: true,
+        roles: [UserRole.UNDERAGE_BENEFICIARY],
       }
 
       logAdjustBeneficiaryEvent(preReformUnderageBeneficiary)
@@ -259,8 +262,32 @@ describe('useAdjustBeneficiaryEvent', () => {
       logAdjustBeneficiaryEvent({
         ...preReformUnderageBeneficiary,
         creditType: UserCreditType.CREDIT_V3_17,
-        hasActivatedCredit17: true,
-        hasPreReformUnderageCredit: false,
+      })
+      await callbackPromise
+
+      expect(Adjust.logEvent).not.toHaveBeenCalled()
+    })
+
+    // Decision 11/12: a pre-reform credit 15-17 activated by a young person seen without credit is an activation,
+    // sent when it is activated, and the later move to the credit 17 sends nothing more
+    it('should log the credit 17 activation when a young person seen without credit activates a pre-reform credit', async () => {
+      const preReformUnderageBeneficiary = {
+        ...beneficiaryUserV2,
+        creditType: UserCreditType.CREDIT_V2_15_17,
+        roles: [UserRole.UNDERAGE_BENEFICIARY],
+      }
+
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+      await callbackPromise
+      logAdjustBeneficiaryEvent(preReformUnderageBeneficiary)
+      await callbackPromise
+
+      expect(AdjustMock.logEvent.mock.calls).toContainEqual([AdjustEvents.ACTIVATION_CREDIT_17])
+
+      jest.clearAllMocks()
+      logAdjustBeneficiaryEvent({
+        ...preReformUnderageBeneficiary,
+        creditType: UserCreditType.CREDIT_V3_17,
       })
       await callbackPromise
 
@@ -339,7 +366,9 @@ describe('useAdjustBeneficiaryEvent', () => {
     })
 
     it('should log the beneficiary events once Adjust becomes ready', async () => {
-      renderHook(useAdjustBeneficiaryEvent, { initialProps: beneficiaryUserV2 })
+      renderHook(useAdjustBeneficiaryEvent, {
+        initialProps: beneficiaryUserV2,
+      })
       await act(async () => {
         await callbackPromise
       })

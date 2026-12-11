@@ -46,17 +46,4 @@ describe('useUserProfileInfoQuery', () => {
       provider: Provider.EMAIL,
     })
   })
-
-  // The Adjust activation events read these signals (useAdjustBeneficiaryEvent)
-  it('should derive the activated credits from the deposit type and the roles', async () => {
-    const { result } = renderHook(() => useUserProfileInfoQuery(true), {
-      wrapper: ({ children }) => reactQueryProviderHOC(children),
-    })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    expect(result.current.data).toEqual(
-      expect.objectContaining({ hasActivatedCredit17: false, hasActivatedCredit18: true })
-    )
-  })
 })

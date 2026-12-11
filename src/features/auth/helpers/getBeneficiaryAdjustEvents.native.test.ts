@@ -125,20 +125,18 @@ describe('getActivationCreditAdjustEvents', () => {
 
 describe('getSeenWithoutCreditMarkers', () => {
   it.each`
-    hasActivatedCredit17 | hasActivatedCredit18 | hasPreReformUnderageCredit | markers
-    ${false}             | ${false}             | ${false}                   | ${{ alreadySeenWithoutCredit17: true, alreadySeenWithoutCredit18: true }}
-    ${true}              | ${false}             | ${false}                   | ${{ alreadySeenWithoutCredit18: true }}
-    ${false}             | ${true}              | ${false}                   | ${{}}
-    ${false}             | ${false}             | ${true}                    | ${{ alreadySeenWithoutCredit18: true }}
+    hasActivatedCredit17 | hasActivatedCredit18 | markers
+    ${false}             | ${false}             | ${{ alreadySeenWithoutCredit17: true, alreadySeenWithoutCredit18: true }}
+    ${true}              | ${false}             | ${{ alreadySeenWithoutCredit18: true }}
+    ${false}             | ${true}              | ${{}}
   `(
-    'should return $markers when credit 17 is $hasActivatedCredit17, credit 18 is $hasActivatedCredit18 and pre-reform credit is $hasPreReformUnderageCredit',
+    'should return $markers when credit 17 is $hasActivatedCredit17 and credit 18 is $hasActivatedCredit18',
     ({
       markers,
       ...activatedCredits
     }: {
       hasActivatedCredit17: boolean
       hasActivatedCredit18: boolean
-      hasPreReformUnderageCredit: boolean
       markers: AdjustEventsStorage
     }) => {
       expect(getSeenWithoutCreditMarkers(activatedCredits)).toEqual(markers)

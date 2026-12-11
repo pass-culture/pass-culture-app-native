@@ -60,11 +60,8 @@ export const getBeneficiaryAdjustEvents = ({
 export const getSeenWithoutCreditMarkers = ({
   hasActivatedCredit17,
   hasActivatedCredit18,
-  hasPreReformUnderageCredit,
 }: ActivatedCredits): AdjustEventsStorage => ({
-  ...(hasActivatedCredit17 || hasActivatedCredit18 || hasPreReformUnderageCredit
-    ? {}
-    : { alreadySeenWithoutCredit17: true }),
+  ...(hasActivatedCredit17 || hasActivatedCredit18 ? {} : { alreadySeenWithoutCredit17: true }),
   ...(hasActivatedCredit18 ? {} : { alreadySeenWithoutCredit18: true }),
 })
 
@@ -74,7 +71,7 @@ export const getActivationCreditAdjustEvents = ({
   hasActivatedCredit17,
   hasActivatedCredit18,
   adjustEventsStorage,
-}: Pick<ActivatedCredits, 'hasActivatedCredit17' | 'hasActivatedCredit18'> & {
+}: ActivatedCredits & {
   adjustEventsStorage: AdjustEventsStorage | null
 }): AdjustEvents[] => [
   ...(hasActivatedCredit17 &&

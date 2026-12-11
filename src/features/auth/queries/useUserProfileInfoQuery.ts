@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 
 import { api } from 'api/api'
 import { UserProfileResponse } from 'api/gen'
-import { getActivatedCredits } from 'features/auth/helpers/getActivatedCredits'
 import { getLastLoginInfo } from 'features/auth/helpers/getLastLoginInfo'
 import { getUserProfileState } from 'features/auth/helpers/getUserProfileState'
 import { saveLastLoginInfo } from 'features/auth/helpers/saveLastLoginInfo'
@@ -22,7 +21,6 @@ const sanitizeUser = (user: UserProfileResponse): UserProfile => {
     statusType,
     creditType,
     eligibilityType,
-    ...getActivatedCredits(user),
   }
 }
 

@@ -47,9 +47,6 @@ export const nonBeneficiaryUser: UserProfile = {
   statusType: UserStatusType.GENERAL_PUBLIC,
   creditType: UserCreditType.CREDIT_EMPTY,
   eligibilityType: UserEligibilityType.NOT_ELIGIBLE,
-  hasActivatedCredit17: false,
-  hasActivatedCredit18: false,
-  hasPreReformUnderageCredit: false,
   needsToFillCulturalSurvey: false,
 }
 
@@ -147,9 +144,6 @@ export const nonBeneficiaryUserV2: UserProfile = {
   statusType: UserStatusType.GENERAL_PUBLIC,
   creditType: UserCreditType.CREDIT_EMPTY,
   eligibilityType: UserEligibilityType.NOT_ELIGIBLE,
-  hasActivatedCredit17: false,
-  hasActivatedCredit18: false,
-  hasPreReformUnderageCredit: false,
 }
 
 export const baseBeneficiaryUser = {
@@ -181,10 +175,6 @@ export const beneficiaryUserV2: UserProfile = {
   statusType: UserStatusType.BENEFICIARY,
   creditType: UserCreditType.CREDIT_V3_18,
   eligibilityType: UserEligibilityType.ELIGIBLE_CREDIT_V3_18,
-  // beneficiaryUserFromAPI: GRANT_17_18 deposit and BENEFICIARY role
-  hasActivatedCredit17: false,
-  hasActivatedCredit18: true,
-  hasPreReformUnderageCredit: false,
 }
 
 export const baseEligibleUser = {
@@ -208,9 +198,6 @@ export const eligibleUserV2: UserProfile = {
   statusType: UserStatusType.ELIGIBLE,
   creditType: UserCreditType.CREDIT_V3_FREE,
   eligibilityType: UserEligibilityType.ELIGIBLE_CREDIT_V3_15_16,
-  hasActivatedCredit17: false,
-  hasActivatedCredit18: false,
-  hasPreReformUnderageCredit: false,
 }
 
 export const exBeneficiaryUserFromAPI: UserProfileResponse = {
@@ -225,7 +212,4 @@ export const exBeneficiaryUserV2: UserProfile = {
   statusType: UserStatusType.EX_BENEFICIARY,
   creditType: UserCreditType.CREDIT_EXPIRED,
   eligibilityType: UserEligibilityType.NOT_ELIGIBLE,
-  hasActivatedCredit17: false,
-  hasActivatedCredit18: false,
-  hasPreReformUnderageCredit: false,
 }

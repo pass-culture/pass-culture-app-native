@@ -1,5 +1,4 @@
 import { SubscriptionStatus, UserProfileResponse } from 'api/gen'
-import { ActivatedCredits } from 'features/auth/helpers/getActivatedCredits'
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
 import { UserEligibilityType } from 'features/auth/helpers/getEligibilityType'
 import { UserStatusType } from 'features/auth/helpers/getStatusType'
@@ -27,4 +26,4 @@ export type UserProfile = Omit<
   statusType: UserStatusType
   creditType: UserCreditType
   eligibilityType: UserEligibilityType
-} & ActivatedCredits // read by the Adjust activation events, see getActivatedCredits
+}

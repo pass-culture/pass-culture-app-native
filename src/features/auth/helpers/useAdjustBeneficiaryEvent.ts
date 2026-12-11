@@ -1,6 +1,7 @@
 import { isEqual } from 'lodash'
 import { useEffect } from 'react'
 
+import { getActivatedCredits } from 'features/auth/helpers/getActivatedCredits'
 import {
   getActivationCreditAdjustEvents,
   getBeneficiaryAdjustEvents,
@@ -68,12 +69,9 @@ const logBeneficiaryEvents = async (user: UserProfile) => {
           hasRegisteredOnThisInstallation:
             adjustEventsStorage?.adjustRegistrationEventAlreadySent === true,
         })
+  const activatedCredits = getActivatedCredits(user.roles)
   const activationEvents = isBeneficiary
-    ? getActivationCreditAdjustEvents({
-        hasActivatedCredit17: user.hasActivatedCredit17,
-        hasActivatedCredit18: user.hasActivatedCredit18,
-        adjustEventsStorage,
-      })
+    ? getActivationCreditAdjustEvents({ ...activatedCredits, adjustEventsStorage })
     : []
 
   beneficiaryEvents.forEach((event) => Adjust.logEvent(event))
@@ -85,7 +83,7 @@ const logBeneficiaryEvents = async (user: UserProfile) => {
     // or if it is an existing beneficiary simply changing phones and detected here as a beneficiary
     ...(isBeneficiary ? {} : { alreadySeenAsNotBeneficiary: true }),
     ...getSentBeneficiaryEventMarkers(beneficiaryEvents, activationEvents),
-    ...getSeenWithoutCreditMarkers(user),
+    ...getSeenWithoutCreditMarkers(activatedCredits),
   }
   const newAdjustEventsStorage: AdjustEventsStorage = { ...adjustEventsStorage, ...newMarkers }
   if (isEqual(newAdjustEventsStorage, adjustEventsStorage)) return
