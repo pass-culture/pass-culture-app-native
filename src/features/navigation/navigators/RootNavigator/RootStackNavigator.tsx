@@ -290,12 +290,12 @@ const rootScreens: RouteConfig[] = [
   {
     name: 'LoginWithOneTimePassword',
     component: LoginWithOneTimePassword,
-    options: { title: 'Méthodes de connexion avec code unique' },
+    options: { title: 'Connexion avec code unique' },
   },
   {
     name: 'OneTimePasswordLimit',
     component: OneTimePasswordLimit,
-    options: { title: 'Limite du code unique' },
+    options: { title: 'Limite d’essais par code unique atteinte' },
   },
   {
     name: 'BannedCountryError',
