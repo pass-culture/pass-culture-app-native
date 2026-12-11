@@ -1,16 +1,20 @@
+import { useRoute } from '@react-navigation/native'
 import React from 'react'
 import styled from 'styled-components/native'
 
-import { useOneTimePasswordAttempts } from 'features/auth/helpers/useOneTimePasswordAttempts'
+import { getAndFormatOtpRemainingTime } from 'features/auth/helpers/getAndFormatOtpRemainingTime'
 import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome'
-import { formatOtpRemainingTime } from 'features/auth/helpers/formatOtpRemainingTime'
+import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
+import { useGoBack } from 'features/navigation/useGoBack'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { ProfileDeletion } from 'ui/svg/icons/ProfileDeletion'
 import { Typo } from 'ui/theme'
 
 export const OneTimePasswordLimit = () => {
-  const { remainingSeconds } = useOneTimePasswordAttempts()
-  const duration = formatOtpRemainingTime(remainingSeconds)
+  const { params } = useRoute<UseRouteType<'OneTimePasswordLimit'>>()
+  const { goBack } = useGoBack('Login')
+
+  const duration = params ? getAndFormatOtpRemainingTime(params.banExpirationTimestamp) : undefined
 
   const subtitle =
     'Tu as saisi plusieurs codes incorrects d’affilée. Par mesure de sécurité, l’accès à ton compte est suspendu pendant '
@@ -21,11 +25,14 @@ export const OneTimePasswordLimit = () => {
       title="Limite d’essais atteinte"
       buttonPrimary={{
         wording: 'Retourner à la connexion',
-        navigateTo: { screen: 'Login', params: {} },
+        onPress: goBack,
       }}
       buttonSecondary={{
         wording: 'Aller à l’accueil',
-        navigateTo: navigateToHomeConfig,
+        navigateTo: {
+          ...navigateToHomeConfig,
+          withReset: true,
+        },
       }}>
       <StyledBody>
         {subtitle}

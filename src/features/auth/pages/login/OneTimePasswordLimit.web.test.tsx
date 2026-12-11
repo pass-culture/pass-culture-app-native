@@ -1,27 +1,19 @@
+import mockdate from 'mockdate'
 import React from 'react'
 
-import * as useOneTimePasswordAttemptsModule from 'features/auth/helpers/useOneTimePasswordAttempts'
-import * as formatRemainingTimeModule from 'features/auth/helpers/formatOtpRemainingTime'
+import { useRoute } from '__mocks__/@react-navigation/native'
 import { checkAccessibilityFor, render, screen } from 'tests/utils/web'
 
 import { OneTimePasswordLimit } from './OneTimePasswordLimit'
 
-jest.spyOn(useOneTimePasswordAttemptsModule, 'useOneTimePasswordAttempts').mockReturnValue({
-  remainingSeconds: 3600,
-  failedAttempts: 0,
-  codeError: undefined,
-  hasReachedMaxCodeAttempts: false,
-  loginEmail: null,
-  saveLoginEmail: jest.fn(),
-  registerFailedAttempt: jest.fn(),
-  clearCodeError: jest.fn(),
-  isLastAttempt: false,
-  maxCodeAttempts: 0,
-})
-
-jest.spyOn(formatRemainingTimeModule, 'formatRemainingTime').mockReturnValue('1 heure')
+const NOW_IN_SECONDS = 1_700_000_000
 
 describe('<OneTimePasswordLimit />', () => {
+  beforeEach(() => {
+    mockdate.set(NOW_IN_SECONDS * 1000)
+    useRoute.mockReturnValue({ params: { banExpirationTimestamp: NOW_IN_SECONDS + 3600 } })
+  })
+
   describe('Accessibility', () => {
     it('should not have basic accessibility issues', async () => {
       const { container } = render(<OneTimePasswordLimit />)
