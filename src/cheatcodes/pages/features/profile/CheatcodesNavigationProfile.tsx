@@ -26,13 +26,11 @@ const profileCheatcodeCategory: CheatcodeCategory = {
     { id: uuidv4(), title: 'Login', navigationTarget: { screen: 'Login' } },
     {
       id: uuidv4(),
-      title: 'LoginWithOneTimePassword',
-      navigationTarget: { screen: 'LoginWithOneTimePassword' },
-    },
-    {
-      id: uuidv4(),
       title: 'OneTimePasswordLimit',
-      navigationTarget: { screen: 'OneTimePasswordLimit' },
+      navigationTarget: {
+        screen: 'OneTimePasswordLimit',
+        params: { banExpirationTimestamp: Math.floor(Date.now() / 1000) + 3600 },
+      },
     },
     { id: uuidv4(), title: 'LoginMethods', navigationTarget: { screen: 'LoginMethods' } },
     {
