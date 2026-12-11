@@ -113,7 +113,7 @@ export const Bookings = () => {
   const shouldDisplayChip = numberOfReactableBookings > 0
   const numberOfLines = useMobileFontScaleToDisplay({ default: 1, at200PercentZoom: 3 })
 
-  const Container = useMobileFontScaleToDisplay({
+  const Container = useMobileFontScaleToDisplay<React.ComponentType<React.PropsWithChildren>>({
     default: DefaultStepContainer,
     at200PercentZoom: ZoomContainer,
   })

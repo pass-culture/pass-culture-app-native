@@ -9,6 +9,7 @@ import styled, { useTheme } from 'styled-components/native'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
 import { AppButtonEventNative } from 'ui/components/buttons/AppButton/types'
+import { noUnderlineOnHover } from 'ui/components/buttons/noUnderlineOnHover'
 import { styledButton } from 'ui/components/buttons/styledButton'
 import { Touchable } from 'ui/components/touchable/Touchable'
 import { AccessibleIcon } from 'ui/svg/icons/types'
@@ -59,9 +60,7 @@ const InlineTouchable = styledButton(Touchable)({
   flexDirection: 'row',
   alignItems: 'flex-start',
   cursor: 'pointer',
-  '&:hover': {
-    textDecorationLine: 'none',
-  },
+  ...noUnderlineOnHover,
 })
 
 const IconWrapper = styled.View(({ theme }) => ({

@@ -86,7 +86,7 @@ exports[`<Favorites/> should render correctly 1`] = `
           {
             "$$typeof": Symbol(react.forward_ref),
             "attrs": [],
-            "inlineStyle": e {
+            "inlineStyle": le {
               "rules": [
                 [Function],
               ],
