@@ -120,6 +120,7 @@ export const ButtonBase: FunctionComponent<ButtonBaseProps> = ({
   const { vertical: paddingVertical, horizontal: paddingHorizontal } = getContentPadding({
     variant,
     theme,
+    iconButton,
   })
   const content = (
     <Content gap={gap} fullWidth={fullWidth} isMultiline={isMultiline} hasIcon={!!icon}>

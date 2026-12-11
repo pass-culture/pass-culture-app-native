@@ -105,7 +105,6 @@ const buttonContainerStyles = ({
   cursor: 'pointer',
   outline: 'none',
   display: 'inline-flex',
-  overflow: 'hidden',
   textDecoration: 'none',
   boxSizing: 'border-box',
   ['&:disabled']: {
