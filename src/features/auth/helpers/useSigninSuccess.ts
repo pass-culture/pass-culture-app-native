@@ -9,6 +9,7 @@ import {
   FavoriteVenueResponse,
   RecreditType,
   SigninResponseV2,
+  UserAuthenticatedV3,
   UserProfileResponse,
 } from 'api/gen'
 import { saveLastLoginInfo } from 'features/auth/helpers/saveLastLoginInfo'
@@ -51,11 +52,11 @@ const getLoginContext = (
 }
 
 export const useSigninSuccess = (
-  params: RootStackParamList['LoginMethods' | 'SignupMethods'],
+  params: RootStackParamList['LoginMethods' | 'SignupMethods' | 'LoginWithOneTimePassword'],
   analyticsMethod: LoginRoutineMethod,
+  setErrorMessage?: (message: string) => void,
   analyticsType?: LoginType,
-  doNotNavigateOnSigninSuccess?: boolean,
-  setErrorMessage?: (message: string) => void
+  doNotNavigateOnSigninSuccess?: boolean
 ) => {
   const enabledSaveLastLoginInfo = useFeatureFlag(
     RemoteStoreFeatureFlags.ENABLE_SAVE_LAST_LOGIN_INFO
@@ -175,7 +176,7 @@ export const useSigninSuccess = (
   )
 
   return useCallback(
-    async (response: SigninResponseV2, body: LoginRequest) => {
+    async (response: SigninResponseV2 | UserAuthenticatedV3, body?: LoginRequest) => {
       try {
         if (doNotNavigateOnSigninSuccess) {
           return

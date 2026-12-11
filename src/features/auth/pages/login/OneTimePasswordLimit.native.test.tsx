@@ -1,29 +1,28 @@
+import mockdate from 'mockdate'
 import React from 'react'
 
-import * as useOneTimePasswordAttemptsModule from 'features/auth/helpers/useOneTimePasswordAttempts'
-import * as formatRemainingTimeModule from 'features/auth/helpers/formatOtpRemainingTime'
+import { useRoute } from '__mocks__/@react-navigation/native'
 import { render, screen } from 'tests/utils'
 
 import { OneTimePasswordLimit } from './OneTimePasswordLimit'
 
-jest.spyOn(useOneTimePasswordAttemptsModule, 'useOneTimePasswordAttempts').mockReturnValue({
-  remainingSeconds: 3600,
-  failedAttempts: 0,
-  codeError: undefined,
-  hasReachedMaxCodeAttempts: false,
-  loginEmail: null,
-  saveLoginEmail: jest.fn(),
-  registerFailedAttempt: jest.fn(),
-  clearCodeError: jest.fn(),
-  isLastAttempt: false,
-  maxCodeAttempts: 0,
-})
+const NOW_IN_SECONDS = 1_700_000_000
 
-jest.spyOn(formatRemainingTimeModule, 'formatRemainingTime').mockReturnValue('1 heure')
+const renderOneTimePasswordLimit = (remainingSeconds = 3600) => {
+  useRoute.mockReturnValue({
+    params: { banExpirationTimestamp: NOW_IN_SECONDS + remainingSeconds },
+  })
+
+  return render(<OneTimePasswordLimit />)
+}
 
 describe('<OneTimePasswordLimit />', () => {
+  beforeEach(() => {
+    mockdate.set(NOW_IN_SECONDS * 1000)
+  })
+
   it('should render correctly', async () => {
-    render(<OneTimePasswordLimit />)
+    renderOneTimePasswordLimit()
 
     expect(await screen.findByText('Limite d’essais atteinte')).toBeOnTheScreen()
 
@@ -31,7 +30,7 @@ describe('<OneTimePasswordLimit />', () => {
   })
 
   it('should display the suspension message', () => {
-    render(<OneTimePasswordLimit />)
+    renderOneTimePasswordLimit()
 
     expect(
       screen.getByText(
@@ -40,16 +39,21 @@ describe('<OneTimePasswordLimit />', () => {
     ).toBeOnTheScreen()
   })
 
-  it('should display the remaining suspension time', () => {
-    render(<OneTimePasswordLimit />)
+  it.each<[number, string]>([
+    [3600, '1 heure.'],
+    [120, '2 minutes.'],
+    [5, '5 secondes.'],
+  ])(
+    'should display the remaining suspension time when %i seconds remain',
+    (remainingSeconds, expected) => {
+      renderOneTimePasswordLimit(remainingSeconds)
 
-    expect(screen.getByText('1 heure.')).toBeOnTheScreen()
-
-    expect(formatRemainingTimeModule.formatOtpRemainingTime).toHaveBeenCalledWith(3600)
-  })
+      expect(screen.getByText(expected)).toBeOnTheScreen()
+    }
+  )
 
   it('should display the login and home buttons', () => {
-    render(<OneTimePasswordLimit />)
+    renderOneTimePasswordLimit()
 
     expect(screen.getByText('Retourner à la connexion')).toBeOnTheScreen()
     expect(screen.getByText('Aller à l’accueil')).toBeOnTheScreen()

@@ -6,23 +6,10 @@ import { Typo } from 'ui/theme'
 import { SPACE } from 'ui/theme/constants'
 
 type RemainingCodeAttemptsProps = {
-  failedAttempts: number
-  maxAttempts: number
-  isAccountLocked: boolean
+  remainingAttempts: number
 }
 
-export const RemainingCodeAttempts = ({
-  failedAttempts,
-  maxAttempts,
-  isAccountLocked,
-}: RemainingCodeAttemptsProps) => {
-  const shouldDisplayRemainingCodeAttempts =
-    !isAccountLocked && failedAttempts > 0 && failedAttempts < maxAttempts
-
-  if (!shouldDisplayRemainingCodeAttempts) return null
-
-  const remainingAttempts = maxAttempts - failedAttempts
-
+export const RemainingCodeAttempts = ({ remainingAttempts }: RemainingCodeAttemptsProps) => {
   const remainingAttemptsText = plural(remainingAttempts, {
     singular: '# essai',
     plural: '# essais',

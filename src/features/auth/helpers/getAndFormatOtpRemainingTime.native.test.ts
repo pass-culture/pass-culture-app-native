@@ -1,9 +1,35 @@
 import {
   formatOtpRemainingTime,
   getAndFormatOtpRemainingTime,
+  getOtpRemainingSecond,
 } from 'features/auth/helpers/getAndFormatOtpRemainingTime'
 
 const NOW_IN_SECONDS = 1_700_000_000
+
+describe('getOtpRemainingSecond', () => {
+  beforeEach(() => {
+    jest.spyOn(Date, 'now').mockReturnValue(NOW_IN_SECONDS * 1000)
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  it.each<[number, number]>([
+    [NOW_IN_SECONDS - 10, 0],
+    [NOW_IN_SECONDS, 0],
+    [NOW_IN_SECONDS + 1, 1],
+    [NOW_IN_SECONDS + 3600, 3600],
+  ])('returns remaining seconds until end timestamp %s: %i', (endTimestamp, expected) => {
+    expect(getOtpRemainingSecond(endTimestamp)).toBe(expected)
+  })
+
+  it('rounds up partial seconds', () => {
+    jest.spyOn(Date, 'now').mockReturnValueOnce(NOW_IN_SECONDS * 1000 + 500)
+
+    expect(getOtpRemainingSecond(NOW_IN_SECONDS + 1)).toBe(1)
+  })
+})
 
 describe('formatOtpRemainingTime', () => {
   it.each<[number, string]>([
