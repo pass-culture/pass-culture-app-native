@@ -77,7 +77,7 @@ export const CookiesSettings = ({
       <ChoiceContainer>
         <CaptionNeutralInfo {...setTextSemantic('h3')}>Je choisis mes cookies</CaptionNeutralInfo>
         <AcceptAllContainer gap={2}>
-          <StyledInputLabel id={labelID} htmlFor={checkboxID}>
+          <StyledInputLabel id={labelID} htmlFor={checkboxID} aria-hidden>
             {inputLabel}
           </StyledInputLabel>
           <FilterSwitch
