@@ -3,5 +3,7 @@ appId: ${MAESTRO_APP_ID}
 - launchApp:
     appId: ${MAESTRO_APP_ID}
     clearState: true
-    
+    # iOS only (ignored on Android): clearState keeps the keychain, so the previous flow's session would survive
+    clearKeychain: true
+
 - waitForAnimationToEnd

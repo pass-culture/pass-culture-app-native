@@ -19,7 +19,15 @@ tags:
       text: '.*politique de gestion des cookies'
 - tapOn: '.*politique de gestion des cookies'
 
-- back
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    file: ../common/navigation/TapOnBackToAppFromStatusBar.yml
 
 - tapOn:
     id: 'Revenir à l’étape précédente'

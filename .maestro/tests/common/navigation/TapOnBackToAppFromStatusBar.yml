@@ -1,0 +1,6 @@
+appId: ${MAESTRO_APP_ID}
+---
+# iOS : tape sur « ◀ pass Culture S » dans la barre de statut pour revenir de Safari.
+# Tap par position car maestro-runner ne lit pas la barre de statut (SpringBoard).
+- tapOn:
+    point: 13%,5%
