@@ -238,19 +238,24 @@ let receiveLink: ((event: { url: string }) => void) | undefined
 
 type Cookies = ReturnType<typeof useCookies>
 
+// The golden steps load the fresh profile themselves (loadProfile without cached)
+const refetchProfile = () => undefined
+
 const App = ({
   homeId,
   user,
+  isFreshProfile,
   onCookies,
 }: {
   homeId: string
   user?: UserProfile
+  isFreshProfile: boolean
   onCookies: (cookies: Cookies) => void
 }) => {
   onCookies(useCookies())
   useAdjustDeeplinkAttribution()
   useSpectacleVivantAdjustEvents(homeId)
-  BeneficiaryEvent.useAdjustBeneficiaryEvent(user)
+  BeneficiaryEvent.useAdjustBeneficiaryEvent(user, isFreshProfile, refetchProfile)
   return null
 }
 
@@ -290,7 +295,9 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
     cookies = value
   }
   const homeId = given.spectacleVivantHome ? TESTING_SPECTACLE_VIVANT_HOME_ID : 'otherHomeId'
-  const { rerender } = render(reactQueryProviderHOC(<App homeId={homeId} onCookies={onCookies} />))
+  const { rerender } = render(
+    reactQueryProviderHOC(<App homeId={homeId} isFreshProfile={false} onCookies={onCookies} />)
+  )
   await settle()
   if (autoAnswer) await answerAllIsEnabled()
 
@@ -325,7 +332,11 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
           preReformUnderage: preReformUnderageBeneficiary,
           notBeneficiary: nonBeneficiaryUserV2,
         }[step.profile]
-        rerender(reactQueryProviderHOC(<App homeId={homeId} user={user} onCookies={onCookies} />))
+        rerender(
+          reactQueryProviderHOC(
+            <App homeId={homeId} user={user} isFreshProfile={!step.cached} onCookies={onCookies} />
+          )
+        )
         break
       }
       case 'signup':

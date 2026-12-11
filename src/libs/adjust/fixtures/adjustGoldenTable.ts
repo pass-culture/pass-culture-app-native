@@ -50,8 +50,10 @@ export type GoldenStep =
   // profile received by AuthWrapper; beneficiaryAgain: the same beneficiary in a new object (fresh after cached);
   // freeBeneficiary15/16: beneficiary of the free credit at 15/16; credit17: beneficiary of the credit 17 at 17,
   // credit17Again: the same in a new object (refetch); preReformUnderage: credit 15-17 granted before the 2025 reform
+  // cached: profile restored from the persisted cache at launch, before /me answers
   | {
       do: 'loadProfile'
+      cached?: true
       profile:
         | 'beneficiary'
         | 'beneficiaryAgain'
@@ -290,12 +292,12 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     { ...ACCEPTED_AND_ENABLED, isEnabledAnswers: 'manual' },
     [
       { do: 'answerIsEnabled' }, // launch: the SDK gets initialized
-      { do: 'loadProfile', profile: 'notBeneficiary' },
+      { do: 'loadProfile', profile: 'notBeneficiary', cached: true },
       { do: 'loadProfile', profile: 'beneficiary' },
       { do: 'answerIsEnabled' },
       { do: 'answerIsEnabled' },
     ],
-    'PC-44427, fix: with the two runs interleaved, master and PC-44471 alone lose NEW_BENEFICIARY (the not beneficiary marker is overwritten); the lock and the replay keep it; PC-44656, wanted: adds ACTIVATION_CREDIT_18 (seen without the credit 18 first) and the seen without credit markers'
+    'PC-44427, fix: with the two runs interleaved, master and PC-44471 alone lose NEW_BENEFICIARY (the not beneficiary marker is overwritten); the lock and the replay keep it; PC-44656, wanted (decision 11/12): the cached profile marks nothing as seen without credit, so no ACTIVATION_CREDIT_18'
   ),
   row(
     'E6',
@@ -424,7 +426,7 @@ export const ADJUST_GOLDEN_TABLE: GoldenRow[] = [
     },
     [
       { do: 'answerIsEnabled' }, // launch: the SDK gets initialized
-      { do: 'loadProfile', profile: 'beneficiary' },
+      { do: 'loadProfile', profile: 'beneficiary', cached: true },
       { do: 'loadProfile', profile: 'beneficiaryAgain' },
       { do: 'answerIsEnabled' },
       { do: 'answerIsEnabled' },

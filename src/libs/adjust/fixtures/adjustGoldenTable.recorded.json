@@ -326,15 +326,11 @@
       "event(COMPLETE_BENEFICIARY)",
       "event(COMPLETE_BENEFICIARY_18)",
       "event(NEW_BENEFICIARY)",
-      "event(NEW_BENEFICIARY_18)",
-      "event(ACTIVATION_CREDIT_18)"
+      "event(NEW_BENEFICIARY_18)"
     ],
     "markers": {
       "alreadySeenAsNotBeneficiary": true,
-      "alreadySeenWithoutCredit17": true,
-      "alreadySeenWithoutCredit18": true,
-      "adjustBeneficiaryEventAlreadySent": true,
-      "adjustActivationCredit18EventAlreadySent": true
+      "adjustBeneficiaryEventAlreadySent": true
     },
     "pending": {
       "isEnabledAnswers": 0,

@@ -1,4 +1,4 @@
-import { isEqual } from 'lodash'
+import { isEqual, isMatch } from 'lodash'
 import { useEffect } from 'react'
 
 import { getActivatedCredits } from 'features/auth/helpers/getActivatedCredits'
@@ -19,7 +19,8 @@ import { getAge } from 'shared/user/getAge'
 // Two runs can overlap at a cold start, when the cached profile, the fresh one and isReady change almost at the same
 // time: one run at a time, and the last profile received meanwhile is replayed afterwards
 let isLogging = false
-let userReceivedWhileLogging: UserProfile | undefined
+let userReceivedWhileLogging:
+  { user: UserProfile; isFreshProfile: boolean; refetchProfile: () => void } | undefined
 
 // This method is only for tests, to start each test without a run in progress (a run left waiting for the SDK answer
 // would skip the profiles of the next test)
@@ -28,13 +29,19 @@ export const resetBeneficiaryEventLockForTests = () => {
   userReceivedWhileLogging = undefined
 }
 
-export const logAdjustBeneficiaryEvent = (user?: UserProfile) => {
+// isFreshProfile: the profile comes from /me during this session, not from the cache restored at launch.
+// refetchProfile: reloads it from /me
+export const logAdjustBeneficiaryEvent = (
+  user: UserProfile | undefined,
+  isFreshProfile: boolean,
+  refetchProfile: () => void
+) => {
   if (!user) return
   // The SDK drops the events received before its init: neither send nor mark them as sent, the hook re-runs once ready.
   // The markers choose events, so they are written only with Adjust ready too.
   if (!adjustSelectors.selectIsReady()) return
   if (isLogging) {
-    userReceivedWhileLogging = user
+    userReceivedWhileLogging = { user, isFreshProfile, refetchProfile }
     return
   }
   isLogging = true
@@ -42,17 +49,21 @@ export const logAdjustBeneficiaryEvent = (user?: UserProfile) => {
   Adjust.isEnabled(async (isEnabled) => {
     try {
       if (!isEnabled) return
-      await logBeneficiaryEvents(user)
+      await logBeneficiaryEvents(user, isFreshProfile, refetchProfile)
     } finally {
       isLogging = false
-      const nextUser = userReceivedWhileLogging
+      const next = userReceivedWhileLogging
       userReceivedWhileLogging = undefined
-      if (nextUser) logAdjustBeneficiaryEvent(nextUser)
+      if (next) logAdjustBeneficiaryEvent(next.user, next.isFreshProfile, next.refetchProfile)
     }
   })
 }
 
-const logBeneficiaryEvents = async (user: UserProfile) => {
+const logBeneficiaryEvents = async (
+  user: UserProfile,
+  isFreshProfile: boolean,
+  refetchProfile: () => void
+) => {
   const adjustEventsStorage = await storage.readObject<AdjustEventsStorage>('adjust_events')
   // The consent may have been refused while waiting: disable() makes isReady false at once
   if (!adjustSelectors.selectIsReady()) return
@@ -74,6 +85,12 @@ const logBeneficiaryEvents = async (user: UserProfile) => {
     ? getActivationCreditAdjustEvents({ ...activatedCredits, adjustEventsStorage })
     : []
 
+  // A cached profile may predate an activation: a seen without credit marker not written yet waits for the fresh
+  // profile. The markers only become true, so the profile is reloaded at most once per installation.
+  const seenWithoutCreditMarkers = getSeenWithoutCreditMarkers(activatedCredits)
+  if (!isFreshProfile && !isMatch(adjustEventsStorage ?? {}, seenWithoutCreditMarkers))
+    refetchProfile()
+
   beneficiaryEvents.forEach((event) => Adjust.logEvent(event))
   activationEvents.forEach((event) => Adjust.logEvent(event))
 
@@ -83,17 +100,21 @@ const logBeneficiaryEvents = async (user: UserProfile) => {
     // or if it is an existing beneficiary simply changing phones and detected here as a beneficiary
     ...(isBeneficiary ? {} : { alreadySeenAsNotBeneficiary: true }),
     ...getSentBeneficiaryEventMarkers(beneficiaryEvents, activationEvents),
-    ...getSeenWithoutCreditMarkers(activatedCredits),
+    ...(isFreshProfile ? seenWithoutCreditMarkers : {}),
   }
   const newAdjustEventsStorage: AdjustEventsStorage = { ...adjustEventsStorage, ...newMarkers }
   if (isEqual(newAdjustEventsStorage, adjustEventsStorage)) return
   await storage.saveObject('adjust_events', newAdjustEventsStorage)
 }
 
-export const useAdjustBeneficiaryEvent = (user?: UserProfile) => {
+export const useAdjustBeneficiaryEvent = (
+  user: UserProfile | undefined,
+  isFreshProfile: boolean,
+  refetchProfile: () => void
+) => {
   const isAdjustReady = useIsAdjustReady()
 
   useEffect(() => {
-    logAdjustBeneficiaryEvent(user)
-  }, [user, isAdjustReady])
+    logAdjustBeneficiaryEvent(user, isFreshProfile, refetchProfile)
+  }, [user, isFreshProfile, refetchProfile, isAdjustReady])
 }

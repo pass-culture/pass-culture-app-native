@@ -13,6 +13,7 @@ import {
   logAdjustBeneficiaryEvent,
   useAdjustBeneficiaryEvent,
 } from 'features/auth/helpers/useAdjustBeneficiaryEvent'
+import { UserProfile } from 'features/share/types'
 import { beneficiaryUserV2, exBeneficiaryUserV2, nonBeneficiaryUserV2 } from 'fixtures/user'
 import { Adjust } from 'libs/adjust/adjust'
 import { adjustActions } from 'libs/adjust/store/adjustStore'
@@ -44,6 +45,8 @@ const ROLES_BY_ACTIVATED_CREDIT: Record<17 | 18 | 'none', UserRole[]> = {
   none: [UserRole.FREE_BENEFICIARY],
 }
 
+const refetchProfile = jest.fn()
+
 describe('useAdjustBeneficiaryEvent', () => {
   beforeEach(async () => {
     await storage.clear('adjust_events')
@@ -57,7 +60,7 @@ describe('useAdjustBeneficiaryEvent', () => {
 
   describe('no user', () => {
     it('must do nothing when the user is undefined', async () => {
-      logAdjustBeneficiaryEvent(undefined)
+      logAdjustBeneficiaryEvent(undefined, true, refetchProfile)
 
       await callbackPromise
 
@@ -76,7 +79,7 @@ describe('useAdjustBeneficiaryEvent', () => {
         callbackPromiseToWait = (callback as (enabled: boolean) => Promise<void>)(false)
       })
 
-      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
 
       await callbackPromiseToWait
 
@@ -92,7 +95,7 @@ describe('useAdjustBeneficiaryEvent', () => {
         adjustRegistrationEventAlreadySent: true,
       })
 
-      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -103,7 +106,7 @@ describe('useAdjustBeneficiaryEvent', () => {
     })
 
     it('should not log beneficiary event and not set adjustBeneficiaryEventAlreadySent in storage when user is not beneficiary', async () => {
-      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -122,7 +125,7 @@ describe('useAdjustBeneficiaryEvent', () => {
         callbackPromiseToWait = (callback as (enabled: boolean) => Promise<void>)(false)
       })
 
-      logAdjustBeneficiaryEvent(beneficiaryUserV2)
+      logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
 
       await callbackPromiseToWait
 
@@ -138,7 +141,7 @@ describe('useAdjustBeneficiaryEvent', () => {
         adjustRegistrationEventAlreadySent: true,
       })
 
-      logAdjustBeneficiaryEvent(beneficiaryUserV2)
+      logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -149,7 +152,7 @@ describe('useAdjustBeneficiaryEvent', () => {
     })
 
     it('should not try to log beneficiary events twice', async () => {
-      logAdjustBeneficiaryEvent(beneficiaryUserV2)
+      logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -157,7 +160,7 @@ describe('useAdjustBeneficiaryEvent', () => {
 
       jest.clearAllMocks()
 
-      logAdjustBeneficiaryEvent(beneficiaryUserV2)
+      logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -192,12 +195,16 @@ describe('useAdjustBeneficiaryEvent', () => {
         await storage.saveObject('adjust_events', storedFlags)
         const birthDate = age === undefined ? undefined : BIRTH_DATE_BY_AGE[age]
 
-        logAdjustBeneficiaryEvent({
-          ...beneficiaryUserV2,
-          creditType,
-          birthDate: birthDate ? format(birthDate, 'yyyy-MM-dd') : null,
-          roles: ROLES_BY_ACTIVATED_CREDIT[activatedCredit ?? 'none'],
-        })
+        logAdjustBeneficiaryEvent(
+          {
+            ...beneficiaryUserV2,
+            creditType,
+            birthDate: birthDate ? format(birthDate, 'yyyy-MM-dd') : null,
+            roles: ROLES_BY_ACTIVATED_CREDIT[activatedCredit ?? 'none'],
+          },
+          true,
+          refetchProfile
+        )
 
         await callbackPromise
 
@@ -209,7 +216,11 @@ describe('useAdjustBeneficiaryEvent', () => {
     it('should not log the credit 18 activation of a former beneficiary', async () => {
       await storage.saveObject('adjust_events', { alreadySeenWithoutCredit18: true })
 
-      logAdjustBeneficiaryEvent({ ...exBeneficiaryUserV2, roles: [UserRole.BENEFICIARY] })
+      logAdjustBeneficiaryEvent(
+        { ...exBeneficiaryUserV2, roles: [UserRole.BENEFICIARY] },
+        true,
+        refetchProfile
+      )
 
       await callbackPromise
 
@@ -230,12 +241,12 @@ describe('useAdjustBeneficiaryEvent', () => {
         roles: [UserRole.UNDERAGE_BENEFICIARY],
       }
 
-      logAdjustBeneficiaryEvent(freeBeneficiary)
+      logAdjustBeneficiaryEvent(freeBeneficiary, true, refetchProfile)
       await callbackPromise
       jest.clearAllMocks()
-      logAdjustBeneficiaryEvent(credit17Beneficiary)
+      logAdjustBeneficiaryEvent(credit17Beneficiary, true, refetchProfile)
       await callbackPromise
-      logAdjustBeneficiaryEvent(credit17Beneficiary)
+      logAdjustBeneficiaryEvent(credit17Beneficiary, true, refetchProfile)
       await callbackPromise
 
       expect(AdjustMock.logEvent.mock.calls).toEqual([[AdjustEvents.ACTIVATION_CREDIT_17]])
@@ -256,13 +267,17 @@ describe('useAdjustBeneficiaryEvent', () => {
         roles: [UserRole.UNDERAGE_BENEFICIARY],
       }
 
-      logAdjustBeneficiaryEvent(preReformUnderageBeneficiary)
+      logAdjustBeneficiaryEvent(preReformUnderageBeneficiary, true, refetchProfile)
       await callbackPromise
       jest.clearAllMocks()
-      logAdjustBeneficiaryEvent({
-        ...preReformUnderageBeneficiary,
-        creditType: UserCreditType.CREDIT_V3_17,
-      })
+      logAdjustBeneficiaryEvent(
+        {
+          ...preReformUnderageBeneficiary,
+          creditType: UserCreditType.CREDIT_V3_17,
+        },
+        true,
+        refetchProfile
+      )
       await callbackPromise
 
       expect(Adjust.logEvent).not.toHaveBeenCalled()
@@ -277,18 +292,22 @@ describe('useAdjustBeneficiaryEvent', () => {
         roles: [UserRole.UNDERAGE_BENEFICIARY],
       }
 
-      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
       await callbackPromise
-      logAdjustBeneficiaryEvent(preReformUnderageBeneficiary)
+      logAdjustBeneficiaryEvent(preReformUnderageBeneficiary, true, refetchProfile)
       await callbackPromise
 
       expect(AdjustMock.logEvent.mock.calls).toContainEqual([AdjustEvents.ACTIVATION_CREDIT_17])
 
       jest.clearAllMocks()
-      logAdjustBeneficiaryEvent({
-        ...preReformUnderageBeneficiary,
-        creditType: UserCreditType.CREDIT_V3_17,
-      })
+      logAdjustBeneficiaryEvent(
+        {
+          ...preReformUnderageBeneficiary,
+          creditType: UserCreditType.CREDIT_V3_17,
+        },
+        true,
+        refetchProfile
+      )
       await callbackPromise
 
       expect(Adjust.logEvent).not.toHaveBeenCalled()
@@ -297,7 +316,7 @@ describe('useAdjustBeneficiaryEvent', () => {
 
   describe('not beneficiary user seen without credit', () => {
     it('should mark the credits 17 and 18 as seen without activation', async () => {
-      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -306,6 +325,98 @@ describe('useAdjustBeneficiaryEvent', () => {
         alreadySeenWithoutCredit17: true,
         alreadySeenWithoutCredit18: true,
       })
+    })
+
+    // Decision 11/12: a profile restored from the cache at launch may predate an activation, it is not an observation
+    it('should not mark the credits as seen without activation from a cached profile', async () => {
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, false, refetchProfile)
+
+      await callbackPromise
+
+      expect(await storage.readObject<AdjustEventsStorage>('adjust_events')).toEqual({
+        alreadySeenAsNotBeneficiary: true,
+      })
+    })
+
+    // The markers only become true: the profile is reloaded once per installation, to write them with a fresh profile
+    it('should reload the profile once when a cached profile would write a seen without credit marker', async () => {
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, false, refetchProfile)
+
+      await callbackPromise
+
+      expect(refetchProfile).toHaveBeenCalledTimes(1)
+    })
+
+    it('should write the seen without credit markers once the fresh profile is received', async () => {
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, false, refetchProfile)
+      await callbackPromise
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
+      await callbackPromise
+
+      expect(await storage.readObject<AdjustEventsStorage>('adjust_events')).toEqual({
+        alreadySeenAsNotBeneficiary: true,
+        alreadySeenWithoutCredit17: true,
+        alreadySeenWithoutCredit18: true,
+      })
+    })
+
+    it('should not reload a cached profile when its seen without credit markers are already written', async () => {
+      await storage.saveObject('adjust_events', {
+        alreadySeenAsNotBeneficiary: true,
+        alreadySeenWithoutCredit17: true,
+        alreadySeenWithoutCredit18: true,
+      })
+
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, false, refetchProfile)
+      await callbackPromise
+
+      expect(refetchProfile).not.toHaveBeenCalled()
+    })
+
+    it.each([{ alreadySeenWithoutCredit17: true }, { alreadySeenWithoutCredit18: true }])(
+      'should reload a cached profile when a seen without credit marker is missing',
+      async (markers) => {
+        await storage.saveObject('adjust_events', markers)
+
+        logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, false, refetchProfile)
+        await callbackPromise
+
+        expect(refetchProfile).toHaveBeenCalledTimes(1)
+      }
+    )
+
+    it('should not reload a fresh profile', async () => {
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
+      await callbackPromise
+
+      expect(refetchProfile).not.toHaveBeenCalled()
+    })
+
+    it('should reload the cached profile of a credit 17 beneficiary, who has the credit 18 marker to write', async () => {
+      logAdjustBeneficiaryEvent(
+        { ...beneficiaryUserV2, roles: [UserRole.UNDERAGE_BENEFICIARY] },
+        false,
+        refetchProfile
+      )
+      await callbackPromise
+
+      expect(refetchProfile).toHaveBeenCalledTimes(1)
+    })
+
+    it('should not reload the cached profile of a credit 18 beneficiary, who has no marker to write', async () => {
+      logAdjustBeneficiaryEvent(beneficiaryUserV2, false, refetchProfile)
+      await callbackPromise
+
+      expect(refetchProfile).not.toHaveBeenCalled()
+    })
+
+    it('should not log the credit 18 activation when the profile without credit came from the cache', async () => {
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, false, refetchProfile)
+      await callbackPromise
+      logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
+      await callbackPromise
+
+      expect(AdjustMock.logEvent.mock.calls).not.toContainEqual([AdjustEvents.ACTIVATION_CREDIT_18])
     })
   })
 
@@ -316,7 +427,7 @@ describe('useAdjustBeneficiaryEvent', () => {
     })
 
     it('should neither log nor mark the beneficiary events', async () => {
-      logAdjustBeneficiaryEvent(beneficiaryUserV2)
+      logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -326,7 +437,7 @@ describe('useAdjustBeneficiaryEvent', () => {
 
     // The markers choose events (NEW_BENEFICIARY*): written without Adjust, they would be tracking data without consent
     it('should not mark a not beneficiary user', async () => {
-      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
+      logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
 
       await callbackPromise
 
@@ -336,9 +447,12 @@ describe('useAdjustBeneficiaryEvent', () => {
     // Criterion: a new beneficiary whose profile is loaded before Adjust is ready gets their events once
     it('should log the new beneficiary events once when Adjust becomes ready', async () => {
       await storage.saveObject('adjust_events', { alreadySeenAsNotBeneficiary: true })
-      const { rerender } = renderHook(useAdjustBeneficiaryEvent, {
-        initialProps: beneficiaryUserV2,
-      })
+      const { rerender } = renderHook(
+        (user: UserProfile) => useAdjustBeneficiaryEvent(user, true, refetchProfile),
+        {
+          initialProps: beneficiaryUserV2,
+        }
+      )
       await act(async () => {
         await callbackPromise
       })
@@ -366,7 +480,7 @@ describe('useAdjustBeneficiaryEvent', () => {
     })
 
     it('should log the beneficiary events once Adjust becomes ready', async () => {
-      renderHook(useAdjustBeneficiaryEvent, {
+      renderHook((user: UserProfile) => useAdjustBeneficiaryEvent(user, true, refetchProfile), {
         initialProps: beneficiaryUserV2,
       })
       await act(async () => {
@@ -393,8 +507,8 @@ describe('useAdjustBeneficiaryEvent', () => {
       .mockImplementationOnce(answerIsEnabled)
       .mockImplementationOnce(answerIsEnabled)
 
-    logAdjustBeneficiaryEvent(beneficiaryUserV2)
-    logAdjustBeneficiaryEvent(beneficiaryUserV2)
+    logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
+    logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
     await Promise.all(callbackPromises)
 
     expect(
@@ -414,8 +528,8 @@ describe('useAdjustBeneficiaryEvent', () => {
       .mockImplementationOnce(keepIsEnabledPending)
       .mockImplementationOnce(keepIsEnabledPending)
 
-    logAdjustBeneficiaryEvent(nonBeneficiaryUserV2)
-    logAdjustBeneficiaryEvent(beneficiaryUserV2)
+    logAdjustBeneficiaryEvent(nonBeneficiaryUserV2, true, refetchProfile)
+    logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
     while (pendingIsEnabledCallbacks.length > 0) {
       await pendingIsEnabledCallbacks.shift()?.(true)
     }
@@ -430,7 +544,7 @@ describe('useAdjustBeneficiaryEvent', () => {
       answerIsEnabled = callback as (enabled: boolean) => Promise<void>
     })
 
-    logAdjustBeneficiaryEvent(beneficiaryUserV2)
+    logAdjustBeneficiaryEvent(beneficiaryUserV2, true, refetchProfile)
     adjustActions.setIsReady(false)
     await answerIsEnabled?.(true)
 
