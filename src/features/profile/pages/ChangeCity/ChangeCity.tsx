@@ -17,6 +17,7 @@ export const ChangeCity = () => {
   const submitButton = (
     <Button
       type="submit"
+      accessibilityLabel="Continuer vers l’adresse"
       onPress={handleSubmit(onSubmit)}
       wording="Continuer"
       disabled={!isValid}
