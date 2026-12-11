@@ -17,6 +17,7 @@ import {
   waitForFreshProfile,
   withExpiredCredit17,
   withPreReformCredit15To17At16,
+  withSuspendedCredit17,
   launchApp,
   mockProfileRequestFailure,
   mockProfileResponse,
@@ -336,6 +337,18 @@ describe('Adjust activation events, journey of a young person', () => {
 
       expect(numberOfEventsSent('ACTIVATION_CREDIT_17')).toBe(0)
       expect((await readMarkers())?.alreadySeenWithoutCredit17).toBeUndefined()
+    })
+
+    it('should send nothing for a suspended account', async () => {
+      mockProfileResponse(withoutCreditAt17)
+      launchApp()
+      await waitForMarker('alreadySeenWithoutCredit17')
+
+      mockProfileResponse(withSuspendedCredit17)
+      await validateHonorStatement()
+      await waitForFreshProfile(withSuspendedCredit17)
+
+      expect(numberOfEventsSent('ACTIVATION_CREDIT_17')).toBe(0)
     })
 
     it('should send nothing for a former beneficiary whose credit 17 expired', async () => {
