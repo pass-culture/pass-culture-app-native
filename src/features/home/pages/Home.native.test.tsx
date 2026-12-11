@@ -1,3 +1,4 @@
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs'
 import React from 'react'
 
 import { useRoute } from '__mocks__/@react-navigation/native'
@@ -18,6 +19,7 @@ import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategories
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen } from 'tests/utils'
+import { theme } from 'theme'
 
 import { Home } from './Home'
 
@@ -160,6 +162,12 @@ describe('Home page', () => {
 
 function renderHome() {
   render(<Home />, {
-    wrapper: ({ children }) => reactQueryProviderHOC(children),
+    wrapper: ({ children }) =>
+      reactQueryProviderHOC(
+        // Home is a screen of the bottom tab navigator, which provides its height
+        <BottomTabBarHeightContext.Provider value={theme.tabBar.height}>
+          {children}
+        </BottomTabBarHeightContext.Provider>
+      ),
   })
 }

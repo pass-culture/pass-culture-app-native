@@ -423,8 +423,10 @@ exports[`SearchLocationModal should render correctly if modal visible 1`] = `
         "flexBasis": 0,
         "flexGrow": 1,
         "flexShrink": 1,
+        "paddingTop": 0,
       }
     }
+    topInset={0}
   >
     <View
       style={

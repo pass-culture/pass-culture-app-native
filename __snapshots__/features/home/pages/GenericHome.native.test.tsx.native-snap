@@ -175,13 +175,13 @@ exports[`GenericHome With not displayed skeleton by default should display real 
             }
           >
             <View
-              customHeight={72}
-              enable={true}
+              height={72}
               style={
                 {
                   "height": 72,
                 }
               }
+              testID="homeBottomSpacer"
             />
           </View>
         </View>
@@ -4520,13 +4520,13 @@ exports[`GenericHome With not displayed skeleton by default should display skele
             }
           >
             <View
-              customHeight={72}
-              enable={true}
+              height={72}
               style={
                 {
                   "height": 72,
                 }
               }
+              testID="homeBottomSpacer"
             />
           </View>
         </View>
