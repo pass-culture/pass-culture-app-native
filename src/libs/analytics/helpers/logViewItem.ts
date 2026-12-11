@@ -64,6 +64,9 @@ export const THEMATIC_SEARCH_ORIGIN_ID_BY_CATEGORY = {
   [SearchGroupNameEnumv2.FILMS_DOCUMENTAIRES_SERIES]: 'thematicSearchFilmsSeriesDocumentaires',
   [SearchGroupNameEnumv2.LIVRES]: 'thematicSearchLivres',
   [SearchGroupNameEnumv2.MUSIQUE]: 'thematicSearchMusique',
+  [SearchGroupNameEnumv2.SPECTACLES]: 'thematicSearchSpectacles',
+  [SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES]: 'thematicSearchMuseesVisites',
+  [SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS]: 'thematicSearchArtsLoisirsCreatifs',
 } as const satisfies Record<ThematicSearchCategories, `thematicSearch${string}`>
 
 export type ThematicSearchOriginId =

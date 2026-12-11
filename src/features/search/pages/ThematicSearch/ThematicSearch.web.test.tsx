@@ -7,12 +7,18 @@ import {
   TopArtistsPlaylistResponse,
 } from 'api/gen'
 import { contentfulGtlPlaylistSnap } from 'features/gtlPlaylist/fixtures/contentfulGtlPlaylistSnap'
+import { MainLandmark } from 'features/navigation/navigators/MainLandmark'
 import { initialSearchState } from 'features/search/context/reducer'
 import * as useSearch from 'features/search/context/SearchWrapper'
 import { ThematicSearch } from 'features/search/pages/ThematicSearch/ThematicSearch'
 import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
 import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
+import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
+import { CONTENTFUL_BASE_URL } from 'libs/contentful/constants'
+import { homepageEntriesAPIResponse } from 'libs/contentful/fixtures/homepageEntriesAPIResponse'
 import { env } from 'libs/environment/env'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
@@ -162,6 +168,67 @@ describe('<ThematicSearch/>', () => {
     expect(results).toHaveNoViolations()
   })
 })
+
+describe('<ThematicSearch /> with a Contentful home', () => {
+  const originalContentfulEnvironment = env.CONTENTFUL_ENVIRONMENT
+
+  beforeEach(() => {
+    env.CONTENTFUL_ENVIRONMENT = 'master'
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
+    useIsFocused.mockReturnValue(true)
+    // a previous test may leave an unconsumed mockReturnValueOnce (offline)
+    mockUseNetInfoContext.mockReset()
+    mockUseNetInfoContext.mockReturnValue({ isConnected: true })
+    mockServer.universalGet(`${CONTENTFUL_BASE_URL}/entries?sys.id=3g0blWv0UfxJC2XQ2KSkcG`, {
+      responseOptions: {
+        data: {
+          ...homepageEntriesAPIResponse,
+          items: homepageEntriesAPIResponse.items.slice(1, 2),
+        },
+      },
+    })
+    mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', PLACEHOLDER_DATA)
+    MockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+  })
+
+  afterEach(() => {
+    env.CONTENTFUL_ENVIRONMENT = originalContentfulEnvironment
+    mockUseNetInfoContext.mockReturnValue({ isConnected: true })
+  })
+
+  it('should render a single main landmark inside the Search tab', async () => {
+    render(
+      reactQueryProviderHOC(
+        <MainLandmark accessibilityRole={AccessibilityRole.MAIN}>
+          <ThematicSearch />
+        </MainLandmark>
+      )
+    )
+
+    await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)
+
+    expect(screen.getAllByRole('main')).toHaveLength(1)
+  })
+
+  it('should not have basic accessibility issues inside the Search tab', async () => {
+    const { container } = render(
+      reactQueryProviderHOC(
+        <MainLandmark accessibilityRole={AccessibilityRole.MAIN}>
+          <ThematicSearch />
+        </MainLandmark>
+      )
+    )
+
+    await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)
+
+    const results = await checkAccessibilityFor(container)
+
+    expect(results).toHaveNoViolations()
+  })
+})
+
+const CONTENTFUL_HEADER_SUBTITLE =
+  'Unsoustitretroplongquidépassebeaucoupbeaucoupbeaucoupbeaucoupbeaucoupbeaucoup'
 
 const renderThematicSearch = () =>
   act(() => {
