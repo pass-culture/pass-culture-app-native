@@ -11,6 +11,18 @@ To run the **storybook** on your browser (testing environment), simply run:
 ### Addons
 
 - [addon-a11y](https://storybook.js.org/addons/@storybook/addon-a11y): Test component compliance with web accessibility standards - Works fine on Firefox only 🦊
+- [Visual Tests addon](https://www.chromatic.com/docs/visual-tests-addon/) (`@chromatic-com/storybook`): Run Chromatic visual tests from your local storybook, before pushing
+
+### Visual tests
+
+Visual regressions are caught by [Chromatic](https://www.chromatic.com/docs/) on every PR (`.github/workflows/dev_on_workflow_chromatic.yml`). You can also run them locally, from the storybook:
+
+1. Run `yarn storybook` and open the **Visual Tests** panel
+2. Sign in with your Chromatic account (the project is set in `chromatic.config.json`)
+3. Click the ▶️ button at the top of the sidebar: a local build is uploaded to Chromatic and compared to the baselines of your branch
+4. Review the changed stories (in yellow) in the panel, then accept or deny them
+
+Accepted changes become the new baselines of your branch on Chromatic. Local builds don't replace the CI: the PR still needs its Chromatic build to pass. Docs pages are not snapshotted in local builds.
 
 ### Tests
 
