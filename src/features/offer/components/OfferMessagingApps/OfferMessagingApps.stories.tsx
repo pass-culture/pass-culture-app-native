@@ -7,7 +7,7 @@ import { ReactQueryClientProvider } from 'libs/react-query/ReactQueryClientProvi
 import { OfferMessagingApps } from './OfferMessagingApps'
 
 const meta: Meta<typeof OfferMessagingApps> = {
-  title: 'features/Offer/OfferMessagingApps',
+  title: 'Features/Offer/OfferMessagingApps',
   component: OfferMessagingApps,
   decorators: [
     (Story) => (

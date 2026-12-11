@@ -11,7 +11,7 @@ import { ProgressBar } from 'ui/designSystem/ProgressBar/ProgressBar'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof ProgressBar> = {
-  title: 'design system/ProgressBar',
+  title: 'Design System/ProgressBar',
   component: ProgressBar,
 }
 export default meta

@@ -6,7 +6,7 @@ import { theme } from 'theme'
 import { SectionWithSwitch } from './SectionWithSwitch'
 
 const meta: Meta<typeof SectionWithSwitch> = {
-  title: 'ui/sections/SectionWithSwitch',
+  title: 'UI/sections/SectionWithSwitch',
   component: SectionWithSwitch,
   parameters: {
     chromatic: { viewports: [theme.breakpoints.sm, theme.breakpoints.md, theme.breakpoints.lg] },

@@ -13,7 +13,7 @@ import { useEscapeKeyAction } from 'ui/hooks/useEscapeKeyAction'
 import { Clear } from 'ui/svg/icons/Clear'
 import { Typo } from 'ui/theme'
 
-const FADE_IN_DURATION = 300
+export const FADE_IN_DURATION = 300
 
 type Props = {
   label: string

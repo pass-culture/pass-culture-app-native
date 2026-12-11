@@ -4,7 +4,7 @@ import React from 'react'
 import { ShareMessagingAppOther } from 'ui/components/ShareMessagingAppOther'
 
 const meta: Meta<typeof ShareMessagingAppOther> = {
-  title: 'ui/share/ShareMessagingAppOther',
+  title: 'UI/share/ShareMessagingAppOther',
   component: ShareMessagingAppOther,
 }
 export default meta

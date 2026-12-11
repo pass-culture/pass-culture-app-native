@@ -18,7 +18,7 @@ import { Star } from 'ui/svg/Star'
 import { Tag } from './Tag'
 
 const meta: Meta<typeof Tag> = {
-  title: 'design system/Tag',
+  title: 'Design System/Tag',
   component: Tag,
 }
 export default meta

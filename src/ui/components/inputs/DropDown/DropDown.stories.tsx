@@ -6,7 +6,7 @@ import { DropDown } from 'ui/components/inputs/DropDown/DropDown'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof DropDown> = {
-  title: 'ui/inputs/DropDown',
+  title: 'UI/inputs/DropDown',
   component: DropDown,
 }
 export default meta

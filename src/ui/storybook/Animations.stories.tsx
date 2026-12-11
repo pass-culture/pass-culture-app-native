@@ -21,7 +21,6 @@ export default {
   title: 'Fondations/Animations',
   parameters: {
     chromatic: { disable: true },
-    axe: { timeout: 5000 }, // Increase timeout for animations to finish
   },
 }
 

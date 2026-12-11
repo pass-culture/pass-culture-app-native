@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { Badge } from './Badge'
 
 const meta: Meta<typeof Badge> = {
-  title: 'ui/Badge',
+  title: 'UI/Badge',
   component: Badge,
 }
 export default meta

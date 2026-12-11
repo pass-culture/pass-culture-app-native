@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { Subtitle } from './Subtitle'
 
 const meta: Meta<typeof Subtitle> = {
-  title: 'features/profile/Subtitle',
+  title: 'Features/profile/Subtitle',
   component: Subtitle,
 }
 export default meta

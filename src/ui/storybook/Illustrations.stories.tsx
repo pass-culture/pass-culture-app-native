@@ -12,9 +12,9 @@ import {
 export default {
   title: 'Fondations/Illustrations',
   parameters: {
-    axe: {
+    a11y: {
       // Disabled this rule because we use SvgIdentifier for all Illustration linearGradient id
-      disabledRules: ['duplicate-id'],
+      options: { rules: { 'duplicate-id': { enabled: false } } },
     },
   },
 }

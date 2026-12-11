@@ -6,7 +6,7 @@ import { venueDataTest } from 'features/venue/fixtures/venueDataTest'
 import { DetailedAccessibilityInfo } from './DetailedAccessibilityInfo'
 
 const meta: Meta<typeof DetailedAccessibilityInfo> = {
-  title: 'ui/accessibility/DetailedAccessibilityInfo',
+  title: 'UI/accessibility/DetailedAccessibilityInfo',
   component: DetailedAccessibilityInfo,
 }
 export default meta

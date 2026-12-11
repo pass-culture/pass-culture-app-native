@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { StepperValidate } from 'ui/svg/icons/StepperValidate'
 
 const meta: Meta<typeof SeparatorWithText> = {
-  title: 'ui/sections/SeparatorWithText',
+  title: 'UI/sections/SeparatorWithText',
   component: SeparatorWithText,
 }
 export default meta

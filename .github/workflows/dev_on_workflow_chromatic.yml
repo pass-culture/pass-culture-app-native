@@ -43,5 +43,5 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: ${{ env.BUILD_DIR }}
           onlyChanged: true
-      - name: Run axe storybook accessibility tests 🧪
-        run: yarn axe-storybook --build-dir "$BUILD_DIR"
+      - name: Run storybook tests 🧪
+        run: yarn test:storybook

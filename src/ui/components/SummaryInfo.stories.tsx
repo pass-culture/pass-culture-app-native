@@ -7,7 +7,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { CalendarS } from 'ui/svg/icons/CalendarS'
 
 const meta: Meta<typeof SummaryInfo> = {
-  title: 'ui/SummaryInfo',
+  title: 'UI/SummaryInfo',
   component: SummaryInfo,
 }
 export default meta

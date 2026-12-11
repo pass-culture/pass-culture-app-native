@@ -7,7 +7,7 @@ import { Clock } from 'ui/svg/icons/Clock'
 import { InformationWithIcon } from './InformationWithIcon'
 
 const meta: Meta<typeof InformationWithIcon> = {
-  title: 'ui/InformationWithIcon',
+  title: 'UI/InformationWithIcon',
   component: InformationWithIcon,
 }
 export default meta

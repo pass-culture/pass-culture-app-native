@@ -32,6 +32,4 @@ export const Template: VariantsStory<typeof ThematicSubscriptionBlock> = {
       defaultProps={{ ...props }}
     />
   ),
-  // duplicate-id on bell icon (SVG) on CTA, we disable this rule for these stories since we never have more than one ThematicSubscriptionBlock on a page.
-  parameters: { axe: { disabledRules: ['duplicate-id'] } },
 }

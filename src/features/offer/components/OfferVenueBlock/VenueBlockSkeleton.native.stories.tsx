@@ -4,7 +4,7 @@ import React from 'react'
 import { VenueBlockSkeleton } from './VenueBlockSkeleton'
 
 const meta: Meta<typeof VenueBlockSkeleton> = {
-  title: 'features/offer/VenueBlockSkeleton',
+  title: 'Features/offer/VenueBlockSkeleton',
   component: VenueBlockSkeleton,
 }
 export default meta

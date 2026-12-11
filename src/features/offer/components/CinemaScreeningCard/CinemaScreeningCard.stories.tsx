@@ -6,7 +6,7 @@ import { CinemaScreeningCard } from './CinemaScreeningCard'
 import { CinemaScreeningCardDisabledReason } from './types'
 
 const meta: Meta<typeof CinemaScreeningCard> = {
-  title: 'features/offer/CinemaScreeningCard',
+  title: 'Features/offer/CinemaScreeningCard',
   component: CinemaScreeningCard,
   args: {
     time: '17h',

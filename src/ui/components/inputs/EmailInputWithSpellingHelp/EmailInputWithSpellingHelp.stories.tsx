@@ -5,7 +5,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { EmailInputWithSpellingHelp } from './EmailInputWithSpellingHelp'
 
 const meta: Meta<typeof EmailInputWithSpellingHelp> = {
-  title: 'ui/inputs/EmailInputWithSpellingHelp',
+  title: 'UI/inputs/EmailInputWithSpellingHelp',
   component: EmailInputWithSpellingHelp,
 }
 export default meta

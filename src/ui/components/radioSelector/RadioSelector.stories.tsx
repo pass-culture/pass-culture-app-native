@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { RadioSelector } from './RadioSelector'
 
 const meta: Meta<typeof RadioSelector> = {
-  title: 'ui/inputs/RadioSelector',
+  title: 'UI/inputs/RadioSelector',
   component: RadioSelector,
   parameters: {
     docs: {

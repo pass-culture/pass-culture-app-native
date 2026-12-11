@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { Loader } from './Loader'
 
 const meta: Meta<typeof Loader> = {
-  title: 'ui/Loader',
+  title: 'UI/Loader',
   component: Loader,
 }
 export default meta

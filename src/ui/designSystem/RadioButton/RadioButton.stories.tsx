@@ -13,7 +13,7 @@ import { Star } from 'ui/svg/Star'
 import { Typo } from 'ui/theme'
 
 const meta: Meta<typeof RadioButton> = {
-  title: 'design system/inputs/RadioButton',
+  title: 'Design System/inputs/RadioButton',
   component: RadioButton,
 }
 export default meta

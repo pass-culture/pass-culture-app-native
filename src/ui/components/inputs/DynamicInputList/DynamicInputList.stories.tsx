@@ -5,7 +5,7 @@ import { DynamicInputList } from 'ui/components/inputs/DynamicInputList/DynamicI
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof DynamicInputList> = {
-  title: 'ui/inputs/DynamicInputList',
+  title: 'UI/inputs/DynamicInputList',
   component: DynamicInputList,
 }
 export default meta

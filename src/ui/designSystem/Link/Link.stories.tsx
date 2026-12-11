@@ -13,7 +13,7 @@ import { PlainArrowNext } from 'ui/svg/icons/PlainArrowNext'
 import { Link } from './Link'
 
 const meta: Meta<typeof Link> = {
-  title: 'design system/Link',
+  title: 'Design System/Link',
   component: Link,
 }
 export default meta

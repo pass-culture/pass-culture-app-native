@@ -4,7 +4,7 @@ import React from 'react'
 import { DeviceInformationsBanner } from './DeviceInformationsBanner'
 
 const meta: Meta<typeof DeviceInformationsBanner> = {
-  title: 'features/trustedDevice/DeviceInformationsBanner',
+  title: 'Features/trustedDevice/DeviceInformationsBanner',
   component: DeviceInformationsBanner,
 }
 export default meta

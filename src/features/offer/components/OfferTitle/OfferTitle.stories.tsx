@@ -5,7 +5,7 @@ import { OfferTitle } from 'features/offer/components/OfferTitle/OfferTitle'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof OfferTitle> = {
-  title: 'features/offer/OfferTitle',
+  title: 'Features/offer/OfferTitle',
   component: OfferTitle,
 }
 export default meta

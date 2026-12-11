@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { Typo } from 'ui/theme'
 
 const meta: Meta<typeof CollapsibleText> = {
-  title: 'ui/CollapsibleText',
+  title: 'UI/CollapsibleText',
   component: CollapsibleText,
 }
 export default meta

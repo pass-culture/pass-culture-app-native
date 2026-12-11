@@ -8,16 +8,14 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { ExpandingFlatList } from './ExpandingFlatList'
 
 const meta: Meta<typeof ExpandingFlatList> = {
-  title: 'features/offer/ExpandingFlatList',
+  title: 'Features/offer/ExpandingFlatList',
   component: ExpandingFlatList,
   argTypes: {
     isLoading: {
       control: 'boolean',
-      defaultValue: false,
     },
     skeletonListLength: {
       control: 'number',
-      defaultValue: 3,
     },
   },
 }

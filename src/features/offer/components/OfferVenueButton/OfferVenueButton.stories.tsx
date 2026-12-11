@@ -6,7 +6,7 @@ import { offerResponseSnap } from 'features/offer/fixtures/offerResponse'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof OfferVenueButton> = {
-  title: 'features/offer/OfferVenueButton',
+  title: 'Features/offer/OfferVenueButton',
   component: OfferVenueButton,
 }
 export default meta

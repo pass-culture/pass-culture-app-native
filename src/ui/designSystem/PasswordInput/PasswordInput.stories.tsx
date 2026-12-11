@@ -11,7 +11,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { PasswordInput } from './PasswordInput'
 
 const meta: Meta<typeof PasswordInput> = {
-  title: 'design system/inputs/PasswordInput/PasswordInput',
+  title: 'Design System/inputs/PasswordInput/PasswordInput',
   component: PasswordInput,
 }
 export default meta

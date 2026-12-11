@@ -4,15 +4,15 @@
  */
 
 import type { Meta } from '@storybook/react-vite'
-import { screen, userEvent } from '@storybook/testing-library'
 import React, { ComponentProps, useState } from 'react'
+import { screen, userEvent } from 'storybook/test'
 
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 import { SearchInput } from './SearchInput'
 
 const meta: Meta<typeof SearchInput> = {
-  title: 'design system/inputs/SearchInput',
+  title: 'Design System/inputs/SearchInput',
   component: SearchInput,
 }
 export default meta

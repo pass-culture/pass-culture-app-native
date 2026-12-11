@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { userEvent, screen } from '@storybook/testing-library'
 import React, { Fragment } from 'react'
+import { userEvent, screen } from 'storybook/test'
 
 import { Typo } from 'ui/theme'
 
 import { QuickAccess } from './QuickAccess'
 
 const meta: Meta<typeof QuickAccess> = {
-  title: 'ui/accessibility/QuickAccess',
+  title: 'UI/accessibility/QuickAccess',
   component: QuickAccess,
 }
 export default meta
@@ -37,6 +37,6 @@ export const Default: Story = {
   play: async () => {
     await screen.findByRole('link') // wait first render
 
-    userEvent.tab()
+    await userEvent.tab()
   },
 }

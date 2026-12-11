@@ -8,7 +8,7 @@ import { Typo } from 'ui/theme'
 import { CreditBlock } from './CreditBlock'
 
 const meta: Meta<typeof CreditBlock> = {
-  title: 'features/tutorial/CreditBlock',
+  title: 'Features/tutorial/CreditBlock',
   component: CreditBlock,
 }
 export default meta

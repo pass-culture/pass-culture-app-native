@@ -11,7 +11,7 @@ import { SPACE } from 'ui/theme/constants'
 import { iconSizes } from 'ui/theme/iconSizes'
 
 const meta: Meta<typeof HeroButtonList> = {
-  title: 'ui/buttons/HeroButtonList',
+  title: 'UI/buttons/HeroButtonList',
   component: HeroButtonList,
 }
 export default meta

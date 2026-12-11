@@ -6,7 +6,7 @@ import { Variants, VariantsStory, VariantsTemplate } from 'ui/storybook/Variants
 import { OnboardingTimeline } from './OnboardingTimeline'
 
 const meta: Meta<typeof OnboardingTimeline> = {
-  title: 'features/tutorial/OnboardingTimeline',
+  title: 'Features/tutorial/OnboardingTimeline',
   component: OnboardingTimeline,
   parameters: {
     // Wait for animation to finish before snapshot

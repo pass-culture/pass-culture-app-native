@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { VenueMapPreview } from './VenueMapPreview'
 
 const meta: Meta<typeof VenueMapPreview> = {
-  title: 'features/venueMap/VenueMapPreview',
+  title: 'Features/venueMap/VenueMapPreview',
   component: VenueMapPreview,
 }
 export default meta

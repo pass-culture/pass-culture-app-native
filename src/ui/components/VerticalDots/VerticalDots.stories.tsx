@@ -8,7 +8,7 @@ import { AutomaticVerticalDots } from 'ui/components/VerticalDots/AutomaticVerti
 import { VerticalDots } from './VerticalDots'
 
 const meta: Meta<typeof VerticalDots> = {
-  title: 'features/profile/VerticalDots',
+  title: 'Features/profile/VerticalDots',
   component: VerticalDots,
 }
 export default meta

@@ -7,7 +7,7 @@ import { GroupTags } from 'ui/GroupTags/GroupTags'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof GroupTags> = {
-  title: 'ui/GroupTags',
+  title: 'UI/GroupTags',
   component: GroupTags,
 }
 export default meta

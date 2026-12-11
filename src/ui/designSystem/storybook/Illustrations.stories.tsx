@@ -19,7 +19,7 @@ import { AssetGridTemplate as Illustrations } from 'ui/storybook/AssetGridTempla
 import { getSpacing } from 'ui/theme'
 
 export default {
-  title: 'design system/Illustrations',
+  title: 'Design System/Illustrations',
 }
 
 const getCategoryIllustrationAssetName = (url: string) => {

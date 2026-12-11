@@ -4,7 +4,7 @@ import React from 'react'
 import { OfferMetadataItem } from 'features/offer/components/OfferMetadataItem/OfferMetadataItem'
 
 const meta: Meta<typeof OfferMetadataItem> = {
-  title: 'features/offer/OfferMetadataItem',
+  title: 'Features/offer/OfferMetadataItem',
   component: OfferMetadataItem,
 }
 export default meta

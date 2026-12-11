@@ -7,7 +7,7 @@ import { Variants, VariantsStory, VariantsTemplate } from 'ui/storybook/Variants
 import { SpellingHelp } from './SpellingHelp'
 
 const meta: Meta<typeof SpellingHelp> = {
-  title: 'ui/inputs/EmailInputWithSpellingHelp/SpellingHelp',
+  title: 'UI/inputs/EmailInputWithSpellingHelp/SpellingHelp',
   component: SpellingHelp,
   parameters: {
     chromatic: { viewports: [theme.breakpoints.xxs, theme.breakpoints.md] },

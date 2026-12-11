@@ -10,7 +10,7 @@ import { Warning } from 'ui/svg/icons/Warning'
 import { StickyBottomWrapper } from './StickyBottomWrapper'
 
 const meta: Meta<typeof StickyBottomWrapper> = {
-  title: 'ui/StickyBottomWrapper',
+  title: 'UI/StickyBottomWrapper',
   component: StickyBottomWrapper,
 }
 export default meta

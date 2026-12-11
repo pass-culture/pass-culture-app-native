@@ -31,7 +31,7 @@ const Container = styled.View(({ theme }) => ({
 }))
 
 const meta: Meta<typeof AgeButton> = {
-  title: 'features/tutorial/AgeButton',
+  title: 'Features/tutorial/AgeButton',
   component: AgeButton,
   argTypes: {
     Icon: {

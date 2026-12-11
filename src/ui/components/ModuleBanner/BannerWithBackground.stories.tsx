@@ -10,7 +10,7 @@ import { Typo } from 'ui/theme'
 import { BannerWithBackground } from './BannerWithBackground'
 
 const meta: Meta<typeof BannerWithBackground> = {
-  title: 'ui/banners/BannerWithBackground',
+  title: 'UI/banners/BannerWithBackground',
   component: BannerWithBackground,
 }
 export default meta

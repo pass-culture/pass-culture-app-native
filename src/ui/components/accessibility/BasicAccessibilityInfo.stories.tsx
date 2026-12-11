@@ -4,7 +4,7 @@ import React from 'react'
 import { BasicAccessibilityInfo } from './BasicAccessibilityInfo'
 
 const meta: Meta<typeof BasicAccessibilityInfo> = {
-  title: 'ui/accessibility/BasicAccessibilityInfo',
+  title: 'UI/accessibility/BasicAccessibilityInfo',
   component: BasicAccessibilityInfo,
 }
 export default meta

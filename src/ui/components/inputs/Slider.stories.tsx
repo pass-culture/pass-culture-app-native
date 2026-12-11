@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { Slider } from './Slider'
 
 const meta: Meta<typeof Slider> = {
-  title: 'ui/inputs/Slider',
+  title: 'UI/inputs/Slider',
   component: Slider,
 }
 export default meta

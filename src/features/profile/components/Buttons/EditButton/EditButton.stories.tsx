@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { EditButton } from './EditButton'
 
 const meta: Meta<typeof EditButton> = {
-  title: 'features/profile/buttons/EditButton',
+  title: 'Features/profile/buttons/EditButton',
   component: EditButton,
 }
 export default meta

@@ -47,7 +47,7 @@ const commonArgs = {
 }
 
 const meta: Meta<typeof ModalDetailed> = {
-  title: 'design system/ModalDetailed',
+  title: 'Design System/ModalDetailed',
   component: ModalDetailed,
   args: {
     ...commonArgs,

@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import FilterSwitch from './FilterSwitch'
 
 const meta: Meta<typeof FilterSwitch> = {
-  title: 'ui/FilterSwitch',
+  title: 'UI/FilterSwitch',
   component: FilterSwitch,
 }
 export default meta

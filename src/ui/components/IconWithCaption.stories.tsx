@@ -8,7 +8,7 @@ import { getSpacing } from 'ui/theme'
 import { IconWithCaption } from './IconWithCaption'
 
 const meta: Meta<typeof IconWithCaption> = {
-  title: 'ui/IconWithCaption',
+  title: 'UI/IconWithCaption',
   component: IconWithCaption,
   argTypes: {
     Icon: {

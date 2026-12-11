@@ -22,6 +22,8 @@ const defaultConfig: KnipConfig = {
     'src/ui/designSystem/RadioButton/**', // TODO(PC-37009): remove
   ],
   ignoreDependencies: ['@sentry/vite-plugin'],
+  // Vitest only runs the stories (see vitest.config.ts), test files are handled by Jest
+  vitest: false,
   rules: {
     dependencies: 'off',
     binaries: 'off',

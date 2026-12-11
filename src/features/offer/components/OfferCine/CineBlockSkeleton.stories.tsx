@@ -4,7 +4,7 @@ import React from 'react'
 import { CineBlockSkeleton } from 'features/offer/components/OfferCine/CineBlockSkeleton'
 
 const meta: Meta<typeof CineBlockSkeleton> = {
-  title: 'features/offer/CineBlockSkeleton',
+  title: 'Features/offer/CineBlockSkeleton',
   component: CineBlockSkeleton,
 }
 export default meta

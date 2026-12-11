@@ -8,7 +8,7 @@ import { ProgressBar } from './ProgressBar'
 const ANIMATION_DURATION_IN_S = 1000
 
 const meta: Meta<typeof ProgressBar> = {
-  title: 'features/auth/ProgressBar',
+  title: 'Features/auth/ProgressBar',
   component: ProgressBar,
   parameters: {
     // Wait for animation to finish before snapshot

@@ -11,7 +11,7 @@ import { All } from 'ui/svg/icons/venueAndCategories/All'
 import { InfoHeader } from './InfoHeader'
 
 const meta: Meta<typeof InfoHeader> = {
-  title: 'ui/InfoHeader',
+  title: 'UI/InfoHeader',
   component: InfoHeader,
 }
 export default meta

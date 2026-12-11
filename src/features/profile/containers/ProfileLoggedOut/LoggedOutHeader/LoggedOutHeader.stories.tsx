@@ -6,7 +6,7 @@ import { theme } from 'theme'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof LoggedOutHeader> = {
-  title: 'features/Profile/Headers/LoggedOutHeader',
+  title: 'Features/Profile/Headers/LoggedOutHeader',
   component: LoggedOutHeader,
 }
 export default meta

@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { DotComponent } from './DotComponent'
 
 const meta: Meta<typeof DotComponent> = {
-  title: 'ui/DotComponent',
+  title: 'UI/DotComponent',
   component: DotComponent,
 }
 export default meta

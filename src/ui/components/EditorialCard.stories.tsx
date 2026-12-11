@@ -6,7 +6,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { EditorialCard } from './EditorialCard'
 
 const meta: Meta<typeof EditorialCard> = {
-  title: 'ui/EditorialCard',
+  title: 'UI/EditorialCard',
   component: EditorialCard,
 }
 export default meta

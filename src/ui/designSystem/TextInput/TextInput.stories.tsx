@@ -14,7 +14,7 @@ import { Search } from 'ui/svg/icons/Search'
 import { TextInput } from './TextInput'
 
 const meta: Meta<typeof TextInput> = {
-  title: 'design system/inputs/TextInput',
+  title: 'Design System/inputs/TextInput',
   component: TextInput,
 }
 export default meta

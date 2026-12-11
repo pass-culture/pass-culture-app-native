@@ -7,7 +7,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { OfferImage } from './OfferImage'
 
 const meta: Meta<typeof OfferImage> = {
-  title: 'ui/tiles/OfferImage',
+  title: 'UI/tiles/OfferImage',
   component: OfferImage,
   argTypes: {
     categoryId: {
@@ -20,10 +20,6 @@ const meta: Meta<typeof OfferImage> = {
     },
   },
   parameters: {
-    axe: {
-      // Our images do not need alt because they are illustrative
-      disabledRules: ['image-alt'],
-    },
     useQuery: {
       settings: { enableFrontImageResizing: false },
     },

@@ -11,7 +11,7 @@ type VerticalStepperStoryProps = ComponentProps<typeof VerticalStepper> & {
 }
 
 const meta: Meta<VerticalStepperStoryProps> = {
-  title: 'features/profile/VerticalStepper',
+  title: 'Features/profile/VerticalStepper',
   component: VerticalStepper,
   argTypes: {
     variant: {

@@ -11,11 +11,11 @@ import { Variants, VariantsStory, VariantsTemplate } from 'ui/storybook/Variants
 import { TrendsModule } from './TrendsModule'
 
 const meta: Meta<typeof TrendsModule> = {
-  title: 'features/home/TrendsModule',
+  title: 'Features/home/TrendsModule',
   component: TrendsModule,
   parameters: {
     // Disabled this rule because id and data-testid is not duplicate ID
-    axe: { disabledRules: ['duplicate-id-active'] },
+    a11y: { options: { rules: { 'duplicate-id-active': { enabled: false } } } },
     useQuery: { featureFlags: { get: () => ({ minimalBuildNumber: 1000000 }) } },
   },
 }

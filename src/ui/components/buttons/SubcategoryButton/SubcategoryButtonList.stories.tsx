@@ -16,7 +16,7 @@ const createSubcategoryButtonItem = (label: string, nativeCategory: NativeCatego
 })
 
 const meta: Meta<typeof SubcategoryButtonList> = {
-  title: 'ui/buttons/SubcategoryButtonList',
+  title: 'UI/buttons/SubcategoryButtonList',
   component: SubcategoryButtonList,
 }
 export default meta

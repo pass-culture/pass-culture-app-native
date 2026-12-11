@@ -11,13 +11,13 @@ import { Typo } from 'ui/theme'
 import { ContentHeader } from './ContentHeader'
 
 const meta: Meta<typeof ContentHeader> = {
-  title: 'ui/headers/ContentHeader',
+  title: 'UI/headers/ContentHeader',
   component: ContentHeader,
   parameters: {
-    axe: {
+    a11y: {
       // We ignore this rule as the error is caused by the implementation of the story and not the component itself
       // The accessibility of this header is already tested in all pages using it
-      disabledRules: ['scrollable-region-focusable'],
+      options: { rules: { 'scrollable-region-focusable': { enabled: false } } },
     },
   },
 }

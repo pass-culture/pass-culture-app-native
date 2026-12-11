@@ -7,7 +7,7 @@ import { DateInput } from 'ui/components/inputs/DateInput/DateInput'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
 const meta: Meta<typeof DateInput> = {
-  title: 'ui/inputs/DateInput',
+  title: 'UI/inputs/DateInput',
   component: DateInput,
 }
 export default meta

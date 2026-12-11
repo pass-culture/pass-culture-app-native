@@ -7,7 +7,7 @@ import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storyboo
 import { BulletListItem } from './BulletListItem'
 
 const meta: Meta<typeof BulletListItem> = {
-  title: 'ui/BulletListItem',
+  title: 'UI/BulletListItem',
   component: BulletListItem,
 }
 export default meta
