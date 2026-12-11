@@ -1,4 +1,4 @@
-name: '2 [on_workflow/PR] Update preview builds comment'
+name: "2 [CD] Update preview builds comment"
 
 on:
   workflow_call:
