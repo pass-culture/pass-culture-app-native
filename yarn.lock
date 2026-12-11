@@ -10149,12 +10149,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-dom@npm:19.1.0":
-  version: 19.1.0
-  resolution: "@types/react-dom@npm:19.1.0"
+"@types/react-dom@npm:19.3.0":
+  version: 19.3.0
+  resolution: "@types/react-dom@npm:19.3.0"
   peerDependencies:
-    "@types/react": ^19.0.0
-  checksum: 10/510de71c418e7dd5af096de0c038fcd6ca9bb66ac7b2ffaa3ed6e0eb7e5393a3e659e0210b605d34ac9128533e0a24203bd97c2511488674190e9fbf161f8a09
+    "@types/react": ^19.3.0
+  checksum: 10/e24ee9948dc3a6c81e8aa4acf120a1194d3a3b68e97205b1e5e24e087b9f0c0c2e40b128fd258663ccb5889c852aeee558c0daa3255c3d82e0fc1c5d64c4b69a
   languageName: node
   linkType: hard
 
@@ -11179,7 +11179,7 @@ __metadata:
     "@types/lodash": "npm:^4.14.182"
     "@types/node": "npm:18"
     "@types/react": "npm:19.2.0"
-    "@types/react-dom": "npm:19.1.0"
+    "@types/react-dom": "npm:19.3.0"
     "@types/react-helmet": "npm:^6.1.2"
     "@types/react-native-calendars": "npm:^1.1264.3"
     "@types/react-test-renderer": "npm:^19.1.0"
@@ -11271,7 +11271,7 @@ __metadata:
     react: "npm:19.2.3"
     react-app-polyfill: "npm:^2.0.0"
     react-device-detect: "npm:^2.2.3"
-    react-dom: "npm:19.2.3"
+    react-dom: "npm:19.3.1"
     react-error-boundary: "npm:^3.1.0"
     react-helmet: "npm:^6.1.0"
     react-hook-form: "npm:^7.35.0"
@@ -23804,18 +23804,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:19.2.3":
-  version: 19.2.3
-  resolution: "react-dom@npm:19.2.3"
-  dependencies:
-    scheduler: "npm:^0.27.0"
-  peerDependencies:
-    react: ^19.2.3
-  checksum: 10/5780f6d4c8e8ece09f82c5500ba2d55e01c30b5273f9281734d7d3b65013cd1fa52ec4e4436e5248c0a9e5bc340836044051168bbad8d7eac4d33ee6c2a867a1
-  languageName: node
-  linkType: hard
-
-"react-dom@npm:^18.0.0 || ^19.0.0":
+"react-dom@npm:19.3.1, react-dom@npm:^18.0.0 || ^19.0.0":
   version: 19.3.1
   resolution: "react-dom@npm:19.3.1"
   dependencies:
