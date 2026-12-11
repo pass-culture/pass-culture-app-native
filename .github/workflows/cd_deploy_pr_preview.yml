@@ -1,4 +1,4 @@
-name: '1 [on_pr] Deploy PR version to Firebase for preview'
+name: '1 [CD] Deploy PR preview'
 
 on:
   pull_request:
@@ -20,8 +20,8 @@ jobs:
       && (github.event.action != 'labeled' || github.event.label.name == 'preview web')
     permissions:
       contents: read
-      pull-requests: write
-    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: web
       status: building
@@ -49,8 +49,8 @@ jobs:
     if: always() && contains(fromJSON('["success", "failure"]'), needs.deploy_web.result)
     permissions:
       contents: read
-      pull-requests: write
-    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: web
       status: ${{ needs.deploy_web.result == 'success' && 'ready' || 'failed' }}
@@ -64,8 +64,8 @@ jobs:
       && (github.event.action != 'labeled' || github.event.label.name == 'preview android')
     permissions:
       contents: read
-      pull-requests: write
-    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: android
       status: building
@@ -89,8 +89,8 @@ jobs:
     if: always() && contains(fromJSON('["success", "failure"]'), needs.deploy_android.result)
     permissions:
       contents: read
-      pull-requests: write
-    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: android
       status: ${{ needs.deploy_android.result == 'success' && 'ready' || 'failed' }}
@@ -104,8 +104,8 @@ jobs:
       && (github.event.action != 'labeled' || github.event.label.name == 'preview ios')
     permissions:
       contents: read
-      pull-requests: write
-    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: ios
       status: building
@@ -129,8 +129,8 @@ jobs:
     if: always() && contains(fromJSON('["success", "failure"]'), needs.deploy_ios.result)
     permissions:
       contents: read
-      pull-requests: write
-    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
     with:
       platform: ios
       status: ${{ needs.deploy_ios.result == 'success' && 'ready' || 'failed' }}
@@ -141,8 +141,8 @@ jobs:
     if: github.event.action == 'unlabeled'
     permissions:
       contents: read
-      pull-requests: write
-    uses: ./.github/workflows/cd_sub_update_preview_comment.yml
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
 
   cancel_removed_preview:
     name: Cancel in-progress preview of the removed label

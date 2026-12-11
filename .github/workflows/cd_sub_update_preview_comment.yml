@@ -1,4 +1,4 @@
-name: "2 [CD] Update preview builds comment"
+name: "3 [CD] Update preview builds comment"
 
 on:
   workflow_call:
@@ -16,6 +16,8 @@ on:
         type: string
         default: ''
 
+permissions: {}
+
 jobs:
   update_comment:
     name: Update sticky preview comment
@@ -23,7 +25,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      pull-requests: write
+      pull-requests: write # update the sticky preview comment
     concurrency:
       group: preview-qr-comment-${{ github.event.pull_request.number }}
       cancel-in-progress: false
