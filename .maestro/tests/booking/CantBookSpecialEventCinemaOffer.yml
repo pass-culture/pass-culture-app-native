@@ -1,0 +1,106 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - booking
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateOffer.js
+      env:
+        subcategory_id: 'SEANCE_CINE'
+        price: 10
+        is_duo: false
+onFlowComplete:
+  - runScript: ../common/helpers/deactivateOffer.js
+---
+- runFlow: ../common/lifecycle/LaunchApp.yml
+- waitForAnimationToEnd
+- runFlow: ../common/cookies/AcceptCookies.yml
+- runFlow: ../common/deeplinks/DeeplinkToHome.yml
+- waitForAnimationToEnd
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
+- openLink: ${output.offerDeeplink}
+- waitForAnimationToEnd
+
+- assertVisible:
+    text: '.*${output.offerName}.*'
+
+- runFlow:
+    when:
+      visible: 'Accéder aux séances'
+    commands:
+      - tapOn: 'Accéder aux séances'
+- scrollUntilVisible:
+    element:
+      id: 'movie-calendar-flat-list'
+    centerElement: true
+
+- assertVisible: 'Des séances spéciales sont disponibles pour ce film.'
+- assertVisible: 'Qu’est-ce qu’une séance spéciale ?'
+- tapOn: '${output.offerScreeningDays[1]}.*'
+- assertVisible:
+    text: '15h30'
+- assertVisible:
+    below: '15h30'
+    text: 'VO'
+- assertVisible:
+    below: '15h30'
+    text: 'Ciné-atelier'
+- assertVisible:
+    below: '15h30'
+    text: 'IMAX'
+- assertVisible:
+    below: '15h30'
+    text: 'Dolby Atmos'
+- assertVisible:
+    below: '15h30'
+    id: cinema-screening-audio-accessibility
+- assertVisible:
+    below: '15h30'
+    id: cinema-screening-visual-accessibility
+- assertVisible:
+    below: '15h30'
+    id: cinema-screening-motor-accessibility
+- assertVisible:
+    below: '15h30'
+    text: '10\ €'
+
+- tapOn:
+    text: '.*15h30.*'
+
+- assertVisible: '.*Crée-toi un compte ou connecte-toi.*'
+- assertVisible: '.*Créer un compte.*'
+- assertVisible: '.*Se connecter.*'
+
+- tapOn:
+    text: 'Fermer la modale'
+
+- tapOn: '${output.offerScreeningDays[3]}.*'
+- assertVisible: '9h00'
+- assertVisible:
+    below: '9h00'
+    text: 'VF'
+- assertNotVisible:
+    below: '9h00'
+    id: cinema-screening-audio-accessibility
+- assertNotVisible:
+    below: '9h00'
+    id: cinema-screening-visual-accessibility
+- assertNotVisible:
+    below: '9h00'
+    id: cinema-screening-motor-accessibility
+- assertNotVisible:
+    below: '9h00'
+    id: cinema-screening-mental-accessibility
+- assertVisible:
+    below: '9h00'
+    text: '10\ €'
+
+- tapOn:
+    text: '.*9h00.*'
+
+- assertVisible: '.*Crée-toi un compte ou connecte-toi.*'
+- assertVisible: '.*Créer un compte.*'
+- assertVisible: '.*Se connecter.*'
+
+- runFlow: ../common/lifecycle/StopApp.yml
