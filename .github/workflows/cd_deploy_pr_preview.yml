@@ -1,0 +1,156 @@
+name: '1 [CD] Deploy PR preview'
+
+on:
+  pull_request:
+    branches: [master]
+    types:
+      - opened
+      - synchronize
+      - labeled
+      - unlabeled
+
+permissions: {}
+
+jobs:
+  mark_web_building:
+    name: Mark Web preview build as building
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'preview web')
+      && github.event.action != 'unlabeled'
+      && (github.event.action != 'labeled' || github.event.label.name == 'preview web')
+    permissions:
+      contents: read
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
+    with:
+      platform: web
+      status: building
+
+  deploy_web:
+    name: Deploy PR web version to Firebase
+    needs: mark_web_building
+    concurrency:
+      group: "preview web-${{ github.event.pull_request.number }}"
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_pr_preview.yml
+    with:
+      environment: testing
+      source_branch: ${{ github.ref }}
+    secrets:
+      github_app_id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
+      github_app_private_key: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}
+
+  report_web:
+    name: Report Web preview build result
+    needs: deploy_web
+    if: always() && contains(fromJSON('["success", "failure"]'), needs.deploy_web.result)
+    permissions:
+      contents: read
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
+    with:
+      platform: web
+      status: ${{ needs.deploy_web.result == 'success' && 'ready' || 'failed' }}
+      download_url: ${{ needs.deploy_web.outputs.preview_url }}
+
+  mark_android_building:
+    name: Mark Android preview build as building
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'preview android')
+      && github.event.action != 'unlabeled'
+      && (github.event.action != 'labeled' || github.event.label.name == 'preview android')
+    permissions:
+      contents: read
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
+    with:
+      platform: android
+      status: building
+
+  deploy_android:
+    name: Deploy PR Android version to Firebase App Distribution
+    needs: mark_android_building
+    concurrency:
+      group: "preview android-${{ github.event.pull_request.number }}"
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
+    with:
+      ENV: preview
+
+  report_android:
+    name: Report Android preview build result
+    needs: deploy_android
+    if: always() && contains(fromJSON('["success", "failure"]'), needs.deploy_android.result)
+    permissions:
+      contents: read
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
+    with:
+      platform: android
+      status: ${{ needs.deploy_android.result == 'success' && 'ready' || 'failed' }}
+      download_url: ${{ needs.deploy_android.outputs.testing_uri }}
+
+  mark_ios_building:
+    name: Mark iOS preview build as building
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'preview ios')
+      && github.event.action != 'unlabeled'
+      && (github.event.action != 'labeled' || github.event.label.name == 'preview ios')
+    permissions:
+      contents: read
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
+    with:
+      platform: ios
+      status: building
+
+  deploy_ios:
+    name: Deploy PR iOS version to Firebase App Distribution
+    needs: mark_ios_building
+    concurrency:
+      group: "preview ios-${{ github.event.pull_request.number }}"
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
+    with:
+      ENV: preview
+
+  report_ios:
+    name: Report iOS preview build result
+    needs: deploy_ios
+    if: always() && contains(fromJSON('["success", "failure"]'), needs.deploy_ios.result)
+    permissions:
+      contents: read
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
+    with:
+      platform: ios
+      status: ${{ needs.deploy_ios.result == 'success' && 'ready' || 'failed' }}
+      download_url: ${{ needs.deploy_ios.outputs.testing_uri }}
+
+  reconcile_removed_labels:
+    name: Reset preview comment when a label is removed
+    if: github.event.action == 'unlabeled'
+    permissions:
+      contents: read
+      pull-requests: write # update the sticky preview comment
+    uses: $/.github/workflows/cd_sub_update_preview_comment.yml
+
+  cancel_removed_preview:
+    name: Cancel in-progress preview of the removed label
+    if: github.event.action == 'unlabeled' && startsWith(github.event.label.name, 'preview ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: "${{ github.event.label.name }}-${{ github.event.pull_request.number }}"
+      cancel-in-progress: true
+    steps:
+      - run: echo "Preview label removed"

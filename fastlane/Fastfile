@@ -7,6 +7,11 @@ import("FastfileCheck")
 import("FastfileEnvironment")
 import("FastfileIOSSigning")
 
+def output_testing_uri(release)
+  return unless ENV['GITHUB_OUTPUT']
+  File.write(ENV['GITHUB_OUTPUT'], "testing_uri=#{release[:testingUri]}\n", mode: 'a')
+end
+
 # iOS
 
 platform :ios do
@@ -42,13 +47,14 @@ platform :ios do
   end
   
   lane :deploy_appDistribution do |options|
-    firebase_app_distribution(
+    release = firebase_app_distribution(
         app: ENV['FIREBASE_PUBLIC_IOS_APP_ID'],
         release_notes: escaped_release_notes,
         ipa_path: "#{ENV['IOS_IPA_DIRECTORY']}/#{ENV['IOS_IPA_NAME']}",
         service_credentials_file: options[:firebase_token],
         groups: "devs, pms, designers, qa"
     )
+    output_testing_uri(release)
   end
 
   lane :deploy do |options|
@@ -115,13 +121,14 @@ platform :android do
   end
   
   lane :deploy_appDistribution do |options|
-    firebase_app_distribution(
+    release = firebase_app_distribution(
         app: ENV['FIREBASE_PUBLIC_ANDROID_APP_ID'],
         android_artifact_type: 'APK' ,
         android_artifact_path: ENV["ANDROID_FILE_PATH"],
         service_credentials_file: options[:firebase_token],
         groups: "devs, pms, designers, qa"
     )
+    output_testing_uri(release)
   end
 
   lane :deploy do |options|
