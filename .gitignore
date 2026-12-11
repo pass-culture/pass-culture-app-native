@@ -139,6 +139,7 @@ scripts/dead_code_current.txt
 
 # Storybook
 storybook-static
+build-storybook.log
 
 #environnment managers
 .direnv/
