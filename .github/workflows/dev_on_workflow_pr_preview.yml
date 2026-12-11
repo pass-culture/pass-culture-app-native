@@ -31,14 +31,17 @@ defaults:
   run:
     working-directory: '.'
 
+permissions: {}
+
 jobs:
   deploy_on_firebase:
+    name: Deploy on Firebase
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     if: ${{ github.actor != 'dependabot[bot]' }}
     permissions:
       contents: read
-      id-token: write
+      id-token: write # GCP authentication (Workload Identity Federation)
     environment:
       name: app-native-${{ inputs.environment }}
     steps:

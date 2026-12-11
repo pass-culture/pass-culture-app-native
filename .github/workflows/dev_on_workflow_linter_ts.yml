@@ -7,10 +7,15 @@ concurrency:
   group: linter-${{ github.ref }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   yarn_lint:
+    name: Lint checks
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - name: Enable Corepack
         run: corepack enable
@@ -34,8 +39,11 @@ jobs:
       - run: yarn test:lint
 
   yarn_typescript:
+    name: TypeScript checks
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - name: Enable Corepack
         run: corepack enable

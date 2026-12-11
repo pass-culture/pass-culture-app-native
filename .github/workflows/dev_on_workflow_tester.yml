@@ -18,11 +18,15 @@ concurrency:
 env:
   JEST_JUNIT_OUTPUT_DIR: ./reports/junit/
 
+permissions: {}
+
 jobs:
   yarn_test_web:
     name: 'Run Web unit tests'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -62,6 +66,8 @@ jobs:
     name: 'Run native unit tests'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -109,9 +115,13 @@ jobs:
           retention-days: 1
 
   report-coverage:
+    name: Report coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     needs: yarn_test_native
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     steps:
       - name: Enable Corepack
         run: corepack enable
@@ -151,8 +161,11 @@ jobs:
           projectBaseDir: .
 
   build-web:
+    name: Build web
     if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Enable Corepack
         run: corepack enable
@@ -181,19 +194,29 @@ jobs:
   e2e-android:
     if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
     needs: build-web
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_android.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_android.yml
     with:
       upload_name_prefix: '[PR]'
   e2e-ios:
     if: ${{ inputs.HAS_BREAKING_CHANGE_LABEL }}
     needs: build-web
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_ios.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_ios.yml
     with:
       upload_name_prefix: '[PR]'
 
   yarn_test_proxy:
+    name: Test proxy
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     steps:
       - name: Enable Corepack
         run: corepack enable

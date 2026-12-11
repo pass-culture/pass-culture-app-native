@@ -4,15 +4,15 @@ on:
   pull_request:
     types: [labeled]
 
-permissions:
-  contents: read
-  id-token: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   notify_test_launch:
+    name: Notify E2E tests launch
     if: ${{ github.event.label.name == 'e2e' }}
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write # comment on the PR
     steps:
       - name: Comment PR
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 #v9.0.0
@@ -33,7 +33,10 @@ jobs:
     concurrency:
       group: e2e-ios-${{ github.head_ref }}
       cancel-in-progress: false
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_ios.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_ios.yml
     with:
       upload_name_prefix: '[PR]'
 
@@ -43,6 +46,9 @@ jobs:
     concurrency:
       group: e2e-android-${{ github.head_ref }}
       cancel-in-progress: false
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_android.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_android.yml
     with:
       upload_name_prefix: '[PR]'

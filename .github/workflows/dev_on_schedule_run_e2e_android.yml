@@ -5,10 +5,11 @@ on:
     # 6:00 AM Paris time in UTC (Monday to Friday)
     - cron: '0 6 * * 1-5'
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
 jobs:
   e2e-tests-android:
-    uses: ./.github/workflows/dev_on_workflow_call_e2e_android.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_call_e2e_android.yml

@@ -9,9 +9,7 @@ on:
       - synchronize
       - labeled
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
 jobs:
   deploy_web:
@@ -23,7 +21,10 @@ jobs:
     concurrency:
       group: web-preview-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: ./.github/workflows/dev_on_workflow_pr_preview.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_pr_preview.yml
     with:
       environment: testing
       source_branch: ${{ github.ref }}
@@ -40,7 +41,10 @@ jobs:
     concurrency:
       group: android-preview-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: ./.github/workflows/dev_on_workflow_environment_android_deploy.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
     with:
       ENV: preview
 
@@ -53,6 +57,9 @@ jobs:
     concurrency:
       group: ios-preview-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: ./.github/workflows/dev_on_workflow_environment_ios_deploy.yml
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
     with:
       ENV: preview

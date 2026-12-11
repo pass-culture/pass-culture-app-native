@@ -10,10 +10,16 @@ on:
         type: string
         required: true
 
+permissions: {}
+
 jobs:
   web_deploy:
+    name: Deploy web
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
     environment:
       name: app-native-${{ inputs.ENV }}
     steps:
@@ -74,8 +80,11 @@ jobs:
         run: |
           gsutil cp dist/index.html "gs://$BUCKET_NAME"
   slack_notify:
+    name: Notify Slack
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      id-token: write # GCP authentication (Workload Identity Federation)
     if: ${{ always() && (contains(needs.web_deploy.result, 'success') || contains(needs.web_deploy.result, 'failure'))}}
     needs: web_deploy
     steps:

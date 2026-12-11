@@ -6,6 +6,8 @@ on:
 
   workflow_dispatch: {}
 
+permissions: {}
+
 jobs:
   semgrep_scan:
     name: semgrep/ci
@@ -14,7 +16,7 @@ jobs:
       image: semgrep/semgrep@sha256:a3d49dc967b8534a6a76628e50c51cbfe33eb7195dc2feab1fdc0f100852c8ef # v1.156.0
     if: (github.actor != 'dependabot[bot]')
     permissions:
-      security-events: write
+      security-events: write # upload SARIF results to the GitHub Security Dashboard
       # only required for workflows in private repositories
       # actions: read
       # contents: read
