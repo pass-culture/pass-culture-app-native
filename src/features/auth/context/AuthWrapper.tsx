@@ -39,11 +39,11 @@ export const AuthWrapper = memo(function AuthWrapper({
 
   // The day backend will return new UserProfile type instead of UserProfileResponse,
   // It would be preferable to call logAdjustBeneficiaryEvent directly within queryfn of useUserProfileInfoQuery.
+  // refetch ignores enabled: a logged out young person keeps the cached profile, and /me would answer {}.
   // cancelRefetch false: a fetch already in progress (launch, focus) answers instead of being restarted
-  const refetchFreshUser = useCallback(
-    () => void refetchUser({ cancelRefetch: false }),
-    [refetchUser]
-  )
+  const refetchFreshUser = useCallback(() => {
+    if (isLoggedIn) void refetchUser({ cancelRefetch: false })
+  }, [isLoggedIn, refetchUser])
   useAdjustBeneficiaryEvent(user, isFreshUser, refetchFreshUser)
 
   const readTokenAndConnectUser = useCallback(async () => {

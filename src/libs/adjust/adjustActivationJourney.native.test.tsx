@@ -2,6 +2,7 @@ import mockdate from 'mockdate'
 
 import * as jwt from '__mocks__/jwt-decode'
 import { api } from 'api/api'
+import { UserProfileResponse } from 'api/gen'
 import { CURRENT_DATE } from 'features/auth/fixtures/fixtures'
 import { logoutActions } from 'features/auth/helpers/useLogoutRoutine'
 import { ALL_OPTIONAL_COOKIES, COOKIES_BY_CATEGORY } from 'features/cookies/CookiesPolicy'
@@ -202,6 +203,28 @@ describe('Adjust activation events, journey of a young person', () => {
       await validateHonorStatement()
 
       await waitFor(() => expect(numberOfEventsSent('ACTIVATION_CREDIT_17')).toBe(1))
+    })
+
+    // Logged out with the refresh token expired: the profile query stays in the cache, but is disabled
+    it('should not reload the cached profile of a logged out young person', async () => {
+      await clearRefreshToken()
+      await storage.clear('access_token')
+      await persistProfileFromPreviousSession(withoutCreditAt17)
+      mockProfileResponse(withoutCreditAt17)
+      launchApp()
+      await settle()
+
+      expect(meCalls).not.toHaveBeenCalled()
+      expect((await readMarkers())?.alreadySeenWithoutCredit17).toBeUndefined()
+    })
+
+    // The API layer answers {} when the session is lost (safeFetch): it is no profile, so nothing is marked
+    it('should ignore the empty profile cached when the session was lost', async () => {
+      await persistProfileFromPreviousSession({} as UserProfileResponse)
+      launchApp()
+      await settle()
+
+      expect(await readMarkers()).toBeNull()
     })
 
     it('should send nothing when the credit was activated after an old cached profile', async () => {

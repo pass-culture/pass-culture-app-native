@@ -56,7 +56,8 @@ export const logAdjustBeneficiaryEvent = (
   isFreshProfile: boolean,
   refetchProfile: () => void
 ) => {
-  if (!user) return
+  // The API layer answers {} when the session is lost (safeFetch): without roles, it is no profile
+  if (!user?.roles) return
   // The SDK drops the events received before its init: neither send nor mark them as sent, the hook re-runs once ready.
   // The markers choose events, so they are written only with Adjust ready too.
   if (!adjustSelectors.selectIsReady()) return
