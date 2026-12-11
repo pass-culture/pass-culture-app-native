@@ -223,6 +223,8 @@ onFlowComplete:
 | `output.offerName` | Nom de l'offre |
 | `output.offerDeeplink` | Deeplink vers la fiche offre |
 | `output.offerScreeningDay` | Libellé du calendrier (ex. `Mercredi 22 Octobre`) d'un jour avec séances encore annulables (J+3) |
+| `output.offerScreeningDays` | Tableau des libellés du calendrier (ex. `Mercredi 22 Octobre`) de tous les jours où il existe des séances (J+i) avec i = index dans le tableau |
+| `output.offerVenueId` | ID du lieu lié à l'offre créée | 
 
 ## Mocker le quotient familial
 

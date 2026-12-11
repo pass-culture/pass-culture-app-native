@@ -54,12 +54,14 @@ def error(msg: str):
     print(f"  {RED}✗ {msg}{RESET}")
 
 
-def select(prompt: str, options: list[tuple[str, str]]) -> str:
+def select(prompt: str, options: list[tuple[str, str]], allow_empty: bool = False) -> str:
     step(prompt)
     for i, (_, label) in enumerate(options, 1):
         print(f"  {CYAN}{i}){RESET} {label}")
     while True:
         choice = input(f"\n  {BOLD}▸{RESET} ").strip()
+        if allow_empty and choice == "":
+            return ""
         if choice.isdigit() and 1 <= int(choice) <= len(options):
             value, label = options[int(choice) - 1]
             success(label)
@@ -195,12 +197,13 @@ def prompt_config() -> dict:
         action = select(
             "Que veux-tu faire ?",
             [
-                ("reuse", "🔁 Relancer avec la même config"),
+                ("reuse", "🔁 Relancer avec la même config (par défaut)"),
                 ("modify", "✏️  Modifier quelques paramètres"),
                 ("new", "🆕 Nouvelle configuration"),
             ],
+            allow_empty=True
         )
-        if action == "reuse":
+        if action in ("reuse", ""):
             return last
         if action == "modify":
             config = dict(last)

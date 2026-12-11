@@ -1,0 +1,161 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - booking
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'UBBLE'
+        step: 'BENEFICIARY'
+        age: 18
+  - runScript:
+      file: ../common/helpers/generateOffer.js
+      env:
+        subcategory_id: 'SEANCE_CINE'
+        price: 10
+        is_duo: false
+onFlowComplete:
+  - runScript: ../common/helpers/deactivateOffer.js
+---
+- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
+
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
+- openLink: ${output.offerDeeplink}
+- waitForAnimationToEnd
+
+- assertVisible:
+    text: '.*${output.offerName}.*'
+
+- runFlow:
+    when:
+      visible: 'Accéder aux séances'
+    commands:
+      - tapOn: 'Accéder aux séances'
+- scrollUntilVisible:
+    element:
+      id: 'movie-calendar-flat-list'
+    centerElement: true
+
+- assertVisible: 'Des séances spéciales sont disponibles pour ce film.'
+- assertVisible: 'Qu’est-ce qu’une séance spéciale ?'
+- tapOn: '${output.offerScreeningDays[1]}.*'
+- assertVisible:
+    text: '15h30'
+- assertVisible:
+    below: '15h30'
+    text: 'VO'
+- assertVisible:
+    below: '15h30'
+    text: 'Ciné-atelier'
+- assertVisible:
+    below: '15h30'
+    text: 'IMAX'
+- assertVisible:
+    below: '15h30'
+    text: 'Dolby Atmos'
+- assertVisible:
+    below: '15h30'
+    id: cinema-screening-audio-accessibility
+- assertVisible:
+    below: '15h30'
+    id: cinema-screening-visual-accessibility
+- assertVisible:
+    below: '15h30'
+    id: cinema-screening-motor-accessibility
+- assertVisible:
+    below: '15h30'
+    text: '10\ €'
+
+- tapOn:
+    text: '.*15h30.*'
+
+- runFlow:
+    when:
+      visible: 'Nombre de places'
+    commands:
+      - tapOn: '.*Solo.*'
+      - tapOn: 'Finaliser ma réservation'
+
+- assertVisible: 'Détails de la réservation'
+- assertVisible: '10 €  - Tarif unique - VO'
+- tapOn:
+    text: 'Voir le détail des informations de la séance'
+- waitForAnimationToEnd
+- assertVisible:
+    below: 'Voir le détail des informations de la séance'
+    text: 'Ciné-atelier'
+- assertVisible:
+    below: 'Ciné-atelier'
+    text: 'IMAX'
+- assertVisible:
+    below: 'IMAX'
+    text: 'Dolby Atmos'
+- scrollUntilVisible:
+    element:
+      text: 'Accès PMR'
+    centerElement: false
+- assertVisible:
+    below: 'ST-SME'
+    text: 'Accès PMR'
+
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: 'Confirmer la réservation'
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scroll
+- tapOn: 'J’ai lu et j’accepte les conditions générales d’utilisation - obligatoire'
+
+- tapOn:
+    text: '.*Confirmer la réservation.*'
+    retryTapIfNoChange: false
+
+- assertVisible:
+    text: 'Réservation confirmée !'
+- runFlow:
+    when:
+      platform: iOS
+      visible: 'Plus tard'
+    commands:
+      - tapOn: 'Plus tard'
+
+- tapOn: 'Voir ma réservation'
+
+- assertVisible: 'Ciné-atelier'
+- assertVisible:
+    rightOf: 'Ciné-atelier'
+    text: 'IMAX'
+- assertVisible:
+    rightOf: 'IMAX'
+    text: 'Dolby Atmos'
+
+- assertVisible:
+    id: booking-cinema-screening-visual-accessibility
+- assertVisible:
+    id: booking-cinema-screening-audio-accessibility
+- assertVisible:
+    id: booking-cinema-screening-motor-accessibility
+
+- tapOn: 'Informations sur la séance'
+- assertVisible: '.*Informations sur la séance.*'
+- assertVisible: '.*Ciné-atelier.*'
+- assertVisible: '.*IMAX.*'
+- assertVisible: '.*Dolby Atmos.*'
+- assertVisible: '.*VAST.*'
+- assertVisible: '.*ST-SME.*'
+- assertVisible: '.*Accès.*'
+
+- scrollUntilVisible:
+    element: 'Fermer'
+- tapOn: 'Fermer'
+- assertVisible: 'Voir l’offre'
+
+- runFlow: ../common/lifecycle/StopApp.yml
