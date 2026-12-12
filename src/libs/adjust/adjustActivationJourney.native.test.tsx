@@ -6,6 +6,7 @@ import { UserProfileResponse } from 'api/gen'
 import { CURRENT_DATE } from 'features/auth/fixtures/fixtures'
 import { logoutActions } from 'features/auth/helpers/useLogoutRoutine'
 import { ALL_OPTIONAL_COOKIES, COOKIES_BY_CATEGORY } from 'features/cookies/CookiesPolicy'
+import { CookieNameEnum } from 'features/cookies/enums'
 import {
   ACCEPT_ALL_COOKIES,
   REFUSE_ALL_COOKIES,
@@ -332,6 +333,38 @@ describe('Adjust activation events, journey of a young person', () => {
     })
 
     // Decision 11/12: an activation made while the cookies are refused is never counted
+    // A refusal interrupted before the markers were forgotten is applied again at the next launch
+    it('should forget the markers at launch when the recorded choice refuses Adjust', async () => {
+      mockProfileResponse(withoutCreditAt17)
+      await storage.saveObject('adjust_events', { alreadySeenWithoutCredit17: true })
+      await storage.saveObject('cookies', {
+        deviceId: 'journey-device-id',
+        choiceDatetime: CURRENT_DATE.toISOString(),
+        consent: REFUSE_ALL_COOKIES,
+      })
+      launchApp()
+      await settle()
+
+      expect((await readMarkers())?.alreadySeenWithoutCredit17).toBeUndefined()
+    })
+
+    // The video button of an offer changes no other choice, at the click as at the next launches
+    it('should keep the markers when the video cookie alone is recorded, without any refusal of Adjust', async () => {
+      mockProfileResponse(withoutCreditAt17)
+      const app = launchApp()
+      await waitForMarker('alreadySeenWithoutCredit17')
+      app.unmount()
+      await storage.clear('cookies')
+
+      mountCookiesBanner()
+      launchApp()
+      await settle()
+      await chooseCookies({ mandatory: [], accepted: [CookieNameEnum.VIDEO_PLAYBACK], refused: [] })
+      await settle()
+
+      expect((await readMarkers())?.alreadySeenWithoutCredit17).toBe(true)
+    })
+
     it('should send nothing when the cookies are refused at the activation, then accepted again', async () => {
       mountCookiesBanner()
       mockProfileResponse(withoutCreditAt17)

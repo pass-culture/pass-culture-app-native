@@ -81,19 +81,29 @@ describe('startTrackingAcceptedCookies', () => {
   })
 
   // Decision 11/12 (PC-44656): an activation made while the Adjust cookies are refused is never counted
-  it('should forget the Adjust seen without credit markers when Adjust cookies are not accepted', async () => {
+  it('should forget the Adjust seen without credit markers when Adjust cookies are refused', async () => {
     await storage.saveObject('adjust_events', {
       alreadySeenAsNotBeneficiary: true,
       alreadySeenWithoutCredit17: true,
     })
 
-    startTrackingAcceptedCookies([], true)
+    startTrackingAcceptedCookies([], true, [CookieNameEnum.ADJUST])
 
     await waitFor(async () =>
       expect(await storage.readObject('adjust_events')).toEqual({
         alreadySeenAsNotBeneficiary: true,
       })
     )
+  })
+
+  // The video button of an offer records the video cookie only: nobody refused Adjust
+  it('should keep the Adjust seen without credit markers when Adjust is neither accepted nor refused', async () => {
+    await storage.saveObject('adjust_events', { alreadySeenWithoutCredit17: true })
+
+    startTrackingAcceptedCookies([CookieNameEnum.VIDEO_PLAYBACK], true, [])
+    await act(async () => {})
+
+    expect(await storage.readObject('adjust_events')).toEqual({ alreadySeenWithoutCredit17: true })
   })
 
   it('should keep the Adjust seen without credit markers when Adjust cookies are accepted', async () => {

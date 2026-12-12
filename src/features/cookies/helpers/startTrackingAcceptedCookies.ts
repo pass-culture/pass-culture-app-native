@@ -30,7 +30,8 @@ export const resetHasLoggedAppThemeStatusForTests = () => {
 
 export const startTrackingAcceptedCookies = (
   acceptedCookies: Cookies,
-  calledBecauseOfNewConsents: boolean
+  calledBecauseOfNewConsents: boolean,
+  refusedCookies: Cookies = []
 ) => {
   const acceptedGoogleAnalytics = acceptedCookies.includes(CookieNameEnum.GOOGLE_ANALYTICS)
   if (acceptedGoogleAnalytics) void firebaseAnalytics.enableCollection()
@@ -48,8 +49,9 @@ export const startTrackingAcceptedCookies = (
     Adjust.initOrEnable(calledBecauseOfNewConsents)
   } else {
     Adjust.disable()
-    void forgetSeenWithoutCreditMarkers()
   }
+  // Only a refusal forgets them: Adjust is neither accepted nor refused after the video button of an offer
+  if (refusedCookies.includes(CookieNameEnum.ADJUST)) void forgetSeenWithoutCreditMarkers()
 
   const acceptedAlgoliaInsights = acceptedCookies.includes(CookieNameEnum.ALGOLIA_INSIGHTS)
   if (!acceptedAlgoliaInsights) void removeGeneratedStorageKey('algoliasearch-client-js')
