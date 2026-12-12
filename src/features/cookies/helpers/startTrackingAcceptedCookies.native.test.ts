@@ -10,7 +10,9 @@ import {
 import { Adjust } from 'libs/adjust/adjust'
 import { firebaseAnalytics } from 'libs/firebase/analytics/analytics'
 import { Batch, BatchPush } from 'libs/react-native-batch'
+import { storage } from 'libs/storage'
 import { logAppThemeStatus } from 'libs/styled/logAppThemeStatus'
+import { act, waitFor } from 'tests/utils'
 
 jest.mock('features/cookies/helpers/removeGeneratedStorageKey')
 const mockRemoveGeneratedStorageKey = removeGeneratedStorageKey as jest.Mock
@@ -76,6 +78,41 @@ describe('startTrackingAcceptedCookies', () => {
     startTrackingAcceptedCookies(COOKIES_BY_CATEGORY.essential, true)
 
     expect(Adjust.disable).toHaveBeenCalledTimes(1)
+  })
+
+  // Decision 11/12 (PC-44656): an activation made while the Adjust cookies are refused is never counted
+  it('should forget the Adjust seen without credit markers when Adjust cookies are refused', async () => {
+    await storage.saveObject('adjust_events', {
+      alreadySeenAsNotBeneficiary: true,
+      alreadySeenWithoutCredit17: true,
+    })
+
+    startTrackingAcceptedCookies([], true, [CookieNameEnum.ADJUST])
+
+    await waitFor(async () =>
+      expect(await storage.readObject('adjust_events')).toEqual({
+        alreadySeenAsNotBeneficiary: true,
+      })
+    )
+  })
+
+  // The video button of an offer records the video cookie only: nobody refused Adjust
+  it('should keep the Adjust seen without credit markers when Adjust is neither accepted nor refused', async () => {
+    await storage.saveObject('adjust_events', { alreadySeenWithoutCredit17: true })
+
+    startTrackingAcceptedCookies([CookieNameEnum.VIDEO_PLAYBACK], true, [])
+    await act(async () => {})
+
+    expect(await storage.readObject('adjust_events')).toEqual({ alreadySeenWithoutCredit17: true })
+  })
+
+  it('should keep the Adjust seen without credit markers when Adjust cookies are accepted', async () => {
+    await storage.saveObject('adjust_events', { alreadySeenWithoutCredit17: true })
+
+    startTrackingAcceptedCookies([CookieNameEnum.ADJUST], true)
+    await act(async () => {})
+
+    expect(await storage.readObject('adjust_events')).toEqual({ alreadySeenWithoutCredit17: true })
   })
 
   it('should enable Batch when Batch cookies are accepted', () => {

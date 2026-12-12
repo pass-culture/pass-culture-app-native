@@ -70,7 +70,87 @@ describe('AuthContext', () => {
     renderUseAuthContext()
 
     await waitFor(() =>
-      expect(spyUseAdjustBeneficiaryEvent).toHaveBeenCalledWith(nonBeneficiaryUserV2)
+      expect(spyUseAdjustBeneficiaryEvent).toHaveBeenCalledWith(
+        nonBeneficiaryUserV2,
+        true,
+        expect.any(Function)
+      )
+    )
+  })
+
+  // The profile restored from the cache at launch is not fresh until /me answers (Adjust seen without credit markers)
+  it('should tell useAdjustBeneficiaryEvent whether the profile comes from the cache or from /me', async () => {
+    await storage.saveString('access_token', 'access_token')
+    await saveRefreshToken('token')
+    mockServer.getApi<UserProfileResponse>('/v1/me', beneficiaryUserFromAPI)
+
+    renderHook(useAuthContext, {
+      wrapper: ({ children }) =>
+        reactQueryProviderHOC(
+          <NetInfoWrapper>
+            <AuthWrapper>{children}</AuthWrapper>
+          </NetInfoWrapper>,
+          (queryClient) =>
+            // updatedAt 0: a profile cached during a previous session
+            queryClient.setQueryData([QueryKeys.USER_PROFILE], nonBeneficiaryUserFromAPI, {
+              updatedAt: 0,
+            })
+        ),
+    })
+
+    await waitFor(() =>
+      expect(spyUseAdjustBeneficiaryEvent).toHaveBeenCalledWith(
+        beneficiaryUserV2,
+        true,
+        expect.any(Function)
+      )
+    )
+
+    expect(spyUseAdjustBeneficiaryEvent).toHaveBeenCalledWith(
+      nonBeneficiaryUserV2,
+      false,
+      expect.any(Function)
+    )
+    expect(spyUseAdjustBeneficiaryEvent).not.toHaveBeenCalledWith(
+      nonBeneficiaryUserV2,
+      true,
+      expect.any(Function)
+    )
+  })
+
+  it('should give useAdjustBeneficiaryEvent a refetch that loads the fresh profile from /me', async () => {
+    await storage.saveString('access_token', 'access_token')
+    await saveRefreshToken('token')
+    mockServer.getApi<UserProfileResponse>('/v1/me', beneficiaryUserFromAPI)
+
+    renderHook(useAuthContext, {
+      wrapper: ({ children }) =>
+        reactQueryProviderHOC(
+          <NetInfoWrapper>
+            <AuthWrapper>{children}</AuthWrapper>
+          </NetInfoWrapper>,
+          // cached a moment ago: not reloaded at launch
+          (queryClient) =>
+            queryClient.setQueryData([QueryKeys.USER_PROFILE], nonBeneficiaryUserFromAPI)
+        ),
+    })
+    await waitFor(() =>
+      expect(spyUseAdjustBeneficiaryEvent).toHaveBeenCalledWith(
+        nonBeneficiaryUserV2,
+        false,
+        expect.any(Function)
+      )
+    )
+
+    const refetchProfile = spyUseAdjustBeneficiaryEvent.mock.calls.at(-1)?.[2]
+    await act(async () => refetchProfile?.())
+
+    await waitFor(() =>
+      expect(spyUseAdjustBeneficiaryEvent).toHaveBeenCalledWith(
+        beneficiaryUserV2,
+        true,
+        expect.any(Function)
+      )
     )
   })
 

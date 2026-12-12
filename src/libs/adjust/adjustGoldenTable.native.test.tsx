@@ -12,6 +12,7 @@ import {
   disableDeferredDeeplinkOpeningMock,
   setAttConsentWaitingIntervalMock,
 } from '__mocks__/react-native-adjust'
+import { UserRole } from 'api/gen'
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
 import { UserStatusType } from 'features/auth/helpers/getStatusType'
 import * as BeneficiaryEvent from 'features/auth/helpers/useAdjustBeneficiaryEvent'
@@ -206,7 +207,24 @@ const freeBeneficiary = (birthDate: string): UserProfile => ({
   birthDate,
   creditType: UserCreditType.CREDIT_V3_FREE,
   statusType: UserStatusType.ELIGIBLE_AND_FREE_BENEFICIARY,
+  roles: [UserRole.FREE_BENEFICIARY],
 })
+
+// Beneficiary of the credit 17 (GRANT_17_18 deposit and UNDERAGE_BENEFICIARY role), 17 years old on NOW
+const credit17Beneficiary: UserProfile = {
+  ...beneficiaryUserV2,
+  birthDate: '2009-06-01',
+  creditType: UserCreditType.CREDIT_V3_17,
+  statusType: UserStatusType.ELIGIBLE_AND_BENEFICIARY,
+  roles: [UserRole.UNDERAGE_BENEFICIARY],
+}
+
+// Beneficiary of the credit 15-17 granted before the 2025 reform (GRANT_15_17 deposit), 16 years old on NOW
+const preReformUnderageBeneficiary: UserProfile = {
+  ...credit17Beneficiary,
+  birthDate: '2010-06-01',
+  creditType: UserCreditType.CREDIT_V2_15_17,
+}
 
 // A campaign link carries the Adjust tracker; a password reset link carries a token and must never reach Adjust
 const LINKS = {
@@ -220,19 +238,24 @@ let receiveLink: ((event: { url: string }) => void) | undefined
 
 type Cookies = ReturnType<typeof useCookies>
 
+// The golden steps load the fresh profile themselves (loadProfile without cached)
+const refetchProfile = () => undefined
+
 const App = ({
   homeId,
   user,
+  isFreshProfile,
   onCookies,
 }: {
   homeId: string
   user?: UserProfile
+  isFreshProfile: boolean
   onCookies: (cookies: Cookies) => void
 }) => {
   onCookies(useCookies())
   useAdjustDeeplinkAttribution()
   useSpectacleVivantAdjustEvents(homeId)
-  BeneficiaryEvent.useAdjustBeneficiaryEvent(user)
+  BeneficiaryEvent.useAdjustBeneficiaryEvent(user, isFreshProfile, refetchProfile)
   return null
 }
 
@@ -272,7 +295,9 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
     cookies = value
   }
   const homeId = given.spectacleVivantHome ? TESTING_SPECTACLE_VIVANT_HOME_ID : 'otherHomeId'
-  const { rerender } = render(reactQueryProviderHOC(<App homeId={homeId} onCookies={onCookies} />))
+  const { rerender } = render(
+    reactQueryProviderHOC(<App homeId={homeId} isFreshProfile={false} onCookies={onCookies} />)
+  )
   await settle()
   if (autoAnswer) await answerAllIsEnabled()
 
@@ -302,9 +327,16 @@ const runRow = async ({ given, steps }: GoldenRow): Promise<GoldenOutput> => {
           beneficiaryAgain: { ...beneficiaryUserV2 },
           freeBeneficiary15: freeBeneficiary('2011-06-01'),
           freeBeneficiary16: freeBeneficiary('2010-06-01'),
+          credit17: credit17Beneficiary,
+          credit17Again: { ...credit17Beneficiary },
+          preReformUnderage: preReformUnderageBeneficiary,
           notBeneficiary: nonBeneficiaryUserV2,
         }[step.profile]
-        rerender(reactQueryProviderHOC(<App homeId={homeId} user={user} onCookies={onCookies} />))
+        rerender(
+          reactQueryProviderHOC(
+            <App homeId={homeId} user={user} isFreshProfile={!step.cached} onCookies={onCookies} />
+          )
+        )
         break
       }
       case 'signup':

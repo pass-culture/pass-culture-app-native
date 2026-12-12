@@ -562,7 +562,11 @@ describe('useCookies', () => {
         renderUseCookies()
 
         await waitFor(() => {
-          expect(mockStartTrackingAcceptedCookies).toHaveBeenCalledWith(ALL_OPTIONAL_COOKIES, false)
+          expect(mockStartTrackingAcceptedCookies).toHaveBeenCalledWith(
+            ALL_OPTIONAL_COOKIES,
+            false,
+            []
+          )
         })
       })
 
@@ -600,7 +604,11 @@ describe('useCookies', () => {
       })
 
       await waitFor(() => {
-        expect(mockStartTrackingAcceptedCookies).toHaveBeenCalledWith(ALL_OPTIONAL_COOKIES, true)
+        expect(mockStartTrackingAcceptedCookies).toHaveBeenCalledWith(
+          ALL_OPTIONAL_COOKIES,
+          true,
+          []
+        )
       })
     })
   })

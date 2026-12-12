@@ -3,6 +3,7 @@ import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from '
 import { AuthContext } from 'features/auth/context/AuthContext'
 import { useAdjustBeneficiaryEvent } from 'features/auth/helpers/useAdjustBeneficiaryEvent'
 import { useConnectServicesRequiringUserId } from 'features/auth/helpers/useConnectServicesRequiringUserId'
+import { useIsFreshUserProfile } from 'features/auth/helpers/useIsFreshUserProfile'
 import { useUserProfileInfoQuery } from 'features/auth/queries/useUserProfileInfoQuery'
 import { navigateFromRef } from 'features/navigation/navigationRef'
 import { useAppStateChange } from 'libs/appState'
@@ -34,9 +35,16 @@ export const AuthWrapper = memo(function AuthWrapper({
     isLoading: isUserLoading,
   } = useUserProfileInfoQuery(isLoggedIn)
 
+  const isFreshUser = useIsFreshUserProfile()
+
   // The day backend will return new UserProfile type instead of UserProfileResponse,
   // It would be preferable to call logAdjustBeneficiaryEvent directly within queryfn of useUserProfileInfoQuery.
-  useAdjustBeneficiaryEvent(user)
+  // refetch ignores enabled: a logged out young person keeps the cached profile, and /me would answer {}.
+  // cancelRefetch false: a fetch already in progress (launch, focus) answers instead of being restarted
+  const refetchFreshUser = useCallback(() => {
+    if (isLoggedIn) void refetchUser({ cancelRefetch: false })
+  }, [isLoggedIn, refetchUser])
+  useAdjustBeneficiaryEvent(user, isFreshUser, refetchFreshUser)
 
   const readTokenAndConnectUser = useCallback(async () => {
     try {
