@@ -2,6 +2,7 @@ import React, { ComponentProps } from 'react'
 
 import { ReactionTypeEnum } from 'api/gen'
 import { EndedBookingListItemWrapper } from 'features/bookings/components/EndedBookingListItemWrapper'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { mockBuilder } from 'tests/mockBuilder'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent } from 'tests/utils'
@@ -11,6 +12,10 @@ const mockHandleShowReactionModal = jest.fn()
 const user = userEvent.setup()
 
 describe('EndedBookingListItemWrapper', () => {
+  beforeEach(() => {
+    setFeatureFlags()
+  })
+
   it('should display like button when user can react and has not reacted yet', () => {
     const booking = mockBuilder.endedBookingListItemResponse({ canReact: true, userReaction: null })
 
