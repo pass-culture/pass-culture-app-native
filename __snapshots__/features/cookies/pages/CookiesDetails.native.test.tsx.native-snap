@@ -28,8 +28,6 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
       }
     >
       <View
-        accessibilityLevel="h3"
-        accessibilityRole="header"
         style={
           {
             "alignItems": "center",
@@ -108,7 +106,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
             }
           >
             <Text
-              accessibilityLevel="h4"
+              accessibilityLevel="h2"
               accessibilityRole="header"
               style={
                 {
@@ -522,8 +520,6 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         </View>
       </View>
       <View
-        accessibilityLevel="h4"
-        accessibilityRole="header"
         style={
           {
             "alignItems": "center",
@@ -892,8 +888,6 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         </View>
       </View>
       <View
-        accessibilityLevel="h4"
-        accessibilityRole="header"
         style={
           {
             "alignItems": "center",
@@ -1262,8 +1256,6 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         </View>
       </View>
       <View
-        accessibilityLevel="h4"
-        accessibilityRole="header"
         style={
           {
             "alignItems": "center",
@@ -1635,8 +1627,6 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
           </View>
         </View>
         <View
-          accessibilityLevel="h4"
-          accessibilityRole="header"
           style={
             {
               "alignItems": "center",
@@ -1971,8 +1961,6 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
         </View>
       </View>
       <View
-        accessibilityLevel="h4"
-        accessibilityRole="header"
         style={
           {
             "alignItems": "center",

@@ -127,9 +127,11 @@ export const Accordion = ({
         'Accordéon',
         accordionStateDescription
       )
+  // On native, only the button is focusable: the heading role stays on its title text
+  const titleTextProps = setTextSemantic(isWeb ? 'span' : headingLevel)
   const headingProps: ViewProps & { 'aria-level'?: number } = isWeb
     ? { role: 'heading', 'aria-level': Number(headingLevel.slice(1)) }
-    : setTextSemantic(headingLevel)
+    : {}
 
   const AccordionButton = (
     <StyledTouchableOpacity
@@ -142,7 +144,7 @@ export const Accordion = ({
       {...focusProps}
       {...accessibilityProps}>
       <StyledTitleContainer nativeID={accordionLabelId} style={titleStyle}>
-        <Title>{title}</Title>
+        <Title {...titleTextProps}>{title}</Title>
         <StyledArrowAnimatedView
           style={{ transform: [{ rotateZ: arrowAngle }] }}
           testID="accordionArrow"
@@ -212,7 +214,7 @@ const StyledTouchableOpacity = styled(TouchableOpacity)<{
   ...customFocusOutline({ theme, isFocus }),
 }))
 
-const StyledTitle = styled(Typo.Title4).attrs(isWeb ? { accessibilityLevel: 'span' } : {})({
+const StyledTitle = styled(Typo.Title4)({
   flexShrink: 1,
 })
 
