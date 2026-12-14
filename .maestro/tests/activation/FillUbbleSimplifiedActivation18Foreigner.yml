@@ -1,0 +1,28 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - activation
+  - simplified18
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'UBBLE'
+        step: 'BENEFICIARY'
+        birth_date: '2008-12-07'
+        date_created: '2025-12-07'
+---
+- runFlow:
+    file: SetActivationSimplified18.yml
+
+- tapOn: 'Modifier mon adresse'
+
+- tapOn: 'Je ne réside pas en France'
+
+- assertVisible: 'Tu n’es pas éligible pour le moment'
+
+- tapOn: 'Revenir au catalogue'
+
+- assertVisible: 'Débloque tes 150 € Confirme tes informations'
+
+- runFlow: ../common/lifecycle/StopApp.yml

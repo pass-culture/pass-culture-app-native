@@ -1,0 +1,64 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - activation
+  - simplified18
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'DMS'
+        step: 'BENEFICIARY'
+        birth_date: '2008-12-07'
+        date_created: '2025-12-07'
+---
+- runFlow:
+    file: SetActivationSimplified18.yml
+
+- tapOn: 'Modifier mon adresse'
+
+- tapOn: 'Réinitialiser la recherche'
+
+- tapOn: 'Champs de texte - Indique ton code postal et choisis ta ville - Exemple : 75017'
+
+- inputText:
+    text: '67000'
+
+- tapOn: 'Proposition de ville 1 : Strasbourg'
+
+- tapOn: 'Continuer'
+
+- tapOn: 'Champs de texte - Recherche et sélectionne ton adresse - Exemple : 34 avenue de l’Opéra - Ton adresse ne doit pas contenir de caractères spéciaux ou n’être composée que d’espaces.'
+
+- inputText:
+    text: '34 avenue de l’Opéra'
+
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+
+- tapOn: 'Valider mon adresse'
+
+- assertVisible: '67000, Strasbourg'
+
+- assertVisible: '34 avenue de l’Opéra'
+
+- runFlow:
+    when:
+      visible: 'Je déclare que l’ensemble des informations ci-dessus sont correctes. - obligatoire'
+    commands:
+      - tapOn: 'Je déclare que l’ensemble des informations ci-dessus sont correctes. - obligatoire'
+
+- tapOn: 'Valider mon adresse'
+
+- assertVisible: '150 € viennent d’être crédités sur ton compte pass Culture'
+
+- tapOn: 'Fermer la modale' # Pop up "Fais tourner le bon plan"
+
+- assertVisible: '.*200 €.*'
+
+- assertVisible: 'Profite de ton crédit jusqu’au'
+
+- runFlow: ../common/lifecycle/StopApp.yml
