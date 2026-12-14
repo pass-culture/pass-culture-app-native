@@ -73,6 +73,7 @@ export enum RemoteStoreFeatureFlags {
   WIP_NEW_BOOKINGS_ENDED_ONGOING = 'wipNewBookingsEndedOngoing',
   WIP_NEW_CATEGORY_BLOCKS = 'wipNewCategoryBlocks',
   WIP_NEW_CATEGORY_BLOCKS_HOME = 'wipNewCategoryBlocksHome',
+  WIP_NEW_THEMATIC_SEARCH = 'wipNewThematicSearch',
   WIP_NEW_VISION_UI = 'wipNewVisionUi',
   WIP_REVIEW_TRIGGER_BOOKING = 'wipReviewTriggerBooking',
   WIP_REVIEW_TRIGGER_CREDIT = 'wipReviewTriggerCredit',

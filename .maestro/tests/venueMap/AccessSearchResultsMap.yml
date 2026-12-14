@@ -13,12 +13,23 @@ onFlowStart:
 - runFlow:
     commands:
       - assertVisible: 'Parcours les catégories'
+      # a category that stays on the search results page (Spectacles may open a Contentful thematic page)
       - scrollUntilVisible:
           element:
-            text: 'Catégorie Spectacles'
-      - tapOn: 'Catégorie Spectacles'
+            text: 'Catégorie Conférences et rencontres'
+      - tapOn: 'Catégorie Conférences et rencontres'
 
 - runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
+# Without results around the user position, the no-result page replaces the list and its map button
+- extendedWaitUntil:
+    visible: 'Voir la carte|Élargir la zone de recherche'
+    timeout: 15000
+- runFlow:
+    when:
+      visible: 'Élargir la zone de recherche'
+    commands:
+      - tapOn: 'Élargir la zone de recherche'
 
 - assertVisible: 'Voir la carte'
 - tapOn: 'Voir la carte'

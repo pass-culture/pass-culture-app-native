@@ -20,6 +20,7 @@ import { VenuePlaylist } from 'features/search/pages/SearchResults/components/Se
 import { BookPlaylists } from 'features/search/pages/ThematicSearch/Book/BookPlaylists'
 import { CinemaPlaylists } from 'features/search/pages/ThematicSearch/Cinema/CinemaPlaylists'
 import { ConcertsAndFestivalsPlaylists } from 'features/search/pages/ThematicSearch/ConcertsAndFestivals/ConcertsAndFestivalsPlaylists'
+import { ContentfulThematicSearch } from 'features/search/pages/ThematicSearch/ContentfulThematicSearch'
 import { FilmsPlaylists } from 'features/search/pages/ThematicSearch/Films/FilmsPlaylists'
 import { MusicPlaylists } from 'features/search/pages/ThematicSearch/Music/MusicPlaylists'
 import { ThematicSearchBar } from 'features/search/pages/ThematicSearch/ThematicSearchBar'
@@ -35,6 +36,9 @@ import {
   THEMATIC_SEARCH_ORIGIN_ID_BY_CATEGORY,
 } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
+import { getContentfulHomeId } from 'libs/contentful/contentfulHomeIdByCategory'
+import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { LocationMode } from 'libs/location/types'
 import {
@@ -59,6 +63,20 @@ const titles = PLACEHOLDER_DATA.searchGroups.reduce((previousValue, currentValue
 const ARTIST_PLAYLIST_TITLE = 'Les personnalités du moment'
 
 export const ThematicSearch: React.FC = () => {
+  const { params } = useRoute<UseRouteType<'ThematicSearch'>>()
+  const enableNewThematicSearch = useFeatureFlag(RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH)
+  const contentfulHomeId = enableNewThematicSearch
+    ? getContentfulHomeId(params?.offerCategories?.[0])
+    : undefined
+
+  return contentfulHomeId ? (
+    <ContentfulThematicSearch homeId={contentfulHomeId} />
+  ) : (
+    <AlgoliaThematicSearch />
+  )
+}
+
+const AlgoliaThematicSearch: React.FC = () => {
   const { params, name: currentView } = useRoute<UseRouteType<'ThematicSearch'>>()
 
   const isWeb = Platform.OS === 'web'

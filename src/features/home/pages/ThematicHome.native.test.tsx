@@ -17,7 +17,10 @@ import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import * as useGoBack from 'features/navigation/useGoBack'
 import * as useMapSubscriptionHomeIdsToThematic from 'features/subscription/helpers/useMapSubscriptionHomeIdsToThematic'
 import { SubscriptionTheme } from 'features/subscription/types'
+import { Adjust } from 'libs/adjust/adjust'
+import { adjustActions } from 'libs/adjust/store/adjustStore'
 import { analytics } from 'libs/analytics/provider'
+import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeolocPermissionState } from 'libs/location/location'
 import { LocationMode } from 'libs/location/types'
@@ -27,6 +30,7 @@ import {
   useLocationV2,
 } from 'libs/locationV2/location.store'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
+import { AdjustEvents } from 'shared/adjust/adjustEvents'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent } from 'tests/utils'
@@ -91,6 +95,9 @@ jest.unmock('react-native/Libraries/Animated/createAnimatedComponent')
 const modules = [formattedVenuesModule]
 
 jest.mock('libs/firebase/analytics/analytics')
+jest.mock('libs/adjust/adjust')
+
+const SPECTACLE_VIVANT_HOME_ID = '3g0blWv0UfxJC2XQ2KSkcG'
 
 const mockGoBack = jest.fn()
 const useGoBackSpy = jest.spyOn(useGoBack, 'useGoBack').mockReturnValue({
@@ -353,6 +360,39 @@ describe('ThematicHome', () => {
         moduleItemId: undefined,
         moduleListId: undefined,
       })
+    })
+  })
+
+  describe('adjust', () => {
+    const originalContentfulEnvironment = env.CONTENTFUL_ENVIRONMENT
+
+    beforeEach(() => {
+      env.CONTENTFUL_ENVIRONMENT = 'master'
+      adjustActions.setIsReady(true)
+    })
+
+    afterEach(() => {
+      env.CONTENTFUL_ENVIRONMENT = originalContentfulEnvironment
+    })
+
+    it('should log the spectacle vivant Adjust event on the spectacle vivant home', async () => {
+      mockUseHomepageData.mockReturnValueOnce({
+        ...mockUseFetchHomepageByIdQueryValue,
+        data: { ...highlightHeaderFixture, id: SPECTACLE_VIVANT_HOME_ID },
+      })
+      renderThematicHome()
+
+      await screen.findByText('Un sous-titre')
+
+      expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.SPECTACLE_VIVANT)
+    })
+
+    it('should not log the spectacle vivant Adjust event for another home', async () => {
+      renderThematicHome()
+
+      await screen.findByLabelText('Suivre le thème')
+
+      expect(Adjust.logEvent).not.toHaveBeenCalled()
     })
   })
 

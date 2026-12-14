@@ -80,14 +80,14 @@ describe('CategoriesList', () => {
   it('should navigate to search results with search params on press', async () => {
     render(<CategoriesList />)
 
-    await user.press(screen.getByText('Spectacles'.toUpperCase()))
+    await user.press(screen.getByText('Jeux et jeux vidéos'.toUpperCase()))
 
     expect(navigate).toHaveBeenCalledWith('TabNavigator', {
       params: {
         params: {
           searchId: 'testUuidV4',
           isFullyDigitalOffersCategory: false,
-          offerCategories: ['SPECTACLES'],
+          offerCategories: ['JEUX_JEUX_VIDEOS'],
         },
         screen: 'SearchResults',
       },

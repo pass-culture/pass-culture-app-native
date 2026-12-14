@@ -74,6 +74,9 @@ type GenericHomeBaseProps = {
   screenPerformance?: ScreenPerformance
   trackingOrigin: 'home' | 'search'
   homeId: string
+  // Set when the screen is already rendered inside a main landmark (e.g. the Search tab):
+  // GenericHome then renders neither its own main nor the web accessibility footer, which must stay out of main
+  isInsideMainLandmark?: boolean
 }
 
 export type GenericHomeProps = GenericHomeBaseProps &
@@ -190,10 +193,12 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   screenPerformance = ScreenPerformance.HOME,
   trackingOrigin = 'home',
   homeId,
+  isInsideMainLandmark = false,
   scrollMode = 'self',
   parentScrollHandlerRef,
 }) {
   const isHome = trackingOrigin === 'home'
+  const mainRole = isInsideMainLandmark ? undefined : AccessibilityRole.MAIN
   useMeasureScreenPerformanceWhenVisible(screenPerformance)
   useMarkScreenInteractive()
   const offersModulesData = useGetOffersDataQuery([
@@ -361,7 +366,7 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
             <Spacer.TabBar />
           </View>
         ) : (
-          <View accessibilityRole={AccessibilityRole.MAIN} onLayout={onContentSizeChange}>
+          <View accessibilityRole={mainRole} onLayout={onContentSizeChange}>
             {ListHeader}
             {modulesToDisplayHandlingVideoCarousel.map((item, index) => (
               <View key={keyExtractor(item, index)} testID="parentScrollHomeModule">
@@ -382,7 +387,7 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
   }
 
   const renderMainContent = () => (
-    <MainContainer accessibilityRole={AccessibilityRole.MAIN}>
+    <MainContainer accessibilityRole={mainRole}>
       <FlatListContainer
         ref={scrollRef}
         testID="homeBodyScrollView"
@@ -425,11 +430,12 @@ const OnlineHome: FunctionComponent<GenericHomeProps> = React.memo(function Onli
               hasShownAll={enrichedModules.length >= modules.length}
               isLandscape={isLandscape}
               footer={footer}
+              isEmbedded={isInsideMainLandmark}
             />
           </ScrollView>
         ) : (
           <FlatListContainer
-            accessibilityRole={AccessibilityRole.MAIN}
+            accessibilityRole={mainRole}
             ref={scrollRef}
             testID="homeBodyScrollView"
             onScroll={onScroll}

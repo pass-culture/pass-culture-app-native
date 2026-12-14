@@ -14,8 +14,11 @@ onFlowStart:
 - runFlow:
     commands:
       - assertVisible: 'Parcours les catégories'
-      - scroll
-      - tapOn: 'Catégorie Spectacles'
+      # a category that stays on the search results page (Spectacles may open a Contentful thematic page)
+      - scrollUntilVisible:
+          element:
+            text: 'Catégorie Conférences et rencontres'
+      - tapOn: 'Catégorie Conférences et rencontres'
 
 - tapOn: 'Voir tous les filtres : 1 filtre actif'
 - assertVisible: '.*Prix.*'
