@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-duplicate-enum-values */
+// The above rule is disabled because some roles does not exists in native but we use the
+// same enum in web and native hence we use 'none' to handle it. Therefore an error of
+// duplicate values won't be catch, be careful.
 export enum AccessibilityRole {
   ALERT = 'alert',
   BANNER = 'header',
