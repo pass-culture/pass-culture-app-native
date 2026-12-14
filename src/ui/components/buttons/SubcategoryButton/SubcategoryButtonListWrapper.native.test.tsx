@@ -43,11 +43,19 @@ describe('<SubcategoryButtonListWrapper/>', () => {
     expect(await screen.findByText('Romans et littérature')).toBeOnTheScreen()
   })
 
-  it('should display "Tout parcourir" header with a "Voir tout" button', async () => {
+  it('should display the given title with a "Voir tout" button', async () => {
     await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
 
-    expect(await screen.findByText('Tout parcourir')).toBeOnTheScreen()
+    expect(await screen.findByText('Explorer les livres')).toBeOnTheScreen()
     expect(screen.getByText('Voir tout')).toBeOnTheScreen()
+  })
+
+  it('should label the "Voir tout" button with the list title', async () => {
+    await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
+
+    expect(
+      await screen.findByLabelText('Voir tout pour la sélection Explorer les livres')
+    ).toBeOnTheScreen()
   })
 
   it('should navigate directly to ThematicSearchSubcategories when pressing "Voir tout"', async () => {
@@ -67,7 +75,7 @@ describe('<SubcategoryButtonListWrapper/>', () => {
 
     expect(analytics.logClickSeeAll).toHaveBeenCalledWith({
       type: 'categories',
-      moduleName: 'Tout parcourir',
+      moduleName: 'Explorer les livres',
       from: 'thematicsearch',
     })
   })
@@ -109,4 +117,8 @@ describe('<SubcategoryButtonListWrapper/>', () => {
 })
 
 const renderSubcategoryButtonListWrapper = (offerCategory: ThematicSearchCategories) =>
-  renderAsync(reactQueryProviderHOC(<SubcategoryButtonListWrapper offerCategory={offerCategory} />))
+  renderAsync(
+    reactQueryProviderHOC(
+      <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Explorer les livres" />
+    )
+  )

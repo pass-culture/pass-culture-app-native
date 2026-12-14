@@ -234,7 +234,9 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   const content = offerCategory ? (
     <React.Fragment>
-      <SubcategoryButtonListWrapper offerCategory={offerCategory} />
+      <SubcategoryButtonListContainer>
+        <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
+      </SubcategoryButtonListContainer>
 
       <StyledHorizontalArtistsPlaylist
         artists={data?.artists || []}
@@ -313,6 +315,10 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   return thematicSearch
 }
+
+const SubcategoryButtonListContainer = styled.View(({ theme }) => ({
+  marginTop: theme.designSystem.size.spacing.xl,
+}))
 
 const StyledHorizontalArtistsPlaylist = styled(HorizontalArtistsPlaylist)(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xl,

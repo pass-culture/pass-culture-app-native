@@ -18,6 +18,7 @@ import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
 type SubcategoryButtonListProps = {
   subcategoryButtonContent: SubcategoryButtonItem[]
+  title: string
   seeAllNavigateTo?: InternalNavigationProps['navigateTo']
   onBeforeSeeAllNavigate?: VoidFunction
   enableNewSubcategoryBlocks?: boolean
@@ -25,6 +26,7 @@ type SubcategoryButtonListProps = {
 
 export const SubcategoryButtonList: React.FC<SubcategoryButtonListProps> = ({
   subcategoryButtonContent,
+  title,
   seeAllNavigateTo,
   onBeforeSeeAllNavigate,
   enableNewSubcategoryBlocks,
@@ -52,6 +54,7 @@ export const SubcategoryButtonList: React.FC<SubcategoryButtonListProps> = ({
       return (
         <View>
           <Header
+            title={title}
             shouldDisplaySeeAllButton={shouldDisplaySeeAllButton}
             seeAllNavigateTo={seeAllNavigateTo}
             onBeforeSeeAllNavigate={onBeforeSeeAllNavigate}
@@ -79,6 +82,7 @@ export const SubcategoryButtonList: React.FC<SubcategoryButtonListProps> = ({
     return (
       <View>
         <Header
+          title={title}
           shouldDisplaySeeAllButton={shouldDisplaySeeAllButton}
           seeAllNavigateTo={seeAllNavigateTo}
           onBeforeSeeAllNavigate={onBeforeSeeAllNavigate}
@@ -116,6 +120,7 @@ export const SubcategoryButtonList: React.FC<SubcategoryButtonListProps> = ({
   return (
     <View>
       <Header
+        title={title}
         shouldDisplaySeeAllButton={false}
         seeAllNavigateTo={seeAllNavigateTo}
         onBeforeSeeAllNavigate={onBeforeSeeAllNavigate}
@@ -137,18 +142,20 @@ export const SubcategoryButtonList: React.FC<SubcategoryButtonListProps> = ({
 }
 
 type HeaderProps = {
+  title: string
   shouldDisplaySeeAllButton: boolean
   seeAllNavigateTo?: InternalNavigationProps['navigateTo']
   onBeforeSeeAllNavigate?: VoidFunction
 }
 
 const Header = ({
+  title,
   shouldDisplaySeeAllButton,
   seeAllNavigateTo,
   onBeforeSeeAllNavigate,
 }: HeaderProps) => (
   <HeaderContainer>
-    <Typo.Title4 {...setTextSemantic('h2')}>Tout parcourir</Typo.Title4>
+    <Typo.Title4 {...setTextSemantic('h2')}>{title}</Typo.Title4>
     {shouldDisplaySeeAllButton && seeAllNavigateTo ? (
       <InternalTouchableLink
         as={Button}
@@ -157,7 +164,7 @@ const Header = ({
         wording="Voir tout"
         variant="tertiary"
         size="small"
-        accessibilityLabel="Voir tout pour la sélection Tout parcourir"
+        accessibilityLabel={`Voir tout pour la sélection ${title}`}
       />
     ) : null}
   </HeaderContainer>
@@ -169,7 +176,6 @@ const HeaderContainer = styled.View(({ theme }) => ({
   justifyContent: 'space-between',
   gap: theme.designSystem.size.spacing.m,
   marginHorizontal: theme.designSystem.size.spacing.xl,
-  marginTop: theme.designSystem.size.spacing.xl,
 }))
 
 const SingleRowContainer = styled.View(({ theme }) => ({

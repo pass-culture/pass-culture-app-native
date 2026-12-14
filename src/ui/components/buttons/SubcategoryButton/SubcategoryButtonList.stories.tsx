@@ -26,6 +26,7 @@ type Story = StoryObj<typeof SubcategoryButtonList>
 export const Default: Story = {
   render: (props) => <SubcategoryButtonList {...props} />,
   args: {
+    title: 'Tout parcourir',
     subcategoryButtonContent: [
       createSubcategoryButtonItem(
         'Société & Politique',

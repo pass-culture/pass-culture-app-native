@@ -47,11 +47,7 @@ jest.mock('libs/firebase/analytics/analytics')
 
 describe('<SubcategoryButtonList/>', () => {
   it('should render SubcategoryButtonList', async () => {
-    render(
-      reactQueryProviderHOC(
-        <SubcategoryButtonList subcategoryButtonContent={subcategoryButtonContent} />
-      )
-    )
+    renderSubcategoryButtonList(subcategoryButtonContent)
 
     expect(await screen.findByText('Romans et littérature')).toBeOnTheScreen()
   })
@@ -73,6 +69,7 @@ const renderSubcategoryButtonList = (content: SubcategoryButtonItem[]) =>
   render(
     reactQueryProviderHOC(
       <SubcategoryButtonList
+        title="Tout parcourir"
         subcategoryButtonContent={content}
         seeAllNavigateTo={{
           screen: 'ThematicSearchSubcategories',
