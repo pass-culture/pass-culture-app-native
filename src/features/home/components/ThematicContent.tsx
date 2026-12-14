@@ -16,7 +16,6 @@ import { Introduction } from 'features/home/components/headers/highlightThematic
 import { HighlightThematicHomeHeader } from 'features/home/components/headers/HighlightThematicHomeHeader'
 import { ThematicHomeHeader } from 'features/home/components/headers/ThematicHomeHeader'
 import { GenericHome } from 'features/home/pages/GenericHome'
-import { useSpectacleVivantAdjustEvents } from 'features/home/pages/helpers/useSpectacleVivantAdjustEvents'
 import { Homepage, ThematicHeader, ThematicHeaderType } from 'features/home/types'
 import { LocationWidgetBadge } from 'features/location/components/LocationWidgetBadge'
 import { ScreenOrigin } from 'features/location/enums'
@@ -47,7 +46,6 @@ export const ThematicContent: FunctionComponent<Props> = ({
   isInsideMainLandmark,
   videoModuleId,
 }) => {
-  useSpectacleVivantAdjustEvents(homeId)
   const userLocation = useUserLocation()
 
   const { onScroll, headerTransition, gradientTranslation, viewTranslation, imageAnimatedHeight } =

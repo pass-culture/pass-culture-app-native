@@ -3,6 +3,7 @@ import React, { FunctionComponent, useEffect } from 'react'
 
 import { useGetHomepageById } from 'features/home/api/useHomepageData'
 import { ThematicContent } from 'features/home/components/ThematicContent'
+import { useSpectacleVivantAdjustEvents } from 'features/home/pages/helpers/useSpectacleVivantAdjustEvents'
 import { ScreenOrigin } from 'features/location/enums'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
@@ -34,6 +35,7 @@ export const ThematicHome: FunctionComponent = () => {
   // if homepage fails to be fetched, `homeId` should not be `requestHomeId`, it would mislead tracker's data
   const homepage = useGetHomepageById(requestHomeId)
   const { id: homeId } = homepage
+  useSpectacleVivantAdjustEvents(homeId)
   const { setLocationMode: setSelectedLocationMode, setPlace } = locationActions
 
   useEffect(

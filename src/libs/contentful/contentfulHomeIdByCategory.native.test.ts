@@ -42,9 +42,9 @@ describe('contentfulHomeIdByCategory', () => {
     env.CONTENTFUL_ENVIRONMENT = 'master'
 
     expect(getContentfulCategories()).toEqual([
-      SearchGroupNameEnumv2.SPECTACLES,
-      SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES,
       SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS,
+      SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES,
+      SearchGroupNameEnumv2.SPECTACLES,
     ])
   })
 })

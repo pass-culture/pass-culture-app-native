@@ -26,4 +26,4 @@ export const getContentfulHomeId = (category?: SearchGroupNameEnumv2): string | 
   category ? getHomeIdByCategory()[category] : undefined
 
 export const getContentfulCategories = (): SearchGroupNameEnumv2[] =>
-  Object.keys(getHomeIdByCategory()) as SearchGroupNameEnumv2[]
+  Object.values(SearchGroupNameEnumv2).filter((category) => !!getContentfulHomeId(category))

@@ -16,6 +16,8 @@ import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQue
 import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { useTopArtistsPlaylistQuery } from 'features/search/queries/useTopArtistsPlaylistQuery/useTopArtistsPlaylistQuery'
 import { BooksNativeCategoriesEnum, SearchState, SearchView } from 'features/search/types'
+import { Adjust } from 'libs/adjust/adjust'
+import { adjustActions } from 'libs/adjust/store/adjustStore'
 import { analytics } from 'libs/analytics/provider'
 import { CONTENTFUL_BASE_URL } from 'libs/contentful/constants'
 import { homepageEntriesAPIResponse } from 'libs/contentful/fixtures/homepageEntriesAPIResponse'
@@ -32,6 +34,7 @@ import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent } from 'tests/utils'
 
 jest.mock('libs/firebase/analytics/analytics')
+jest.mock('libs/adjust/adjust')
 
 const mockUseRemoteConfigQuery = jest.fn(() => ({
   data: { displayNewSearchHeader: false },
@@ -390,6 +393,17 @@ describe('<ThematicSearch/>', () => {
       await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)
 
       expect(screen.getByLabelText(/Ouvrir la modale de localisation/)).toBeOnTheScreen()
+    })
+
+    it('should not log the spectacle vivant Adjust event, reserved to the thematic home', async () => {
+      adjustActions.setIsReady(true)
+      mockContentfulHome('3g0blWv0UfxJC2XQ2KSkcG')
+      mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      await screen.findByText(CONTENTFUL_HEADER_SUBTITLE)
+
+      expect(Adjust.logEvent).not.toHaveBeenCalled()
     })
 
     it('should display the search page when the contentful home is not configured for the current environment', async () => {
