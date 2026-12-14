@@ -287,13 +287,13 @@ exports[`ThematicHome should render correctly 1`] = `
               }
             >
               <View
-                customHeight={72}
-                enable={true}
+                height={8}
                 style={
                   {
-                    "height": 72,
+                    "height": 8,
                   }
                 }
+                testID="homeBottomSpacer"
               />
             </View>
           </View>

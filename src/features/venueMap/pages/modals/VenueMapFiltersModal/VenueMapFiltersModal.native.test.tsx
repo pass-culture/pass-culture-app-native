@@ -1,9 +1,13 @@
 import React from 'react'
-import { View } from 'react-native'
+import { Platform, View } from 'react-native'
 
 import { VenueMapFiltersModal } from 'features/venueMap/pages/modals/VenueMapFiltersModal/VenueMapFiltersModal'
 import { venuesFilterActions } from 'features/venueMap/store/venuesFilterStore'
 import { render, screen, userEvent } from 'tests/utils'
+import { theme } from 'theme'
+
+// Mocked safe area insets value, see __mocks__/react-native-safe-area-context.ts
+const SAFE_AREA_INSET = 16
 
 const mockHandleOnClose = jest.fn()
 const mockHandleGoBack = jest.fn()
@@ -83,4 +87,48 @@ describe('<VenueMapFiltersModal />', () => {
 
     expect(mockResetFilters).toHaveBeenCalledTimes(1)
   })
+
+  describe('system bars spacing', () => {
+    const originalPlatform = Platform.OS
+
+    afterEach(() => {
+      Platform.OS = originalPlatform
+    })
+
+    it('should keep header and buttons clear of the system bars on Android', () => {
+      Platform.OS = 'android'
+
+      renderVenueMapFiltersModal()
+
+      expect(screen.getByTestId('venueMapFiltersHeader')).toHaveStyle({
+        paddingTop: SAFE_AREA_INSET,
+      })
+      expect(screen.getByTestId('venueMapFiltersButtons')).toHaveStyle({
+        paddingBottom: theme.modal.spacing.SM + SAFE_AREA_INSET,
+      })
+    })
+
+    it('should not add safe area spacing on iOS', () => {
+      Platform.OS = 'ios'
+
+      renderVenueMapFiltersModal()
+
+      expect(screen.getByTestId('venueMapFiltersHeader')).toHaveStyle({ paddingTop: 0 })
+      expect(screen.getByTestId('venueMapFiltersButtons')).toHaveStyle({
+        paddingBottom: theme.modal.spacing.MD,
+      })
+    })
+  })
 })
+
+const renderVenueMapFiltersModal = () =>
+  render(
+    <VenueMapFiltersModal
+      titleId="uuid"
+      title="Filtres"
+      shouldDisplayBackButton
+      shouldDisplayCloseButton
+      handleOnClose={mockHandleOnClose}>
+      <View />
+    </VenueMapFiltersModal>
+  )

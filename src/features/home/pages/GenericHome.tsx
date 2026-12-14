@@ -1,5 +1,14 @@
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs'
 import { useScrollToTop } from '@react-navigation/native'
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  FunctionComponent,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -45,6 +54,7 @@ import { ScrollToTopButton } from 'ui/components/ScrollToTopButton'
 import { Spinner } from 'ui/components/Spinner'
 import { Page } from 'ui/pages/Page'
 import { Spacer } from 'ui/theme'
+import { useCustomSafeInsets } from 'ui/theme/useCustomSafeInsets'
 
 import { createInMemoryScreenSeenCountTriggerStorage } from '../api/inMemoryScreenSeenTriggerStorage'
 import { getScreenSeenCount, ScreenSeenCount } from '../helpers/getScreenSeenCount'
@@ -122,17 +132,29 @@ const FooterComponent = ({
     return (
       <FooterContainer>
         <Spinner testID="spinner" />
-        <Spacer.TabBar />
+        <HomeBottomSpacer />
       </FooterContainer>
     )
   }
   return (
     <SpacerTabBarContainer isLandscape={isLandscape}>
       {footer}
-      <Spacer.TabBar />
+      <HomeBottomSpacer />
     </SpacerTabBarContainer>
   )
 }
+
+const HomeBottomSpacer = () => {
+  const { bottom, tabBarHeight } = useCustomSafeInsets()
+  const { showTabBar } = useTheme()
+  // Homes outside the tab navigator (ThematicHome) have no tab bar to keep clear of, only the system bar
+  const isInTabNavigator = useContext(BottomTabBarHeightContext) !== undefined
+  const tabBarSpace = showTabBar ? tabBarHeight : 0
+
+  return <BottomSpace testID="homeBottomSpacer" height={isInTabNavigator ? tabBarSpace : bottom} />
+}
+
+const BottomSpace = styled.View<{ height: number }>(({ height }) => ({ height }))
 
 const StyledFooter = styled.View(({ theme }) => ({
   paddingTop: theme.designSystem.size.spacing.s,

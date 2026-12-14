@@ -13,4 +13,5 @@ export const createBottomTabNavigator = (config?: unknown) => {
   if (config) return { Navigator, Screen, Group, config, getComponent: () => Navigator }
   return { Navigator, Screen }
 }
-export const BottomTabBarHeightContext = createContext({ height: 0 })
+// Same default as the library: undefined outside a bottom tab navigator
+export const BottomTabBarHeightContext = createContext<number | undefined>(undefined)

@@ -1,5 +1,6 @@
 import React, { FunctionComponent, PropsWithChildren } from 'react'
 import { Platform, ScrollView } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import styled from 'styled-components/native'
 
 import { FilterPageButtons } from 'features/search/components/FilterPageButtons/FilterPageButtons'
@@ -26,10 +27,13 @@ export const VenueMapFiltersModal: FunctionComponent<Props> = ({
   children,
 }) => {
   const { reset } = venuesFilterActions
+  const { top, bottom } = useSafeAreaInsets()
+  // On Android, the modal is displayed full screen behind the system bars (edge-to-edge)
+  const isAndroid = Platform.OS === 'android'
 
   return (
     <React.Fragment>
-      <HeaderContainer>
+      <HeaderContainer testID="venueMapFiltersHeader" topInset={isAndroid ? top : 0}>
         <SearchCustomModalHeader
           titleId={titleId}
           title={title}
@@ -40,7 +44,7 @@ export const VenueMapFiltersModal: FunctionComponent<Props> = ({
         />
       </HeaderContainer>
       <StyledScrollView>{children}</StyledScrollView>
-      <ButtonsContainer>
+      <ButtonsContainer testID="venueMapFiltersButtons" bottomInset={isAndroid ? bottom : 0}>
         <FilterPageButtons
           onResetPress={reset}
           onSearchPress={handleOnClose}
@@ -51,10 +55,11 @@ export const VenueMapFiltersModal: FunctionComponent<Props> = ({
   )
 }
 
-const HeaderContainer = styled.View({
+const HeaderContainer = styled.View<{ topInset: number }>(({ topInset }) => ({
   flexDirection: 'row',
   width: '100%',
-})
+  paddingTop: topInset,
+}))
 
 const StyledScrollView = styled(ScrollView)(({ theme }) => ({
   width: '100%',
@@ -62,6 +67,7 @@ const StyledScrollView = styled(ScrollView)(({ theme }) => ({
   paddingHorizontal: theme.modal.spacing.MD,
 }))
 
-const ButtonsContainer = styled.View(({ theme }) => ({
-  paddingBottom: Platform.OS === 'ios' ? theme.modal.spacing.MD : theme.modal.spacing.SM,
+const ButtonsContainer = styled.View<{ bottomInset: number }>(({ theme, bottomInset }) => ({
+  paddingBottom:
+    (Platform.OS === 'ios' ? theme.modal.spacing.MD : theme.modal.spacing.SM) + bottomInset,
 }))

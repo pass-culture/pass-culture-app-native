@@ -1,13 +1,17 @@
 import React, { useEffect, useId } from 'react'
-import { AccessibilityInfo } from 'react-native'
+import { AccessibilityInfo, Platform } from 'react-native'
 
 import { SearchSuggestionsAnnouncer } from 'features/search/components/SearchSuggestionsStatus/SearchSuggestionsAnnouncer'
 import { mockedSearchHistory } from 'features/search/fixtures/mockedSearchHistory'
 import { useSearchSuggestionsAccessibility } from 'features/search/helpers/useSearchSuggestionsAccessibility'
 import { SuggestionsSnapshot } from 'features/search/store/searchSuggestionsAccessibility.store'
-import { act, render } from 'tests/utils'
+import { act, render, screen } from 'tests/utils'
+import { theme } from 'theme'
 
 import { SearchSuggestions } from './SearchSuggestions'
+
+// Mocked safe area insets value, see __mocks__/react-native-safe-area-context.ts
+const SAFE_AREA_BOTTOM_INSET = 16
 
 let mockOffers: SuggestionsSnapshot
 let mockVenues: SuggestionsSnapshot
@@ -99,6 +103,31 @@ function Search({
     </React.Fragment>
   )
 }
+
+describe('SearchSuggestions bottom spacing', () => {
+  const originalPlatform = Platform.OS
+
+  beforeEach(() => {
+    mockOffers = { query: 'manga', itemKeys: ['offer-1'] }
+    mockVenues = { query: 'manga', itemKeys: ['venue-1'] }
+    mockArtists = { query: 'manga', itemKeys: [] }
+  })
+
+  afterEach(() => {
+    Platform.OS = originalPlatform
+  })
+
+  it('should keep the last suggestion above the tab bar and the Android system bar', () => {
+    Platform.OS = 'android'
+
+    render(<Search />)
+
+    expect(screen.getByTestId('searchSuggestionsContent')).toHaveStyle({
+      paddingBottom:
+        theme.tabBar.height + SAFE_AREA_BOTTOM_INSET + theme.designSystem.size.spacing.m,
+    })
+  })
+})
 
 describe('SearchSuggestions announcements', () => {
   beforeEach(() => {
