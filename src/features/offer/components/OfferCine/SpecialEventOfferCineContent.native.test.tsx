@@ -10,12 +10,8 @@ import { OfferCTAProvider } from 'features/offer/components/OfferContent/OfferCT
 import { offersStocksResponseSnap } from 'features/offer/fixtures/offersStocksResponse'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode, Position } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { getDates } from 'shared/date/getDates'
 import { mockBuilder } from 'tests/mockBuilder'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -84,7 +80,7 @@ describe('SpecialEventOfferCineContent', () => {
   })
 
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition(mockUserLocation)
     navigate.mockClear()

@@ -10,8 +10,8 @@ import { useSearchArtistsQuery } from 'features/search/queries/useSearchArtists/
 import { FetchSearchResultsArgs } from 'features/search/types'
 import { logClickOnArtist } from 'libs/algolia/analytics/logClickOnArtist'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { defaultLocationState, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent } from 'tests/utils'
 
@@ -41,7 +41,7 @@ const searchFilters: FetchSearchResultsArgs = {
 describe('<ArtistsPlaylist />', () => {
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     mockUseSearchArtistsQuery.mockReturnValue({
       data: {
         artists: [

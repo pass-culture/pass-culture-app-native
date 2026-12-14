@@ -8,12 +8,8 @@ import { useGetStepperInfoQuery } from 'features/identityCheck/queries/useGetSte
 import { beneficiaryUser, nonBeneficiaryUser } from 'fixtures/user'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { useGetDepositAmountsByAge } from 'shared/user/useGetDepositAmountsByAge'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { renderHook, act } from 'tests/utils'
@@ -64,7 +60,7 @@ mockDepositAmounts.mockReturnValue('150\u00a0€')
 
 describe('useActivationBanner', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.EVERYWHERE)
     locationActions.setPermissionState(GeolocPermissionState.GRANTED)
   })

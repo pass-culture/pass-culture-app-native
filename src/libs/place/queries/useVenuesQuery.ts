@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { fetchVenues } from 'libs/algolia/fetchAlgolia/fetchVenues/fetchVenues'
-import { LocationMode } from 'libs/location/types'
 import {
   useLocationConfiguration,
   useLocationMode,
   useUserLocation,
-} from 'libs/locationV2/location.store'
+} from 'libs/location/location.store'
+import { LocationMode } from 'libs/location/types'
 import { QueryKeys } from 'libs/queryKeys'
 
 const STALE_TIME_VENUES = 5 * 60 * 1000

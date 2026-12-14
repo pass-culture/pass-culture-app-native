@@ -4,11 +4,7 @@ import { VenueListItem } from 'features/offer/components/VenueSelectionList/Venu
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
 import { requestGeolocPermission as requestOSGeolocPermission } from 'libs/location/geolocation/requestGeolocPermission/requestGeolocPermission'
-import {
-  defaultLocationState,
-  locationSelectors,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
+import { defaultLocationState, locationSelectors, useLocation } from 'libs/location/location.store'
 import { render, screen, userEvent, waitFor } from 'tests/utils'
 
 import { VenueSelectionModal } from './VenueSelectionModal'
@@ -18,7 +14,7 @@ jest.mock('libs/firebase/analytics/analytics')
 jest.mock('libs/location/geolocation/requestGeolocPermission/requestGeolocPermission')
 const mockRequestOSGeolocPermission = jest.mocked(requestOSGeolocPermission)
 
-jest.mock('libs/locationV2/syncLocation')
+jest.mock('libs/location/syncLocation')
 
 jest.mock('features/navigation/navigationRef', () => ({
   navigationRef: { navigate: jest.fn() },
@@ -37,7 +33,7 @@ jest.useFakeTimers()
 describe('<VenueSelectionModal />', () => {
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   const items: VenueListItem[] = [

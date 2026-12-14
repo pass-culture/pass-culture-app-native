@@ -4,7 +4,7 @@ import { useSearch } from 'features/search/context/SearchWrapper'
 import { useVenueSearchParameters } from 'features/venue/helpers/useVenueSearchParameters'
 import { useVenueQuery } from 'features/venue/queries/useVenueQuery'
 import { useTransformOfferHits } from 'libs/algolia/fetchAlgolia/transformOfferHit'
-import { useUserLocation, useLocationMode } from 'libs/locationV2/location.store'
+import { useUserLocation, useLocationMode } from 'libs/location/location.store'
 import { useVenueOffersQuery } from 'queries/venue/useVenueOffersQuery'
 import { OffersVenue, VerticalPlaylistOffersData } from 'shared/verticalPlaylist/types'
 

@@ -3,12 +3,8 @@ import { mockedAlgoliaOffersWithSameArtistResponse } from 'libs/algolia/fixtures
 import { remoteConfigResponseFixture } from 'libs/firebase/remoteConfig/fixtures/remoteConfigResponse.fixture'
 import * as useRemoteConfigQueryAPI from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { DEFAULT_REMOTE_CONFIG } from 'libs/firebase/remoteConfig/remoteConfig.constants'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode, Position } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { renderHook, waitFor } from 'tests/utils'
 
@@ -40,7 +36,7 @@ describe('useArtistResultsQuery', () => {
   })
 
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setGeolocPosition(mockUserLocation)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
   })

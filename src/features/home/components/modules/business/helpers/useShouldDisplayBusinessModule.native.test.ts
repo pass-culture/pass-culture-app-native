@@ -1,11 +1,7 @@
 import { useShouldDisplayBusinessModule } from 'features/home/components/modules/business/helpers/useShouldDisplayBusinessModule'
 import { LocationCircleArea } from 'features/home/types'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { GeoCoordinates, LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { renderHook } from 'tests/utils'
 
 const DEFAULT_POSITION: GeoCoordinates = { latitude: 2, longitude: 40 }
@@ -26,7 +22,7 @@ describe('showBusinessModule()', () => {
   afterEach(jest.resetAllMocks)
 
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   it.each`

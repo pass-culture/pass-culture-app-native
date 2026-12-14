@@ -1,14 +1,14 @@
 import React from 'react'
 
 import { LocationModal } from 'features/location/components/LocationModal'
+import { locationActions } from 'libs/location/location.store'
+import { locationModalSelectors } from 'libs/location/locationModal.store'
+import { requestGeolocPermission } from 'libs/location/requestGeolocPermission'
 import { LocationMode } from 'libs/location/types'
-import { locationActions } from 'libs/locationV2/location.store'
-import { locationModalSelectors } from 'libs/locationV2/locationModal.store'
-import { requestGeolocPermission } from 'libs/locationV2/requestGeolocPermission'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent, within } from 'tests/utils/web'
 
-jest.mock('libs/locationV2/requestGeolocPermission')
+jest.mock('libs/location/requestGeolocPermission')
 jest.mock('ui/theme/customFocusOutline/customFocusOutline')
 
 const mockRequestPermission = jest.mocked(requestGeolocPermission)

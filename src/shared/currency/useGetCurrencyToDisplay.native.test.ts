@@ -2,12 +2,8 @@ import { CurrencyEnum } from 'api/gen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { beneficiaryUser } from 'fixtures/user'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { renderHook } from 'tests/utils'
 
 import { useGetCurrencyToDisplay } from './useGetCurrencyToDisplay'
@@ -21,7 +17,7 @@ const mockUseAuthContext = jest.mocked(useAuthContext)
 describe('useGetCurrencyToDisplay', () => {
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     mockUseAuthContext.mockReturnValue({
       isLoggedIn: true,
       user: undefined,

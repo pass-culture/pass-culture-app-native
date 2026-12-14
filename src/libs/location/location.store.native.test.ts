@@ -10,7 +10,7 @@ import {
   defaultLocationState,
   locationActions,
   locationSelectors,
-  useLocationV2,
+  useLocation,
 } from './location.store'
 
 const position: GeoCoordinates = { latitude: 48.8566, longitude: 2.3522 }
@@ -34,7 +34,7 @@ type PersistedLocationState = Pick<
 
 describe('locationStore', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     jest.mocked(firebaseAnalytics.setDefaultEventParameters).mockClear()
   })
 
@@ -327,7 +327,7 @@ describe('locationStore', () => {
 })
 
 const getLocationPartialize = () => {
-  const { persist } = useLocationV2 as typeof useLocationV2 & {
+  const { persist } = useLocation as typeof useLocation & {
     persist: {
       getOptions: () => PersistOptions<LocationState, PersistedLocationState>
     }

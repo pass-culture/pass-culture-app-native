@@ -13,8 +13,8 @@ import { subscribeToSearchDeeplinkLocation } from 'features/search/helpers/subsc
 import { loadSearchFiltersFromUrl } from 'features/search/store/loadSearchFiltersFromUrl'
 import { searchStore } from 'features/search/store/search.store'
 import { SearchState } from 'features/search/types'
+import { useLocationConfiguration, useLocationMode, usePlace } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { useLocationConfiguration, useLocationMode, usePlace } from 'libs/locationV2/location.store'
 
 export interface ISearchContext {
   searchState: SearchState

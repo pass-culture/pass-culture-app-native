@@ -4,12 +4,8 @@ import React from 'react'
 import { navigate } from '__mocks__/@react-navigation/native'
 import { LocationWidgetBadge } from 'features/location/components/LocationWidgetBadge'
 import { ScreenOrigin } from 'features/location/enums'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationLabel, LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { act, render, screen, userEvent } from 'tests/utils'
 
 jest.mock('features/search/context/SearchWrapper', () => ({
@@ -24,7 +20,7 @@ jest.useFakeTimers()
 
 describe('LocationWidgetBadge', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   it('should navigate to search location modal when pressing widget', async () => {

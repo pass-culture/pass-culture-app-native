@@ -1,8 +1,8 @@
 /* eslint-disable local-rules/no-euro-usage */
 import { CurrencyEnum } from 'api/gen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
+import { usePlace, useLocationMode } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { usePlace, useLocationMode } from 'libs/locationV2/location.store'
 import { getCurrencyFromParam } from 'shared/currency/getCurrencyParam'
 
 export enum Currency {

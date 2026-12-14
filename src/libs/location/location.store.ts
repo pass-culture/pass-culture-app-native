@@ -187,7 +187,7 @@ const getLocationModeForGeolocation = (
 export const locationActions = locationStore.actions
 export const locationSelectors = locationStore.selectors
 export const {
-  useStore: useLocationV2,
+  useStore: useLocation,
   useLocationConfiguration,
   useUserLocation,
   useIsGeolocated,

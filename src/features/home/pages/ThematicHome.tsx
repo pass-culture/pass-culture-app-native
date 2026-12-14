@@ -9,8 +9,8 @@ import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/
 import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import { useGoBack } from 'features/navigation/useGoBack'
 import { analytics } from 'libs/analytics/provider'
+import { locationActions } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationActions } from 'libs/locationV2/location.store'
 import { ScreenPerformance } from 'performance/ScreenPerformance'
 import { useMeasureScreenPerformanceWhenVisible } from 'performance/useMeasureScreenPerformanceWhenVisible'
 

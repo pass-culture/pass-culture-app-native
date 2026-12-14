@@ -1,8 +1,8 @@
 import { AppState } from 'react-native'
 
 import { checkGeolocPermission } from 'libs/location/location'
-import { locationActions } from 'libs/locationV2/location.store'
-import { syncLocation } from 'libs/locationV2/syncLocation'
+import { locationActions } from 'libs/location/location.store'
+import { syncLocation } from 'libs/location/syncLocation'
 
 /**
  * Initialize location

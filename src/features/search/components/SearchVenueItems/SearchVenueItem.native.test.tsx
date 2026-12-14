@@ -5,12 +5,8 @@ import { navigate } from '__mocks__/@react-navigation/native'
 import { Activity } from 'api/gen'
 import { AlgoliaVenue } from 'libs/algolia/types'
 import { analytics } from 'libs/analytics/provider'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import { render, screen, userEvent } from 'tests/utils'
 
@@ -63,7 +59,7 @@ jest.useFakeTimers()
 
 describe('<SearchVenueItem />', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   it('should render venue item correctly', () => {

@@ -27,7 +27,7 @@ import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
-import { useUserLocation, useLocationMode } from 'libs/locationV2/location.store'
+import { useUserLocation, useLocationMode } from 'libs/location/location.store'
 import { QueryKeys } from 'libs/queryKeys'
 import {
   useCategoryHomeLabelMapping,

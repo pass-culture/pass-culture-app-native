@@ -27,12 +27,12 @@ import {
 } from 'features/search/queries/useSearchOffersQuery/types'
 import { env } from 'libs/environment/env'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
-import { LocationMode } from 'libs/location/types'
 import {
   useLocationConfiguration,
   useLocationMode,
   useUserLocation,
-} from 'libs/locationV2/location.store'
+} from 'libs/location/location.store'
+import { LocationMode } from 'libs/location/types'
 import { useNetInfoContext } from 'libs/network/NetInfoWrapper'
 import { OfflinePage } from 'libs/network/OfflinePage'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'

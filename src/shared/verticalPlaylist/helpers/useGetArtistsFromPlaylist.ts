@@ -12,12 +12,12 @@ import { useVenueSearchParameters } from 'features/venue/helpers/useVenueSearchP
 import { useVenueQuery } from 'features/venue/queries/useVenueQuery'
 import { Artist } from 'features/venue/types'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
-import { LocationMode } from 'libs/location/types'
 import {
   useLocationConfiguration,
   useLocationMode,
   useUserLocation,
-} from 'libs/locationV2/location.store'
+} from 'libs/location/location.store'
+import { LocationMode } from 'libs/location/types'
 import { useOfferQuery } from 'queries/offer/useOfferQuery'
 import { useVenueOffersQuery } from 'queries/venue/useVenueOffersQuery'
 import { VerticalPlaylistArtistsData } from 'shared/verticalPlaylist/types'

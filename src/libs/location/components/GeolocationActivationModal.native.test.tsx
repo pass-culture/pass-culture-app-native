@@ -6,7 +6,7 @@ import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeolocationActivationModal } from 'libs/location/components/GeolocationActivationModal'
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
-import { locationActions } from 'libs/locationV2/location.store'
+import { locationActions } from 'libs/location/location.store'
 import { render, screen, userEvent } from 'tests/utils'
 
 jest.mock('react-native/Libraries/Animated/createAnimatedComponent', () => {

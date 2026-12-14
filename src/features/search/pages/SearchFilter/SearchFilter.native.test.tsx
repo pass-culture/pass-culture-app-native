@@ -10,12 +10,8 @@ import { SearchState } from 'features/search/types'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeoCoordinates } from 'libs/location/location'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -35,13 +31,13 @@ jest.mock('features/search/context/SearchWrapper', () => ({
 const DEFAULT_POSITION: GeoCoordinates = { latitude: 2, longitude: 40 }
 
 const setupAroundMeLocation = () => {
-  useLocationV2.setState(defaultLocationState)
+  useLocation.setState(defaultLocationState)
   locationActions.setGeolocPosition(DEFAULT_POSITION)
   locationActions.setLocationMode(LocationMode.AROUND_ME)
 }
 
 const setupEverywhereLocation = () => {
-  useLocationV2.setState(defaultLocationState)
+  useLocation.setState(defaultLocationState)
   locationActions.setLocationMode(LocationMode.EVERYWHERE)
 }
 

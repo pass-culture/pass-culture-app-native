@@ -3,7 +3,7 @@ import React from 'react'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { useHomeRecommendedOffers } from 'features/home/api/useHomeRecommendedOffers'
 import { RecommendedOffersModule } from 'features/home/types'
-import { useUserLocation } from 'libs/locationV2/location.store'
+import { useUserLocation } from 'libs/location/location.store'
 import { VerticalPlaylistOffersView } from 'shared/verticalPlaylist/components/VerticalPlaylistOffersView'
 
 type Props = { module: RecommendedOffersModule }

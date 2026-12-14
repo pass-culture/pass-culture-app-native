@@ -1,7 +1,7 @@
 import { Linking } from 'react-native'
 
+import { locationActions, locationSelectors } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationActions, locationSelectors } from 'libs/locationV2/location.store'
 import { BatchPush } from 'libs/react-native-batch'
 import * as snackBarStoreModule from 'ui/designSystem/Snackbar/snackBar.store'
 

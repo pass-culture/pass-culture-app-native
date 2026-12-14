@@ -2,8 +2,8 @@ import { AppState } from 'react-native'
 
 import { checkGeolocPermission } from 'libs/location/geolocation/checkGeolocPermission/checkGeolocPermission'
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
+import { locationActions, locationSelectors } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationActions, locationSelectors } from 'libs/locationV2/location.store'
 import { waitFor } from 'tests/utils'
 
 import { initLocation } from './initLocation'

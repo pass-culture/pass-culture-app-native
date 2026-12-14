@@ -2,7 +2,7 @@ import React from 'react'
 
 import { OnboardingGeolocation } from 'features/onboarding/pages/onboarding/OnboardingGeolocation'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
-import * as requestGeolocPermissionModule from 'libs/locationV2/requestGeolocPermission'
+import * as requestGeolocPermissionModule from 'libs/location/requestGeolocPermission'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent } from 'tests/utils'
 

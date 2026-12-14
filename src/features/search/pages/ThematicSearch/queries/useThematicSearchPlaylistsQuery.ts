@@ -9,7 +9,7 @@ import {
   useTransformOfferHits,
 } from 'libs/algolia/fetchAlgolia/transformOfferHit'
 import { Position } from 'libs/location/location'
-import { useUserLocation } from 'libs/locationV2/location.store'
+import { useUserLocation } from 'libs/location/location.store'
 import { Offer } from 'shared/offer/types'
 
 type ThematicSearchPlaylists = {

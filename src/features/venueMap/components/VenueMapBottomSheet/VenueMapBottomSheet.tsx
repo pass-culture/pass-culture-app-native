@@ -16,7 +16,7 @@ import { VenueMapPreview } from 'features/venueMap/components/VenueMapPreview/Ve
 import { GeolocatedVenue } from 'features/venueMap/components/VenueMapView/types'
 import { getVenueTags } from 'features/venueMap/helpers/getVenueTags/getVenueTags'
 import { getDistance } from 'libs/location/getDistance'
-import { useUserLocation, usePlace, useLocationMode } from 'libs/locationV2/location.store'
+import { useUserLocation, usePlace, useLocationMode } from 'libs/location/location.store'
 import { parseActivity } from 'libs/parsers/activity'
 import { Offer } from 'shared/offer/types'
 import { Separator } from 'ui/components/Separator'

@@ -4,7 +4,7 @@ import styled from 'styled-components/native'
 
 import { CheatcodesTemplateScreen } from 'cheatcodes/components/CheatcodesTemplateScreen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
-import { usePlace } from 'libs/locationV2/location.store'
+import { usePlace } from 'libs/location/location.store'
 import { usePacificFrancToEuroRate } from 'queries/settings/useSettings'
 import { convertCurrency, RoundUnit } from 'shared/currency/convertCurrency'
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'

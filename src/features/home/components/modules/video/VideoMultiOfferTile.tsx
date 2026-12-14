@@ -7,7 +7,7 @@ import { PlaylistCardOffer } from 'features/offer/components/OfferTile/PlaylistC
 import { triggerConsultOfferLog } from 'libs/analytics/helpers/triggerLogConsultOffer/triggerConsultOfferLog'
 import { OfferAnalyticsParams } from 'libs/analytics/types'
 import { getDistance } from 'libs/location/getDistance'
-import { useUserLocation, usePlace, useLocationMode } from 'libs/locationV2/location.store'
+import { useUserLocation, usePlace, useLocationMode } from 'libs/location/location.store'
 import { formatPrice, getDisplayedPrice } from 'libs/parsers/getDisplayedPrice'
 import { useCategoryHomeLabelMapping, useCategoryIdMapping } from 'libs/subcategories'
 import { usePacificFrancToEuroRate } from 'queries/settings/useSettings'

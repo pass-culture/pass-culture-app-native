@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 
 import { OfferResponse } from 'api/gen'
-import { useUserLocation as useStoreUserLocation } from 'libs/locationV2/location.store'
+import { useUserLocation as useStoreUserLocation } from 'libs/location/location.store'
 
 export const useUserLocation = (offer?: OfferResponse) => {
   const userLocation = useStoreUserLocation()

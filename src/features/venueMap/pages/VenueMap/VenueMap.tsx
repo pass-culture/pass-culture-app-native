@@ -14,8 +14,8 @@ import {
   setRegion,
   setVenues,
 } from 'features/venueMap/store/venueMapStore'
+import { useLocationConfiguration, useLocationMode, usePlace } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { useLocationConfiguration, useLocationMode, usePlace } from 'libs/locationV2/location.store'
 
 export const VenueMap: FunctionComponent = () => {
   const { geolocation: geolocPosition } = useLocationConfiguration(LocationMode.AROUND_ME)
@@ -56,7 +56,7 @@ export const VenueMap: FunctionComponent = () => {
     () => () => {
       clearVenueMapStore()
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
     []
   )
 

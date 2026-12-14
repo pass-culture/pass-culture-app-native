@@ -8,12 +8,8 @@ import { SpecialEventOfferCineContent } from 'features/offer/components/OfferCin
 import { offersStocksResponseSnap } from 'features/offer/fixtures/offersStocksResponse'
 import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode, Position } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { getDates } from 'shared/date/getDates'
 import { mockBuilder } from 'tests/mockBuilder'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -80,7 +76,7 @@ describe('SpecialEventOfferCineContentWeb', () => {
   })
 
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition(mockUserLocation)
   })

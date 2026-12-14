@@ -5,7 +5,7 @@ import { MovieCalendarResponse } from 'api/gen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { OfferNotFound } from 'features/offer/pages/OfferNotFound/OfferNotFound'
 import { useLogTypeFromRemoteConfig } from 'libs/hooks/useLogTypeFromRemoteConfig'
-import { locationStore } from 'libs/locationV2/location.store'
+import { locationStore } from 'libs/location/location.store'
 import { OfferNotFoundError } from 'libs/monitoring/errors'
 import { QueryKeys } from 'libs/queryKeys'
 

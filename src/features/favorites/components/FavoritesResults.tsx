@@ -29,8 +29,8 @@ import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useIsFalseWithDelay } from 'libs/hooks/useIsFalseWithDelay'
+import { useLocationConfiguration } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { useLocationConfiguration } from 'libs/locationV2/location.store'
 import {
   useArtistFavoritesQuery,
   useOfferFavoritesQuery,

@@ -11,7 +11,7 @@ import { getAddress, getVenue } from 'features/offer/helpers/getVenueBlockProps'
 import { isDateNotWithinNextNbDays } from 'features/offer/helpers/isDateNotWithinNextNbDays'
 import { analytics } from 'libs/analytics/provider'
 import { getDistance } from 'libs/location/getDistance'
-import { useUserLocation, usePlace, useLocationMode } from 'libs/locationV2/location.store'
+import { useUserLocation, usePlace, useLocationMode } from 'libs/location/location.store'
 import { useSubcategoriesMapping } from 'libs/subcategories'
 import { SpecialEventTrackingOrigin } from 'shared/types'
 

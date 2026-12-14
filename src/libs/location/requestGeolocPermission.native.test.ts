@@ -1,8 +1,8 @@
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
 import { requestGeolocPermission as requestOSGeolocPermission } from 'libs/location/geolocation/requestGeolocPermission/requestGeolocPermission'
-import { locationSelectors } from 'libs/locationV2/location.store'
-import { requestGeolocPermission } from 'libs/locationV2/requestGeolocPermission'
-import { syncLocation } from 'libs/locationV2/syncLocation'
+import { locationSelectors } from 'libs/location/location.store'
+import { requestGeolocPermission } from 'libs/location/requestGeolocPermission'
+import { syncLocation } from 'libs/location/syncLocation'
 
 jest.mock('features/navigation/navigationRef', () => ({
   navigationRef: { navigate: jest.fn() },
@@ -11,7 +11,7 @@ jest.mock('features/navigation/navigationRef', () => ({
 jest.mock('libs/location/geolocation/requestGeolocPermission/requestGeolocPermission')
 const mockRequestOSGeolocPermission = jest.mocked(requestOSGeolocPermission)
 
-jest.mock('libs/locationV2/syncLocation')
+jest.mock('libs/location/syncLocation')
 const mockSyncLocation = jest.mocked(syncLocation)
 
 describe('requestGeolocPermission', () => {

@@ -2,8 +2,8 @@ import { Linking } from 'react-native'
 
 import { initialSearchState } from 'features/search/context/reducer'
 import { WEBAPP_V2_URL } from 'libs/environment/useWebAppUrl'
+import { locationActions, locationSelectors } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationActions, locationSelectors } from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import * as snackBarStoreModule from 'ui/designSystem/Snackbar/snackBar.store'
 

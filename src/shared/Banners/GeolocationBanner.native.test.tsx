@@ -3,14 +3,14 @@ import React from 'react'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
 import { requestGeolocPermission as requestOSGeolocPermission } from 'libs/location/geolocation/requestGeolocPermission/requestGeolocPermission'
-import { LocationMode } from 'libs/location/types'
 import {
   defaultLocationState,
   locationActions,
   locationSelectors,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
-import { syncLocation } from 'libs/locationV2/syncLocation'
+  useLocation,
+} from 'libs/location/location.store'
+import { syncLocation } from 'libs/location/syncLocation'
+import { LocationMode } from 'libs/location/types'
 import { GeolocationBanner } from 'shared/Banners/GeolocationBanner'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent, waitFor } from 'tests/utils'
@@ -20,7 +20,7 @@ jest.mock('libs/firebase/analytics/analytics')
 jest.mock('libs/location/geolocation/requestGeolocPermission/requestGeolocPermission')
 const mockRequestOSGeolocPermission = jest.mocked(requestOSGeolocPermission)
 
-jest.mock('libs/locationV2/syncLocation')
+jest.mock('libs/location/syncLocation')
 const mockSyncLocation = jest.mocked(syncLocation)
 
 jest.mock('features/navigation/navigationRef', () => ({
@@ -33,7 +33,7 @@ jest.useFakeTimers()
 describe('<GeolocationBanner />', () => {
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   it('should display system banner for geolocation incitation', () => {

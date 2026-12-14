@@ -5,8 +5,8 @@ import {
   applyLocationFromSearchDeeplink,
   subscribeToSearchDeeplinkLocation,
 } from 'features/search/helpers/subscribeToSearchDeeplinkLocation'
+import { locationActions, locationSelectors } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationActions, locationSelectors } from 'libs/locationV2/location.store'
 import * as snackBarStoreModule from 'ui/designSystem/Snackbar/snackBar.store'
 
 const mockShowSuccessSnackBar = jest.spyOn(snackBarStoreModule, 'showSuccessSnackBar')

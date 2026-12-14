@@ -1,13 +1,10 @@
 import { analyticsDebuggerActions } from 'features/analyticsDebugger/store/analyticsDebuggerStore'
 import { ScreenNames } from 'features/navigation/navigators/RootNavigator/types'
-// eslint-disable-next-line no-restricted-imports
 import { isDuplicateEvent } from 'libs/analytics/eventDeduplication'
-// eslint-disable-next-line no-restricted-imports
 import { logEventAnalytics } from 'libs/analytics/logEventAnalytics'
 import { AnalyticsProvider } from 'libs/analytics/types'
-// eslint-disable-next-line no-restricted-imports
 import { firebaseAnalytics } from 'libs/firebase/analytics/analytics'
-import { locationSelectors } from 'libs/locationV2/location.store'
+import { locationSelectors } from 'libs/location/location.store'
 
 export const SENSITIVE_SCREEN_NAMES: ScreenNames[] = [
   'BonificationBirthDate',

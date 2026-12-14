@@ -2,8 +2,8 @@ import { Platform } from 'react-native'
 
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { useIsGeolocated, useLocationMode } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { useIsGeolocated, useLocationMode } from 'libs/locationV2/location.store'
 
 const isWeb = Platform.OS === 'web'
 

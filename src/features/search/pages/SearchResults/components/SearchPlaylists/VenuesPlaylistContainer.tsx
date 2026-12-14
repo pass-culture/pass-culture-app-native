@@ -13,7 +13,7 @@ import { FetchSearchResultsArgs } from 'features/search/types'
 import { LocationMode } from 'libs/algolia/types'
 import { asSearchId, asVenueId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
-import { useLocationMode } from 'libs/locationV2/location.store'
+import { useLocationMode } from 'libs/location/location.store'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
 
 type Props = {

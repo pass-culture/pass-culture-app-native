@@ -1,6 +1,6 @@
 import { CurrencyEnum } from 'api/gen'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
-import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
+import { defaultLocationState, useLocation } from 'libs/location/location.store'
 import { getCurrencyFromParam } from 'shared/currency/getCurrencyParam'
 import { renderHook } from 'tests/utils/web'
 
@@ -14,7 +14,7 @@ jest.mock('features/auth/context/AuthContext')
 describe('useGetCurrencyToDisplay', () => {
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   describe('when currency params is provided', () => {

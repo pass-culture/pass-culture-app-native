@@ -2,9 +2,9 @@ import React, { FunctionComponent } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import styled from 'styled-components/native'
 
+import { locationStore } from 'libs/location/location.store'
+import { requestGeolocPermission } from 'libs/location/requestGeolocPermission'
 import { LocationMode } from 'libs/location/types'
-import { locationStore } from 'libs/locationV2/location.store'
-import { requestGeolocPermission } from 'libs/locationV2/requestGeolocPermission'
 import { SystemBanner } from 'ui/components/ModuleBanner/SystemBanner'
 import { Everywhere } from 'ui/svg/icons/Everywhere'
 

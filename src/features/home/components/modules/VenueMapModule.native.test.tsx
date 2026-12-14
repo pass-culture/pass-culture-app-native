@@ -4,12 +4,8 @@ import { VenueMapModule } from 'features/home/components/modules/VenueMapModule'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { render, screen, userEvent } from 'tests/utils'
 
 const user = userEvent.setup()
@@ -19,7 +15,7 @@ jest.useFakeTimers()
 describe('VenueMapModule', () => {
   beforeEach(() => {
     setFeatureFlags([RemoteStoreFeatureFlags.WIP_VENUE_MAP])
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setGeolocPosition({ longitude: -52.669736, latitude: 5.16186 })
     locationActions.setLocationMode(LocationMode.AROUND_ME)
   })

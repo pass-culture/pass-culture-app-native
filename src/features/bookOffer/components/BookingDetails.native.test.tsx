@@ -14,12 +14,8 @@ import { beneficiaryUser } from 'fixtures/user'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import { QueryKeys } from 'libs/queryKeys'
 import * as BookingOfferAPI from 'queries/offer/useBookingOfferQuery'
@@ -154,7 +150,7 @@ describe('<BookingDetails />', () => {
   })
 
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     mockServer.getApi<OfferResponse>(`/v3/offer/${mockOfferId}`, offerResponseSnap)
     mockOffersStocks()
   })
@@ -667,7 +663,7 @@ describe('<BookingDetails />', () => {
         })
         mockNbVenueItems = 2
         mockVenueList = offerVenues
-        useLocationV2.setState(defaultLocationState)
+        useLocation.setState(defaultLocationState)
         locationActions.setLocationMode(locationMode)
         locationActions.setPlace(place)
 

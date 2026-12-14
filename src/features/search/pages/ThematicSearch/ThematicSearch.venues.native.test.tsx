@@ -13,12 +13,8 @@ import {
 } from 'libs/algolia/fixtures/algoliaFixtures'
 import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent, within } from 'tests/utils'
@@ -72,7 +68,7 @@ describe('ThematicSearch venue results', () => {
   beforeEach(() => {
     setFeatureFlags()
     useIsFocused.mockReturnValue(true)
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition({ latitude: 48.85, longitude: 2.35 })
     searchForHitsSpy.mockImplementation((searchMethodParams) => {
