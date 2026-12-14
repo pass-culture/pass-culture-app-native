@@ -1,0 +1,6 @@
+paths:
+  .github/workflows/**/*.{yml,yaml}:
+    ignore:
+      # zizmor requires GitHub's self-repository syntax (`uses: $/...` instead of `./...`),
+      # which actionlint does not support yet. Remove once it does.
+      - 'reusable workflow call "\$/.+" at "uses" is not following the format'
