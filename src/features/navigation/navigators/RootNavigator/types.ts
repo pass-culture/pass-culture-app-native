@@ -373,6 +373,8 @@ export type RootStackParamList = {
   PreviewInstallModal: {
     platform?: 'ios' | 'android'
     downloadUrl?: string
+    channel?: string
+    fingerprint?: string
   }
 } & TrustedDeviceRootStackParamList
 

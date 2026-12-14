@@ -27,6 +27,22 @@ class PreviewQrCommentTest(unittest.TestCase):
 
         self.assertIn(urlencode({"text": DOWNLOAD_URL}), body)
 
+    def test_native_ready_build_puts_channel_and_fingerprint_in_the_deeplink(self):
+        state = {
+            **preview.read_state(""),
+            "android": {
+                "status": "ready",
+                "url": DOWNLOAD_URL,
+                "channel": "pc-1",
+                "fingerprint": "abc",
+            },
+        }
+
+        body = preview.render_comment(state, "abcdef1234567")
+
+        deeplink = preview.deeplink("android", DOWNLOAD_URL, "pc-1", "abc")
+        self.assertIn(urlencode({"text": deeplink}), body)
+
     def test_state_is_read_back_from_the_rendered_comment(self):
         state = state_with_android_ready()
 

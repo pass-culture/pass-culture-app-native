@@ -121,6 +121,7 @@ tsconfig.tsbuildinfo
 
 # firebase
 firebase-debug.log
+firebase_app_distribution_release.json
 
 # server
 /server/.env
@@ -147,6 +148,7 @@ build-storybook.log
 
 # hot-updater
 .hot-updater/output
+fingerprint.json
 
 # ssl certificates
 proxy_cacert
