@@ -579,8 +579,6 @@ exports[`<ConsentSettings/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityLevel="h4"
-                accessibilityRole="header"
                 style={
                   {
                     "alignItems": "center",
@@ -949,8 +947,6 @@ exports[`<ConsentSettings/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityLevel="h4"
-                accessibilityRole="header"
                 style={
                   {
                     "alignItems": "center",
@@ -1319,8 +1315,6 @@ exports[`<ConsentSettings/> should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityLevel="h4"
-                accessibilityRole="header"
                 style={
                   {
                     "alignItems": "center",
@@ -1692,8 +1686,6 @@ exports[`<ConsentSettings/> should render correctly 1`] = `
                   </View>
                 </View>
                 <View
-                  accessibilityLevel="h4"
-                  accessibilityRole="header"
                   style={
                     {
                       "alignItems": "center",
@@ -2028,8 +2020,6 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
                 </View>
               </View>
               <View
-                accessibilityLevel="h4"
-                accessibilityRole="header"
                 style={
                   {
                     "alignItems": "center",

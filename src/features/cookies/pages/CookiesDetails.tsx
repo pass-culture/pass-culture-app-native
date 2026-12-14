@@ -16,7 +16,7 @@ export const CookiesDetails = (props: CookiesChoiceSettings) => {
   return (
     <StyledView>
       <AccordionContainer>
-        <StyledAccordionItem>
+        <StyledAccordionItem headingLevel="h2">
           <Typo.Body>
             Les cookies sont des petits fichiers stockés sur ton appareil lorsque tu navigues. Tu
             peux choisir d’accepter ou non l’activation de leur suivi. Nous utilisons les données

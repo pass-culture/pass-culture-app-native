@@ -8047,8 +8047,6 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLevel="h3"
-                            accessibilityRole="header"
                             style={
                               {
                                 "alignItems": "center",
@@ -8120,8 +8118,8 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                                 }
                               >
                                 <Text
-                                  accessibilityLevel="p"
-                                  accessibilityRole="text"
+                                  accessibilityLevel="h3"
+                                  accessibilityRole="header"
                                   style={
                                     {
                                       "color": "#161617",
@@ -8347,8 +8345,6 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLevel="h3"
-                            accessibilityRole="header"
                             style={
                               {
                                 "alignItems": "center",
@@ -8420,8 +8416,8 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                                 }
                               >
                                 <Text
-                                  accessibilityLevel="p"
-                                  accessibilityRole="text"
+                                  accessibilityLevel="h3"
+                                  accessibilityRole="header"
                                   style={
                                     {
                                       "color": "#161617",
@@ -8632,8 +8628,6 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLevel="h3"
-                            accessibilityRole="header"
                             style={
                               {
                                 "alignItems": "center",
@@ -8705,8 +8699,8 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                                 }
                               >
                                 <Text
-                                  accessibilityLevel="p"
-                                  accessibilityRole="text"
+                                  accessibilityLevel="h3"
+                                  accessibilityRole="header"
                                   style={
                                     {
                                       "color": "#161617",
@@ -9043,8 +9037,6 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                             </View>
                           </View>
                           <View
-                            accessibilityLevel="h3"
-                            accessibilityRole="header"
                             style={
                               {
                                 "alignItems": "center",
@@ -9116,8 +9108,8 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                                 }
                               >
                                 <Text
-                                  accessibilityLevel="p"
-                                  accessibilityRole="text"
+                                  accessibilityLevel="h3"
+                                  accessibilityRole="header"
                                   style={
                                     {
                                       "color": "#161617",
