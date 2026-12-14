@@ -21,12 +21,12 @@ import {
 } from 'features/venueMap/store/venueMapStore'
 import { useTransformOfferHits } from 'libs/algolia/fetchAlgolia/transformOfferHit'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
-import { LocationMode } from 'libs/location/types'
 import {
   useLocationConfiguration,
   useLocationMode,
   useUserLocation,
-} from 'libs/locationV2/location.store'
+} from 'libs/location/location.store'
+import { LocationMode } from 'libs/location/types'
 import { useGetHeaderHeight } from 'shared/header/useGetHeaderHeight'
 import { PageHeaderWithoutPlaceholder } from 'ui/components/headers/PageHeaderWithoutPlaceholder'
 import { Page } from 'ui/pages/Page'

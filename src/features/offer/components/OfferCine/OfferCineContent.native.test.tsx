@@ -4,12 +4,8 @@ import { MovieCalendarProvider } from 'features/offer/components/MoviesScreening
 import { OfferCineContent } from 'features/offer/components/OfferCine/OfferCineContent'
 import { offersStocksResponseSnap } from 'features/offer/fixtures/offersStocksResponse'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode, Position } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { mockBuilder } from 'tests/mockBuilder'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent } from 'tests/utils'
@@ -83,7 +79,7 @@ describe('OfferCineContent', () => {
   })
 
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition(mockUserLocation)
   })

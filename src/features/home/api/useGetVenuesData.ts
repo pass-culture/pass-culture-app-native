@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { mapVenuesDataAndModules } from 'features/home/api/helpers/mapVenuesDataAndModules'
 import { VenuesModule, VenuesModuleParameters } from 'features/home/types'
 import { BuildLocationParameterParams } from 'libs/algolia/fetchAlgolia/buildAlgoliaParameters/buildLocationParameter'
-import { useUserLocation, useLocationMode } from 'libs/locationV2/location.store'
+import { useUserLocation, useLocationMode } from 'libs/location/location.store'
 
 import { useVenuesQuery } from '../queries/useVenuesQuery'
 

@@ -16,12 +16,8 @@ import { SimilarOffersResponse } from 'features/offer/types'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeoCoordinates } from 'libs/location/location'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
 import { offersFixture } from 'shared/offer/offer.fixture'
 import { mockServer } from 'tests/mswServer'
@@ -65,7 +61,7 @@ jest.mock('ui/theme/customFocusOutline/customFocusOutline')
 describe('<HomeModule />', () => {
   beforeEach(() => {
     setFeatureFlags([])
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setGeolocPosition(DEFAULT_POSITION)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', subcategoriesDataTest)

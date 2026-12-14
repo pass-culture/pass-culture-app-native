@@ -22,7 +22,7 @@ import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { remoteConfigResponseFixture } from 'libs/firebase/remoteConfig/fixtures/remoteConfigResponse.fixture'
 import * as useRemoteConfigQuery from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { DEFAULT_REMOTE_CONFIG } from 'libs/firebase/remoteConfig/remoteConfig.constants'
-import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
+import { defaultLocationState, useLocation } from 'libs/location/location.store'
 import { Network } from 'libs/share/types'
 import { useVenueOffersQuery } from 'queries/venue/useVenueOffersQuery'
 import { Offer } from 'shared/offer/types'
@@ -107,7 +107,7 @@ describe('<Venue />', () => {
   })
 
   beforeEach(async () => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     setFeatureFlags()
     await AsyncStorage.clear()
     mockServer.postApi<OffersStocksResponseV2>('/v2/offers/stocks', {})

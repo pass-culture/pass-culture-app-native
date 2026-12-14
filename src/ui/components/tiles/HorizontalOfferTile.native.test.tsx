@@ -9,12 +9,8 @@ import { analytics } from 'libs/analytics/provider'
 import { OfferAnalyticsParams } from 'libs/analytics/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { UserProps } from 'libs/location/getDistance'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode, Position } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
 import { Offer } from 'shared/offer/types'
@@ -80,7 +76,7 @@ const AROUND_PLACE_POSITION: Props = {
 }
 
 const setupLocation = ({ selectedPlace, selectedLocationMode, geolocPosition }: Props) => {
-  useLocationV2.setState(defaultLocationState)
+  useLocation.setState(defaultLocationState)
   if (geolocPosition) {
     locationActions.setGeolocPosition(geolocPosition)
   }
@@ -101,7 +97,7 @@ jest.useFakeTimers()
 describe('HorizontalOfferTile component', () => {
   beforeEach(() => {
     mockServer.getApi<SubcategoriesResponseModelv2>(`/v1/subcategories/v2`, subcategoriesDataTest)
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     setFeatureFlags()
   })
 

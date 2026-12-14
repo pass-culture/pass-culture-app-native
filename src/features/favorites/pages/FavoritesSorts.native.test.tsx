@@ -11,11 +11,7 @@ import {
   GEOLOCATION_USER_ERROR_MESSAGE,
 } from 'libs/location/geolocation/enums'
 import { requestGeolocPermission as requestOSGeolocPermission } from 'libs/location/geolocation/requestGeolocPermission/requestGeolocPermission'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { render, screen, userEvent } from 'tests/utils'
 
 const DEFAULT_POSITION = { latitude: 66, longitude: 66 }
@@ -41,7 +37,7 @@ jest.useFakeTimers()
 
 describe('<FavoritesSorts/>', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setGeolocPosition(DEFAULT_POSITION)
     locationActions.setPermissionState(GeolocPermissionState.GRANTED)
     locationActions.setGeolocationError(null)

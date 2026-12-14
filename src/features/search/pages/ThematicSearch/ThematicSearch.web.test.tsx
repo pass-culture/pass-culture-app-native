@@ -19,7 +19,7 @@ import { homepageEntriesAPIResponse } from 'libs/contentful/fixtures/homepageEnt
 import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
+import { defaultLocationState, useLocation } from 'libs/location/location.store'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { mockServer } from 'tests/mswServer'
@@ -71,7 +71,7 @@ jest.mock('features/search/queries/useSearchOffersQuery/useSearchOffersQuery', (
 describe('<ThematicSearch/>', () => {
   beforeEach(() => {
     useIsFocused.mockReturnValue(true)
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     mockServer.universalGet(
       `https://firebase.googleapis.com/v1alpha/projects/-/apps/${env.FIREBASE_APPID}/webConfig`,
       {}

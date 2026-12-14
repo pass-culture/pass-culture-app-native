@@ -5,7 +5,7 @@ import { ScrollView } from 'react-native'
 import { OfferCTAProvider } from 'features/offer/components/OfferContent/OfferCTAProvider'
 import { VenueContent } from 'features/venue/components/VenueContent/VenueContent'
 import { venueDataTest } from 'features/venue/fixtures/venueDataTest'
-import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
+import { defaultLocationState, useLocation } from 'libs/location/location.store'
 import { BatchEvent, BatchProfile } from 'libs/react-native-batch'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen } from 'tests/utils'
@@ -60,7 +60,7 @@ const renderVenueContent = (props?: Partial<React.ComponentProps<typeof VenueCon
 
 describe('<VenueContent />', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   it('should not display "Rechercher une offre" button if there is no offer', async () => {

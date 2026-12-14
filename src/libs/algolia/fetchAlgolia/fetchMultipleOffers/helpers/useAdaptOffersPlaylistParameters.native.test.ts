@@ -1,7 +1,7 @@
 import { OffersModuleParameters } from 'features/home/types'
 import * as parseSearchParametersAPI from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/adaptOffersPlaylistParameters'
 import { useAdaptOffersPlaylistParameters } from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/useAdaptOffersPlaylistParameters'
-import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
+import { defaultLocationState, useLocation } from 'libs/location/location.store'
 import { useGenreTypeMapping, useSubcategoryLabelMapping } from 'libs/subcategories/mappings'
 import { renderHook } from 'tests/utils'
 
@@ -26,7 +26,7 @@ describe('useAdaptOffersPlaylistParameters', () => {
   )
 
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   it('should set price max parameter when not provided', () => {

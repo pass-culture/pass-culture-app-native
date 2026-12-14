@@ -18,12 +18,8 @@ import { offerResponseSnap } from 'features/offer/fixtures/offerResponse'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeoCoordinates } from 'libs/location/location'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import { Subcategory } from 'libs/subcategories/types'
 import { deviceInfoStoreActions } from 'shared/store/deviceInfoStore'
@@ -42,7 +38,7 @@ const Kourou: SuggestedPlace = {
 let mockPosition: GeoCoordinates | null = { latitude: 90.4773245, longitude: 90.4773245 }
 
 const setupLocation = () => {
-  useLocationV2.setState(defaultLocationState)
+  useLocation.setState(defaultLocationState)
   locationActions.setGeolocPosition(mockPosition)
   locationActions.setLocationMode(LocationMode.AROUND_ME)
   locationActions.setPlace(Kourou)

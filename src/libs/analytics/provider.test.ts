@@ -2,16 +2,13 @@ import {
   analyticsDebuggerActions,
   analyticsDebuggerSelectors,
 } from 'features/analyticsDebugger/store/analyticsDebuggerStore'
-// eslint-disable-next-line no-restricted-imports
 import { resetDedupCache } from 'libs/analytics/eventDeduplication'
-// eslint-disable-next-line no-restricted-imports
 import { SENSITIVE_SCREEN_NAMES, analytics } from 'libs/analytics/provider'
 import { LocationType } from 'libs/analytics/types'
-// eslint-disable-next-line no-restricted-imports
 import { firebaseAnalytics } from 'libs/firebase/analytics/analytics'
 import { AnalyticsEvent } from 'libs/firebase/analytics/events'
+import { locationActions } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationActions } from 'libs/locationV2/location.store'
 import { act } from 'tests/utils'
 
 const EVENT_PARAMS = { param: 1 }

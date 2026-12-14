@@ -23,12 +23,8 @@ import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { GeolocPermissionState } from 'libs/location/location'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
 import { AdjustEvents } from 'shared/adjust/adjustEvents'
 import { mockServer } from 'tests/mswServer'
@@ -136,7 +132,7 @@ describe('ThematicHome', () => {
 
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setGeolocPosition({ latitude: 2, longitude: 2 })
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setPermissionState(GeolocPermissionState.GRANTED)

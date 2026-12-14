@@ -17,11 +17,7 @@ import { beneficiaryUser, eligibleUser, underageBeneficiaryUser } from 'fixtures
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { GeolocPermissionState } from 'libs/location/location'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { useGetDepositAmountsByAge } from 'shared/user/useGetDepositAmountsByAge'
 import { mockAuthContextWithUser } from 'tests/AuthContextUtils'
@@ -46,7 +42,7 @@ jest.useFakeTimers()
 describe('<HomeBanner/>', () => {
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setPermissionState(GeolocPermissionState.GRANTED)
     mockDepositAmounts.mockReturnValue(undefined)
   })

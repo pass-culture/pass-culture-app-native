@@ -1,6 +1,6 @@
 import { getLocalizationCompliance } from 'features/home/components/modules/business/helpers/getLocalizationCompliance'
 import { LocationCircleArea } from 'features/home/types'
-import { useUserLocation } from 'libs/locationV2/location.store'
+import { useUserLocation } from 'libs/location/location.store'
 
 export function useShouldDisplayBusinessModule(
   targetNotConnectedUsersOnly: boolean | undefined,

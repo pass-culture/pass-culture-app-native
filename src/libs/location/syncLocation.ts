@@ -1,8 +1,8 @@
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
 import { getGeolocPosition } from 'libs/location/geolocation/getGeolocPosition/getGeolocPosition'
+import { locationActions, locationSelectors } from 'libs/location/location.store'
+import { locationModalActions } from 'libs/location/locationModal.store'
 import { GeolocationError, LocationMode } from 'libs/location/types'
-import { locationActions, locationSelectors } from 'libs/locationV2/location.store'
-import { locationModalActions } from 'libs/locationV2/locationModal.store'
 
 export const syncLocation = async () => {
   const permission = locationSelectors.selectPermissionState()

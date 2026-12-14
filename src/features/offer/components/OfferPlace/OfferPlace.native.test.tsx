@@ -13,12 +13,8 @@ import * as fetchAlgoliaOffer from 'libs/algolia/fetchAlgolia/fetchOffers'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent } from 'tests/utils'
@@ -92,12 +88,12 @@ const offerPlaceProps: OfferPlaceProps = {
 const DEFAULT_USER_LOCATION = { latitude: 5, longitude: -52 }
 
 const setupEverywhereLocation = () => {
-  useLocationV2.setState(defaultLocationState)
+  useLocation.setState(defaultLocationState)
   locationActions.setLocationMode(LocationMode.EVERYWHERE)
 }
 
 const setupAroundMeLocation = () => {
-  useLocationV2.setState(defaultLocationState)
+  useLocation.setState(defaultLocationState)
   locationActions.setLocationMode(LocationMode.AROUND_ME)
   locationActions.setGeolocPosition(DEFAULT_USER_LOCATION)
 }

@@ -7,7 +7,7 @@ import { ThematicSearchPlaylistConfig } from 'features/search/pages/ThematicSear
 import { ThematicPlaylistProps } from 'features/search/types'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { useUserLocation } from 'libs/locationV2/location.store'
+import { useUserLocation } from 'libs/location/location.store'
 import { QueryKeys } from 'libs/queryKeys'
 
 const MUSIC_PLAYLISTS: ThematicSearchPlaylistConfig[] = [

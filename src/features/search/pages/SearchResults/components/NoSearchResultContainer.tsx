@@ -8,7 +8,7 @@ import { useSearchArtistsQuery } from 'features/search/queries/useSearchArtists/
 import { useSearchOffersQuery } from 'features/search/queries/useSearchOffersQuery/useSearchOffersQuery'
 import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { FetchSearchResultsArgs } from 'features/search/types'
-import { locationActions } from 'libs/locationV2/location.store'
+import { locationActions } from 'libs/location/location.store'
 
 export const NoSearchResultContainer: FC<
   PropsWithChildren<{ searchFilters: FetchSearchResultsArgs }>

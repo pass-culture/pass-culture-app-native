@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import { OfferPagePlaylist, OfferResponse } from 'api/gen'
 import { useOfferPagePlaylistsQuery } from 'features/offer/queries/useOfferPagePlaylistsQuery'
 import { Position } from 'libs/location/location'
-import { useUserLocation } from 'libs/locationV2/location.store'
+import { useUserLocation } from 'libs/location/location.store'
 
 type OfferPlaylistProps = {
   offer: OfferResponse

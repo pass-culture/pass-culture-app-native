@@ -1,9 +1,5 @@
 import { useGetVenuesData } from 'features/home/api/useGetVenuesData'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { act, renderHook, waitFor } from 'tests/utils'
 
 const mockRefetch = jest.fn(() => Promise.resolve({}))
@@ -14,7 +10,7 @@ jest.mock('../queries/useVenuesQuery', () => ({
 
 describe('useGetVenuesData', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     mockRefetch.mockClear()
   })
 

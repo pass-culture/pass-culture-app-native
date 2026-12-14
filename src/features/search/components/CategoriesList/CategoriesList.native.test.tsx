@@ -4,12 +4,8 @@ import { navigate } from '__mocks__/@react-navigation/native'
 import { initialSearchState } from 'features/search/context/reducer'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import { render, screen, userEvent } from 'tests/utils'
 
@@ -41,7 +37,7 @@ const setupLocation = ({
   selectedLocationMode: LocationMode
   place?: SuggestedPlace
 }) => {
-  useLocationV2.setState(defaultLocationState)
+  useLocation.setState(defaultLocationState)
   locationActions.setLocationMode(selectedLocationMode)
   locationActions.setGeolocPosition(hasGeolocPosition ? { latitude: 1, longitude: 1 } : null)
   if (place) {

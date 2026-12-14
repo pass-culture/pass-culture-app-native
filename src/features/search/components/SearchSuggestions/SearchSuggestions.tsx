@@ -26,12 +26,12 @@ import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { LocationMode } from 'libs/location/types'
 import {
   useLocationConfiguration,
   useLocationMode,
   useUserLocation,
-} from 'libs/locationV2/location.store'
+} from 'libs/location/location.store'
+import { LocationMode } from 'libs/location/types'
 import { useCustomSafeInsets } from 'ui/theme/useCustomSafeInsets'
 
 type SearchSuggestionsParams = {

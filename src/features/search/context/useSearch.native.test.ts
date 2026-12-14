@@ -1,8 +1,8 @@
 import { SearchWrapper, useSearch } from 'features/search/context/SearchWrapper'
 import { getGeolocPosition } from 'libs/location/geolocation/getGeolocPosition/getGeolocPosition'
 import { checkGeolocPermission, GeolocPermissionState } from 'libs/location/location'
+import { locationActions } from 'libs/location/location.store'
 import { LocationLabel, LocationMode } from 'libs/location/types'
-import { locationActions } from 'libs/locationV2/location.store'
 import { SuggestedPlace } from 'libs/place/types'
 import { act, renderHook } from 'tests/utils'
 

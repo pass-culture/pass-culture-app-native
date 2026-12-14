@@ -6,8 +6,8 @@ import { useMovieCalendarV2 } from 'features/offer/components/MoviesScreeningCal
 import { NextScreeningButtonV2 } from 'features/offer/components/MoviesScreeningCalendarV2/NextScreeningButtonV2'
 import { OfferEventCardListV2 } from 'features/offer/components/OfferEventCardList/OfferEventCardListV2'
 import { VenueBlock } from 'features/offer/components/OfferVenueBlock/VenueBlock'
+import { locationStore } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationStore } from 'libs/locationV2/location.store'
 import { formatDateWithTimeZoneOffset } from 'libs/parsers/formatDates'
 import { humanizeDistance } from 'libs/parsers/formatDistance'
 

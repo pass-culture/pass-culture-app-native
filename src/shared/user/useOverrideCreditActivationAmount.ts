@@ -2,8 +2,8 @@ import { CurrencyEnum } from 'api/gen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { getShouldDisplayActivationFlow } from 'features/auth/helpers/getShouldDisplayActivationFlow'
 import { useGetStepperInfoQuery } from 'features/identityCheck/queries/useGetStepperInfoQuery'
+import { useLocationMode } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { useLocationMode } from 'libs/locationV2/location.store'
 import { useGetDepositAmountsByAge } from 'shared/user/useGetDepositAmountsByAge'
 
 export function useOverrideCreditActivationAmount() {

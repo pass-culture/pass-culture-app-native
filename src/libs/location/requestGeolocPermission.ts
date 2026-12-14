@@ -1,8 +1,8 @@
 import { navigationRef } from 'features/navigation/navigationRef'
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
 import { requestGeolocPermission as requestOSGeolocPermission } from 'libs/location/geolocation/requestGeolocPermission/requestGeolocPermission'
-import { locationActions } from 'libs/locationV2/location.store'
-import { syncLocation } from 'libs/locationV2/syncLocation'
+import { locationActions } from 'libs/location/location.store'
+import { syncLocation } from 'libs/location/syncLocation'
 
 /**
  * Request geolocation permission and sync location.

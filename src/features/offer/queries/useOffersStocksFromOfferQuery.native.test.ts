@@ -3,12 +3,8 @@ import mockdate from 'mockdate'
 import * as getStocksByOfferIdsModule from 'features/offer/api/getStocksByOfferIds'
 import { useOffersStocksFromOfferQuery } from 'features/offer/queries/useOffersStocksFromOfferQuery'
 import * as fetchAlgoliaOffer from 'libs/algolia/fetchAlgolia/fetchOffers'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode, Position } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { dateBuilder, mockBuilder } from 'tests/mockBuilder'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, renderHook, waitFor } from 'tests/utils'
@@ -41,7 +37,7 @@ jest.useFakeTimers()
 
 describe('useOffersStocksFromOfferQuery', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition(mockUserLocation)
   })

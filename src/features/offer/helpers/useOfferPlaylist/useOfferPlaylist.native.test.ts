@@ -2,12 +2,8 @@ import { OfferPagePlaylist } from 'api/gen'
 import { offerResponseSnap } from 'features/offer/fixtures/offerResponse'
 import { useOfferPlaylist } from 'features/offer/helpers/useOfferPlaylist/useOfferPlaylist'
 import * as useOfferPagePlaylistsAPI from 'features/offer/queries/useOfferPagePlaylistsQuery'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { renderHook } from 'tests/utils'
 
 const offer = offerResponseSnap
@@ -32,7 +28,7 @@ const useOfferPagePlaylistsSpy = jest.spyOn(useOfferPagePlaylistsAPI, 'useOfferP
 describe('useOfferPlaylist', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setGeolocPosition({ latitude: 90.4773245, longitude: 90.4773245 })
     locationActions.setLocationMode(LocationMode.AROUND_ME)
 
@@ -72,7 +68,7 @@ describe('useOfferPlaylist', () => {
     })
 
     it('should call offer page playlists query with undefined position when user location is missing', () => {
-      useLocationV2.setState(defaultLocationState)
+      useLocation.setState(defaultLocationState)
 
       renderHook(() =>
         useOfferPlaylist({

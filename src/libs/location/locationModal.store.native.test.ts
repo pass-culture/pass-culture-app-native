@@ -1,7 +1,7 @@
 import { GeoCoordinates, LocationMode } from 'libs/location/types'
 import { SuggestedPlace } from 'libs/place/types'
 
-import { defaultLocationState, locationSelectors, useLocationV2 } from './location.store'
+import { defaultLocationState, locationSelectors, useLocation } from './location.store'
 import {
   locationModalActions,
   locationModalSelectors,
@@ -24,7 +24,7 @@ const defaultModalState = {
 
 describe('locationModalStore', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationModalStore.store.setState(defaultModalState)
   })
 
@@ -56,7 +56,7 @@ describe('locationModalStore', () => {
 
     it('should show Ma position with an empty address when that is the saved choice', () => {
       saveAroundPlace()
-      useLocationV2.setState({ locationMode: LocationMode.AROUND_ME })
+      useLocation.setState({ locationMode: LocationMode.AROUND_ME })
 
       locationModalActions.sync()
 
@@ -87,7 +87,7 @@ describe('locationModalStore', () => {
 
   describe('Validating the localisation', () => {
     it('should save Ma position and its radius, and leave the other zone unchanged', () => {
-      useLocationV2.setState({
+      useLocation.setState({
         locationMode: LocationMode.AROUND_ME,
         hasChosenLocationMode: true,
         configuration: {
@@ -233,7 +233,7 @@ describe('locationModalStore', () => {
 })
 
 const saveAroundPlace = () => {
-  useLocationV2.setState({
+  useLocation.setState({
     locationMode: LocationMode.AROUND_PLACE,
     hasChosenLocationMode: true,
     configuration: {

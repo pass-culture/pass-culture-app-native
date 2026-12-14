@@ -1,6 +1,6 @@
 import { LocationFilter } from 'features/search/types'
+import { locationStore } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { locationStore } from 'libs/locationV2/location.store'
 import { showSuccessSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 
 export const LOCATION_CHANGED_BY_DEEPLINK_MESSAGE =

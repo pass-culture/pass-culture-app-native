@@ -1,9 +1,9 @@
 import { GeolocPermissionState, GeolocPositionError } from 'libs/location/geolocation/enums'
 import { getGeolocPosition } from 'libs/location/geolocation/getGeolocPosition/getGeolocPosition'
+import { locationActions, locationSelectors } from 'libs/location/location.store'
+import { locationModalSelectors } from 'libs/location/locationModal.store'
+import { syncLocation } from 'libs/location/syncLocation'
 import { GeolocationError, LocationMode } from 'libs/location/types'
-import { locationActions, locationSelectors } from 'libs/locationV2/location.store'
-import { locationModalSelectors } from 'libs/locationV2/locationModal.store'
-import { syncLocation } from 'libs/locationV2/syncLocation'
 
 jest.mock('libs/location/geolocation/getGeolocPosition/getGeolocPosition')
 const mockGetGeolocPosition = jest.mocked(getGeolocPosition)

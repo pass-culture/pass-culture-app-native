@@ -1,5 +1,5 @@
+import { useLocationMode, useLocationLabel } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { useLocationMode, useLocationLabel } from 'libs/locationV2/location.store'
 
 type useLocationForLocationWidgetDesktopHook = {
   title: string

@@ -24,8 +24,8 @@ import { homepageEntriesAPIResponse } from 'libs/contentful/fixtures/homepageEnt
 import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { defaultLocationState, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import { defaultLocationState, useLocationV2 } from 'libs/locationV2/location.store'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
 import { QueryKeys } from 'libs/queryKeys'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
@@ -136,7 +136,7 @@ describe('<ThematicSearch/>', () => {
 
   beforeEach(() => {
     setFeatureFlags()
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     useIsFocused.mockReturnValue(true)
     mockedUseSearch.mockReturnValue(defaultUseSearch)
     mockUseSearchVenuesQuery.mockReturnValue(defaultVenuesQueryResult)

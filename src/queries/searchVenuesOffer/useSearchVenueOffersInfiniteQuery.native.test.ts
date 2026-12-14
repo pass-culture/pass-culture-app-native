@@ -1,12 +1,8 @@
 import { SubcategoryIdEnum } from 'api/gen'
 import * as fetchAlgoliaOffer from 'libs/algolia/fetchAlgolia/fetchOffers'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { Position, LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import {
   getVenueList,
   filterVenueOfferHit,
@@ -24,7 +20,7 @@ jest.useFakeTimers()
 
 describe('useSearchVenueOffersInfiniteQuery', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
     locationActions.setLocationMode(LocationMode.AROUND_ME)
     locationActions.setGeolocPosition(mockUserLocation)
   })

@@ -3,12 +3,8 @@ import { fetchOffersByEan } from 'libs/algolia/fetchAlgolia/fetchOffersByEan'
 import { fetchOffersByIds } from 'libs/algolia/fetchAlgolia/fetchOffersByIds'
 import { fetchOffersByTags } from 'libs/algolia/fetchAlgolia/fetchOffersByTags'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
+import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
-import {
-  defaultLocationState,
-  locationActions,
-  useLocationV2,
-} from 'libs/locationV2/location.store'
 import { offersFixture } from 'shared/offer/offer.fixture'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { setSettingsMock } from 'tests/settings/mockSettings'
@@ -39,7 +35,7 @@ setSettingsMock({ patchSettingsWith: { objectStorageUrl: undefined } }) // Avoid
 
 describe('useHighlightOffer', () => {
   beforeEach(() => {
-    useLocationV2.setState(defaultLocationState)
+    useLocation.setState(defaultLocationState)
   })
 
   it('should return offer when offerId is provided', async () => {
@@ -108,7 +104,7 @@ describe('useHighlightOffer', () => {
 
     it('should not return offer when isGeolocated is true and the user position is not defined', async () => {
       const mockOffer = mockOffers[0]
-      useLocationV2.setState(defaultLocationState)
+      useLocation.setState(defaultLocationState)
 
       mockFetchOffersByIds.mockResolvedValueOnce([mockOffer])
       const { result } = renderUseHighlightOfferHook({

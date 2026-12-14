@@ -1,10 +1,10 @@
-import { LocationMode } from 'libs/location/types'
 import {
   LocationState,
   defaultLocationState,
   locationActions,
   locationSelectors,
-} from 'libs/locationV2/location.store'
+} from 'libs/location/location.store'
+import { LocationMode } from 'libs/location/types'
 import { SuggestedPlace } from 'libs/place/types'
 import { createStore } from 'libs/store/createStore'
 
