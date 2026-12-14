@@ -25,6 +25,7 @@ import {
   SearchFilter,
   SelectSearchOffersParams,
 } from 'features/search/queries/useSearchOffersQuery/types'
+import { SearchState } from 'features/search/types'
 import { env } from 'libs/environment/env'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { LocationMode } from 'libs/location/types'
@@ -68,11 +69,17 @@ export const SearchResults: FC = () => {
     [setQueryHistory]
   )
 
-  const [selectedSearchTab, setSelectedSearchTab] =
-    useState<SelectSearchOffersParams['selectedFilter']>(undefined)
+  const [searchTabSelection, setSearchTabSelection] = useState<{
+    tab: SearchFilter
+    searchId: SearchState['searchId']
+  }>()
+  const selectedSearchTab: SelectSearchOffersParams['selectedFilter'] =
+    searchTabSelection?.searchId === searchState.searchId ? searchTabSelection?.tab : undefined
 
   const handleTabPress = (tab: SearchFilter) =>
-    setSelectedSearchTab(tab === selectedSearchTab ? undefined : tab)
+    setSearchTabSelection(
+      tab === selectedSearchTab ? undefined : { tab, searchId: searchState.searchId }
+    )
 
   const userLocation = useUserLocation()
   const selectedLocationMode = useLocationMode()

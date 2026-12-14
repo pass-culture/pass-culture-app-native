@@ -11,9 +11,10 @@ import {
   mockedAlgoliaResponse,
   mockedAlgoliaVenueResponse,
 } from 'libs/algolia/fixtures/algoliaFixtures'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import * as useNetInfoContext from 'libs/network/NetInfoWrapper'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { render, screen } from 'tests/utils'
+import { render, screen, userEvent } from 'tests/utils'
 
 jest.mock('libs/firebase/analytics/analytics')
 
@@ -100,6 +101,27 @@ describe('Search Results V2', () => {
     expect(screen.queryByTestId('Offres-search-filter')).not.toBeOnTheScreen()
     expect(screen.queryByTestId('Artistes-search-filter')).not.toBeOnTheScreen()
     expect(screen.queryByTestId('Lieux-search-filter')).not.toBeOnTheScreen()
+  })
+
+  it('should reset the selected search tab when the user launches a new search', async () => {
+    setFeatureFlags()
+    const user = userEvent.setup()
+    getUseSearch({
+      ...mockSearchState,
+      searchState: { ...initialSearchState, searchId: 'first-search' },
+    })
+    render(reactQueryProviderHOC(<SearchResultsV2 />))
+    await user.press(screen.getByTestId('Artistes-search-tab'))
+
+    expect(screen.queryByTestId('searchResults')).not.toBeOnTheScreen()
+
+    getUseSearch({
+      ...mockSearchState,
+      searchState: { ...initialSearchState, searchId: 'second-search' },
+    })
+    screen.rerender(reactQueryProviderHOC(<SearchResultsV2 />))
+
+    expect(await screen.findByTestId('searchResults')).toBeOnTheScreen()
   })
 })
 
