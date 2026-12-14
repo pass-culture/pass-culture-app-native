@@ -39,7 +39,6 @@ const BIRTH_DATE_BY_AGE: Partial<Record<number, Date>> = {
 
 mockdate.set(CURRENT_DATE)
 
-// The credits are read from the roles of the profile, as the API returns them
 const ROLES_BY_ACTIVATED_CREDIT: Record<17 | 18 | 'none', UserRole[]> = {
   17: [UserRole.UNDERAGE_BENEFICIARY],
   18: [UserRole.BENEFICIARY],
@@ -51,7 +50,6 @@ const refetchProfile = jest.fn()
 describe('useAdjustBeneficiaryEvent', () => {
   beforeEach(async () => {
     await storage.clear('adjust_events')
-    // libs/adjust sets it once the SDK can receive events: after the Adjust cookies consent and the SDK init
     adjustActions.setIsReady(true)
 
     AdjustMock.isEnabled.mockImplementation((callback) => {
@@ -213,7 +211,6 @@ describe('useAdjustBeneficiaryEvent', () => {
       }
     )
 
-    // The roles stay once the credit expires: a former beneficiary is not an activation
     it('should not log the credit 18 activation of a former beneficiary', async () => {
       await storage.saveObject('adjust_events', { alreadySeenWithoutCredit18: true })
 
@@ -228,7 +225,6 @@ describe('useAdjustBeneficiaryEvent', () => {
       expect(Adjust.logEvent).not.toHaveBeenCalled()
     })
 
-    // Criterion: a beneficiary of the free credit seen on this phone gets the credit 17 activation once
     it('should log the credit 17 activation once after the free credit and keep the other stored flags', async () => {
       await storage.saveObject('adjust_events', { alreadySeenAsNotBeneficiary: true })
       const freeBeneficiary = {
@@ -260,7 +256,6 @@ describe('useAdjustBeneficiaryEvent', () => {
       })
     })
 
-    // Criterion: the credit 15-17 moved by the backend to a GRANT_17_18 deposit at 17 is not an activation
     it('should not log the credit 17 activation when the backend moves a pre-reform credit to the credit 17', async () => {
       const preReformUnderageBeneficiary = {
         ...beneficiaryUserV2,
@@ -284,8 +279,6 @@ describe('useAdjustBeneficiaryEvent', () => {
       expect(Adjust.logEvent).not.toHaveBeenCalled()
     })
 
-    // Decision 11/12: a pre-reform credit 15-17 activated by a young person seen without credit is an activation,
-    // sent when it is activated, and the later move to the credit 17 sends nothing more
     it('should log the credit 17 activation when a young person seen without credit activates a pre-reform credit', async () => {
       const preReformUnderageBeneficiary = {
         ...beneficiaryUserV2,
@@ -445,7 +438,6 @@ describe('useAdjustBeneficiaryEvent', () => {
       expect(await storage.readObject('adjust_events')).toBeNull()
     })
 
-    // Criterion: a new beneficiary whose profile is loaded before Adjust is ready gets their events once
     it('should log the new beneficiary events once when Adjust becomes ready', async () => {
       await storage.saveObject('adjust_events', { alreadySeenAsNotBeneficiary: true })
       const { rerender } = renderHook(
@@ -538,7 +530,6 @@ describe('useAdjustBeneficiaryEvent', () => {
     expect(Adjust.logEvent).toHaveBeenCalledWith(AdjustEvents.COMPLETE_BENEFICIARY)
   })
 
-  // The consent can be refused while the SDK answers isEnabled: disable() makes isReady false at once
   it('should neither log nor mark the beneficiary events when Adjust stops being ready during the run', async () => {
     let answerIsEnabled: ((enabled: boolean) => Promise<void>) | undefined
     AdjustMock.isEnabled.mockImplementationOnce((callback) => {

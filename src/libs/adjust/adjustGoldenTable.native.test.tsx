@@ -210,7 +210,7 @@ const freeBeneficiary = (birthDate: string): UserProfile => ({
   roles: [UserRole.FREE_BENEFICIARY],
 })
 
-// Beneficiary of the credit 17 (GRANT_17_18 deposit and UNDERAGE_BENEFICIARY role), 17 years old on NOW
+// Beneficiary of the credit 17, 17 years old on NOW
 const credit17Beneficiary: UserProfile = {
   ...beneficiaryUserV2,
   birthDate: '2009-06-01',
@@ -219,7 +219,7 @@ const credit17Beneficiary: UserProfile = {
   roles: [UserRole.UNDERAGE_BENEFICIARY],
 }
 
-// Beneficiary of the credit 15-17 granted before the 2025 reform (GRANT_15_17 deposit), 16 years old on NOW
+// Beneficiary of the credit 15-17 granted before the 2025 reform, 16 years old on NOW
 const preReformUnderageBeneficiary: UserProfile = {
   ...credit17Beneficiary,
   birthDate: '2010-06-01',
