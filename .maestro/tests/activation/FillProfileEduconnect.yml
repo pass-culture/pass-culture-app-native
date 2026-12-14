@@ -17,7 +17,7 @@ onFlowStart:
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 
 - runFlow:
-    file: ../common/helpers/FillProfile.yml
+    file: FillProfile.yml
 
 - tapOn: 'Identification - non complété'
 
