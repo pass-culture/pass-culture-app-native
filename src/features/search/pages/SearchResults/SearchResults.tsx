@@ -21,10 +21,7 @@ import { OffersList } from 'features/search/pages/SearchResults/components/Searc
 import { VenuesList } from 'features/search/pages/SearchResults/components/SearchLists/VenuesList'
 import { SearchTabs } from 'features/search/pages/SearchResults/components/SearchTabs/SearchTabs'
 import { hasActiveSearchFilters } from 'features/search/queries/helpers'
-import {
-  SearchFilter,
-  SelectSearchOffersParams,
-} from 'features/search/queries/useSearchOffersQuery/types'
+import { SearchFilter } from 'features/search/queries/useSearchOffersQuery/types'
 import { SearchState } from 'features/search/types'
 import { env } from 'libs/environment/env'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
@@ -73,7 +70,7 @@ export const SearchResults: FC = () => {
     tab: SearchFilter
     searchId: SearchState['searchId']
   }>()
-  const selectedSearchTab: SelectSearchOffersParams['selectedFilter'] =
+  const selectedSearchTab: SearchFilter | undefined =
     searchTabSelection?.searchId === searchState.searchId ? searchTabSelection?.tab : undefined
 
   const handleTabPress = (tab: SearchFilter) =>
