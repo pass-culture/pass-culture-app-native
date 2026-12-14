@@ -367,11 +367,33 @@ export interface ArtistResponse {
  * @enum {string}
  */
 export enum ArtistType {
+  'adapter' = 'adapter',
+  'afterword_author' = 'afterword_author',
   'author' = 'author',
+  'cartographer' = 'cartographer',
+  'co_author' = 'co_author',
+  'collection_director' = 'collection_director',
+  'comic_artist' = 'comic_artist',
+  'creator' = 'creator',
+  'editorial_coordinator' = 'editorial_coordinator',
   'film_actor' = 'film_actor',
   'film_director' = 'film_director',
+  'foreword_author' = 'foreword_author',
+  'illustrator' = 'illustrator',
+  'introduction_author' = 'introduction_author',
+  'main_subject' = 'main_subject',
+  'narrator' = 'narrator',
+  'original_author' = 'original_author',
   'performer' = 'performer',
+  'photographer' = 'photographer',
+  'posthumous_completer' = 'posthumous_completer',
+  'preface_author' = 'preface_author',
+  'revised_translator' = 'revised_translator',
+  'scriptwriter' = 'scriptwriter',
   'stage_director' = 'stage_director',
+  'thesis_director' = 'thesis_director',
+  'translator' = 'translator',
+  'volume_editor' = 'volume_editor',
 }
 /**
  * @export

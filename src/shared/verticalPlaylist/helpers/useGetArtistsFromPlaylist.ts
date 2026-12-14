@@ -1,5 +1,6 @@
 import { useAccessibilityFiltersContext } from 'features/accessibility/context/AccessibilityFiltersWrapper'
 import { formatArtists } from 'features/artist/helpers/formatArtists'
+import { getDisplayedArtists } from 'features/artist/helpers/getDisplayedArtists'
 import { useSimilarArtistsQuery } from 'features/artist/queries/useSimilarArtistsQuery'
 import { RootStackParamList } from 'features/navigation/navigators/RootNavigator/types'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
@@ -109,7 +110,10 @@ export const useGetArtistsFromPlaylist = ({
   const searchArtistsList = query.data
 
   const getItems = (): Artist[] => {
-    if (isOffer) return offer?.artists ? formatArtists(offer.artists, offerCategoryId) : NO_ARTISTS
+    if (isOffer)
+      return offer?.artists
+        ? formatArtists(getDisplayedArtists(offer.artists), offerCategoryId)
+        : NO_ARTISTS
     if (isSimilar) return similarArtistsList ?? NO_ARTISTS
     if (isThematicSearch) return thematicSearchList?.artists ?? NO_ARTISTS
     if (isVenue) return artistsFromVenue ?? NO_ARTISTS

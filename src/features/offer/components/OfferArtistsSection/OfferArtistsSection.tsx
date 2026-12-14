@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useState } from 'react'
-import { View } from 'react-native'
+import React, { FunctionComponent, useRef, useState } from 'react'
+import { FlatList, Platform, View } from 'react-native'
 import { styled, useTheme } from 'styled-components/native'
 
 import { CategoryIdEnum, OfferArtist, SubcategoryIdEnum } from 'api/gen'
@@ -15,10 +15,12 @@ import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getC
 import { Avatar } from 'ui/components/Avatar/Avatar'
 import { AvatarList } from 'ui/components/Avatar/AvatarList'
 import { DefaultAvatar } from 'ui/components/Avatar/DefaultAvatar'
+import { AbsoluteRoundedButton } from 'ui/components/buttons/AbsoluteRoundedButton'
 import { InfoHeader } from 'ui/components/InfoHeader/InfoHeader'
 import { SeeAllButton } from 'ui/components/SeeAllButton/SeeAllButton'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { useHorizontalFlatListScroll } from 'ui/hooks/useHorizontalFlatListScroll'
 import { RightFilled } from 'ui/svg/icons/RightFilled'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -142,20 +144,11 @@ export const OfferArtistsSection: FunctionComponent<Props> = ({
       ) : (
         <React.Fragment>
           {filterButtons.length > 1 ? (
-            <ButtonsContainer
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              testID="filterButtons">
-              {filterButtons.map(({ role, label }) => (
-                <SingleFilterButton
-                  key={role}
-                  testID={role}
-                  label={label}
-                  isSelected={selectedFilterRoles.includes(role)}
-                  onPress={() => handleFilterPress(role)}
-                />
-              ))}
-            </ButtonsContainer>
+            <OfferArtistsFilterButtons
+              filterButtons={filterButtons}
+              selectedFilterRoles={selectedFilterRoles}
+              onFilterPress={handleFilterPress}
+            />
           ) : null}
           <AvatarList
             data={selectedFilterRoles.length > 0 ? filteredFormattedArtists : formattedArtists}
@@ -170,6 +163,74 @@ export const OfferArtistsSection: FunctionComponent<Props> = ({
   )
 }
 
+type ArtistFilterButton = ReturnType<typeof getArtistsFilterButtons>[number]
+
+type OfferArtistsFilterButtonsProps = {
+  filterButtons: ArtistFilterButton[]
+  selectedFilterRoles: string[]
+  onFilterPress: (role: string) => void
+}
+
+const OfferArtistsFilterButtons: FunctionComponent<OfferArtistsFilterButtonsProps> = ({
+  filterButtons,
+  selectedFilterRoles,
+  onFilterPress,
+}) => {
+  const isWeb = Platform.OS === 'web'
+  const listRef = useRef<FlatList<ArtistFilterButton>>(null)
+  const {
+    handleScrollPrevious,
+    handleScrollNext,
+    onScroll,
+    onContentSizeChange,
+    onContainerLayout,
+    isEnd,
+    isStart,
+  } = useHorizontalFlatListScroll({ ref: listRef, isActive: isWeb })
+
+  return (
+    <View>
+      {isWeb && !isStart ? (
+        <AbsoluteRoundedButton
+          direction="left"
+          iconName="previous"
+          onPress={handleScrollPrevious}
+          accessibilityLabel="Faire défiler les filtres vers la gauche"
+          testID="filter-buttons-left-arrow"
+        />
+      ) : null}
+      <ButtonsList
+        ref={listRef}
+        data={filterButtons}
+        keyExtractor={(item) => item.role}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        testID="filterButtons"
+        onLayout={onContainerLayout}
+        onContentSizeChange={onContentSizeChange}
+        onScroll={onScroll}
+        renderItem={({ item: { role, label } }) => (
+          <SingleFilterButton
+            testID={role}
+            label={label}
+            isSelected={selectedFilterRoles.includes(role)}
+            onPress={() => onFilterPress(role)}
+          />
+        )}
+      />
+      {isWeb && !isEnd ? (
+        <AbsoluteRoundedButton
+          direction="right"
+          iconName="next"
+          onPress={handleScrollNext}
+          accessibilityLabel="Faire défiler les filtres vers la droite"
+          testID="filter-buttons-right-arrow"
+        />
+      ) : null}
+    </View>
+  )
+}
+
 const ArtistImage = styled(FastImage)(({ theme }) => ({
   width: '100%',
   height: '100%',
@@ -180,9 +241,8 @@ const ArtistImage = styled(FastImage)(({ theme }) => ({
   borderColor: theme.designSystem.color.border.subtle,
 }))
 
-const ButtonsContainer = styled.ScrollView.attrs(({ theme }) => ({
+const ButtonsList = styled(FlatList<ArtistFilterButton>).attrs(({ theme }) => ({
   contentContainerStyle: {
-    flexDirection: 'row',
     alignItems: 'center',
     columnGap: theme.designSystem.size.spacing.s,
   },
