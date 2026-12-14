@@ -611,7 +611,7 @@ exports[`ChangeCity from mandatory udpate personal data screen should render cor
           }
         >
           <View
-            accessibilityLabel="Continuer"
+            accessibilityLabel="Continuer vers l’adresse"
             accessibilityRole="button"
             accessibilityState={
               {
@@ -669,7 +669,7 @@ exports[`ChangeCity from mandatory udpate personal data screen should render cor
                 },
               ]
             }
-            testID="Continuer"
+            testID="Continuer vers l’adresse"
           >
             <View
               gap={8}
@@ -1337,7 +1337,7 @@ exports[`ChangeCity from profil personal data screen should render correctly 1`]
           }
         >
           <View
-            accessibilityLabel="Continuer"
+            accessibilityLabel="Continuer vers l’adresse"
             accessibilityRole="button"
             accessibilityState={
               {
@@ -1395,7 +1395,7 @@ exports[`ChangeCity from profil personal data screen should render correctly 1`]
                 },
               ]
             }
-            testID="Continuer"
+            testID="Continuer vers l’adresse"
           >
             <View
               gap={8}

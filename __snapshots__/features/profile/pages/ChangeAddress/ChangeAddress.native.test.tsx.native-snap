@@ -554,7 +554,7 @@ exports[`<ChangeAddress/> from mandatory update personal data via change city sh
           }
         >
           <View
-            accessibilityLabel="Continuer"
+            accessibilityLabel="Continuer vers le récapitulatif"
             accessibilityRole="button"
             accessibilityState={
               {
@@ -612,7 +612,7 @@ exports[`<ChangeAddress/> from mandatory update personal data via change city sh
                 },
               ]
             }
-            testID="Continuer"
+            testID="Continuer vers le récapitulatif"
           >
             <View
               gap={8}
@@ -1223,7 +1223,7 @@ exports[`<ChangeAddress/> from profile personal data via change city should rend
           }
         >
           <View
-            accessibilityLabel="Valider mon adresse"
+            accessibilityLabel="Continuer vers le récapitulatif"
             accessibilityRole="button"
             accessibilityState={
               {
@@ -1281,7 +1281,7 @@ exports[`<ChangeAddress/> from profile personal data via change city should rend
                 },
               ]
             }
-            testID="Valider mon adresse"
+            testID="Continuer vers le récapitulatif"
           >
             <View
               gap={8}
