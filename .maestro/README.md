@@ -53,12 +53,14 @@ Les tests cloud nécessitent un build de debug (`.apk` Android ou `.app` iOS) up
 
 **Option locale :**
 
-```bash
 # Android
-ENVFILE=.env.staging ./gradlew assembleDebug
-# → android/app/build/outputs/apk/staging/debug/app-staging-debug.apk
+```bash
+cd android ENVFILE=.env.staging ./gradlew assembleDebug
+``` 
+→android/app/build/outputs/apk/staging/debug/app-staging-debug.apk
 
 # iOS
+```
 bundle exec fastlane ios build_e2e --env staging
 ```
 
