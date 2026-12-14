@@ -216,7 +216,14 @@ const rootStackNavigatorPathDefinition: PathConfigMap<RootStackParamList> = {
   VenueMapLocationModal: {
     path: 'modale-de-localisation-carte',
   },
-  ...(isPreviewEnvironment() ? { PreviewInstallModal: { path: 'preview-install' } } : {}),
+  ...(isPreviewEnvironment()
+    ? {
+        PreviewInstallModal: {
+          path: 'preview-install',
+          parse: screenParamsParser.PreviewInstallModal,
+        },
+      }
+    : {}),
 }
 
 export const rootStackNavigatorPathConfig = {

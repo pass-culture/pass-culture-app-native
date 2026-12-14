@@ -1,0 +1,120 @@
+name: '2 [CD] Preview fingerprint and JS bundle'
+
+on:
+  workflow_call:
+    inputs:
+      platform:
+        description: ios or android
+        type: string
+        required: true
+    secrets:
+      github_app_id:
+        description: GitHub App ID allowed to read passdirector
+        required: true
+      github_app_private_key:
+        description: Private key of that GitHub App
+        required: true
+    outputs:
+      exists:
+        description: Whether a native binary already exists for this fingerprint
+        value: ${{ jobs.prepare.outputs.exists }}
+      testing_uri:
+        description: Firebase App Distribution tester link when the fingerprint already exists
+        value: ${{ jobs.prepare.outputs.testing_uri }}
+      preview_channel:
+        description: Hot updater channel derived from the PR ticket
+        value: ${{ jobs.prepare.outputs.preview_channel }}
+      fingerprint_hash:
+        description: Native fingerprint hash
+        value: ${{ jobs.prepare.outputs.fingerprint_hash }}
+
+permissions: {}
+
+jobs:
+  prepare:
+    name: Compute fingerprint and deploy JS bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    environment:
+      name: app-native-preview
+    outputs:
+      exists: ${{ steps.fingerprint_lookup.outputs.exists }}
+      testing_uri: ${{ steps.fingerprint_lookup.outputs.testing_uri }}
+      preview_channel: ${{ steps.preview_channel.outputs.channel }}
+      fingerprint_hash: ${{ steps.fingerprint_lookup.outputs.fingerprint_hash }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install passdirector
+        uses: pass-culture/common-workflows/actions/setup-passdirector@b470d76b19d7f3ebcda367f5e17484228021d388 # setup-passdirector/v1.0.0
+        with:
+          version: v0.10.2
+          github_app_id: ${{ secrets.github_app_id }}
+          github_app_private_key: ${{ secrets.github_app_private_key }}
+      - name: Resolve preview channel
+        id: preview_channel
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          CHANNEL="$(passdirector native channel --title "$PR_TITLE")"
+          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
+      - name: Set up Cloud SDK to get gsutils
+        uses: 'google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db' #v3.1.0
+        with:
+          version: '>= 416.0.0'
+      - uses: $/.github/actions/setup-node-yarn
+      - name: Authentification to Google
+        id: openid-auth
+        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
+        with:
+          create_credentials_file: true
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service_account: ${{ vars.NATIVE_DEPLOYER_SERVICE_ACCOUNT }}
+      - name: Get Secret from Secret Manager
+        id: 'secrets'
+        uses: 'google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262' #v3.0.0
+        with:
+          secrets: |-
+            SENTRY_AUTH_TOKEN:pc-native-production/sentry-saas-token
+      - name: Create preview fingerprint
+        env:
+          NODE_ENV: preview
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
+        run: yarn hot-updater fingerprint create
+      - name: Look up preview fingerprint
+        id: fingerprint_lookup
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
+          PLATFORM: ${{ inputs.platform }}
+        run: |
+          passdirector native fingerprint lookup --platform "${PLATFORM}" | jq -r '
+            "exists=\(.exists)",
+            "fingerprint_hash=\(.fingerprint_hash)",
+            "testing_uri=\(.testing_uri)"
+          ' >> "$GITHUB_OUTPUT"
+      - name: Require existing preview testing URI
+        if: steps.fingerprint_lookup.outputs.exists == 'true'
+        env:
+          EXISTING_TESTING_URI: ${{ steps.fingerprint_lookup.outputs.testing_uri }}
+        run: |
+          if [ -z "$EXISTING_TESTING_URI" ]; then
+            echo "Existing fingerprint document is missing testing_uri" >&2
+            exit 1
+          fi
+      - name: Deploy preview JS bundle
+        env:
+          NODE_ENV: preview
+          NODE_OPTIONS: --max_old_space_size=4096
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
+          HOT_UPDATER_FIREBASE_PROJECT_ID: pc-native-preview
+          HOT_UPDATER_FIREBASE_STORAGE_BUCKET: pc-native-preview.firebasestorage.app
+          SENTRY_ORG: pass-culture
+          SENTRY_PROJECT: jeunes
+          SENTRY_AUTH_TOKEN: ${{ steps.secrets.outputs.SENTRY_AUTH_TOKEN }}
+          CHANNEL: ${{ steps.preview_channel.outputs.channel }}
+          PLATFORM: ${{ inputs.platform }}
+        run: yarn hot-updater deploy -p "${PLATFORM}" -c "${CHANNEL}" -f -m "Preview ${CHANNEL}"

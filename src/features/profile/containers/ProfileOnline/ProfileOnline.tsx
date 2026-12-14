@@ -4,6 +4,7 @@ import styled from 'styled-components/native'
 
 import { CheatMenuButton } from 'cheatcodes/components/CheatMenuButton'
 import { useAuthContext } from 'features/auth/context/AuthContext'
+import { readProfileVersionLabel } from 'features/preview/readProfileVersionLabel'
 import { DebugButton } from 'features/profile/components/Buttons/DebugButton/DebugButton'
 import { Version } from 'features/profile/components/Version/Version'
 import { ProfileLoggedIn } from 'features/profile/containers/ProfileLoggedIn/ProfileLoggedIn'
@@ -29,7 +30,8 @@ export const ProfileOnline = () => {
   const isUserLoggedIn = isLoggedIn && user
 
   const version = useVersion()
-  const commitHash = env.COMMIT_HASH
+  const versionLabel = readProfileVersionLabel(version)
+  const commitHash = versionLabel === version ? env.COMMIT_HASH : undefined
 
   const scrollRef = useRef<ScrollView | null>(null)
   const scrollToTop = useCallback(() => scrollRef.current?.scrollTo({ y: 0, animated: true }), [])
@@ -63,7 +65,7 @@ export const ProfileOnline = () => {
             )}
             <ViewGap gap={5}>
               <Separator.Horizontal />
-              <Version version={version} commitHash={commitHash} />
+              <Version version={versionLabel} commitHash={commitHash} />
               <ButtonContainerFlexStart>
                 <DebugButton />
               </ButtonContainerFlexStart>

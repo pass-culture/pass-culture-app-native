@@ -1,0 +1,111 @@
+name: '2 [CD] Android preview deploy'
+
+on:
+  workflow_call:
+    secrets:
+      github_app_id:
+        description: GitHub App ID allowed to read passdirector
+        required: true
+      github_app_private_key:
+        description: Private key of that GitHub App
+        required: true
+    outputs:
+      testing_uri:
+        description: Firebase App Distribution tester link
+        value: ${{ jobs.hard_deploy.outputs.testing_uri || jobs.preview_prepare.outputs.testing_uri }}
+      preview_channel:
+        description: Hot updater channel derived from the PR ticket
+        value: ${{ jobs.preview_prepare.outputs.preview_channel }}
+      fingerprint_hash:
+        description: Native fingerprint hash embedded in the preview build
+        value: ${{ jobs.preview_prepare.outputs.fingerprint_hash }}
+
+permissions: {}
+
+jobs:
+  preview_prepare:
+    name: 'Compute Android preview fingerprint and deploy JS bundle'
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/cd_sub_preview_prepare.yml
+    with:
+      platform: android
+    secrets:
+      github_app_id: ${{ secrets.github_app_id }}
+      github_app_private_key: ${{ secrets.github_app_private_key }}
+
+  hard_deploy:
+    name: 'Build and deploy Android preview binary'
+    needs: preview_prepare
+    if: >-
+      !cancelled() &&
+      needs.preview_prepare.result == 'success' &&
+      needs.preview_prepare.outputs.exists != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    environment:
+      name: app-native-preview
+    outputs:
+      testing_uri: ${{ steps.deploy.outputs.testing_uri }}
+    steps:
+      - name: Disk usage (for debugging purposes)
+        run: df -h
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v3.0.0
+        with:
+          android: false
+          tool-cache: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+          dotnet: true
+          haskell: true
+      - name: Disk usage (for debugging purposes)
+        run: df -h
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install passdirector
+        uses: pass-culture/common-workflows/actions/setup-passdirector@b470d76b19d7f3ebcda367f5e17484228021d388 # setup-passdirector/v1.0.0
+        with:
+          version: v0.10.2
+          github_app_id: ${{ secrets.github_app_id }}
+          github_app_private_key: ${{ secrets.github_app_private_key }}
+      - uses: $/.github/actions/setup-node-yarn
+      - name: Set up the Android build
+        id: setup
+        uses: $/.github/actions/setup-android-build
+        with:
+          environment: preview
+          workload-identity-provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service-account: ${{ vars.NATIVE_DEPLOYER_SERVICE_ACCOUNT }}
+      - name: Embed preview fingerprint hash
+        env:
+          FINGERPRINT_HASH: ${{ needs.preview_prepare.outputs.fingerprint_hash }}
+        run: python3 scripts/ci/embed_preview_fingerprint.py android
+      - name: Deploy hard android for preview
+        id: deploy
+        env:
+          LC_ALL: en_US.UTF-8
+          LANG: en_US.UTF-8
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.setup.outputs.credentials-file-path }}
+        run: |
+          bundle exec fastlane android deploy firebase_token:"${GOOGLE_APPLICATION_CREDENTIALS}" --env preview --verbose
+      - name: Publish preview fingerprint
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.setup.outputs.credentials-file-path }}
+          COMMIT_SHA: ${{ github.sha }}
+          TESTING_URI: ${{ steps.deploy.outputs.testing_uri }}
+        run: |
+          if [ -z "$TESTING_URI" ]; then
+            echo "testing_uri missing from the App Distribution deploy" >&2
+            exit 1
+          fi
+          passdirector native fingerprint publish \
+            --platform android \
+            --commit-sha "${COMMIT_SHA}" \
+            --testing-uri "${TESTING_URI}"

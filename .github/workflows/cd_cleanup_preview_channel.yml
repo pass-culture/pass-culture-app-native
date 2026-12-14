@@ -1,0 +1,65 @@
+name: '1 [CD] Cleanup preview channel'
+
+on:
+  pull_request:
+    branches: [master]
+    types:
+      - closed
+
+permissions: {}
+
+jobs:
+  cleanup_preview_channel:
+    name: Cleanup Hot Updater preview channel
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    environment:
+      name: app-native-preview
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install passdirector
+        uses: pass-culture/common-workflows/actions/setup-passdirector@b470d76b19d7f3ebcda367f5e17484228021d388 # setup-passdirector/v1.0.0
+        with:
+          version: v0.10.2
+          github_app_id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
+          github_app_private_key: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}
+      - uses: $/.github/actions/setup-node-yarn
+      - name: Authentification to Google
+        id: openid-auth
+        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
+        with:
+          create_credentials_file: true
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service_account: ${{ vars.NATIVE_DEPLOYER_SERVICE_ACCOUNT }}
+      - name: Set up Cloud SDK
+        uses: 'google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db' #v3.1.0
+        with:
+          version: '>= 416.0.0'
+      - name: Resolve preview channel
+        id: preview_channel
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! [[ "$PR_TITLE" =~ PC-[0-9]+ ]]; then
+            echo "No PC-XXXXX ticket in PR title; skipping Hot Updater cleanup."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANNEL="$(passdirector native channel --title "$PR_TITLE")"
+          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
+      - name: Cleanup Hot Updater channel
+        if: steps.preview_channel.outputs.skip != 'true'
+        env:
+          NODE_ENV: preview
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
+          HOT_UPDATER_FIREBASE_PROJECT_ID: pc-native-preview
+          HOT_UPDATER_FIREBASE_STORAGE_BUCKET: pc-native-preview.firebasestorage.app
+          CHANNEL: ${{ steps.preview_channel.outputs.channel }}
+        run: |
+          passdirector native cleanup-channel --channel "${CHANNEL}"

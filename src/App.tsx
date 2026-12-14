@@ -27,6 +27,7 @@ import { initAlgoliaAnalytics } from 'libs/algolia/analytics/initAlgoliaAnalytic
 import { env } from 'libs/environment/env'
 import { AnalyticsInitializer } from 'libs/firebase/analytics/AnalyticsInitializer'
 import { FirestoreNetworkObserver } from 'libs/firebase/firestore/FirestoreNetworkObserver/FirestoreNetworkObserver'
+import { getUpdateStrategy } from 'libs/hot-updater/getUpdateStrategy'
 import { initLocation } from 'libs/location/initLocation'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { NetInfoWrapper } from 'libs/network/NetInfoWrapper'
@@ -133,11 +134,11 @@ const App: FunctionComponent = function () {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const AppWithHotUpdater: any =
-  __DEV__ || env.ENV !== 'testing'
+  __DEV__ || (env.ENV !== 'testing' && env.ENV !== 'preview')
     ? App
     : HotUpdater.wrap({
         baseURL: `${env.HOT_UPDATER_FUNCTION_URL}/api/check-update`,
-        updateStrategy: 'appVersion',
+        updateStrategy: getUpdateStrategy(),
       })(App)
 
 export { AppWithHotUpdater as App }
