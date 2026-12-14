@@ -178,11 +178,11 @@ const ChildrenContainer = styled.View(({ theme }) => ({
   paddingRight: theme.designSystem.size.spacing.l,
 }))
 
-const StyledInternalTouchableLink: typeof InternalTouchableLink = styled(
-  InternalTouchableLink
-).attrs<{ color: ColorsType }>(({ color }) => ({
-  hoverUnderlineColor: color,
-}))<{ isFocus: boolean }>(({ theme, isFocus }) => ({
+const StyledInternalTouchableLink = styled(InternalTouchableLink).attrs<{ color: ColorsType }>(
+  ({ color }) => ({
+    hoverUnderlineColor: color,
+  })
+)<{ isFocus: boolean }>(({ theme, isFocus }) => ({
   width: '100%',
   justifyContent: 'center',
   flexDirection: 'row',

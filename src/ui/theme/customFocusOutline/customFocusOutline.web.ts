@@ -10,13 +10,8 @@ import { CustomFocusOutlineProps } from 'ui/theme/customFocusOutline/type'
  */
 const focus = isSafari && Number(browserVersion) < 15.4 ? '&:focus' : '&:focus-visible'
 
-export function customFocusOutline({
-  color,
-  width,
-  isFocus,
-  noOffset = false,
-  theme,
-}: CustomFocusOutlineProps) {
+export function customFocusOutline(props: CustomFocusOutlineProps) {
+  const { color, width, isFocus, noOffset = false, theme } = props
   const outlineRules = {
     outlineColor: color ?? theme.designSystem.color.outline.default,
     outlineWidth: width ?? theme.outline.width,
@@ -24,10 +19,12 @@ export function customFocusOutline({
     outlineOffset: noOffset ? 0 : theme.outline.offSet,
   }
 
-  return isFocus
-    ? outlineRules
-    : {
-        [focus]: outlineRules,
-        ['&:active']: { outline: 'none', opacity: theme.activeOpacity },
-      }
+  // Components passing `isFocus` track focus in JS and are styled with styled-components/native,
+  // which applies nested selectors (`&:focus-visible`, `&:active`) unconditionally since v6.4
+  if ('isFocus' in props) return isFocus ? outlineRules : {}
+
+  return {
+    [focus]: outlineRules,
+    ['&:active']: { outline: 'none', opacity: theme.activeOpacity },
+  }
 }

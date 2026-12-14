@@ -3712,7 +3712,7 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
               {
                 "$$typeof": Symbol(react.forward_ref),
                 "attrs": [],
-                "inlineStyle": e {
+                "inlineStyle": le {
                   "rules": [
                     [Function],
                   ],

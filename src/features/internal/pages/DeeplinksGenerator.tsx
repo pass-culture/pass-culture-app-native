@@ -49,7 +49,7 @@ export const DeeplinksGenerator = () => {
     setLinks(history)
   }, [])
 
-  const Container = useMobileFontScaleToDisplay({
+  const Container = useMobileFontScaleToDisplay<React.ComponentType<React.PropsWithChildren>>({
     default: ContainerDefault,
     at200PercentZoom: ContainerZoom,
   })

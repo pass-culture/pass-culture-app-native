@@ -7,6 +7,7 @@ import { MovieCalendarBottomBar } from 'features/offer/components/MovieCalendar/
 import { useMovieCalendarDayV2 } from 'features/offer/components/MovieCalendar/hooks/useMovieCalendarDayV2'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
+import { noUnderlineOnHover } from 'ui/components/buttons/noUnderlineOnHover'
 import { styledButton } from 'ui/components/buttons/styledButton'
 import { TouchableOpacity } from 'ui/components/TouchableOpacity'
 import { Typo } from 'ui/theme'
@@ -86,9 +87,7 @@ const CalendarCell = styledButton(TouchableOpacity)({
   justifyContent: 'center',
   alignItems: 'center',
   flexWrap: 'wrap',
-  '&:hover': {
-    textDecorationLine: 'none',
-  },
+  ...noUnderlineOnHover,
 })
 
 const DefaultCalendarText = styled(Typo.BodyAccent)({

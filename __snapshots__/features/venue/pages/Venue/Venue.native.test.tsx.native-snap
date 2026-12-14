@@ -1306,7 +1306,7 @@ exports[`<Venue /> should match snapshot 1`] = `
                                   "width": 16,
                                 },
                               ],
-                              "inlineStyle": e {
+                              "inlineStyle": le {
                                 "rules": [
                                   [Function],
                                 ],
@@ -4677,7 +4677,7 @@ exports[`<Venue /> should match snapshot with headline offer 1`] = `
                                   "width": 16,
                                 },
                               ],
-                              "inlineStyle": e {
+                              "inlineStyle": le {
                                 "rules": [
                                   [Function],
                                 ],

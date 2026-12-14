@@ -1,7 +1,8 @@
-import React, { FunctionComponent } from 'react'
+import React, { ComponentProps, FunctionComponent } from 'react'
 import DatePicker from 'react-native-date-picker'
 import styled, { DefaultTheme, useTheme } from 'styled-components/native'
 
+import { ColorSchemeType } from 'libs/styled/types'
 import { DateInputText } from 'ui/components/inputs/DateInput/DateInputText'
 import { DatePickerProps } from 'ui/components/inputs/DateInput/DatePicker/types'
 import { getSpacing } from 'ui/theme'
@@ -27,7 +28,7 @@ export const DatePickerSpinner: FunctionComponent<DatePickerProps> = ({
         locale="fr-FR"
         maximumDate={maximumDate}
         minimumDate={minimumDate}
-        theme={theme.colorScheme} // DatePicker requires a theme prop that overrides the styled-component theme
+        colorScheme={theme.colorScheme}
         appTheme={theme}
       />
     </React.Fragment>
@@ -37,9 +38,19 @@ export const DatePickerSpinner: FunctionComponent<DatePickerProps> = ({
 // This height will only show 3 rows of the spinner instead of 7
 const SMALL_SCREEN_SPINNER_HEIGHT = getSpacing(25)
 
-const SpinnerDatePicker = styled(DatePicker)<{ appTheme: DefaultTheme }>(({ appTheme }) => ({
-  height: appTheme.isSmallScreen ? SMALL_SCREEN_SPINNER_HEIGHT : undefined,
-}))
+// styled-components consumes the `theme` prop and does not forward it, so it is passed under another name
+const DatePickerWithColorScheme = ({
+  colorScheme,
+  ...props
+}: ComponentProps<typeof DatePicker> & { colorScheme?: ColorSchemeType }) => (
+  <DatePicker {...props} theme={colorScheme} />
+)
+
+const SpinnerDatePicker = styled(DatePickerWithColorScheme)<{ appTheme: DefaultTheme }>(
+  ({ appTheme }) => ({
+    height: appTheme.isSmallScreen ? SMALL_SCREEN_SPINNER_HEIGHT : undefined,
+  })
+)
 
 const PlaceholderErrorMessage = styled.View(({ theme }) => ({
   height: theme.designSystem.size.spacing.xl,

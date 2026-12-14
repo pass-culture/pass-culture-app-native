@@ -4,6 +4,7 @@ import styled, { useTheme } from 'styled-components/native'
 import { ClockFilled } from 'ui/svg/icons/ClockFilled'
 import { Digital } from 'ui/svg/icons/Digital'
 import { Stock } from 'ui/svg/icons/Stock'
+import { AccessibleIcon } from 'ui/svg/icons/types'
 import { Typo } from 'ui/theme'
 
 type BookingListItemLabelIcon = 'clock' | 'tickets' | 'digital'
@@ -14,7 +15,7 @@ type BookingListItemLabelProps = {
   icon: BookingListItemLabelIcon
 }
 
-const ICON_MAPING: Record<BookingListItemLabelIcon, FunctionComponent<{ color: string }>> = {
+const ICON_MAPING: Record<BookingListItemLabelIcon, FunctionComponent<AccessibleIcon>> = {
   clock: ClockFilled,
   tickets: Stock,
   digital: Digital,
