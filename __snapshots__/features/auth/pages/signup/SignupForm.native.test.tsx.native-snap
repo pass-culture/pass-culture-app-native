@@ -2438,12 +2438,8 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
                     },
                   },
                   "fontFamily": {
-                    "black": "Montserrat-Black",
                     "bold": "Montserrat-Bold",
-                    "boldItalic": "Montserrat-BoldItalic",
-                    "italic": "Montserrat-Italic",
                     "medium": "Montserrat-Medium",
-                    "regular": "Montserrat-Regular",
                     "semiBold": "Montserrat-SemiBold",
                   },
                   "forms": {
