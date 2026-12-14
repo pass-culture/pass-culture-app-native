@@ -13,3 +13,9 @@ flows:
   - web/*
   - activation/*
   - deeplink/*
+
+platform:
+  ios:
+    disableAnimations: false
+  android:
+    disableAnimations: false
