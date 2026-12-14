@@ -8,6 +8,7 @@ import { adaptCategoryListModule } from 'libs/contentful/adapters/modules/adaptC
 import { adaptHighlightOfferModule } from 'libs/contentful/adapters/modules/adaptHighlightOfferModule'
 import { adaptOffersModule } from 'libs/contentful/adapters/modules/adaptOffersModule'
 import { adaptRecommendationModule } from 'libs/contentful/adapters/modules/adaptRecommendationModule'
+import { adaptSubcategoryListModule } from 'libs/contentful/adapters/modules/adaptSubcategoryListModule'
 import { adaptThematicHighlightModule } from 'libs/contentful/adapters/modules/adaptThematicHighlightModule'
 import { adaptTrendsModule } from 'libs/contentful/adapters/modules/adaptTrendsModule'
 import { adaptVenueMapModule } from 'libs/contentful/adapters/modules/adaptVenueMapModule'
@@ -22,6 +23,7 @@ import {
   isCategoryListContentModel,
   isHighlightOfferContentModel,
   isRecommendationContentModel,
+  isSubcategoryListContentModel,
   isThematicHighlightContentModel,
   isTrendsContentModel,
   isVenueMapBlockContentModel,
@@ -66,6 +68,10 @@ export const adaptHomepageNatifModules = (modules: HomepageNatifModule[]): Homep
 
       if (isCategoryListContentModel(module)) {
         return adaptCategoryListModule(module)
+      }
+
+      if (isSubcategoryListContentModel(module)) {
+        return adaptSubcategoryListModule(module)
       }
 
       if (isVideoContentModel(module)) {

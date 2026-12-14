@@ -29,6 +29,7 @@ export enum ContentTypes {
   RECOMMENDATION_PARAMETERS = 'recommendation_parameters',
   SHOW_TYPES = 'showTypes',
   SUBCATEGORIES = 'subcategories',
+  SUBCATEGORY_LIST = 'subcategoryList',
   THEMATIC_CATEGORY_INFO = 'thematicCategoryInfo',
   THEMATIC_HIGHLIGHT = 'thematicHighlight',
   THEMATIC_HIGHLIGHT_INFO = 'thematic_highlight_info',
@@ -413,6 +414,10 @@ interface CategoryListFields {
   categoryBlockList: CategoryBlockContentModel[]
 }
 
+interface SubcategoryListFields {
+  title: string
+}
+
 export type CategoryBlockContentModel = Entry<CategoryBlockFields, ContentTypes.CATEGORY_BLOCK>
 
 export type ProvidedCategoryBlockContentModel = ProvidedEntry<
@@ -486,6 +491,7 @@ export type HomepageNatifModule =
   | VenuesContentModel
   | VideoContentModel
   | CategoryListContentModel
+  | SubcategoryListContentModel
   | HighlightOfferContentModel
   | VenueMapBlockContentModel
 
@@ -515,6 +521,11 @@ export type ThematicHighlightContentModel = Entry<
 export type VenuesContentModel = Entry<VenuesFields, ContentTypes.VENUES_PLAYLIST>
 
 export type CategoryListContentModel = Entry<CategoryListFields, ContentTypes.CATEGORY_LIST>
+
+export type SubcategoryListContentModel = Entry<
+  SubcategoryListFields,
+  ContentTypes.SUBCATEGORY_LIST
+>
 
 export type HighlightOfferContentModel = Entry<HighlightOfferFields, ContentTypes.HIGHLIGHT_OFFER>
 
@@ -582,6 +593,11 @@ export const isCategoryListContentModel = (
   module: HomepageNatifModule
 ): module is CategoryListContentModel =>
   module.sys.contentType?.sys.id === ContentTypes.CATEGORY_LIST
+
+export const isSubcategoryListContentModel = (
+  module: HomepageNatifModule
+): module is SubcategoryListContentModel =>
+  module.sys.contentType?.sys.id === ContentTypes.SUBCATEGORY_LIST
 
 export const isThematicHighlightInfo = (
   thematicHeader?: ThematicHeader

@@ -4,6 +4,7 @@ import {
   formattedCategoryListModule,
   formattedOffersModule,
   formattedRecommendedOffersModule,
+  formattedSubcategoryListModule,
   formattedThematicHighlightModule,
   formattedTrendsModule,
   formattedVenuesModule,
@@ -14,6 +15,7 @@ import { artistHighlightingModuleFixture } from 'libs/contentful/fixtures/artist
 import { businessNatifModuleFixture } from 'libs/contentful/fixtures/businessModule.fixture'
 import { categoryListFixture } from 'libs/contentful/fixtures/categoryList.fixture'
 import { recommendationNatifModuleFixture } from 'libs/contentful/fixtures/recommendationNatifModule.fixture'
+import { subcategoryListFixture } from 'libs/contentful/fixtures/subcategoryList.fixture'
 import { thematicHighlightModuleFixture } from 'libs/contentful/fixtures/thematicHighlightModule.fixture'
 import { trendsModuleFixture } from 'libs/contentful/fixtures/trendsModule.fixture'
 import { venuesNatifModuleFixture } from 'libs/contentful/fixtures/venuesModule.fixture'
@@ -28,6 +30,7 @@ describe('adaptHomepageModules', () => {
       recommendationNatifModuleFixture,
       thematicHighlightModuleFixture,
       categoryListFixture,
+      subcategoryListFixture,
       trendsModuleFixture,
       artistHighlightingModuleFixture,
     ]
@@ -39,6 +42,7 @@ describe('adaptHomepageModules', () => {
       formattedRecommendedOffersModule,
       formattedThematicHighlightModule,
       formattedCategoryListModule,
+      formattedSubcategoryListModule,
       formattedTrendsModule,
       formattedArtistHighlightingModule,
     ]
