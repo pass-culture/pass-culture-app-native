@@ -32,6 +32,7 @@ export const EventCardList: React.FC<Props> = ({ data }) => {
           key={numColumns}
           data={data}
           contentContainerStyle={{ gap: designSystem.size.spacing.m }}
+          columnWrapperStyle={numColumns > 1 ? { gap: designSystem.size.spacing.m } : undefined}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: { item: EventCardProps }) => <EventCard {...item} />}
           keyExtractor={(_, index) => `screening-${index}`}
