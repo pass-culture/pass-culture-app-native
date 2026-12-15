@@ -11258,6 +11258,8 @@ __metadata:
     react-native-map-link: "npm:^3.10.1"
     react-native-maps: "npm:1.29.0"
     react-native-modal: "npm:13.0.1"
+    react-native-nitro-image: "npm:^0.15.2"
+    react-native-nitro-modules: "npm:^0.37.2"
     react-native-orientation-locker: "npm:^1.7.0"
     react-native-performance: "npm:^5.1.4"
     react-native-permissions: "npm:^5.4.1"
@@ -11270,6 +11272,8 @@ __metadata:
     react-native-svg: "npm:^15.15.4"
     react-native-svg-web: "npm:^1.0.9"
     react-native-url-polyfill: "npm:^1.3.0"
+    react-native-vision-camera: "npm:^5.2.5"
+    react-native-vision-camera-barcode-scanner: "npm:^5.2.5"
     react-native-web: "patch:react-native-web@npm%3A0.21.2#~/.yarn/patches/react-native-web-npm-0.21.2-ba4fb01a9d.patch"
     react-native-web-linear-gradient: "npm:^1.1.2"
     react-native-web-lottie: "npm:^1.4.4"
@@ -21571,6 +21575,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"nitro-core@npm:0.37.2":
+  version: 0.37.2
+  resolution: "nitro-core@npm:0.37.2"
+  checksum: 10/94b69303cfef0b2f060bac3ee9907d2b31fa217b054cd0134721f14eb9a0de575ff39a7556b821cf36f0c17a3533e73535fe3385b48ed6e5e79847a73df3a500
+  languageName: node
+  linkType: hard
+
 "no-case@npm:^3.0.4":
   version: 3.0.4
   resolution: "no-case@npm:3.0.4"
@@ -23967,6 +23978,32 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-native-nitro-image@npm:^0.15.2":
+  version: 0.15.2
+  resolution: "react-native-nitro-image@npm:0.15.2"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-nitro-modules: "*"
+  peerDependenciesMeta:
+    react-native-nitro-modules:
+      optional: true
+  checksum: 10/55377461210668bd9a90adbc278f7c91f3b59f0502915844187b0a95a3382ad340cf1114eb8dd59a76532651d7a52a0f00eec38d66a40ec3a5d0030d151eb4cd
+  languageName: node
+  linkType: hard
+
+"react-native-nitro-modules@npm:^0.37.2":
+  version: 0.37.2
+  resolution: "react-native-nitro-modules@npm:0.37.2"
+  dependencies:
+    nitro-core: "npm:0.37.2"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 10/3460802e8830f6f92e95b773c9f277acfe94d33289108b57be6814adbcceac9adb136f16c3af308b8591ddfe0ceedf7979a65c2f43d30cbe91a67abe1b20bb0f
+  languageName: node
+  linkType: hard
+
 "react-native-orientation-locker@npm:^1.7.0":
   version: 1.7.0
   resolution: "react-native-orientation-locker@npm:1.7.0"
@@ -24159,6 +24196,37 @@ __metadata:
   peerDependencies:
     react-native: "*"
   checksum: 10/e2dcfc11744ab16e841c44d037062dee971cf1387cfc20dd610f175e53eb8c203a1c9d9f0df3570605371560f3e64f6f078f31409846fa1c68dfd316b168df33
+  languageName: node
+  linkType: hard
+
+"react-native-vision-camera-barcode-scanner@npm:^5.2.5":
+  version: 5.2.5
+  resolution: "react-native-vision-camera-barcode-scanner@npm:5.2.5"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-nitro-image: "*"
+    react-native-nitro-modules: ">=0.37.2"
+    react-native-vision-camera: "*"
+  peerDependenciesMeta:
+    react-native-nitro-modules:
+      optional: true
+  checksum: 10/12d0263919a01248fdaae24e2e1a913876af6b404633909c4a2acd1bc2024bf6db14ee16de12379fecbcab57b070becfabdad47da98eeee7be37c87652a7317d
+  languageName: node
+  linkType: hard
+
+"react-native-vision-camera@npm:^5.2.5":
+  version: 5.2.5
+  resolution: "react-native-vision-camera@npm:5.2.5"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-nitro-image: "*"
+    react-native-nitro-modules: ">=0.37.2"
+  peerDependenciesMeta:
+    react-native-nitro-modules:
+      optional: true
+  checksum: 10/c10acc367c4b1b9db1994ead0b41d0882296e5d7e37fa60d90d9ff15c117d3ce84feaf3bc0732c0b0a40a8b1426e4621805b91775459b93d62c44e5b286835af
   languageName: node
   linkType: hard
 
