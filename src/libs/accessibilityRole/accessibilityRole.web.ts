@@ -17,6 +17,7 @@ export enum AccessibilityRole {
   LISTITEM = 'listitem',
   MAIN = 'main',
   NAVIGATION = 'navigation',
+  // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   NONE = 'none',
   OPTION = 'option',
   PROGRESSBAR = 'progressbar',
