@@ -1,0 +1,84 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - booking
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'UBBLE'
+        step: 'BENEFICIARY'
+        age: 18
+        credit: 5
+  - runScript:
+      file: ../common/helpers/generateOffer.js
+      env:
+        subcategory_id: 'SEANCE_CINE'
+        price: 10
+        is_duo: false
+onFlowComplete:
+  - runScript: ../common/helpers/deactivateOffer.js
+---
+- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
+
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
+- openLink: ${output.offerDeeplink}
+- waitForAnimationToEnd
+
+- assertVisible:
+    text: '.*${output.offerName}.*'
+
+- runFlow:
+    when:
+      visible: 'Accéder aux séances'
+    commands:
+      - tapOn: 'Accéder aux séances'
+- scrollUntilVisible:
+    element:
+      id: 'movie-calendar-flat-list'
+    centerElement: true
+
+- assertVisible: 'Des séances spéciales sont disponibles pour ce film.'
+- assertVisible: 'Qu’est-ce qu’une séance spéciale ?'
+- tapOn: '${output.offerScreeningDays[1]}.*'
+- assertVisible:
+    text: '15h30 - VO - Crédit insuffisant'
+    enabled: false
+- assertNotVisible: 'Ciné-atelier'
+- assertNotVisible: 'IMAX'
+- assertNotVisible: 'Dolby Atmos'
+- assertNotVisible:
+    id: cinema-screening-audio-accessibility
+- assertNotVisible:
+    id: cinema-screening-visual-accessibility
+- assertNotVisible:
+    id: cinema-screening-motor-accessibility
+- assertNotVisible:
+    text: '10\ €'
+- assertVisible:
+    text: '.*Crédit insuffisant.*'
+
+- tapOn: '${output.offerScreeningDays[3]}.*'
+- assertVisible:
+    text: '9h00 - VF - Crédit insuffisant'
+    enabled: false
+- assertNotVisible:
+    id: cinema-screening-audio-accessibility
+- assertNotVisible:
+    id: cinema-screening-visual-accessibility
+- assertNotVisible:
+    id: cinema-screening-motor-accessibility
+- assertNotVisible:
+    id: cinema-screening-mental-accessibility
+- assertNotVisible:
+    text: '10\ €'
+- assertVisible:
+    text: '.*Crédit insuffisant.*'
+
+- scrollUntilVisible:
+    element:
+      text: '.*Tu ne peux pas réserver cette offre car ton crédit est insuffisant..*'
+
+- runFlow: ../common/lifecycle/StopApp.yml

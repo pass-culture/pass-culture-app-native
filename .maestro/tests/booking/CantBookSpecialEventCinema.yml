@@ -1,0 +1,77 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - booking
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateOffer.js
+      env:
+        subcategory_id: 'SEANCE_CINE'
+        price: 10
+        is_duo: false
+onFlowComplete:
+  - runScript: ../common/helpers/deactivateOffer.js
+---
+- runFlow: ../common/lifecycle/LaunchApp.yml
+- waitForAnimationToEnd
+- runFlow: ../common/cookies/AcceptCookies.yml
+- runFlow: ../common/deeplinks/DeeplinkToHome.yml
+- waitForAnimationToEnd
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
+- openLink: ${output.offerDeeplink}
+- waitForAnimationToEnd
+
+- assertVisible:
+    text: '.*${output.offerName}.*'
+
+- runFlow:
+    when:
+      visible: 'Accéder aux séances'
+    commands:
+      - tapOn: 'Accéder aux séances'
+- scrollUntilVisible:
+    element:
+      id: 'movie-calendar-flat-list'
+    centerElement: true
+
+- assertVisible: 'Des séances spéciales sont disponibles pour ce film.'
+- assertVisible: 'Qu’est-ce qu’une séance spéciale ?'
+- tapOn: '${output.offerScreeningDays[1]}.*'
+- assertVisible: '15h30 - VO - Ciné-atelier - IMAX, Dolby Atmos - Handicap visuel, Handicap auditif, Handicap moteur - 10 €'
+- assertVisible:
+    id: cinema-screening-audio-accessibility
+- assertVisible:
+    id: cinema-screening-visual-accessibility
+- assertVisible:
+    id: cinema-screening-motor-accessibility
+
+- tapOn:
+    text: '.*15h30.*'
+
+- assertVisible: '.*Crée-toi un compte ou connecte-toi.*'
+- assertVisible: '.*Créer un compte.*'
+- assertVisible: '.*Se connecter.*'
+
+- tapOn:
+    text: 'Fermer la modale'
+
+- tapOn: '${output.offerScreeningDays[3]}.*'
+- assertVisible: '9h00 - VF - 10 €'
+- assertNotVisible:
+    id: cinema-screening-audio-accessibility
+- assertNotVisible:
+    id: cinema-screening-visual-accessibility
+- assertNotVisible:
+    id: cinema-screening-motor-accessibility
+- assertNotVisible:
+    id: cinema-screening-mental-accessibility
+
+- tapOn:
+    text: '.*9h00.*'
+
+- assertVisible: '.*Crée-toi un compte ou connecte-toi.*'
+- assertVisible: '.*Créer un compte.*'
+- assertVisible: '.*Se connecter.*'
+
+- runFlow: ../common/lifecycle/StopApp.yml

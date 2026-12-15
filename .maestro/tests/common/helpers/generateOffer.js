@@ -36,10 +36,13 @@ const offerData = json(response.body)
 
 output.offerId = offerData.id
 output.offerName = offerData.name
+output.offerVenueId = offerData.venueId
 
 const offerPath = `offre/${offerData.id}`
+const offerVenuePath = `lieu/${offerData.venueId}`
 
 output.offerDeeplink = `passculturestaging://${offerPath}`
+output.offerVenueDeeplink = `passculturestaging://${offerVenuePath}`
 
 output.offers = (output.offers || []).concat([
     { id: offerData.id, name: offerData.name, deeplink: output.offerDeeplink },
@@ -49,3 +52,8 @@ const screeningDay = new Date()
 screeningDay.setDate(screeningDay.getDate() + 3)
 
 output.offerScreeningDay = `${DAYS[screeningDay.getDay()]} ${screeningDay.getDate()} ${MONTHS[screeningDay.getMonth()]}`
+output.offerScreeningDays = [0, 1, 2, 3, 6, 7, 8, 9, 13].map((delta) => {
+    const screeningDay = new Date()
+    screeningDay.setDate(screeningDay.getDate() + delta)
+    return `${DAYS[screeningDay.getDay()]} ${screeningDay.getDate()} ${MONTHS[screeningDay.getMonth()]}`
+})
