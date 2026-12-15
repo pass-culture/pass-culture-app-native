@@ -1,15 +1,21 @@
+/**
+ * @jest-environment-options {"url": "https://example.com"}
+ */
 import { api } from 'api/api'
+import { redirectToUrl } from 'features/navigation/helpers/redirectToUrl'
 import { env } from 'libs/environment/env'
 import * as appleSSOContextModule from 'libs/react-native-apple-sso/appleSSOContext'
 import { loginToApple } from 'libs/react-native-apple-sso/loginToApple'
 
 jest.mock('api/api')
+jest.mock('features/navigation/helpers/redirectToUrl')
 jest.mock('libs/react-native-apple-sso/appleSSOContext', () => ({
   loadAppleSSOContext: jest.fn(),
   saveAppleSSOContext: jest.fn(),
 }))
 
 const mockedApi = jest.mocked(api)
+const mockRedirectToUrl = jest.mocked(redirectToUrl)
 const mockLoadAppleSSOContext = jest.mocked(appleSSOContextModule.loadAppleSSOContext)
 const mockSaveAppleSSOContext = jest.mocked(appleSSOContextModule.saveAppleSSOContext)
 const mockState = 'mock-oauth-state'
@@ -17,32 +23,18 @@ const mockState = 'mock-oauth-state'
 describe('loginToApple (web)', () => {
   const onSuccess = jest.fn()
   const onError = jest.fn()
-  const originalLocation = window.location
 
   beforeEach(() => {
     jest.clearAllMocks()
     mockedApi.getNativeV2OauthState.mockResolvedValue({ oauthStateToken: mockState })
     mockLoadAppleSSOContext.mockReturnValue({ type: 'login', oauthStateToken: '' })
     Object.defineProperty(env, 'APPLE_SERVICE_ID', { value: 'test.service.id', writable: true })
-    Object.defineProperty(window, 'location', {
-      value: { ...originalLocation, origin: 'https://example.com', href: '' },
-      writable: true,
-      configurable: true,
-    })
-  })
-
-  afterEach(() => {
-    Object.defineProperty(window, 'location', {
-      value: originalLocation,
-      writable: true,
-      configurable: true,
-    })
   })
 
   it('should redirect to Apple auth URL with correct params', async () => {
     await loginToApple({ onSuccess, onError })
 
-    const url = new URL(window.location.href)
+    const url = new URL(mockRedirectToUrl.mock.calls[0]?.[0] ?? '')
 
     expect(url.origin).toBe('https://appleid.apple.com')
     expect(url.pathname).toBe('/auth/authorize')
