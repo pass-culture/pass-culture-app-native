@@ -69,7 +69,7 @@ export const useCookies = () => {
       .getState()
       .setCookiesConsentState({ state: ConsentState.HAS_CONSENT, value: cookiesConsent })
 
-    startTrackingAcceptedCookies(cookiesConsent.accepted, true)
+    startTrackingAcceptedCookies(cookiesConsent.accepted, true, cookiesConsent.refused)
   }
 
   const setUserId = async (userId: number): Promise<void> => {
@@ -115,7 +115,7 @@ const setConsentAndChoiceDateTime = (cookies: CookiesConsent) => {
       state: ConsentState.HAS_CONSENT,
       value: cookies.consent,
     })
-    startTrackingAcceptedCookies(cookies.consent.accepted, false)
+    startTrackingAcceptedCookies(cookies.consent.accepted, false, cookies.consent.refused)
   } else {
     setCookiesConsentState({ state: ConsentState.UNKNOWN })
   }

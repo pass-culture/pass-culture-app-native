@@ -1,3 +1,4 @@
+import { forgetSeenWithoutCreditMarkers } from 'features/auth/helpers/useAdjustBeneficiaryEvent'
 import { CookieNameEnum } from 'features/cookies/enums'
 import { removeGeneratedStorageKey } from 'features/cookies/helpers/removeGeneratedStorageKey'
 import { Cookies } from 'features/cookies/types'
@@ -29,7 +30,8 @@ export const resetHasLoggedAppThemeStatusForTests = () => {
 
 export const startTrackingAcceptedCookies = (
   acceptedCookies: Cookies,
-  calledBecauseOfNewConsents: boolean
+  calledBecauseOfNewConsents: boolean,
+  refusedCookies: Cookies = []
 ) => {
   const acceptedGoogleAnalytics = acceptedCookies.includes(CookieNameEnum.GOOGLE_ANALYTICS)
   if (acceptedGoogleAnalytics) void firebaseAnalytics.enableCollection()
@@ -43,7 +45,13 @@ export const startTrackingAcceptedCookies = (
   }
 
   const acceptedAdjust = acceptedCookies.includes(CookieNameEnum.ADJUST)
-  acceptedAdjust ? Adjust.initOrEnable(calledBecauseOfNewConsents) : Adjust.disable()
+  if (acceptedAdjust) {
+    Adjust.initOrEnable(calledBecauseOfNewConsents)
+  } else {
+    Adjust.disable()
+  }
+  // Only a refusal forgets them: Adjust is neither accepted nor refused after the video button of an offer
+  if (refusedCookies.includes(CookieNameEnum.ADJUST)) void forgetSeenWithoutCreditMarkers()
 
   const acceptedAlgoliaInsights = acceptedCookies.includes(CookieNameEnum.ALGOLIA_INSIGHTS)
   if (!acceptedAlgoliaInsights) void removeGeneratedStorageKey('algoliasearch-client-js')
