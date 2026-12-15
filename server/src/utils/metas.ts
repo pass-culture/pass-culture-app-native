@@ -161,9 +161,17 @@ export async function replaceHtmlMetas(
 
 const SCRIPT_UNSAFE_CHARACTERS = /[<>&\u2028\u2029]/g
 
+const SCRIPT_UNSAFE_CHARACTER_ESCAPES: Record<string, string> = {
+  '<': String.raw`\u003c`,
+  '>': String.raw`\u003e`,
+  '&': String.raw`\u0026`,
+  '\u2028': String.raw`\u2028`,
+  '\u2029': String.raw`\u2029`,
+}
+
 // Keeps JSON valid while preventing `</script>` or `<!--` from breaking out of the script tag
 export const serializeJsonForScriptTag = (value: Metadata): string =>
   JSON.stringify(value).replace(
     SCRIPT_UNSAFE_CHARACTERS,
-    (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`
+    (character) => SCRIPT_UNSAFE_CHARACTER_ESCAPES[character]
   )
