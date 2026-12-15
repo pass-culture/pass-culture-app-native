@@ -32,8 +32,20 @@ class MainActivity : ReactActivity() {
         super.onNewIntent(intent)
         intent?.let { 
             Batch.onNewIntent(this, it) 
+            keepLaunchArgumentsFeatureFlags(it)
         }
         setIntent(intent)
+    }
+
+    private fun keepLaunchArgumentsFeatureFlags(newIntent: Intent) {
+        val featureFlags = intent?.getStringExtra(LAUNCH_ARGUMENTS_FEATURE_FLAGS_KEY) ?: return
+        if (!newIntent.hasExtra(LAUNCH_ARGUMENTS_FEATURE_FLAGS_KEY)) {
+            newIntent.putExtra(LAUNCH_ARGUMENTS_FEATURE_FLAGS_KEY, featureFlags)
+        }
+    }
+
+    companion object {
+        private const val LAUNCH_ARGUMENTS_FEATURE_FLAGS_KEY = "featureFlags"
     }
 
     /**
