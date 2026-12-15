@@ -27,6 +27,9 @@ module.exports = {
   testPathIgnorePatterns: [
     ...base.testPathIgnorePatterns,
     '.*(/tests?/.*.(native|ios|android).(test|spec)).(tsx?)$',
+    // Node-only tests (ESLint rules, CI scripts) already run in the native suite
+    '<rootDir>/eslint-custom-rules/',
+    '<rootDir>/.github/',
   ],
   transform: { ...base.transform },
   transformIgnorePatterns: [
