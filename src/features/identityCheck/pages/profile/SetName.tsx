@@ -81,7 +81,7 @@ export const SetName = () => {
   function submitName({ firstName, lastName }: FormValues) {
     if (disabled) return
     setStoredName({ firstName, lastName })
-    navigate('SetCity', getCityNavigationParams())
+    navigate('SetCityBeforeAddress', getCityNavigationParams())
   }
 
   useEnterKeyAction(disabled ? undefined : () => handleSubmit(submitName))

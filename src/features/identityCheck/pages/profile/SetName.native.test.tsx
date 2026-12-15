@@ -88,7 +88,7 @@ describe('<SetName/>', () => {
     })
   })
 
-  it('should navigate to SetCity with identityCheck params when submit name', async () => {
+  it('should navigate to SetCityBeforeAddress with identityCheck params when submit name', async () => {
     renderSetName({ type: ProfileTypes.IDENTITY_CHECK })
 
     const firstNameInput = screen.getByTestId('Entrée pour le prénom')
@@ -99,10 +99,12 @@ describe('<SetName/>', () => {
 
     await user.press(screen.getByText('Continuer'))
 
-    expect(navigate).toHaveBeenNthCalledWith(1, 'SetCity', { type: ProfileTypes.IDENTITY_CHECK })
+    expect(navigate).toHaveBeenNthCalledWith(1, 'SetCityBeforeAddress', {
+      type: ProfileTypes.IDENTITY_CHECK,
+    })
   })
 
-  it('should navigate to SetCity with booking params when submit name', async () => {
+  it('should navigate to SetCityBeforeAddress with booking params when submit name', async () => {
     renderSetName({ type: ProfileTypes.BOOKING_FREE_OFFER_15_16 })
 
     const firstNameInput = screen.getByTestId('Entrée pour le prénom')
@@ -113,7 +115,7 @@ describe('<SetName/>', () => {
 
     await user.press(screen.getByText('Continuer'))
 
-    expect(navigate).toHaveBeenNthCalledWith(1, 'SetCity', {
+    expect(navigate).toHaveBeenNthCalledWith(1, 'SetCityBeforeAddress', {
       type: ProfileTypes.BOOKING_FREE_OFFER_15_16,
     })
   })
