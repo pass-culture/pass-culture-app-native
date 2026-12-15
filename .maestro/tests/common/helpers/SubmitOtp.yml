@@ -1,0 +1,6 @@
+appId: ${MAESTRO_APP_ID}
+---
+- tapOn: '.*caractère 1 sur 6'
+- inputText: ${OTP}
+- tapOn: 'Consulte ta boîte mail' # Pour fermer le clavier
+- tapOn: 'Continuer'
