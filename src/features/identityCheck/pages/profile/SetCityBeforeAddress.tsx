@@ -29,7 +29,7 @@ export const cityResolver = object().shape({
     .required(),
 })
 
-export const SetCity = () => {
+export const SetCityBeforeAddress = () => {
   const { params } = useRoute<UseRouteType<'SetCity'>>()
   const type = params?.type ?? ProfileTypes.IDENTITY_CHECK // Fallback to most common scenario
   const origin = params?.origin

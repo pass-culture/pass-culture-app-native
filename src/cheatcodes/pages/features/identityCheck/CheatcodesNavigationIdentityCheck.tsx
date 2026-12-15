@@ -134,8 +134,10 @@ const identityCheckCheatcodeCategory: CheatcodeCategory = {
     },
     {
       id: uuidv4(),
-      title: 'SetCity',
-      navigationTarget: getSubscriptionPropConfig('SetCity', { type: ProfileTypes.IDENTITY_CHECK }),
+      title: 'SetCityBeforeAddress',
+      navigationTarget: getSubscriptionPropConfig('SetCityBeforeAddress', {
+        type: ProfileTypes.IDENTITY_CHECK,
+      }),
     },
     {
       id: uuidv4(),
