@@ -28,7 +28,3 @@ runs:
       if: steps.yarn-modules-cache.outputs.cache-hit != 'true'
       shell: bash
       run: yarn install --immutable
-    # Cache hit skips yarn install/postinstall; recreate the gitignored symlink.
-    - name: Link design-system font-faces into public/
-      shell: bash
-      run: ln -sfn ../node_modules/@pass-culture/design-system/lib/global/font-faces.css public/font-faces.css
