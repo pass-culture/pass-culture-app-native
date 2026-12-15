@@ -1,7 +1,11 @@
 const MAX_LINE_LENGTH = 17
 
 const LABEL_EXCEPTIONS: Record<string, readonly string[]> = {
+  'Abonnements musée': ['Abonnements', 'musée'],
   'Evènements cinéma': ['Evènements', 'cinéma'],
+  'Pratiques & ateliers artistiques': ['Pratiques & ateliers', 'artistiques'],
+  'Pratique artistique en ligne': ['Pratique artistique', 'en ligne'],
+  'Visites culturelles en ligne': ['Visites culturelles', 'en ligne'],
 }
 
 const splitBySeparator = (label: string): readonly string[] | undefined => {

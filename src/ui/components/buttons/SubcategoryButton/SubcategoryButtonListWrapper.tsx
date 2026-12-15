@@ -14,9 +14,10 @@ import { SubcategoryButtonList } from 'ui/components/buttons/SubcategoryButton/S
 
 type Props = {
   offerCategory: ThematicSearchCategories
+  title: string
 }
 
-export const SubcategoryButtonListWrapper: React.FC<Props> = ({ offerCategory }) => {
+export const SubcategoryButtonListWrapper: React.FC<Props> = ({ offerCategory, title }) => {
   const { data: subcategories = PLACEHOLDER_DATA } = useSubcategoriesQuery()
   const { searchState, dispatch } = useSearch()
   const { designSystem } = useTheme()
@@ -53,7 +54,7 @@ export const SubcategoryButtonListWrapper: React.FC<Props> = ({ offerCategory })
   const onBeforeNavigate = () => {
     void analytics.logClickSeeAll({
       type: 'categories',
-      moduleName: 'Tout parcourir',
+      moduleName: title,
       from: 'thematicsearch',
     })
   }
@@ -61,6 +62,7 @@ export const SubcategoryButtonListWrapper: React.FC<Props> = ({ offerCategory })
   return (
     <SubcategoryButtonList
       subcategoryButtonContent={subcategoryButtonContent}
+      title={title}
       seeAllNavigateTo={{
         screen: 'ThematicSearchSubcategories',
         params: { offerCategories: [offerCategory] },

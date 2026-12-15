@@ -1,5 +1,6 @@
 import { SearchGroupNameEnumv2 } from 'api/gen'
 import {
+  getCategoryByContentfulHomeId,
   getContentfulCategories,
   getContentfulHomeId,
 } from 'libs/contentful/contentfulHomeIdByCategory'
@@ -46,5 +47,19 @@ describe('contentfulHomeIdByCategory', () => {
       SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES,
       SearchGroupNameEnumv2.SPECTACLES,
     ])
+  })
+
+  it('should return the category associated to a home id of the current environment', () => {
+    env.CONTENTFUL_ENVIRONMENT = 'master'
+
+    expect(getCategoryByContentfulHomeId('3g0blWv0UfxJC2XQ2KSkcG')).toEqual(
+      SearchGroupNameEnumv2.SPECTACLES
+    )
+  })
+
+  it('should not return a category for a home id of another environment', () => {
+    env.CONTENTFUL_ENVIRONMENT = 'master'
+
+    expect(getCategoryByContentfulHomeId('3S4UGnN2tfPIV1ANpdUYs6')).toBeUndefined()
   })
 })

@@ -4,6 +4,7 @@ import { ArtistHighlightingModule } from 'features/home/components/ArtistHighlig
 import { ArtistPlaylistModule } from 'features/home/components/modules/ArtistPlaylistModule'
 import { BusinessModule } from 'features/home/components/modules/business/BusinessModule'
 import { CategoryListModule } from 'features/home/components/modules/categories/CategoryListModule'
+import { SubcategoryListModule } from 'features/home/components/modules/categories/SubcategoryListModule'
 import { HighlightOfferModule } from 'features/home/components/modules/HighlightOfferModule'
 import { OffersModule } from 'features/home/components/modules/OffersModule'
 import { RecommendationModule } from 'features/home/components/modules/RecommendationModule'
@@ -22,6 +23,7 @@ const modules = {
   [HomepageModuleType.HighlightOfferModule]: HighlightOfferModule,
   [HomepageModuleType.OffersModule]: OffersModule,
   [HomepageModuleType.RecommendedOffersModule]: RecommendationModule,
+  [HomepageModuleType.SubcategoryListModule]: SubcategoryListModule,
   [HomepageModuleType.ThematicHighlightModule]: ThematicHighlightModule,
   [HomepageModuleType.TrendsModule]: TrendsModule,
   [HomepageModuleType.VenueMapModule]: VenueMapModule,

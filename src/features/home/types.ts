@@ -19,6 +19,7 @@ export enum HomepageModuleType {
   ThematicHighlightModule = 'ThematicHighlightModule',
   TrendsModule = 'TrendsModule',
   CategoryListModule = 'CategoryListModule',
+  SubcategoryListModule = 'SubcategoryListModule',
   VideoModule = 'VideoModule',
   HighlightOfferModule = 'HighlightOfferModule',
   VenueMapModule = 'VenueMapModule',
@@ -86,6 +87,7 @@ export type HomepageModule =
   | TrendsModule
   | VenuesModule
   | CategoryListModule
+  | SubcategoryListModule
   | VideoModule
   | HighlightOfferModule
 
@@ -276,6 +278,12 @@ export type CategoryListModule = {
   type: HomepageModuleType.CategoryListModule
   title: string
   categoryBlockList: CategoryBlock[]
+}
+
+export type SubcategoryListModule = {
+  id: string
+  type: HomepageModuleType.SubcategoryListModule
+  title: string
 }
 
 export type CategoryBlock = {

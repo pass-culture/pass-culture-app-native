@@ -5,8 +5,14 @@ describe('getSubcategoryLabelParts', () => {
     expect(getSubcategoryLabelParts('')).toBeUndefined()
   })
 
-  it('should return the explicit parts for the exception "Evènements cinéma"', () => {
-    expect(getSubcategoryLabelParts('Evènements cinéma')).toEqual(['Evènements', 'cinéma'])
+  it.each([
+    ['Abonnements musée', ['Abonnements', 'musée']],
+    ['Evènements cinéma', ['Evènements', 'cinéma']],
+    ['Pratiques & ateliers artistiques', ['Pratiques & ateliers', 'artistiques']],
+    ['Pratique artistique en ligne', ['Pratique artistique', 'en ligne']],
+    ['Visites culturelles en ligne', ['Visites culturelles', 'en ligne']],
+  ])('should return the explicit parts for the exception "%s"', (label, expectedParts) => {
+    expect(getSubcategoryLabelParts(label)).toEqual(expectedParts)
   })
 
   describe('Separator logic (&, et, aux)', () => {

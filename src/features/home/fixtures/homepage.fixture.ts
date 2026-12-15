@@ -10,6 +10,7 @@ import {
   HomepageModuleType,
   HomepageTag,
   OffersModule,
+  SubcategoryListModule,
   RecommendedOffersModule,
   ThematicHeaderType,
   ThematicHighlightModule,
@@ -182,6 +183,12 @@ export const formattedCategoryListModule: CategoryListModule = {
       illustrationCategoryBlock: undefined,
     },
   ],
+}
+
+export const formattedSubcategoryListModule: SubcategoryListModule = {
+  type: HomepageModuleType.SubcategoryListModule,
+  id: '5sAvU6ZlrW1mGZyjBxOQ8k',
+  title: 'Tout parcourir',
 }
 
 export const formattedTrendsModule: TrendsModule = {
