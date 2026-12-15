@@ -77,7 +77,12 @@ export const VIDEO: Record<string, ScreeningDetailContent> = {
   ICE: {
     name: 'ICE',
     description:
-      'Des panneaux lumineux sur les murs de côté prolongent les couleurs de l’image, surtout avant le film.',
+      'Des panneaux lumineux sur les murs de côté prolongent les couleurs de l’image, fauteuils confortables et image haute définition.',
+  },
+  ICE_3D: {
+    name: 'ICE 3D',
+    description:
+      'Des panneaux lumineux sur les murs de côté prolongent les couleurs de l’image, fauteuils confortables et image haute définition. Film projeté en relief. Il faut des lunettes 3D.',
   },
   ONYX: {
     name: 'Onyx',
