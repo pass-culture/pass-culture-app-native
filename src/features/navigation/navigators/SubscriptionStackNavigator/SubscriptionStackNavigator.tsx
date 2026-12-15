@@ -40,7 +40,7 @@ import { CheckAddress } from 'features/identityCheck/pages/profile/CheckAddress'
 import { NotEligibleForeignCountryExplanation } from 'features/identityCheck/pages/profile/NotEligibleForeignCountryExplanation'
 import { ProfileInformationValidationCreate } from 'features/identityCheck/pages/profile/ProfileInformationValidationCreate'
 import { SetAddress } from 'features/identityCheck/pages/profile/SetAddress'
-import { SetCity } from 'features/identityCheck/pages/profile/SetCity'
+import { SetCityBeforeAddress } from 'features/identityCheck/pages/profile/SetCityBeforeAddress'
 import { SetName } from 'features/identityCheck/pages/profile/SetName'
 import { SetProfileBookingError } from 'features/identityCheck/pages/profile/SetProfileBookingError'
 import { SetStatus } from 'features/identityCheck/pages/profile/SetStatus'
@@ -91,8 +91,8 @@ const subscriptionStackNavigatorDefinition = {
       linking: { path: 'creation-profil/nom-prenom' },
       options: { title: 'Création du profil - Nom et prénom' },
     },
-    SetCity: {
-      screen: SetCity,
+    SetCityBeforeAddress: {
+      screen: SetCityBeforeAddress,
       if: useIsSignedIn,
       linking: { path: 'creation-profil/ville' },
       options: { title: 'Création du profil - Ville' },
