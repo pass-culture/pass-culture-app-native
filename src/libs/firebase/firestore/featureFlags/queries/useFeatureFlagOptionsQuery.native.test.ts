@@ -1,4 +1,7 @@
+import * as getAllFeatureFlagsAPI from 'libs/firebase/firestore/featureFlags/getAllFeatureFlags'
+import * as getLaunchArgumentsFeatureFlagsAPI from 'libs/firebase/firestore/featureFlags/getLaunchArgumentsFeatureFlags'
 import { useFeatureFlagOptionsQuery } from 'libs/firebase/firestore/featureFlags/queries/useFeatureFlagOptionsQuery'
+import { FeatureFlagConfig, FeatureFlagDocument } from 'libs/firebase/firestore/featureFlags/types'
 import {
   FIRESTORE_ROOT_COLLECTION,
   RemoteStoreDocuments,
@@ -11,7 +14,7 @@ import { doc, getDoc, getFirestore } from 'libs/firebase/shims/firestore'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { getAppBuildVersion } from 'libs/packageJson'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, renderHook } from 'tests/utils'
+import { act, renderHook, waitFor } from 'tests/utils'
 
 const buildVersion = getAppBuildVersion()
 
@@ -256,6 +259,75 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
       expect(result.current.options).toEqual({ option1: 'value1' })
       expect(result.current.owner).toEqual('activation')
     })
+  })
+})
+
+describe('useFeatureFlagOptionsQuery with launch arguments', () => {
+  const mockFirestoreFeatureFlag = (featureFlagConfig: FeatureFlagConfig | null) =>
+    jest
+      .spyOn(getAllFeatureFlagsAPI, 'getAllFeatureFlags')
+      .mockResolvedValue(
+        featureFlagConfig
+          ? ({ get: () => featureFlagConfig } as unknown as FeatureFlagDocument)
+          : null
+      )
+
+  const mockForcedFeatureFlag = (forcedValue: boolean | undefined) =>
+    jest
+      .spyOn(getLaunchArgumentsFeatureFlagsAPI, 'getLaunchArgumentsFeatureFlags')
+      .mockReturnValue(forcedValue)
+
+  const enabledInFirestore = { minimalBuildNumber: 1 }
+  const disabledInFirestore = {}
+
+  it('should activate FF when forced to true by launch arguments', async () => {
+    mockFirestoreFeatureFlag(disabledInFirestore)
+    mockForcedFeatureFlag(true)
+
+    const { result } = renderUseFeatureFlag(featureFlag)
+
+    await waitFor(() => expect(getAllFeatureFlagsAPI.getAllFeatureFlags).toHaveBeenCalledTimes(1))
+
+    expect(result.current.isFeatureFlagActive).toBe(true)
+  })
+
+  it('should deactivate FF and keep firestore owner and options when forced to false by launch arguments', async () => {
+    mockFirestoreFeatureFlag({
+      ...enabledInFirestore,
+      owner: 'activation',
+      options: { option1: 'value1' },
+    })
+    mockForcedFeatureFlag(false)
+
+    const { result } = renderUseFeatureFlag(featureFlag)
+
+    await waitFor(() => expect(result.current.owner).toBe('activation'))
+
+    expect(result.current).toEqual({
+      isFeatureFlagActive: false,
+      owner: 'activation',
+      options: { option1: 'value1' },
+    })
+  })
+
+  it('should activate FF forced to true when firestore is not available', async () => {
+    mockFirestoreFeatureFlag(null)
+    mockForcedFeatureFlag(true)
+
+    const { result } = renderUseFeatureFlag(featureFlag)
+
+    await waitFor(() => expect(getAllFeatureFlagsAPI.getAllFeatureFlags).toHaveBeenCalledTimes(1))
+
+    expect(result.current.isFeatureFlagActive).toBe(true)
+  })
+
+  it('should use firestore value when FF is not forced by launch arguments', async () => {
+    mockFirestoreFeatureFlag(enabledInFirestore)
+    mockForcedFeatureFlag(undefined)
+
+    const { result } = renderUseFeatureFlag(featureFlag)
+
+    await waitFor(() => expect(result.current.isFeatureFlagActive).toBe(true))
   })
 })
 
