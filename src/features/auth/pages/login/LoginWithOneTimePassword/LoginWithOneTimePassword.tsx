@@ -91,7 +91,6 @@ export const LoginWithOneTimePassword = () => {
     setDisplayNewCodeBanner(false)
     handleRequestOtpChallenge(() => {
       setDisplayNewCodeBanner(true)
-      setDisplayRemainingAttempts(false)
     })
   }
 
