@@ -4,7 +4,7 @@ import styled from 'styled-components/native'
 
 import { OtpLastAttemptBanner } from 'features/auth/components/OtpLastAttemptBanner'
 import { OtpNewCodeSentBanner } from 'features/auth/components/OtpNewCodeSentBanner'
-import { RemainingCodeAttempts } from 'features/auth/components/RemainingCodeAttenpts'
+import { RemainingCodeAttempts } from 'features/auth/components/RemainingCodeAttempts'
 import { ResendCodeRemainingSec } from 'features/auth/components/ResendCodeRemainingSec'
 import { getOtpRemainingSecond } from 'features/auth/helpers/getAndFormatOtpRemainingTime'
 import { useOneTimePasswordInput } from 'features/auth/helpers/useOneTimePasswordInput'
