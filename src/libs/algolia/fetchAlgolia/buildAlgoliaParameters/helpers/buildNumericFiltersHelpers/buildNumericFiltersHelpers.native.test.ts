@@ -242,7 +242,7 @@ describe('buildDateOnlyPredicate', () => {
 
   it('should return a date predicate of the selected date when date filter option is user pick', () => {
     const dateOnlyPredicate = buildDateOnlyPredicate({
-      option: DATE_FILTER_OPTIONS.TODAY,
+      option: DATE_FILTER_OPTIONS.USER_PICK,
       selectedDate: new Date('2023-04-24').toISOString(),
     })
 

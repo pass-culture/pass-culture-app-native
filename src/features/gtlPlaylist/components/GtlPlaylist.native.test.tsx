@@ -212,7 +212,7 @@ describe('GtlPlaylist', () => {
     })
 
     it('should not log ModuleDisplayed when not scrolling to the playlist', async () => {
-      renderGtlPlaylistOnVenuePage()
+      renderGtlPlaylistOnThematicSearch()
 
       await screen.findByText('Mon abonnement bibliothèque')
 

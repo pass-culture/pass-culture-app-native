@@ -206,7 +206,7 @@ describe('getRadioColors', () => {
           mockTheme,
           {
             ...mockRadioColorOptions,
-            variant: 'detailed',
+            variant: 'default',
             collapsed: true,
           }
         )

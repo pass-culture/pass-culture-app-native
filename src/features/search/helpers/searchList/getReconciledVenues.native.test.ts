@@ -301,18 +301,19 @@ describe('convertAlgoliaVenue2AlgoliaVenueOfferListItem', () => {
   it('should return default when fields are missing', () => {
     const expectedAlgoliaVenueOffer: AlgoliaVenueOfferListItem = {
       objectID: '7931',
-      banner_url:
-        'https://storage.googleapis.com/passculture-metier-ehp-testing-assets-fine-grained/assets/venue_default_images/krists-luhaers-AtPWnYNDJnM-unsplash.png',
+      banner_url: '',
       city: 'Bordeaux',
       name: 'EMS 0063 (ne fonctionne pas)',
-      postalCode: '75000',
+      postalCode: '',
       activity: Activity.CINEMA,
       _geoloc: { lat: 44.82186, lng: -0.56366 },
     }
 
-    const result = convertAlgoliaVenue2AlgoliaVenueOfferListItem(
-      mockAlgoliaVenues[0] ?? <AlgoliaVenue>{}
-    )
+    const result = convertAlgoliaVenue2AlgoliaVenueOfferListItem({
+      ...(mockAlgoliaVenues[0] ?? <AlgoliaVenue>{}),
+      banner_url: null,
+      postalCode: null,
+    })
 
     expect(result).toEqual(expectedAlgoliaVenueOffer)
   })
