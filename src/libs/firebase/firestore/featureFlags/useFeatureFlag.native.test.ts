@@ -1,45 +1,40 @@
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import {
-  FIRESTORE_ROOT_COLLECTION,
-  RemoteStoreDocuments,
-  RemoteStoreFeatureFlags,
-} from 'libs/firebase/firestore/types'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { remoteConfigResponseFixture } from 'libs/firebase/remoteConfig/fixtures/remoteConfigResponse.fixture'
 import * as useRemoteConfigQuery from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { DEFAULT_REMOTE_CONFIG } from 'libs/firebase/remoteConfig/remoteConfig.constants'
-import { doc, getDoc, getFirestore } from 'libs/firebase/shims/firestore'
+import { getDoc } from 'libs/firebase/shims/firestore'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { getAppBuildVersion } from 'libs/packageJson'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, renderHook } from 'tests/utils'
+import { renderHook, waitFor } from 'tests/utils'
 
 const buildVersion = getAppBuildVersion()
 
 jest.mock('libs/monitoring/services')
 jest.mock('@react-native-firebase/firestore')
 
-const firestoreInstance = getFirestore()
-
-const mockGet = getDoc as jest.Mock
+const mockFeatureFlagsDocument = (featureFlagConfig: Record<string, unknown>) => {
+  const mockGet = jest.fn(() => featureFlagConfig)
+  jest
+    .mocked(getDoc)
+    .mockResolvedValueOnce({ get: mockGet } as unknown as Awaited<ReturnType<typeof getDoc>>)
+  return mockGet
+}
 
 const featureFlag = RemoteStoreFeatureFlags.WIP_DISABLE_STORE_REVIEW
 const useRemoteConfigSpy = jest
   .spyOn(useRemoteConfigQuery, 'useRemoteConfigQuery')
   .mockReturnValue(remoteConfigResponseFixture)
 
-//TODO(PC-35000): unskip this test
-describe.skip('useFeatureFlag', () => {
-  beforeAll(() =>
-    doc(firestoreInstance, FIRESTORE_ROOT_COLLECTION, RemoteStoreDocuments.FEATURE_FLAGS)
-  )
-
+describe('useFeatureFlag', () => {
   it('should deactivate FF when no build number is given', async () => {
     const firestoreData = {}
-    mockGet.mockReturnValueOnce(firestoreData)
+    const mockGet = mockFeatureFlagsDocument(firestoreData)
 
     const { result } = renderUseFeatureFlag(featureFlag)
 
-    await act(async () => {})
+    await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
     expect(result.current).toBeFalsy()
   })
@@ -60,11 +55,11 @@ describe.skip('useFeatureFlag', () => {
         minimalBuildNumber: number
       }) => {
         const firestoreData = { minimalBuildNumber }
-        mockGet.mockReturnValueOnce(firestoreData)
+        const mockGet = mockFeatureFlagsDocument(firestoreData)
 
         const { result } = renderUseFeatureFlag(featureFlag)
 
-        await act(async () => {})
+        await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
         expect(result.current).toBe(firebaseFeatureFlag)
       }
@@ -74,33 +69,33 @@ describe.skip('useFeatureFlag', () => {
   describe('maximalBuildNumber', () => {
     it('should activate FF when version is below maximalBuildNumber', async () => {
       const firestoreData = { maximalBuildNumber: buildVersion + 1 }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeTruthy()
     })
 
     it('should activate FF when version is equal to maximalBuildNumber', async () => {
       const firestoreData = { maximalBuildNumber: buildVersion }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeTruthy()
     })
 
     it('should deactivate FF when version is greater than maximalBuildNumber', async () => {
       const firestoreData = { maximalBuildNumber: buildVersion - 1 }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeFalsy()
     })
@@ -112,11 +107,11 @@ describe.skip('useFeatureFlag', () => {
         minimalBuildNumber: buildVersion - 1,
         maximalBuildNumber: buildVersion + 1,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeTruthy()
     })
@@ -126,11 +121,11 @@ describe.skip('useFeatureFlag', () => {
         minimalBuildNumber: buildVersion,
         maximalBuildNumber: buildVersion,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeTruthy()
     })
@@ -140,11 +135,11 @@ describe.skip('useFeatureFlag', () => {
         minimalBuildNumber: buildVersion - 1,
         maximalBuildNumber: buildVersion - 1,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeFalsy()
     })
@@ -154,11 +149,11 @@ describe.skip('useFeatureFlag', () => {
         minimalBuildNumber: buildVersion + 1,
         maximalBuildNumber: buildVersion + 1,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeFalsy()
     })
@@ -168,11 +163,11 @@ describe.skip('useFeatureFlag', () => {
         minimalBuildNumber: buildVersion + 1,
         maximalBuildNumber: buildVersion,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeFalsy()
     })
@@ -193,11 +188,11 @@ describe.skip('useFeatureFlag', () => {
           minimalBuildNumber: buildVersion + 1,
           maximalBuildNumber: buildVersion,
         }
-        mockGet.mockReturnValueOnce(firestoreData)
+        const mockGet = mockFeatureFlagsDocument(firestoreData)
 
         renderUseFeatureFlag(featureFlag)
 
-        await act(async () => {})
+        await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
         expect(eventMonitoring.captureException).toHaveBeenCalledTimes(0)
       })
@@ -223,11 +218,11 @@ describe.skip('useFeatureFlag', () => {
           minimalBuildNumber: buildVersion + 1,
           maximalBuildNumber: buildVersion,
         }
-        mockGet.mockReturnValueOnce(firestoreData)
+        const mockGet = mockFeatureFlagsDocument(firestoreData)
 
         renderUseFeatureFlag(featureFlag)
 
-        await act(async () => {})
+        await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
         expect(eventMonitoring.captureException).toHaveBeenCalledWith(
           `Minimal build number is greater than maximal build number for feature flag ${featureFlag}`,

@@ -1,5 +1,6 @@
 import React from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent } from 'react-native'
+import { ReactTestInstance } from 'react-test-renderer'
 
 import { VenueResponse } from 'api/gen'
 import { GtlPlaylist } from 'features/gtlPlaylist/components/GtlPlaylist'
@@ -24,6 +25,14 @@ const nativeEventEnd = {
   contentOffset: { x: 900 },
   contentSize: { width: 1600 },
 } as NativeSyntheticEvent<NativeScrollEvent>['nativeEvent']
+
+// FlatList (VirtualizedList) needs its layout and content size to compute onEndReached
+const measureFlatList = (scrollView: ReactTestInstance) => {
+  act(() => {
+    scrollView.props.onLayout({ nativeEvent: { layout: { width: 1000, height: 300 } } })
+    scrollView.props.onContentSizeChange(1600, 300)
+  })
+}
 
 let observerCallback: IntersectionObserverCallback | undefined
 
@@ -89,11 +98,10 @@ describe('GtlPlaylist', () => {
       )
     })
 
-    // TODO(PC-35728): fix broken test
-    // eslint-disable-next-line jest/no-disabled-tests
-    it.skip('should log AllTilesSeen only once when scrolling to the end of the playlist', async () => {
+    it('should log AllTilesSeen only once when scrolling to the end of the playlist', async () => {
       renderGtlPlaylistOnVenuePage()
       const scrollView = screen.getByTestId('offersModuleList')
+      measureFlatList(scrollView)
 
       await act(async () => {
         // 1st scroll to last item => trigger
@@ -159,11 +167,10 @@ describe('GtlPlaylist', () => {
       )
     })
 
-    // TODO(PC-35728): fix broken test
-    // eslint-disable-next-line jest/no-disabled-tests
-    it.skip('should log AllTilesSeen only once when scrolling to the end of the playlist', async () => {
+    it('should log AllTilesSeen only once when scrolling to the end of the playlist', async () => {
       renderGtlPlaylistOnThematicSearch()
       const scrollView = screen.getByTestId('offersModuleList')
+      measureFlatList(scrollView)
 
       await act(async () => {
         // 1st scroll to last item => trigger
