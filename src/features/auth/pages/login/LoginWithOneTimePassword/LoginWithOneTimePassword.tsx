@@ -7,7 +7,7 @@ import { OtpNewCodeSentBanner } from 'features/auth/components/OtpNewCodeSentBan
 import { RemainingCodeAttempts } from 'features/auth/components/RemainingCodeAttempts'
 import { ResendCodeRemainingSec } from 'features/auth/components/ResendCodeRemainingSec'
 import { getOtpRemainingSecond } from 'features/auth/helpers/getAndFormatOtpRemainingTime'
-import { useOneTimePasswordInput } from 'features/auth/helpers/useOneTimePasswordInput'
+import { useOneTimePasswordCode } from 'features/auth/helpers/useOneTimePasswordCode'
 import { useOneTimePassword } from 'features/auth/pages/login/LoginWithOneTimePassword/helpers/useOneTimePassword'
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { Form } from 'ui/components/Form'
@@ -36,7 +36,7 @@ export const LoginWithOneTimePassword = () => {
     handleSendOtpResponse,
   } = useOneTimePassword(params, setCodeError)
 
-  const { code, isCodeComplete, setCode } = useOneTimePasswordInput({
+  const { code, isCodeComplete, setCode } = useOneTimePasswordCode({
     numberOfInputs: otpLength,
   })
 

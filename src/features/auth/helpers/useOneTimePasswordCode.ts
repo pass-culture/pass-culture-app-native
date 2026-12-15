@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
-type UseOneTimePasswordParams = { numberOfInputs: number }
+type UseOneTimePasswordCodeParams = { numberOfInputs: number }
 
-export const useOneTimePasswordInput = ({ numberOfInputs }: UseOneTimePasswordParams) => {
+export const useOneTimePasswordCode = ({ numberOfInputs }: UseOneTimePasswordCodeParams) => {
   const [code, setCode] = useState<string[]>([])
 
   const isCodeComplete =
