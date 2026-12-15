@@ -137,9 +137,9 @@ Les flows réutilisables sont organisés par catégorie dans `tests/common/` :
 
 - **`lifecycle/`** — démarrage (`LaunchApp`), arrêt (`StopApp`), reset keychain iOS (`ClearIOSKeychain`)
 - **`deeplinks/`** — navigation par deeplink vers les écrans principaux. `DeepLink.js` doit toujours être appelé en `onFlowStart`. Les deeplinks utilisent le schéma `URL_PREFIX` du `.env` (`passculturestaging://`, `passculturetesting://`), identique sur iOS et Android : sur iOS, `clearState` réinstalle l'app et les universal links (`https://`) s'ouvrent alors aléatoirement dans Safari. `OpenDeeplink.yml` ouvre le lien passé en `LINK` et valide la popup iOS « Ouvrir dans … ? » affichée au premier lien après installation
-- **`navigation/`** — interactions de navigation récurrentes (tab bar, retour)
+- **`navigation/`** — interactions de navigation récurrentes (tab bar, retour), dont `TapOnBackToAppFromStatusBar.yml` pour revenir de Safari vers l'app sur iOS
 - **`cookies/`** — gestion du bandeau cookies
-- **`helpers/`** — génération de données de test via l'API E2E (`generateUser.js`, `generateOffer.js`, `deactivateOffer.js`, `generateBonusQFResponse.js`, `generateBonusDisabilityResponse.js`, voir sections dédiées), et `SetEverywhereFromSearch.yml` qui remplace « Ma position » par « France entière » dans la modale de localisation de la Recherche
+- **`helpers/`** — génération de données de test via l'API E2E (`generateUser.js`, `generateOffer.js`, `deactivateOffer.js`, `generateBonusQFResponse.js`, `generateBonusDisabilityResponse.js`, `generateIdentity.js`, voir sections dédiées), et `SetEverywhereFromSearch.yml` qui remplace « Ma position » par « France entière » dans la modale de localisation de la Recherche
 - **`assertions/`** — assertions réutilisables
 - **`analytics/`** — vérification des events envoyés au serveur mock analytics
 
@@ -260,6 +260,27 @@ Même principe avec `common/helpers/generateBonusDisabilityResponse.js` :
 ```
 
 `mock_type` accepte `RECIPIENT` (bénéficiaire AAH) ou `PERSON_NOT_FOUND`.
+
+## Générer une identité
+
+`common/helpers/generateIdentity.js` remplit `output.identity` (`firstName`, `lastName`, `streetAddress`) avec des valeurs françaises aléatoires. À utiliser à la place de `${faker...}`, qui n'est pas disponible avec maestro-runner :
+
+```yaml
+- runScript: ../common/helpers/generateIdentity.js
+- inputText: ${output.identity.firstName}
+```
+
+## POC maestro-runner
+
+[maestro-runner](https://github.com/devicelab-dev/maestro-runner) est une alternative open source au CLI Maestro qui exécute les mêmes flows. Le POC lance les tests sur des émulateurs Android et des simulateurs iOS de GitHub Actions, répartis sur plusieurs jobs en parallèle, à la place de Maestro Cloud.
+
+Pour comparer les deux sur le même build, ajoutez le label `e2e-maestro-runner` à une PR : l'app est buildée une fois puis testée à la fois sur Maestro Cloud et avec maestro-runner (6 devices par plateforme). Le résumé du workflow donne pour chaque shard la durée de setup et de test, les flows en échec et les minutes runner consommées. Les rapports HTML/JUnit et les vidéos des échecs sont disponibles dans les artefacts `maestro-runner-report-*`.
+
+- `scripts/maestro_runner_flows.py` liste les flows à lancer (mêmes globs que `config.yaml`) et les répartit entre les shards. Les flows qui utilisent des commandes non supportées par maestro-runner (`extractTextWithAI`, `assertWithAI`, `${faker...}`) sont écartés et listés dans le résumé.
+- `scripts/maestro_runner_ci.sh` exécute un shard et mesure sa durée.
+- `scripts/maestro_runner_ios_simulator.sh` crée un simulateur iPhone en `fr_FR`.
+
+Pour vérifier qu'un flow est compatible : `npx maestro-runner lint .maestro/tests`.
 
 ## Tester des trackers
 

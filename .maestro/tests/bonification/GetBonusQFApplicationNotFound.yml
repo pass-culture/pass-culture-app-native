@@ -14,6 +14,7 @@ onFlowStart:
       env:
         user_id: ${output.userId}
         mock_type: 'APPLICATION_NOT_FOUND'
+  - runScript: ../common/helpers/generateIdentity.js
 ---
 - runFlow: ../common/lifecycle/LaunchApp.yml
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
@@ -44,14 +45,14 @@ onFlowStart:
 - tapOn: 'Champs de texte - Prénom - Obligatoire'
 
 - inputText:
-    text: ${faker.name().firstName()}
+    text: ${output.identity.firstName}
 
 - tapOn: '.*Nom de naissance.*' # afin de perdre le focus du champ de texte
 
 - tapOn: 'Champs de texte - Nom de naissance - Le nom avant tout changement - Obligatoire'
 
 - inputText:
-    text: ${faker.name().lastName()}
+    text: ${output.identity.lastName}
 
 - tapOn: '.*représentant légal.*'
 
@@ -61,7 +62,7 @@ onFlowStart:
     when:
       platform: iOS
     commands:
-      - tapOn: 'Revenir à pass Culture S'
+      - runFlow: ../common/navigation/TapOnBackToAppFromStatusBar.yml
 
 - runFlow:
     when:
@@ -102,7 +103,7 @@ onFlowStart:
     when:
       platform: iOS
     commands:
-      - tapOn: 'Revenir à pass Culture S'
+      - runFlow: ../common/navigation/TapOnBackToAppFromStatusBar.yml
 
 - runFlow:
     when:
