@@ -139,7 +139,7 @@ Les flows réutilisables sont organisés par catégorie dans `tests/common/` :
 - **`deeplinks/`** — navigation par deeplink vers les écrans principaux. `DeepLink.js` doit toujours être appelé en `onFlowStart`. Les deeplinks utilisent le schéma `URL_PREFIX` du `.env` (`passculturestaging://`, `passculturetesting://`), identique sur iOS et Android : sur iOS, `clearState` réinstalle l'app et les universal links (`https://`) s'ouvrent alors aléatoirement dans Safari. `OpenDeeplink.yml` ouvre le lien passé en `LINK` et valide la popup iOS « Ouvrir dans … ? » affichée au premier lien après installation
 - **`navigation/`** — interactions de navigation récurrentes (tab bar, retour)
 - **`cookies/`** — gestion du bandeau cookies
-- **`helpers/`** — génération de données de test via l'API E2E (`generateUser.js`, `generateOffer.js`, `deactivateOffer.js`, `generateBonusQFResponse.js`, `generateBonusDisabilityResponse.js`, voir sections dédiées), et `SetEverywhereFromSearch.yml` qui remplace « Ma position » par « France entière » dans la modale de localisation de la Recherche
+- **`helpers/`** — génération de données de test via l'API E2E (`generateUser.js`, `generateOffer.js`, `deactivateOffer.js`, `generateBonusQFResponse.js`, `generateBonusDisabilityResponse.js`, `generateOtp.js`, voir sections dédiées), et `SetEverywhereFromSearch.yml` qui remplace « Ma position » par « France entière » dans la modale de localisation de la Recherche
 - **`assertions/`** — assertions réutilisables
 - **`analytics/`** — vérification des events envoyés au serveur mock analytics
 
@@ -200,6 +200,22 @@ Le script expose les variables suivantes utilisables dans le flow :
 | `output.userId` | ID de l'utilisateur créé |
 | `output.userEmail` | Email de l'utilisateur |
 | `output.deeplink` | Deeplink de confirmation d'email |
+
+## Générer un code de connexion (OTP)
+
+`common/helpers/generateOtp.js` passe l'étape e-mail + mot de passe côté back, puis récupère le code via l'API E2E au lieu du mail. Il s'appelle dans le corps du flow, juste avant d'ouvrir le deeplink : passé 60 secondes, l'app demande un nouveau code, envoyé par mail.
+
+```yaml
+- runScript:
+    file: ../common/helpers/generateOtp.js
+    env:
+      email: ${output.userEmail}
+```
+
+| Variable | Contenu |
+|---|---|
+| `output.otp` | Code à saisir |
+| `output.otpDeeplink` | Deeplink vers l'écran de saisie du code |
 
 ## Générer une offre de test
 
