@@ -63,7 +63,8 @@ describe('adaptHomepageModules', () => {
 
     expect(spyWarn).toHaveBeenNthCalledWith(
       1,
-      'Error while computing home modules, with module of ID: 20SId61p6EFTG7kgBTFrOa',
+      'Error while computing home modules, with module of ID:',
+      '20SId61p6EFTG7kgBTFrOa',
       expect.objectContaining({}) // is supposed to be a TypeError, but we don't care
     )
     expect(eventMonitoring.captureException).toHaveBeenNthCalledWith(1, expect.any(TypeError), {

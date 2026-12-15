@@ -135,9 +135,9 @@ describe('ThematicSearch venue results', () => {
 
         expect(screen.getByText(`${title} près de toi`)).toBeOnTheScreen()
         expect(
-          within(screen.getByTestId('search-venue-list')).getAllByText(new RegExp(name))
+          within(screen.getByTestId('search-venue-list')).getAllByText(name, { exact: false })
         ).toHaveLength(2)
-        expect(screen.queryByText(new RegExp(genericVenueName))).not.toBeOnTheScreen()
+        expect(screen.queryByText(genericVenueName, { exact: false })).not.toBeOnTheScreen()
         expect(screen.queryByText('Les lieux culturels près de toi')).not.toBeOnTheScreen()
       }
 
