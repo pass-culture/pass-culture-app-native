@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
-import { FlatList, View } from 'react-native'
+import { View } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
+import { ArrowFlatList } from 'ui/components/ArrowFlatList'
 import { EVENT_CARD_WIDTH, EventCard, EventCardProps } from 'ui/components/eventCard/EventCard'
 
 type Props = {
@@ -25,17 +26,15 @@ export const EventCardList: React.FC<Props> = ({ data }) => {
           const { width } = event.nativeEvent.layout
           setWebViewWidth(width)
         }}>
-        <FlatList
+        <ArrowFlatList
           listAs="ul"
           itemAs="li"
           key={numColumns}
           data={data}
-          renderItem={({ item }: { item: EventCardProps }) => (
-            <Container>
-              <EventCard {...item} />
-            </Container>
-          )}
-          keyExtractor={(item) => JSON.stringify(item)}
+          contentContainerStyle={{ gap: designSystem.size.spacing.m }}
+          showsHorizontalScrollIndicator={false}
+          renderItem={({ item }: { item: EventCardProps }) => <EventCard {...item} />}
+          keyExtractor={(_, index) => `screening-${index}`}
           ItemSeparatorComponent={FlatListLineSpacer}
           numColumns={numColumns}
         />
@@ -89,5 +88,3 @@ const ScrollViewContainer = styled.ScrollView(({ theme }) => ({
 const FlatListLineSpacer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.s,
 }))
-
-const Container = styled(View)(({ theme }) => ({ marginRight: theme.designSystem.size.spacing.l }))
