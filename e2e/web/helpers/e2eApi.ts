@@ -1,4 +1,4 @@
-import { APIRequestContext } from '@playwright/test'
+import { APIRequestContext, APIResponse, Page } from '@playwright/test'
 
 const getE2eCredentials = () => {
   const baseUrl = process.env.E2E_API_BASE_URL ?? ''
@@ -76,4 +76,27 @@ export const deactivateOffer = async (
   await request.post(`${baseUrl}/offer/${offerId}/deactivate`, {
     headers: { 'x-api-key': apiKey },
   })
+}
+
+// Redirige la demande de code de l'app vers la route E2E, qui rend le code dans sa réponse au lieu de l'envoyer par mail.
+// Le jeton est à usage unique : la demande d'origine ne doit donc pas partir aussi.
+export const interceptOneTimePassword = async (page: Page): Promise<() => Promise<string>> => {
+  const { baseUrl, apiKey } = getE2eCredentials()
+  let onChallengeResponse: (response: APIResponse) => void
+  const challengeResponse = new Promise<APIResponse>((resolve) => (onChallengeResponse = resolve))
+
+  await page.route('**/native/v3/otp/challenge', async (route) => {
+    const response = await page.request.post(`${baseUrl}/otp/challenge`, {
+      headers: { 'x-api-key': apiKey },
+      data: route.request().postDataJSON(),
+    })
+    await route.fulfill({ response })
+    onChallengeResponse(response)
+  })
+
+  return async () => {
+    const response = await challengeResponse
+    if (!response.ok()) throw new Error(`interceptOneTimePassword failed: ${response.status()}`)
+    return (await response.json()).otp
+  }
 }

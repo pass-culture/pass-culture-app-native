@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NavigationBar } from './pages/NavigationBar'
 import { OfferPage } from './pages/OfferPage'
+import { OneTimePasswordPage } from './pages/OneTimePasswordPage'
 import { SearchPage } from './pages/SearchPage'
 import { SignupPage } from './pages/SignupPage'
 
@@ -27,6 +28,7 @@ type Fixtures = {
   searchPage: SearchPage
   favoritesPage: FavoritesPage
   loginPage: LoginPage
+  oneTimePasswordPage: OneTimePasswordPage
   signupPage: SignupPage
   offerPage: OfferPage
   bookingPage: BookingPage
@@ -53,6 +55,9 @@ export const test = base.extend<Fixtures>({
   },
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page))
+  },
+  oneTimePasswordPage: async ({ page }, use) => {
+    await use(new OneTimePasswordPage(page))
   },
   signupPage: async ({ page }, use) => {
     await use(new SignupPage(page))
