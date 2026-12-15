@@ -178,6 +178,23 @@ Pour ouvrir un autre lien :
 
 [Maestro Studio](https://docs.maestro.dev/maestro-studio/run-tests-with-maestro-studio) permet d'explorer les sélecteurs en live via une application dédiée (l'ancienne commande CLI `maestro studio` n'est plus maintenue).
 
+## Forcer des feature flags
+
+Pour activer ou désactiver des feature flags indépendamment de Firestore, passez `FEATURE_FLAGS` (JSON `nom du FF: booléen`) à `LaunchApp.yml` :
+
+```yaml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"wipNewVisionUi": true, "enableChatbot": false}'
+```
+
+Les noms sont les valeurs de `RemoteStoreFeatureFlags` (`src/libs/firebase/firestore/types.ts`). Les FF absents du JSON gardent leur valeur Firestore. Les noms inconnus (FF supprimé, faute de frappe) et les valeurs non booléennes sont ignorés sans erreur : vérifiez que le FF existe toujours dans l'enum.
+
+L'override s'applique à tous les FF lus via `useFeatureFlag` ou `useFeatureFlagOptionsQuery`, y compris avant la réponse de Firestore ou s'il est indisponible.
+
+Les FF sont transmis en launch arguments (`react-native-launch-arguments`) : ils ne fonctionnent que sur Android et iOS, et sont ignorés en production. Ils sont lus une seule fois au démarrage, il faut donc relancer l'app (`launchApp`) pour les changer.
+
 ## Générer un utilisateur de test
 
 La plupart des tests nécessitent un utilisateur bénéficiaire créé à la volée via l'API E2E. Le script `common/helpers/generateUser.js` s'appelle dans `onFlowStart` :
