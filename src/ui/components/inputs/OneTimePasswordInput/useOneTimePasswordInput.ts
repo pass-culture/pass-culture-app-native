@@ -1,12 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { TextInput as RNTextInput } from 'react-native'
-import { useStore } from 'zustand'
-
-import {
-  createOneTimePasswordStore,
-  selectInvalidIndexes,
-  selectValues,
-} from 'ui/components/inputs/OneTimePasswordInput/oneTimePasswordStore'
 
 type UseOneTimePasswordInputParams = {
   code: string[]
@@ -14,24 +7,73 @@ type UseOneTimePasswordInputParams = {
   onCodeChange: (code: string[]) => void
 }
 
+type CodeUpdate = {
+  values: string[]
+  focusIndex: number | null
+}
+
+const normalizeValues = (values: string[], numberOfInputs: number) =>
+  Array.from({ length: numberOfInputs }, (_, index) => values[index] ?? '')
+
+const pasteCode = (inputValue: string, numberOfInputs: number): CodeUpdate => {
+  const characters = inputValue.toUpperCase().slice(0, numberOfInputs).split('')
+
+  return {
+    values: normalizeValues(characters, numberOfInputs),
+    focusIndex: characters.length === 0 ? null : characters.length - 1,
+  }
+}
+
+const setCharacter = (
+  values: string[],
+  index: number,
+  inputValue: string,
+  numberOfInputs: number
+): CodeUpdate => {
+  const normalizedValue = inputValue.toUpperCase()
+
+  if (!normalizedValue) return { values, focusIndex: null }
+
+  if (normalizedValue.length > 1) return pasteCode(normalizedValue, numberOfInputs)
+
+  const nextValues = [...values]
+  nextValues[index] = normalizedValue
+
+  return { values: nextValues, focusIndex: (index + 1) % numberOfInputs }
+}
+
+const removeCharacter = (values: string[], index: number): CodeUpdate => {
+  const nextValues = [...values]
+
+  if (nextValues[index]) {
+    nextValues[index] = ''
+    return { values: nextValues, focusIndex: null }
+  }
+
+  if (index === 0) return { values: nextValues, focusIndex: null }
+
+  const previousIndex = index - 1
+  nextValues[previousIndex] = ''
+
+  return { values: nextValues, focusIndex: previousIndex }
+}
+
+const getInvalidIndexes = (values: string[]) =>
+  values.reduce<number[]>((indexes, value, index) => {
+    if (value !== '' && !/^\d$/.test(value)) indexes.push(index)
+    return indexes
+  }, [])
+
 export const useOneTimePasswordInput = ({
   code,
   numberOfInputs,
   onCodeChange,
 }: UseOneTimePasswordInputParams) => {
-  const [store] = useState(() => createOneTimePasswordStore(numberOfInputs, code))
-
   const inputRefs = useRef<Array<RNTextInput | null>>([])
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null)
 
-  const values = useStore(store, selectValues)
-  const invalidIndexes = useStore(store, selectInvalidIndexes)
-
-  const syncValues = () => {
-    store.getState().setValues(code)
-  }
-
-  useEffect(syncValues, [code, store])
+  const values = normalizeValues(code, numberOfInputs)
+  const invalidIndexes = getInvalidIndexes(values)
 
   const focusInput = (index: number | null) => {
     if (index === null) {
@@ -46,17 +88,17 @@ export const useOneTimePasswordInput = ({
   }
 
   const handleChangeText = (inputValue: string, index: number) => {
-    const nextFocusIndex = store.getState().setCharacter(index, inputValue)
+    const update = setCharacter(values, index, inputValue, numberOfInputs)
 
-    onCodeChange(store.getState().values)
-    focusInput(nextFocusIndex)
+    onCodeChange(update.values)
+    focusInput(update.focusIndex)
   }
 
   const handleBackspace = (index: number) => {
-    const previousFocusIndex = store.getState().backspace(index)
+    const update = removeCharacter(values, index)
 
-    onCodeChange(store.getState().values)
-    focusInput(previousFocusIndex)
+    onCodeChange(update.values)
+    focusInput(update.focusIndex)
   }
 
   return {

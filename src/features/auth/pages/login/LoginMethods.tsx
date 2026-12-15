@@ -57,10 +57,13 @@ export const LoginMethods = () => {
 
   const onSSOSignInFailure = useCallback(
     (response: SignInResponseFailure) => {
-      if (response.content?.code === 'SSO_EMAIL_NOT_FOUND') {
+      const content = response.content
+      const failureCode = content && 'code' in content ? content.code : undefined
+      if (failureCode === 'SSO_EMAIL_NOT_FOUND') {
         return navigate('SignupForm', {
-          accountCreationToken: response.content?.accountCreationToken,
-          email: response.content?.email,
+          accountCreationToken:
+            content && 'accountCreationToken' in content ? content.accountCreationToken : undefined,
+          email: content && 'email' in content ? content.email : undefined,
           from: StepperOrigin.LOGIN_METHODS,
           ssoProvider: response.provider,
         })

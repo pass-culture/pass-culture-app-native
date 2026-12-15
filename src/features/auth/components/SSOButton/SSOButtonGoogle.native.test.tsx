@@ -96,7 +96,6 @@ describe('<SSOButtonGoogle />', () => {
     await user.press(await screen.findByTestId('S’inscrire avec Google'))
 
     expect(onSignInFailureSpy).toHaveBeenCalledWith({
-      isSuccess: false,
       content: { code: 'NETWORK_REQUEST_FAILED', general: [] },
       provider: Provider.GOOGLE,
     })

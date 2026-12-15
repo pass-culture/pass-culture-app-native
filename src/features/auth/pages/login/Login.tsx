@@ -5,16 +5,15 @@ import { useForm } from 'react-hook-form'
 import { Keyboard } from 'react-native'
 import styled from 'styled-components/native'
 
-import { getSSOErrorMessage } from 'features/auth/helpers/getSSOErrorMessage'
+import { getAndFormatOtpRemainingTime } from 'features/auth/helpers/getAndFormatOtpRemainingTime'
 import { loginSchema } from 'features/auth/pages/login/schema/loginSchema'
 import { useSignInMutation } from 'features/auth/queries/useSignInMutation'
+import { useSignInV3Mutation } from 'features/auth/queries/useSigninV3Mutation'
 import { SignInResponseFailure } from 'features/auth/types'
-import {
-  StepperOrigin,
-  UseNavigationType,
-  UseRouteType,
-} from 'features/navigation/navigators/RootNavigator/types'
+import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
+import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useSafeState } from 'libs/hooks'
 import { captureMonitoringError } from 'libs/monitoring/errors'
 import { ReCaptchaError, ReCaptchaInternalError } from 'libs/recaptcha/errors'
@@ -40,6 +39,7 @@ type LoginFormData = { email: string; password: string }
 type Props = { doNotNavigateOnSigninSuccess?: boolean }
 
 export const Login: FunctionComponent<Props> = memo(function Login(props) {
+  const enableOTP = useFeatureFlag(RemoteStoreFeatureFlags.ENABLE_OTP)
   useMeasureScreenPerformanceWhenVisible(ScreenPerformance.LOGIN)
   const { data: isRecaptchaEnabled } = useIsRecaptchaEnabled()
   const { params } = useRoute<UseRouteType<'Login'>>()
@@ -77,18 +77,10 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
 
   const handleSigninFailure = useCallback(
     (response: SignInResponseFailure) => {
-      const failureCode = response.content?.code
+      const content = response.content
+      const failureCode = content && 'code' in content ? content.code : undefined
       setFocus('email')
-      if (failureCode === 'SSO_EMAIL_NOT_FOUND') {
-        navigate('SignupMethods', {
-          accountCreationToken: response.content?.accountCreationToken,
-          email: response.content?.email,
-          from: StepperOrigin.LOGIN,
-          ssoProvider: response.provider,
-        })
-      } else if (failureCode === 'SSO_ERROR') {
-        showErrorSnackBar(getSSOErrorMessage({ provider: response.provider, context: 'login' }))
-      } else if (failureCode === 'EMAIL_NOT_VALIDATED') {
+      if (failureCode === 'EMAIL_NOT_VALIDATED') {
         const email = getValues('email')?.trim()
         if (!email) {
           setErrorMessage('Impossible de recuperer ton adresse e-mail. Reessaie.')
@@ -101,6 +93,9 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
         setErrorMessage('Erreur réseau. Tu peux réessayer une fois la connexion réétablie')
       } else if (response.statusCode === 429 || failureCode === 'TOO_MANY_ATTEMPTS') {
         setErrorMessage('Nombre de tentatives dépassé. Réessaye dans 1 minute')
+      } else if (response.statusCode === 403 && content && 'banExpiration' in content) {
+        const remainingTime = getAndFormatOtpRemainingTime(content.banExpiration)
+        setErrorMessage(`Ce compte est temporairement bloqué. Réessaye dans ${remainingTime}`)
       } else {
         setErrorMessage('E-mail ou mot de passe incorrect')
       }
@@ -108,14 +103,25 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
     [getValues, navigate, setErrorMessage, setFocus, setFormErrors]
   )
 
-  const { mutate: signIn, isPending } = useSignInMutation({
+  const { mutate: signIn, isPending: isSignInPending } = useSignInMutation({
     doNotNavigateOnSigninSuccess: props.doNotNavigateOnSigninSuccess,
     params,
     setErrorMessage,
     onFailure: handleSigninFailure,
   })
 
-  const shouldDisableLoginButton = !isValid || isPending || isDoingReCaptchaChallenge
+  const { mutate: signInV3, isPending: isSignInV3Pending } = useSignInV3Mutation({
+    params: {
+      offerId: params?.offerId,
+      artistId: params?.artistId,
+      venueId: params?.venueId,
+      from: params?.from,
+    },
+    onFailure: handleSigninFailure,
+  })
+
+  const shouldDisableLoginButton =
+    !isValid || isSignInPending || isSignInV3Pending || isDoingReCaptchaChallenge
 
   const openReCaptchaChallenge = useCallback(() => {
     setIsDoingReCaptchaChallenge(true)
@@ -150,28 +156,35 @@ export const Login: FunctionComponent<Props> = memo(function Login(props) {
     (token: string) => {
       setIsDoingReCaptchaChallenge(false)
       void handleSubmit((data) =>
-        signIn({ identifier: data.email, password: data.password, token })
+        enableOTP
+          ? signInV3({ identifier: data.email, password: data.password, captchaToken: token })
+          : signIn({ identifier: data.email, password: data.password, token })
       )()
     },
-    [handleSubmit, signIn]
+    [handleSubmit, signIn, signInV3, enableOTP]
   )
 
   const onSubmit = useCallback(
     (data: LoginFormData) => {
-      if (!shouldDisableLoginButton) {
-        setErrorMessage('')
-        Keyboard.dismiss()
-        isRecaptchaEnabled
-          ? openReCaptchaChallenge()
-          : signIn({ identifier: data.email, password: data.password })
-      }
+      if (shouldDisableLoginButton) return
+      setErrorMessage('')
+      Keyboard.dismiss()
+      if (isRecaptchaEnabled) openReCaptchaChallenge()
+      else if (enableOTP) signInV3({ identifier: data.email, password: data.password })
+      else signIn({ identifier: data.email, password: data.password })
     },
-    [shouldDisableLoginButton, isRecaptchaEnabled, setErrorMessage, openReCaptchaChallenge, signIn]
+    [
+      shouldDisableLoginButton,
+      setErrorMessage,
+      enableOTP,
+      isRecaptchaEnabled,
+      openReCaptchaChallenge,
+      signIn,
+      signInV3,
+    ]
   )
 
-  const onForgottenPasswordClick = useCallback(() => {
-    navigate('ForgottenPassword')
-  }, [navigate])
+  const onForgottenPasswordClick = useCallback(() => navigate('ForgottenPassword'), [navigate])
 
   return (
     <React.Fragment>
