@@ -163,7 +163,7 @@ describe('<SetBirthday />', () => {
       })
       await renderAsync(<SetBirthday {...props} isSSOSubscription />)
 
-      expect(screen.getByText(new RegExp(expectedText))).toBeOnTheScreen()
+      expect(screen.getByText(expectedText, { exact: false })).toBeOnTheScreen()
     }
   )
 

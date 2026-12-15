@@ -4,6 +4,7 @@ export function getHighlightedQuery(query: string, partToHighlight: string): str
 
   const escapedPartToHighlight = partToHighlight.replaceAll(/[\\^$*+?.()|[\]{}]/g, String.raw`\$&`)
 
+  // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp -- regex metacharacters escaped above
   const regex = new RegExp(escapedPartToHighlight, 'gi')
 
   return query.replaceAll(regex, '<mark>$&</mark>')

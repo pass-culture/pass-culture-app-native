@@ -90,7 +90,7 @@ export const adaptHomepageNatifModules = (modules: HomepageNatifModule[]): Homep
         return adaptTrendsModule(module)
       }
     } catch (error) {
-      console.warn(`Error while computing home modules, with module of ID: ${module.sys.id}`, error)
+      console.warn('Error while computing home modules, with module of ID:', module.sys.id, error)
       eventMonitoring.captureException(error, {
         extra: {
           moduleId: module.sys.id,

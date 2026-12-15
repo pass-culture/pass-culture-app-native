@@ -44,16 +44,14 @@ async function patchFeatures(features: Features) {
 
     // eslint-disable-next-line no-console
     console.info(
-      `${CYAN}INFO`,
-      `${RESET_COLOR}${features
+      `${CYAN}INFO ${RESET_COLOR}${features
         .map(({ name, isActive }) => `${name} set to ${String(isActive)}`)
         .join('\n')}`
     )
   } catch (error) {
     const errorMessage = getErrorMessage(error)
     console.error(
-      `${RED}ERROR`,
-      `${RESET_COLOR}Failed to patch ${features.length} feature(s): ${errorMessage}`
+      `${RED}ERROR ${RESET_COLOR}Failed to patch ${features.length} feature(s): ${errorMessage}`
     )
   }
 }

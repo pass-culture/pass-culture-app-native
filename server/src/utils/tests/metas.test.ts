@@ -60,7 +60,7 @@ describe('metas utils', () => {
     expect(newHtml).toMatchSnapshot()
   })
 
-  it('should encode metadata in json-ld', async () => {
+  it('should not let metadata break out of the json-ld script tag', async () => {
     const html = await replaceHtmlMetas(
       TEST_HTML,
       `/offre/${OFFER_RESPONSE_SNAPSHOT_WITH_DANGEROUS_METADATA.id}`,
@@ -68,34 +68,21 @@ describe('metas utils', () => {
       OFFER_RESPONSE_SNAPSHOT_WITH_DANGEROUS_METADATA.id
     )
 
-    expect(html).toContain(
-      '&lt;/script&gt;&lt;script&gt;alert(&quot;you have been pwned&quot;)&lt;/script&gt;'
-    )
+    expect(html.match(/<script/g)).toHaveLength(1)
+    expect(html).not.toContain('alert("you have been')
   })
 
-  it('should encode metadata in json-ld recursively', async () => {
+  it('should keep metadata values intact in json-ld', async () => {
     const html = await replaceHtmlMetas(
       TEST_HTML,
       `/offre/${OFFER_RESPONSE_SNAPSHOT_WITH_DANGEROUS_METADATA.id}`,
       'offre' as EntityKeys,
       OFFER_RESPONSE_SNAPSHOT_WITH_DANGEROUS_METADATA.id
     )
+    const jsonLd = html.match(/<script type="application\/ld\+json">(.*)<\/script>/)?.[1]
 
-    expect(html).toContain(
-      '&lt;/script&gt;&lt;script&gt;alert(&quot;you have been hacked&quot;)&lt;/script&gt;'
-    )
-  })
-
-  it('should encode metadata in list', async () => {
-    const html = await replaceHtmlMetas(
-      TEST_HTML,
-      `/offre/${OFFER_RESPONSE_SNAPSHOT_WITH_DANGEROUS_METADATA.id}`,
-      'offre' as EntityKeys,
-      OFFER_RESPONSE_SNAPSHOT_WITH_DANGEROUS_METADATA.id
-    )
-
-    expect(html).toContain(
-      '["Product","Book&lt;/script&gt;&lt;script&gt;alert(&quot;you have been rekt&quot;)&lt;/script&gt;"]'
+    expect(JSON.parse(jsonLd ?? '')).toEqual(
+      OFFER_RESPONSE_SNAPSHOT_WITH_DANGEROUS_METADATA.metadata
     )
   })
 
