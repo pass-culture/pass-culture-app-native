@@ -31,6 +31,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-node-yarn
-      - run: $COMMAND
+      - run: '${COMMAND}'
         env:
           COMMAND: ${{ matrix.command }}
