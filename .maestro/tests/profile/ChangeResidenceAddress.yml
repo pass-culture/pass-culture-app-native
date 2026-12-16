@@ -1,0 +1,58 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - profile
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'UBBLE'
+        step: 'BENEFICIARY'
+        age: 18
+---
+- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
+- runFlow: ../common/navigation/GoToProfileFromTabBar.yml
+
+- tapOn: 'Informations personnelles'
+- scrollUntilVisible:
+    element: 'Modifier l’adresse de résidence'
+- tapOn: 'Modifier l’adresse de résidence'
+
+- tapOn:
+    id: 'Entrée pour la ville'
+- tapOn:
+    text: 'Réinitialiser la recherche'
+    optional: true
+- inputText: '75001'
+- extendedWaitUntil:
+    visible: "Proposition de ville 1\_: Paris"
+    timeout: 10000
+- tapOn: "Proposition de ville 1\_: Paris"
+- tapOn: 'Continuer vers l’adresse'
+
+# L'input est focus à l'arrivée : on vide le champ avec le bouton de réinitialisation
+- tapOn:
+    text: 'Réinitialiser la recherche'
+    optional: true
+- tapOn: 'Renseigne ton adresse' # Ferme le clavier qui masque le bouton
+- assertVisible:
+    text: 'Continuer vers le récapitulatif'
+    enabled: false
+
+- tapOn:
+    id: 'Entrée pour l’adresse'
+- inputText: '4 place du Louvre'
+- tapOn: 'Renseigne ton adresse' # Ferme le clavier qui masque le bouton
+- assertVisible:
+    text: 'Continuer vers le récapitulatif'
+    enabled: true
+- tapOn: 'Continuer vers le récapitulatif'
+
+- extendedWaitUntil:
+    visible: 'Informations personnelles'
+    timeout: 10000
+- scrollUntilVisible:
+    element: '4 place du Louvre, 75001, Paris'
+
+- runFlow: ../common/lifecycle/StopApp.yml
