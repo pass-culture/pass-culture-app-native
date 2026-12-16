@@ -19,7 +19,6 @@ import { env } from 'libs/environment/env'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { plural } from 'libs/plural'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Banner } from 'ui/designSystem/Banner/Banner'
@@ -37,7 +36,7 @@ import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 const notFoundPageConfig: PageConfigEntry = {
   Illustration: ErrorIllustration,
   remoteIllustration: {
-    url: remoteIllustrationUrls.brokenDinosaurSkeletonLarge,
+    name: 'brokenDinosaurSkeletonLarge',
     backgroundColor: 'negative01',
   },
   title: 'Ton dossier est refusé',

@@ -6,7 +6,6 @@ import { StepperOrigin } from 'features/navigation/navigators/RootNavigator/type
 import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -33,7 +32,7 @@ export const NotConnectedFavorites = () => {
           <IllustrationContainer>
             {enableNewVisionUi ? (
               <RemoteIllustration
-                url={remoteIllustrationUrls.girlHoldingHeartMosaicLarge}
+                name="girlHoldingHeartMosaicLarge"
                 backgroundColor="positive01"
                 testID="remote-illustration"
               />

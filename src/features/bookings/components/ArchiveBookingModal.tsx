@@ -7,7 +7,6 @@ import { getTabHookConfig } from 'features/navigation/TabBar/getTabHookConfig'
 import { useGoBack } from 'features/navigation/useGoBack'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AppModal } from 'ui/components/modals/AppModal'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -55,11 +54,7 @@ export const ArchiveBookingModal = (props: ArchiveBookingModalProps) => {
       <ModalContent>
         {enableNewVisionUi ? (
           <IllustationContainer>
-            <RemoteIllustration
-              url={remoteIllustrationUrls.emptyWalletSmall}
-              backgroundColor="information03"
-              size="s"
-            />
+            <RemoteIllustration name="emptyWalletSmall" backgroundColor="information03" size="s" />
           </IllustationContainer>
         ) : null}
         <Title>{props.bookingTitle}</Title>

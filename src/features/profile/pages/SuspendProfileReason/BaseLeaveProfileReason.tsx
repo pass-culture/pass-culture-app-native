@@ -7,7 +7,6 @@ import { useGoBack } from 'features/navigation/useGoBack'
 import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { HeroButtonList } from 'ui/components/buttons/HeroButtonList'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { InternalNavigationProps } from 'ui/components/touchableLink/types'
@@ -54,7 +53,7 @@ export const BaseLeaveProfileReason = ({
             {enableNewVisionUi ? (
               <IllustrationContainer>
                 <RemoteIllustration
-                  url={remoteIllustrationUrls.cryingManPaintingLarge}
+                  name="cryingManPaintingLarge"
                   backgroundColor="negative01"
                   size="s"
                 />

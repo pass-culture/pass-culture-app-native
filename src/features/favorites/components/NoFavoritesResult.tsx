@@ -2,7 +2,6 @@ import React, { FunctionComponent } from 'react'
 
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { NoResultsView } from 'ui/components/NoResultsView'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { EmptyFavorites } from 'ui/svg/icons/EmptyFavorites'
@@ -31,7 +30,7 @@ export const NoFavoritesResult = () => {
       remoteIllustration={
         enableNewVisionUi ? (
           <RemoteIllustration
-            url={remoteIllustrationUrls.emptyHeartBoxLarge}
+            name="emptyHeartBoxLarge"
             backgroundColor="pending01"
             testID="remote-illustration"
           />
