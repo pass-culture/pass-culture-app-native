@@ -1,10 +1,10 @@
-// eslint-disable-next-line no-restricted-imports
-import FastImage from '@d11/react-native-fast-image'
 import React, { FunctionComponent } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
+import volunteerIllustrationSource from 'features/venue/images/volunteer.webp'
 import { buildCategoryIllustrationUrl } from 'shared/illustrations/buildCategoryIllustrationUrl'
+import { IllustrationImage } from 'shared/illustrations/IllustrationImage'
 import { IllustrationColorKey } from 'theme/types'
 import { ActionCardBase } from 'ui/components/ActionCardBase'
 
@@ -50,7 +50,8 @@ export const VolunteerCard: FunctionComponent<Props> = ({
       accessibilityLabel={accessibilityLabel}
       visual={
         <ContainedImage
-          source={{ uri: VOLUNTEER_ILLUSTRATION_URL }}
+          bundledSource={volunteerIllustrationSource}
+          url={VOLUNTEER_ILLUSTRATION_URL}
           resizeMode="contain"
           testID="imageBusinessIllustration"
         />
@@ -65,7 +66,7 @@ export const VolunteerCard: FunctionComponent<Props> = ({
   )
 }
 
-const ContainedImage = styled(FastImage)({
+const ContainedImage = styled(IllustrationImage)({
   aspectRatio: 3 / 2,
   height: '100%',
   position: 'absolute',
