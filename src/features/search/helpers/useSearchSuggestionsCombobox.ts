@@ -58,6 +58,9 @@ export const getSearchSuggestionsSearchBoxId = (suggestionsId: string) =>
 export const getSearchSuggestionsBackButtonId = (suggestionsId: string) =>
   `${suggestionsId}-back-button`
 
+export const focusFirstTabbableElement = (containerId: string) =>
+  document.getElementById(containerId)?.querySelector<HTMLElement>(TABBABLE_SELECTOR)?.focus()
+
 const hasTabbableElement = (containerId: string) =>
   !!document.getElementById(containerId)?.querySelector(TABBABLE_SELECTOR)
 
