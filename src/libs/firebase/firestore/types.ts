@@ -83,7 +83,6 @@ export enum RemoteStoreFeatureFlags {
   WIP_SIMPLIFIED_ACTIVATION_18 = 'wipSimplifiedActivation18',
   WIP_SUSPEND_PROFILE = 'wipSuspendProfile',
   WIP_THEMATIC_SEARCH_CONCERTS_AND_FESTIVALS = 'wipThematicSearchConcertsAndFestivals',
-  WIP_THEMATIC_SEARCH_THEATRE = 'wipThematicSearchTheatre',
   WIP_USE_MOVIE_SCREENINGS_ENDPOINT = 'wipUseMovieScreeningsEndpoint',
   WIP_USE_VENUE_MOVIE_SCREENINGS_ENDPOINT = 'wipUseVenueMovieScreeningsEndpoint',
   WIP_VENUE_MAP = 'wipVenueMap',
