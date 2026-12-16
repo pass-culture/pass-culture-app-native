@@ -30,6 +30,8 @@ const suggestionsIndex = env.ALGOLIA_SUGGESTIONS_INDEX_NAME
 
 export const SearchLanding = () => {
   const suggestionsId = useId()
+  // Unique per screen: a new landing can be stacked over a previous one that stays mounted
+  const categoriesAnchorId = `${SEARCH_CATEGORIES_ANCHOR_ID}${useId()}`
   useMeasureScreenPerformanceWhenVisible(ScreenPerformance.SEARCH)
 
   const netInfo = useNetInfoContext()
@@ -70,7 +72,7 @@ export const SearchLanding = () => {
         addSearchHistory={addToHistory}
         searchInHistory={setQueryHistoryMemoized}
         quickAccess={{
-          targetId: SEARCH_CATEGORIES_ANCHOR_ID,
+          targetId: categoriesAnchorId,
           title: 'Aller aux catégories',
         }}
       />
@@ -90,7 +92,10 @@ export const SearchLanding = () => {
     />
   ) : (
     <CategoriesButtonsContainer>
-      <CategoriesList enableNewCategoryBlocks={enableNewCategoryBlocks} />
+      <CategoriesList
+        enableNewCategoryBlocks={enableNewCategoryBlocks}
+        anchorId={categoriesAnchorId}
+      />
     </CategoriesButtonsContainer>
   )
 

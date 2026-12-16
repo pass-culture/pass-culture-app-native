@@ -1,5 +1,5 @@
 import { useIsFocused, useRoute } from '@react-navigation/native'
-import React, { ReactNode, useEffect, useMemo, useState } from 'react'
+import React, { ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { Platform } from 'react-native'
 import { IOScrollView as IntersectionObserverScrollView } from 'react-native-intersection-observer'
 import styled from 'styled-components/native'
@@ -81,6 +81,8 @@ export const ThematicSearch: React.FC = () => {
 
 const AlgoliaThematicSearch: React.FC = () => {
   const { params, name: currentView } = useRoute<UseRouteType<'ThematicSearch'>>()
+  // Unique per screen: thematic searches can be stacked and stay mounted
+  const subcategoriesAnchorId = `${SEARCH_SUBCATEGORIES_ANCHOR_ID}${useId()}`
 
   const isWeb = Platform.OS === 'web'
   const { disabilities } = useAccessibilityFiltersContext()
@@ -237,7 +239,7 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   const content = offerCategory ? (
     <React.Fragment>
-      <SubcategoryButtonListContainer nativeID={SEARCH_SUBCATEGORIES_ANCHOR_ID} tabIndex={-1}>
+      <SubcategoryButtonListContainer nativeID={subcategoriesAnchorId} tabIndex={-1}>
         <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
       </SubcategoryButtonListContainer>
 
@@ -298,7 +300,7 @@ const AlgoliaThematicSearch: React.FC = () => {
   ) : null
 
   const title = offerCategory ? titles[offerCategory] : ''
-  const contentTargetId = offerCategory ? SEARCH_SUBCATEGORIES_ANCHOR_ID : undefined
+  const contentTargetId = offerCategory ? subcategoriesAnchorId : undefined
 
   const thematicSearch =
     isZoomedAt200 || isLandscape ? (

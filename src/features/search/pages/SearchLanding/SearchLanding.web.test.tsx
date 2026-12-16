@@ -124,6 +124,25 @@ describe('<SearchLanding />', () => {
 
       expect(categoriesBlock).toHaveFocus()
     })
+
+    it('should focus the categories of its own screen when another landing stays mounted below', async () => {
+      mockIsFocusOnSuggestions = true
+      const stackedLandings = (
+        <React.Fragment>
+          <SearchLanding />
+          <SearchLanding />
+        </React.Fragment>
+      )
+      const { rerender } = await act(async () => render(reactQueryProviderHOC(stackedLandings)))
+
+      const backButtons = await screen.findAllByRole('button', { name: 'Revenir en arrière' })
+      await userEvent.click(backButtons[1] as HTMLElement)
+      rerender(reactQueryProviderHOC(stackedLandings))
+
+      const categoriesBlocks = await screen.findAllByText('Parcours les catégories')
+
+      expect(categoriesBlocks[1]?.parentElement).toHaveFocus()
+    })
   })
 })
 

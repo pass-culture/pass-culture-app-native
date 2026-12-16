@@ -42,6 +42,14 @@ describe('SearchQuickAccess', () => {
     expect(screen.getByTestId('target')).toHaveFocus()
   })
 
+  it('should not follow the anchor, which would make the navigation remount the screen', async () => {
+    render(<SearchScreen isFocusOnSuggestions={false} />)
+
+    await userEvent.click(screen.getByRole('link', { name: LINK_TITLE }))
+
+    expect(window.location.hash).toBe('')
+  })
+
   it('should focus the target once hiding the suggestions has mounted it', async () => {
     mockSearchContext.isFocusOnSuggestions = true
     const { rerender } = render(<SearchScreen isFocusOnSuggestions />)
