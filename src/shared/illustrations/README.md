@@ -171,10 +171,13 @@ A missing file does not crash the app, but the result depends on the family:
 
 When `WIP_BUNDLED_ILLUSTRATIONS` is activated on staging, remove the `test.fixme` of `e2e/web/tests/illustrations/bundledIllustrations.spec.ts`: it checks that a screen illustration is displayed while the buckets are blocked. It also needs `WIP_NEW_VISION_UI` active on staging.
 
+The Maestro flow `.maestro/tests/deeplink/OpenPageNotFoundWithIllustration.yml` does not wait for staging: it forces both feature flags with launch arguments.
+
 ## Remove the feature flag
 
 Once `WIP_BUNDLED_ILLUSTRATIONS` is active in production and the bucket metrics confirm it:
 
 1. Make `IllustrationImage` display the bundled file only, with `Image`, and remove its `url` prop.
 2. Remove `remoteIllustrationUrls`, `categoryButtonIllustrationUrls`, `buildContentfulIllustrationUrl`, `buildCategoryIllustrationUrl`, the `imageUrl` field of `CategoryThematicHeader` and `ILLUSTRATIONS_BASE_URL`.
-3. Remove the bucket steps from this documentation. Keep the buckets themselves for older versions.
+3. Remove `wipBundledIllustrations` from the `FEATURE_FLAGS` of the Maestro flow `OpenPageNotFoundWithIllustration.yml`.
+4. Remove the bucket steps from this documentation. Keep the buckets themselves for older versions.
