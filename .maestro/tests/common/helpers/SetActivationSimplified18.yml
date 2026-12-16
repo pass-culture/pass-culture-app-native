@@ -1,14 +1,14 @@
 appId: ${MAESTRO_APP_ID}
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow: ../lifecycle/LaunchApp.yml
 - runFlow:
-    file: ../common/deeplinks/OpenDeeplink.yml
+    file: ../deeplinks/OpenDeeplink.yml
     env:
       LINK: ${output.deeplink}
 - evalScript: '${console.log(output.userEmail)}'
 - waitForAnimationToEnd
 
-- runFlow: ../common/cookies/AcceptCookiesOptional.yml
+- runFlow: ../cookies/AcceptCookiesOptional.yml
 
 - tapOn: 'Vérifier mon identité plus tard'
 
