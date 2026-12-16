@@ -49,7 +49,6 @@ export enum RemoteStoreFeatureFlags {
   ENABLE_CHATBOT = 'enableChatbot',
   ENABLE_FAVORITE_CHIP = 'enableFavoriteChip',
   ENABLE_HANDICAP_BONIFICATION = 'enableHandicapBonification',
-  ENABLE_HIDE_TICKET = 'enableHideTicket',
   ENABLE_INTERSECTION_OBSERVER = 'enableIntersectionObserver',
   ENABLE_MANDATORY_UPDATE_PERSONAL_DATA = 'enableMandatoryUpdatePersonalData',
   ENABLE_SAVE_LAST_LOGIN_INFO = 'enableSaveLastLoginInfo',
