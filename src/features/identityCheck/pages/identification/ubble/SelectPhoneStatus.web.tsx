@@ -3,7 +3,6 @@ import styled, { useTheme } from 'styled-components/native'
 
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AccessibleUnorderedList } from 'ui/components/accessibility/AccessibleUnorderedList'
 import { HeroButtonList } from 'ui/components/buttons/HeroButtonList'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
@@ -46,11 +45,7 @@ const SelectPhoneStatusContent: FunctionComponent = () => {
   return (
     <Container>
       {enableNewVisionUi ? (
-        <RemoteIllustration
-          url={remoteIllustrationUrls.phoneHourglass}
-          backgroundColor="pending01"
-          size="s"
-        />
+        <RemoteIllustration name="phoneHourglass" backgroundColor="pending01" size="s" />
       ) : (
         <PhonePending />
       )}

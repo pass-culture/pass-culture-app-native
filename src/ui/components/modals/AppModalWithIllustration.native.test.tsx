@@ -2,7 +2,6 @@ import React from 'react'
 
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { render, screen } from 'tests/utils'
 import { AppModalWithIllustration } from 'ui/components/modals/AppModalWithIllustration'
 import { UserFavorite } from 'ui/svg/icons/UserFavorite'
@@ -21,7 +20,7 @@ describe('AppModalWithIllustration', () => {
         visible
         title="Modal title"
         remoteIllustration={{
-          url: remoteIllustrationUrls.heartMosaicSmall,
+          name: 'heartMosaicSmall',
           backgroundColor: 'positive01',
         }}
         Illustration={UserFavorite}

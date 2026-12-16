@@ -7,7 +7,6 @@ import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { InternalNavigationProps } from 'ui/components/touchableLink/types'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
@@ -37,7 +36,7 @@ export function BonificationError() {
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.brokenDinosaurSkeletonLarge,
+              name: 'brokenDinosaurSkeletonLarge',
               backgroundColor: 'negative01',
             }
           : undefined

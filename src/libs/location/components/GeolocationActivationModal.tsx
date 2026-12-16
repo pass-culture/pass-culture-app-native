@@ -9,7 +9,6 @@ import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureF
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { GeolocPermissionState } from 'libs/location/geolocation/enums'
 import { locationStore } from 'libs/location/location.store'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AppInformationModal } from 'ui/components/modals/AppInformationModal'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { Button } from 'ui/designSystem/Button/Button'
@@ -44,11 +43,7 @@ export const GeolocationActivationModal: React.FC = () => {
       testIdSuffix="geoloc-permission-modal">
       {/** Special case where theme.icons.sizes is not used */}
       {enableNewVisionUi ? (
-        <RemoteIllustration
-          url={remoteIllustrationUrls.worldGlobeSmall}
-          backgroundColor="information04"
-          size="s"
-        />
+        <RemoteIllustration name="worldGlobeSmall" backgroundColor="information04" size="s" />
       ) : (
         <LocationPointer />
       )}

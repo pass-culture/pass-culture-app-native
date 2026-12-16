@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import { AuthenticationButton } from 'features/auth/components/AuthenticationButton/AuthenticationButton'
 import { StepperOrigin } from 'features/navigation/navigators/RootNavigator/types'
 import { analytics } from 'libs/analytics/provider'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AppModalWithIllustration } from 'ui/components/modals/AppModalWithIllustration'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -28,7 +27,7 @@ export const NotificationsLoggedOutModal: FunctionComponent<Props> = ({
       visible={visible}
       title="Identifie-toi pour t’abonner à un thème"
       remoteIllustration={{
-        url: remoteIllustrationUrls.bellPaintingSmall,
+        name: 'bellPaintingSmall',
         backgroundColor: 'information04',
       }}
       Illustration={StyledIcon}

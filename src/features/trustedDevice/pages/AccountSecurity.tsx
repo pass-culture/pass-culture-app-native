@@ -8,7 +8,6 @@ import { DeviceInformationsBanner } from 'features/trustedDevice/components/Devi
 import { formatTokenInfo } from 'features/trustedDevice/helpers/formatTokenInfo'
 import { getTokenInfo } from 'features/trustedDevice/helpers/getTokenInfo'
 import { analytics } from 'libs/analytics/provider'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { Invalidate } from 'ui/svg/icons/Invalidate'
@@ -31,7 +30,7 @@ export const AccountSecurity = () => {
     <GenericInfoPage
       illustration={UserBlocked}
       remoteIllustration={{
-        url: remoteIllustrationUrls.blockedPaintingLarge,
+        name: 'blockedPaintingLarge',
         backgroundColor: 'information03',
       }}
       title="Sécurise ton compte"

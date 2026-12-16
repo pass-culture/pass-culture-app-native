@@ -3,7 +3,6 @@ import styled from 'styled-components/native'
 
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { CircledClock } from 'ui/svg/icons/CircledClock'
@@ -18,11 +17,7 @@ export const NoInformationPlaceholder = ({ isOpenToPublic }: Props) => {
     <Container gap={2}>
       {enableNewVisionUi ? (
         <IllustrationContainer>
-          <RemoteIllustration
-            url={remoteIllustrationUrls.hourglass}
-            backgroundColor="information04"
-            size="s"
-          />
+          <RemoteIllustration name="hourglass" backgroundColor="information04" size="s" />
         </IllustrationContainer>
       ) : (
         <NoInfoIllustration />

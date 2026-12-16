@@ -6,8 +6,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { action } from 'storybook/actions'
 
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
-
 import { ModalSimple } from './ModalSimple'
 
 const meta: Meta<typeof ModalSimple> = {
@@ -23,7 +21,7 @@ export const Default: Story = {
     title: 'Titre de la modale',
     illustration: {
       backgroundColor: 'positive02',
-      url: remoteIllustrationUrls.validStampMosaïcLarge,
+      name: 'validStampMosaïcLarge',
     },
     description: 'Ceci est une description courte pour la modale simple.',
     onClose: action('onClose pressed'),
@@ -42,7 +40,7 @@ export const FullContentWithScroll: Story = {
       'Description longue pour tester le comportement de la modale. Description longue pour tester le comportement de la modale. Description longue pour tester le comportement de la modale. Description longue pour tester le comportement de la modale. Description longue pour tester le comportement de la modale. Description longue pour tester le comportement de la modale. Description longue pour tester le comportement de la modale. Description longue pour tester le comportement de la modale. ',
     illustration: {
       backgroundColor: 'positive02',
-      url: remoteIllustrationUrls.validStampMosaïcLarge,
+      name: 'validStampMosaïcLarge',
     },
     onClose: action('onClose pressed'),
     primaryButton: {

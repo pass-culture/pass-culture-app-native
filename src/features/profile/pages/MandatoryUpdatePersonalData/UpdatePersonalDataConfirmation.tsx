@@ -3,7 +3,6 @@ import React from 'react'
 import { useNavigateToHomeWithReset } from 'features/navigation/helpers/useNavigateToHomeWithReset'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { HappyFace } from 'ui/svg/icons/HappyFace'
 
@@ -22,7 +21,7 @@ export const UpdatePersonalDataConfirmation = () => {
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.thumbUpKnightLarge,
+              name: 'thumbUpKnightLarge',
               backgroundColor: 'positive01',
             }
           : undefined

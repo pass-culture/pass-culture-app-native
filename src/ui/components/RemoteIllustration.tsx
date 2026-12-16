@@ -1,21 +1,25 @@
-// eslint-disable-next-line no-restricted-imports
-import FastImage from '@d11/react-native-fast-image'
 import React, { useState } from 'react'
 import styled from 'styled-components/native'
 
+import { IllustrationImage } from 'shared/illustrations/IllustrationImage'
+import {
+  RemoteIllustrationName,
+  remoteIllustrationSources,
+  remoteIllustrationUrls,
+} from 'shared/illustrations/remoteIllustrations'
 import { IllustrationColorKey } from 'theme/types'
 import { ErrorServer } from 'ui/svg/ErrorServer'
 import { getSpacing } from 'ui/theme'
 
 export type RemoteIllustrationProps = {
-  url: string
+  name: RemoteIllustrationName
   backgroundColor: IllustrationColorKey
   size?: 's' | 'xl'
   testID?: string
 }
 
 export const RemoteIllustration = ({
-  url,
+  name,
   backgroundColor,
   size = 'xl',
   testID = 'remote-illustration',
@@ -33,7 +37,8 @@ export const RemoteIllustration = ({
         <ErrorServer testID="error-server" />
       ) : (
         <Image
-          source={{ uri: url }}
+          bundledSource={remoteIllustrationSources[name]}
+          url={remoteIllustrationUrls[name]}
           resizeMode="contain"
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
@@ -67,7 +72,7 @@ const Container = styled.View<{
   }
 })
 
-const Image = styled(FastImage)({
+const Image = styled(IllustrationImage)({
   width: '100%',
   height: '100%',
 })

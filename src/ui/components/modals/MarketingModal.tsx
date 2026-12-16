@@ -7,7 +7,6 @@ import { v4 as uuidv4 } from 'uuid'
 
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { TouchableOpacity } from 'ui/components/TouchableOpacity'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -60,11 +59,7 @@ export const MarketingModal: FunctionComponent<Props> = ({
                   {title}
                 </Title>
                 {enableNewVisionUi ? (
-                  <RemoteIllustration
-                    url={remoteIllustrationUrls.oldMegaphone}
-                    backgroundColor="positive01"
-                    size="s"
-                  />
+                  <RemoteIllustration name="oldMegaphone" backgroundColor="positive01" size="s" />
                 ) : null}
                 {children}
               </Content>

@@ -6,7 +6,6 @@ import { useNotEligibleEduConnectErrorData } from 'features/identityCheck/pages/
 import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome'
 import { analytics } from 'libs/analytics/provider'
 import { ScreenErrorProps } from 'libs/monitoring/errors'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { WebMetaHeader } from 'shared/WebMetaHeader/WebMetaHeader'
 import { ButtonProps, GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { Typo } from 'ui/theme'
@@ -73,7 +72,7 @@ export const NotEligibleEduConnect = ({
         illustration={Illustration}
         remoteIllustration={{
           backgroundColor: 'pending01',
-          url: remoteIllustrationUrls.workedInPrgressSignSculptureLarge,
+          name: 'workedInPrgressSignSculptureLarge',
         }}
         title={title}
         buttonPrimary={buttonPrimary ?? defaultGoToHomeButton}
