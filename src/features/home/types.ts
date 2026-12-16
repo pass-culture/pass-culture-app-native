@@ -5,6 +5,7 @@ import { PlaylistOffersParams, VenueHit } from 'libs/algolia/types'
 import { OfferAnalyticsParams } from 'libs/analytics/types'
 import { ContentTypes, ContentfulLabelCategories, Layout } from 'libs/contentful/types'
 import { GtlLevel } from 'shared/gtl/types'
+import type { ContentfulIllustrationName } from 'shared/illustrations/buildContentfulIllustrationUrl'
 import type { CategoryButtonIllustrationName } from 'shared/illustrations/categoryButtonIllustrations'
 import { Offer } from 'shared/offer/types'
 
@@ -58,6 +59,8 @@ export type CategoryThematicHeader = {
   titleParts?: string[]
   subtitle?: string
   imageUrl?: string
+  // A name, not a bundled image: the homepage is persisted and bundled image ids change between builds
+  illustrationName?: ContentfulIllustrationName
   gradientTranslation?: Animated.AnimatedInterpolation<string | number>
   imageAnimatedHeight?: Animated.AnimatedInterpolation<string | number>
   color: Color | CategoryHeaderColor

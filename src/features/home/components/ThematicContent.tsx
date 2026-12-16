@@ -181,6 +181,7 @@ const SubHeader: FunctionComponent<{ homeId: string; thematicHeader?: ThematicHe
         subtitle={thematicHeader.subtitle}
         color={thematicHeader.color}
         imageUrl={thematicHeader.imageUrl}
+        illustrationName={thematicHeader.illustrationName}
         homeId={homeId}
       />
     )
