@@ -20,14 +20,14 @@ import { ArtistsList } from 'features/search/pages/SearchResults/components/Sear
 import { OffersList } from 'features/search/pages/SearchResults/components/SearchLists/OffersList'
 import { VenuesList } from 'features/search/pages/SearchResults/components/SearchLists/VenuesList'
 import { SearchTabs } from 'features/search/pages/SearchResults/components/SearchTabs/SearchTabs'
-import { hasActiveSearchFilters } from 'features/search/queries/helpers'
+import { getSearchQueryKey, hasActiveSearchFilters } from 'features/search/queries/helpers'
 import { SearchFilter } from 'features/search/queries/useSearchOffersQuery/types'
-import { SearchState } from 'features/search/types'
 import { env } from 'libs/environment/env'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import {
   useLocationConfiguration,
   useLocationMode,
+  usePlace,
   useUserLocation,
 } from 'libs/location/location.store'
 import { LocationMode } from 'libs/location/types'
@@ -39,6 +39,12 @@ import { Page } from 'ui/pages/Page'
 
 const searchIdGenerated = uuidv4()
 const suggestionsIndex = env.ALGOLIA_SUGGESTIONS_INDEX_NAME
+
+// On web, undefined params are dropped from the URL and restored with their default value
+const omitEmptyValues = (_key: string, value: unknown) =>
+  value === null || value === false || (Array.isArray(value) && value.length === 0)
+    ? undefined
+    : value
 
 export const SearchResults: FC = () => {
   const { params } = useRoute<UseRouteType<'SearchResults'>>()
@@ -68,19 +74,13 @@ export const SearchResults: FC = () => {
 
   const [searchTabSelection, setSearchTabSelection] = useState<{
     tab: SearchFilter
-    searchId: SearchState['searchId']
+    searchKey: string
   }>()
-  const selectedSearchTab: SearchFilter | undefined =
-    searchTabSelection?.searchId === searchState.searchId ? searchTabSelection?.tab : undefined
-
-  const handleTabPress = (tab: SearchFilter) =>
-    setSearchTabSelection(
-      tab === selectedSearchTab ? undefined : { tab, searchId: searchState.searchId }
-    )
 
   const userLocation = useUserLocation()
   const selectedLocationMode = useLocationMode()
   const { radius: aroundPlaceRadius } = useLocationConfiguration(LocationMode.AROUND_PLACE)
+  const place = usePlace()
   const { radius: aroundMeRadius, geolocation: geolocPosition } = useLocationConfiguration(
     LocationMode.AROUND_ME
   )
@@ -105,6 +105,25 @@ export const SearchResults: FC = () => {
   }
 
   const hasSelectedSearchFilters = hasActiveSearchFilters(searchFilters)
+
+  // The quick filter tab is reset when the search or an advanced filter changes
+  const searchKey = JSON.stringify(
+    [
+      searchState.searchId,
+      getSearchQueryKey(searchFilters.parameters),
+      selectedLocationMode,
+      aroundMeRadius,
+      aroundPlaceRadius,
+      place,
+      disabilities,
+    ],
+    omitEmptyValues
+  )
+  const selectedSearchTab: SearchFilter | undefined =
+    searchTabSelection?.searchKey === searchKey ? searchTabSelection.tab : undefined
+
+  const handleTabPress = (tab: SearchFilter) =>
+    setSearchTabSelection(tab === selectedSearchTab ? undefined : { tab, searchKey })
 
   const setSearchIdIfMissing = () => {
     // searchId generation when search results is the app entry point (deeplinks generator)
