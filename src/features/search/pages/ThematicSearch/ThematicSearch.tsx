@@ -10,7 +10,10 @@ import { useAccessibilityFiltersContext } from 'features/accessibility/context/A
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { ThematicSearchCategories } from 'features/navigation/navigators/SearchStackNavigator/types'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
-import { TOP_ARTISTS_PLAYLIST_SEARCH_GROUP } from 'features/search/constants'
+import {
+  SEARCH_SUBCATEGORIES_ANCHOR_ID,
+  TOP_ARTISTS_PLAYLIST_SEARCH_GROUP,
+} from 'features/search/constants'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getSearchVenuePlaylistTitle } from 'features/search/helpers/getSearchVenuePlaylistTitle/getSearchVenuePlaylistTitle'
@@ -234,7 +237,7 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   const content = offerCategory ? (
     <React.Fragment>
-      <SubcategoryButtonListContainer>
+      <SubcategoryButtonListContainer nativeID={SEARCH_SUBCATEGORIES_ANCHOR_ID} tabIndex={-1}>
         <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
       </SubcategoryButtonListContainer>
 
@@ -295,19 +298,26 @@ const AlgoliaThematicSearch: React.FC = () => {
   ) : null
 
   const title = offerCategory ? titles[offerCategory] : ''
+  const contentTargetId = offerCategory ? SEARCH_SUBCATEGORIES_ANCHOR_ID : undefined
 
   const thematicSearch =
     isZoomedAt200 || isLandscape ? (
       <Page>
         <IntersectionObserverScrollView>
-          <ThematicSearchBar offerCategories={offerCategories} title={title}>
+          <ThematicSearchBar
+            offerCategories={offerCategories}
+            title={title}
+            contentTargetId={contentTargetId}>
             {content}
           </ThematicSearchBar>
         </IntersectionObserverScrollView>
       </Page>
     ) : (
       <Page>
-        <ThematicSearchBar offerCategories={offerCategories} title={title}>
+        <ThematicSearchBar
+          offerCategories={offerCategories}
+          title={title}
+          contentTargetId={contentTargetId}>
           <IntersectionObserverScrollView>{content}</IntersectionObserverScrollView>
         </ThematicSearchBar>
       </Page>

@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event'
 import React from 'react'
 
 import { useIsFocused, useRoute } from '__mocks__/@react-navigation/native'
@@ -32,14 +33,18 @@ jest.mock('ui/theme/customFocusOutline/customFocusOutline')
 
 const mockDispatch = jest.fn()
 
-jest.spyOn(useSearch, 'useSearch').mockReturnValue({
+let mockIsFocusOnSuggestions = false
+
+jest.spyOn(useSearch, 'useSearch').mockImplementation(() => ({
   searchState: initialSearchState,
   dispatch: mockDispatch,
   resetSearch: jest.fn(),
-  isFocusOnSuggestions: false,
+  isFocusOnSuggestions: mockIsFocusOnSuggestions,
   showSuggestions: jest.fn(),
-  hideSuggestions: jest.fn(),
-})
+  hideSuggestions: () => {
+    mockIsFocusOnSuggestions = false
+  },
+}))
 const mockUseNetInfoContext = jest.spyOn(useNetInfoContextDefault, 'useNetInfoContext') as jest.Mock
 
 const defaultVenuesQueryResult = {
@@ -70,6 +75,7 @@ jest.mock('features/search/queries/useSearchOffersQuery/useSearchOffersQuery', (
 
 describe('<ThematicSearch/>', () => {
   beforeEach(() => {
+    mockIsFocusOnSuggestions = false
     useIsFocused.mockReturnValue(true)
     useLocation.setState(defaultLocationState)
     mockServer.universalGet(
@@ -142,6 +148,20 @@ describe('<ThematicSearch/>', () => {
     await screen.findByText('Musique')
 
     expect(mockDispatch).not.toHaveBeenCalled()
+  })
+
+  it('should focus the "Tout parcourir" block when leaving the suggestions with "Revenir en arrière"', async () => {
+    mockIsFocusOnSuggestions = true
+    const { rerender } = render(reactQueryProviderHOC(<ThematicSearch />))
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Revenir en arrière' }))
+    rerender(reactQueryProviderHOC(<ThematicSearch />))
+
+    const subcategoriesBlock = (await screen.findByText('Tout parcourir')).closest(
+      '[tabindex="-1"]'
+    )
+
+    expect(subcategoriesBlock).toHaveFocus()
   })
 
   it('should not have basic accessibility issues', async () => {

@@ -16,6 +16,7 @@ import { SearchGroupNameEnumv2 } from 'api/gen'
 import { defaultDisabilitiesProperties } from 'features/accessibility/context/AccessibilityFiltersWrapper'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
+import { useHideSuggestionsAndFocus } from 'features/search/helpers/useHideSuggestionsAndFocus'
 import { useNavigateToSearch } from 'features/search/helpers/useNavigateToSearch/useNavigateToSearch'
 import { useSearchSuggestionsAccessibility } from 'features/search/helpers/useSearchSuggestionsAccessibility'
 import { useSearchSuggestionsCombobox } from 'features/search/helpers/useSearchSuggestionsCombobox'
@@ -42,6 +43,8 @@ type Props = UseSearchBoxProps & {
   searchInHistory: (search: string) => void
   accessibleHiddenTitle?: string
   offerCategories?: SearchGroupNameEnumv2[]
+  // Element focused when leaving the suggestions with "Revenir en arrière" (web)
+  contentTargetId?: string
 }
 
 const BOOK_KEYWORD_PATTERN = /\bLIVRES?\b$/i
@@ -53,6 +56,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
   addSearchHistory,
   searchInHistory,
   offerCategories,
+  contentTargetId,
   ...props
 }) => {
   const accessibilityDescribedBy = useId()
@@ -173,11 +177,12 @@ export const SearchBox: React.FunctionComponent<Props> = ({
     pushWithSearch,
   ])
 
+  const hideSuggestionsAndFocusContent = useHideSuggestionsAndFocus(contentTargetId)
   const unfocus = useCallback(() => {
     Keyboard.dismiss()
     setQuery(searchState.query)
-    hideSuggestions()
-  }, [hideSuggestions, searchState.query, setQuery])
+    hideSuggestionsAndFocusContent()
+  }, [hideSuggestionsAndFocusContent, searchState.query, setQuery])
 
   const onSubmitQuery = useCallback(
     (event: NativeSyntheticEvent<TextInputSubmitEditingEventData>) => {
