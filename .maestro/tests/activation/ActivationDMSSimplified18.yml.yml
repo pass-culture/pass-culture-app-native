@@ -1,7 +1,6 @@
 appId: ${MAESTRO_APP_ID}
 tags:
   - activation
-  - simplified18
 onFlowStart:
   - runScript: ../common/deeplinks/DeepLink.js
   - runScript:
@@ -13,7 +12,7 @@ onFlowStart:
         date_created: '2025-12-07'
 ---
 - runFlow:
-    file: SetActivationSimplified18.yml
+    file: ../common/helpers/SetActivationSimplified18.yml
 
 - tapOn: 'Modifier mon adresse'
 
@@ -26,24 +25,20 @@ onFlowStart:
 
 - tapOn: 'Proposition de ville 1 : Strasbourg'
 
-- tapOn: 'Continuer'
+- tapOn: 'Continuer vers l’adresse'
 
 - tapOn: 'Champs de texte - Recherche et sélectionne ton adresse - Exemple : 34 avenue de l’Opéra - Ton adresse ne doit pas contenir de caractères spéciaux ou n’être composée que d’espaces.'
 
 - inputText:
-    text: '34 avenue de l’Opéra'
+    text: 'rue de la Coopérative'
 
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - hideKeyboard
+- tapOn: 'Proposition d’adresse 1 : Rue de la Coopérative'
 
-- tapOn: 'Valider mon adresse'
+- tapOn: 'Continuer vers le récapitulatif'
 
 - assertVisible: '67000, Strasbourg'
 
-- assertVisible: '34 avenue de l’Opéra'
+- assertVisible: 'rue de la Coopérative'
 
 - runFlow:
     when:
@@ -55,7 +50,13 @@ onFlowStart:
 
 - assertVisible: '150 € viennent d’être crédités sur ton compte pass Culture'
 
-- tapOn: 'Fermer la modale' # Pop up "Fais tourner le bon plan"
+- tapOn: "J'en profite"
+
+- runFlow:
+    when:
+      visible: 'Fermer la modale' # Pop up "Fais tourner le bon plan"
+    commands:
+      - tapOn: 'Fermer la modale' # Pop up "Fais tourner le bon plan"
 
 - assertVisible: '.*200 €.*'
 

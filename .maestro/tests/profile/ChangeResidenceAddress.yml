@@ -37,7 +37,7 @@ onFlowStart:
     optional: true
 - tapOn: 'Renseigne ton adresse' # Ferme le clavier qui masque le bouton
 - assertVisible:
-    text: 'Continuer vers le récapitulatif'
+    text: "Valider l'adresse"
     enabled: false
 
 - tapOn:
@@ -45,9 +45,9 @@ onFlowStart:
 - inputText: '4 place du Louvre'
 - tapOn: 'Renseigne ton adresse' # Ferme le clavier qui masque le bouton
 - assertVisible:
-    text: 'Continuer vers le récapitulatif'
+    text: "Valider l'adresse"
     enabled: true
-- tapOn: 'Continuer vers le récapitulatif'
+- tapOn: "Valider l'adresse"
 
 - extendedWaitUntil:
     visible: 'Informations personnelles'

@@ -1,7 +1,6 @@
 appId: ${MAESTRO_APP_ID}
 tags:
   - activation
-  - simplified18
 onFlowStart:
   - runScript: ../common/deeplinks/DeepLink.js
   - runScript:
@@ -13,7 +12,7 @@ onFlowStart:
         date_created: '2025-12-07'
 ---
 - runFlow:
-    file: SetActivationSimplified18.yml
+    file: ../common/helpers/SetActivationSimplified18.yml
 
 - tapOn: 'Modifier mon adresse'
 
