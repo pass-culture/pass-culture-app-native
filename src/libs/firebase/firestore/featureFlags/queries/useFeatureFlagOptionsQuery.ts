@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { getAllFeatureFlags } from 'libs/firebase/firestore/featureFlags/getAllFeatureFlags'
+import { getLaunchArgumentsFeatureFlags } from 'libs/firebase/firestore/featureFlags/getLaunchArgumentsFeatureFlags'
 import { FeatureFlagConfig, squads } from 'libs/firebase/firestore/featureFlags/types'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useLogTypeFromRemoteConfig } from 'libs/hooks/useLogTypeFromRemoteConfig'
@@ -28,11 +29,14 @@ export const useFeatureFlagOptionsQuery = (
     staleTime: 1000 * 60 * 60 * 24, // 24h (re-renders whole app because of usage of feature flag in the ThemeWrapper)
   })
   const { logType } = useLogTypeFromRemoteConfig()
+  const forcedValue = getLaunchArgumentsFeatureFlags(featureFlag)
 
-  if (isLoading || !docSnapshot) return { isFeatureFlagActive: false }
+  if (isLoading || !docSnapshot) return { isFeatureFlagActive: forcedValue ?? false }
 
   const { minimalBuildNumber, maximalBuildNumber, options, owner } =
     docSnapshot.get<FeatureFlagConfig>(featureFlag) ?? {}
+
+  if (forcedValue !== undefined) return { isFeatureFlagActive: forcedValue, owner, options }
 
   if (minimalBuildNumber === undefined && maximalBuildNumber === undefined)
     return { isFeatureFlagActive: false, owner, options }
