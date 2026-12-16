@@ -7,6 +7,10 @@ import { analytics } from 'libs/analytics/provider'
 import { ContentTypes } from 'libs/contentful/types'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import {
+  CategoryButtonIllustrationName,
+  categoryButtonIllustrationSources,
+} from 'shared/illustrations/categoryButtonIllustrations'
 import { render, screen, userEvent } from 'tests/utils'
 
 jest.mock('libs/firebase/analytics/analytics')
@@ -148,5 +152,50 @@ describe('CategoryListModule', () => {
     )
 
     expect(screen.getByTestId('categoryIllustration')).toBeOnTheScreen()
+  })
+
+  describe('when bundled illustrations are enabled', () => {
+    beforeEach(() => {
+      setFeatureFlags([
+        RemoteStoreFeatureFlags.WIP_NEW_CATEGORY_BLOCKS_HOME,
+        RemoteStoreFeatureFlags.WIP_BUNDLED_ILLUSTRATIONS,
+      ])
+    })
+
+    afterAll(() => setFeatureFlags())
+
+    it('should display the bundled category illustration', () => {
+      render(
+        <CategoryListModule
+          id="123"
+          title="module"
+          categoryBlockList={categoryBlockList}
+          index={1}
+          homeEntryId="6DCThxvbPFKAo04SVRZtwY"
+        />
+      )
+
+      expect(screen.getByTestId('categoryIllustration')).toHaveProp(
+        'source',
+        categoryButtonIllustrationSources.Mic
+      )
+    })
+
+    it('should not display an illustration unknown to the app', () => {
+      render(
+        <CategoryListModule
+          id="123"
+          title="module"
+          categoryBlockList={categoryBlockList.map((categoryBlock) => ({
+            ...categoryBlock,
+            illustrationCategoryBlock: 'NewObject' as CategoryButtonIllustrationName,
+          }))}
+          index={1}
+          homeEntryId="6DCThxvbPFKAo04SVRZtwY"
+        />
+      )
+
+      expect(screen.queryByTestId('categoryIllustration')).not.toBeOnTheScreen()
+    })
   })
 })

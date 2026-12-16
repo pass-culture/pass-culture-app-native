@@ -1,11 +1,15 @@
-// eslint-disable-next-line no-restricted-imports
-import FastImage from '@d11/react-native-fast-image'
 import React, { FunctionComponent } from 'react'
 import styled from 'styled-components/native'
 
 import { useHandleFocus } from 'libs/hooks/useHandleFocus'
 import { useHandleHover } from 'libs/hooks/useHandleHover'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
+import {
+  CategoryButtonIllustrationName,
+  categoryButtonIllustrationSources,
+  categoryButtonIllustrationUrls,
+} from 'shared/illustrations/categoryButtonIllustrations'
+import { IllustrationImage } from 'shared/illustrations/IllustrationImage'
 import { ColorsType } from 'theme/types'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import {
@@ -26,7 +30,7 @@ type CategoryButtonProps = {
   style?: InternalTouchableLinkProps['style']
   fillColor: ColorsType
   borderColor: ColorsType
-  illustrationUrl?: string
+  illustrationName?: CategoryButtonIllustrationName
   labelParts?: readonly string[]
 }
 
@@ -38,7 +42,7 @@ export const NewCategoryButton: FunctionComponent<CategoryButtonProps> = ({
   navigateTo,
   onBeforeNavigate,
   height,
-  illustrationUrl,
+  illustrationName,
   labelParts,
 }) => {
   const shouldUseAccessibleLayout = useMobileFontScaleToDisplay({
@@ -46,7 +50,7 @@ export const NewCategoryButton: FunctionComponent<CategoryButtonProps> = ({
     at200PercentZoom: true,
   })
   const labelPartsToDisplay = shouldUseAccessibleLayout ? [label] : (labelParts ?? [label])
-  const illustrationUrlToDisplay = shouldUseAccessibleLayout ? undefined : illustrationUrl
+  const illustrationNameToDisplay = shouldUseAccessibleLayout ? undefined : illustrationName
   const effectiveHeight = useMobileFontScaleToDisplay({
     default: height,
     at200PercentZoom: undefined,
@@ -80,9 +84,10 @@ export const NewCategoryButton: FunctionComponent<CategoryButtonProps> = ({
               </Label>
             ))}
           </LabelContainer>
-          {illustrationUrlToDisplay ? (
+          {illustrationNameToDisplay ? (
             <RemoteCategoryIllustration
-              source={{ uri: illustrationUrlToDisplay }}
+              bundledSource={categoryButtonIllustrationSources[illustrationNameToDisplay]}
+              url={categoryButtonIllustrationUrls[illustrationNameToDisplay]}
               resizeMode="contain"
               testID="categoryIllustration"
             />
@@ -158,7 +163,7 @@ const Label = styled(Typo.BodyAccentS).attrs({ numberOfLines: 4 })(({ theme }) =
 
 const CATEGORY_ICON_TOP = getSpacing(3.5)
 
-const RemoteCategoryIllustration = styled(FastImage)(({ theme }) => ({
+const RemoteCategoryIllustration = styled(IllustrationImage)(({ theme }) => ({
   position: 'absolute',
   right: theme.designSystem.size.spacing.xs,
   top: CATEGORY_ICON_TOP,
