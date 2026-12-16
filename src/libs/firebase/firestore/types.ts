@@ -69,7 +69,6 @@ export enum RemoteStoreFeatureFlags {
   WIP_ENABLE_APPLE_SSO = 'wipEnableAppleSSO',
   WIP_ENABLE_GRID_LIST = 'wipEnableGridList',
   WIP_ENABLE_SIMILAR_ARTISTS = 'wipEnableSimilarArtists',
-  WIP_ENABLE_VENUE_CALENDAR = 'wipEnableVenueCalendar',
   WIP_FAVORITES_HUB = 'wipFavoritesHub',
   WIP_NEW_BOOKINGS_ENDED_ONGOING = 'wipNewBookingsEndedOngoing',
   WIP_NEW_CATEGORY_BLOCKS = 'wipNewCategoryBlocks',

@@ -98,8 +98,6 @@ export const Venue: FunctionComponent = () => {
   const { data: euroToPacificFrancRate } = usePacificFrancToEuroRate()
   const mapping = useCategoryIdMapping()
   const labelMapping = useCategoryHomeLabelMapping()
-  const enableVenueCalendar = useFeatureFlag(RemoteStoreFeatureFlags.WIP_ENABLE_VENUE_CALENDAR)
-  const shouldDisplayVenueCalendar = enableVenueCalendar && venueOffers?.hits.length === 1
 
   const headlineOfferData = offerToHeadlineOfferData({
     offer: venueOffers?.headlineOffer,
@@ -144,7 +142,6 @@ export const Venue: FunctionComponent = () => {
             venueArtists={venueArtists}
             headlineOfferData={headlineOfferData}
             arePlaylistsLoading={arePlaylistsLoading}
-            shouldDisplayVenueCalendar={shouldDisplayVenueCalendar}
           />
           <VenueThematicSection venue={venue} />
           <VenueMessagingApps venue={venue} />
