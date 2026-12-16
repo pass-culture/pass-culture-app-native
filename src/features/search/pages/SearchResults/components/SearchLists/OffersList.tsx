@@ -1,5 +1,5 @@
 import { useIsFocused } from '@react-navigation/native'
-import { FlashList, FlashListRef } from '@shopify/flash-list'
+import { FlashListRef } from '@shopify/flash-list'
 import React, { FC, PropsWithChildren, useEffect, useRef, useState } from 'react'
 import {
   NativeScrollEvent,
@@ -37,6 +37,7 @@ import { useGetHeaderHeight } from 'shared/header/useGetHeaderHeight'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
 import { Offer } from 'shared/offer/types'
 import { useOpacityTransition } from 'ui/animations/helpers/useOpacityTransition'
+import { AccessibleFlashList } from 'ui/components/AccessibleFlashList/AccessibleFlashList'
 import { LineSeparator } from 'ui/components/LineSeparator'
 import { ScrollToTopButton } from 'ui/components/ScrollToTopButton'
 import { Ul } from 'ui/components/Ul'
@@ -186,7 +187,7 @@ export const OffersList: FC<PropsWithChildren<Props>> = ({
           })
         }}>
         {({ handleViewableItemsChanged }) => (
-          <FlashList
+          <AccessibleFlashList
             ref={listRef}
             key="offers_search_results"
             accessibilityRole={AccessibilityRole.LIST}
