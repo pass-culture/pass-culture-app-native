@@ -59,7 +59,6 @@ export enum RemoteStoreFeatureFlags {
   ENABLE_SEE_ALL_PLAYLIST = 'enableSeeAllPlaylist',
   ENABLE_SPECIAL_EVENT_SCREENINGS = 'enableSpecialEventScreenings',
   ENABLE_VENUE_SURVEY = 'enableVenueSurvey',
-  ENABLE_VENUES_FROM_OFFER_INDEX = 'enableVenuesFromOfferIndex',
   SHOW_REMOTE_GENERIC_BANNER = 'showRemoteBanner',
   SHOW_TECHNICAL_PROBLEM_BANNER = 'showTechnicalProblemBanner',
   WIP_ARTIST_CATEGORY_PLAYLISTS = 'wipArtistCategoryPlaylists',
