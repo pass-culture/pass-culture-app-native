@@ -18,6 +18,7 @@ import { dismissKeyboardOnUserScrollProps } from 'features/search/helpers/dismis
 import { getSearchSuggestionsStatus } from 'features/search/helpers/getSearchSuggestionsStatus'
 import { useNavigateToSearch } from 'features/search/helpers/useNavigateToSearch/useNavigateToSearch'
 import { useSearchSuggestionsAccessibility } from 'features/search/helpers/useSearchSuggestionsAccessibility'
+import { getSearchSuggestionsContentId } from 'features/search/helpers/useSearchSuggestionsCombobox'
 import { SuggestionsSnapshot } from 'features/search/store/searchSuggestionsAccessibility.store'
 import { CreateHistoryItem, Highlighted, HistoryItem, SearchState } from 'features/search/types'
 import { buildSearchVenuePosition } from 'libs/algolia/fetchAlgolia/fetchSearchVenues/helpers/buildSearchVenuePosition'
@@ -182,7 +183,10 @@ export const SearchSuggestions = ({
   useEffect(() => () => publish(null), [publish])
 
   const content = (
-    <SuggestionsContent testID="searchSuggestionsContent" tabBarHeight={tabBarHeight}>
+    <SuggestionsContent
+      testID="searchSuggestionsContent"
+      nativeID={suggestionsId ? getSearchSuggestionsContentId(suggestionsId) : undefined}
+      tabBarHeight={tabBarHeight}>
       {header}
 
       <SearchSuggestionsListbox suggestionsId={suggestionsId} disabled={queryHistory === ''}>

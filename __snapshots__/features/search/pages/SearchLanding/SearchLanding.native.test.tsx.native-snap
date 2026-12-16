@@ -260,6 +260,7 @@ exports[`<SearchLanding /> should render SearchLanding 1`] = `
             }
           >
             <View
+              nativeID="_r_0_-search-box"
               style={
                 {
                   "flexDirection": "row",
