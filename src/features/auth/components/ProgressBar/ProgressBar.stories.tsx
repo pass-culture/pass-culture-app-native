@@ -20,11 +20,11 @@ export default meta
 const variantConfig: Variants<typeof ProgressBar> = [
   {
     label: 'ProgressBar FirstStep',
-    props: { totalStep: 5, currentStep: 0 },
+    props: { totalStep: 5, currentStep: 1 },
   },
   {
     label: 'ProgressBar SecondStep',
-    props: { totalStep: 5, currentStep: 1 },
+    props: { totalStep: 5, currentStep: 2 },
   },
   {
     label: 'ProgressBar LastStep',

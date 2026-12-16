@@ -14,8 +14,12 @@ interface Props {
 export const ProgressBar = ({ currentStep, totalStep }: Props) => {
   const barRef = useRef<AnimatedViewRefType>(null)
   const isComplete = currentStep === totalStep
-  const isNotInRange = totalStep < 1 || currentStep > totalStep
-  const progressionRatio = isNotInRange ? 0 : ((currentStep - 1) / (totalStep - 1)) * 100
+  const isNotInRange = totalStep < 1 || currentStep < 1 || currentStep > totalStep
+  const progressionRatio = isNotInRange
+    ? 0
+    : totalStep === 1
+      ? 100
+      : ((currentStep - 1) / (totalStep - 1)) * 100
   const accessibilityText = `Étape ${currentStep} sur ${totalStep}`
 
   useEffect(
@@ -32,15 +36,15 @@ export const ProgressBar = ({ currentStep, totalStep }: Props) => {
       accessibilityRole={AccessibilityRole.PROGRESSBAR}
       accessibilityValue={{
         min: 0,
-        max: totalStep,
-        now: currentStep,
-        text: accessibilityText,
+        max: 100,
+        now: progressionRatio,
       }}
-      aria-valuenow={currentStep}
-      aria-valuemin={1}
-      aria-valuemax={totalStep}
+      aria-valuenow={progressionRatio}
+      aria-valuemin={0}
+      aria-valuemax={100}
       accessible>
       <BarColorContainer
+        testID="signup-progress-bar-fill"
         transition="width"
         width={progressionRatio}
         isFull={isComplete}

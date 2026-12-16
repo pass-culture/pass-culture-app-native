@@ -196,16 +196,15 @@ exports[`Signup Form For each step should render correctly for step 1/5 1`] = `
       accessibilityRole="progressbar"
       accessibilityValue={
         {
-          "max": 5,
+          "max": 100,
           "min": 0,
-          "now": 1,
-          "text": "Étape 1 sur 5",
+          "now": 0,
         }
       }
       accessible={true}
-      aria-valuemax={5}
-      aria-valuemin={1}
-      aria-valuenow={1}
+      aria-valuemax={100}
+      aria-valuemin={0}
+      aria-valuenow={0}
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -228,6 +227,7 @@ exports[`Signup Form For each step should render correctly for step 1/5 1`] = `
             "width": "0%",
           }
         }
+        testID="signup-progress-bar-fill"
         width={0}
       />
     </View>
@@ -895,16 +895,15 @@ exports[`Signup Form For each step should render correctly for step 2/5 1`] = `
       accessibilityRole="progressbar"
       accessibilityValue={
         {
-          "max": 5,
+          "max": 100,
           "min": 0,
-          "now": 2,
-          "text": "Étape 2 sur 5",
+          "now": 25,
         }
       }
       accessible={true}
-      aria-valuemax={5}
-      aria-valuemin={1}
-      aria-valuenow={2}
+      aria-valuemax={100}
+      aria-valuemin={0}
+      aria-valuenow={25}
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -927,6 +926,7 @@ exports[`Signup Form For each step should render correctly for step 2/5 1`] = `
             "width": "0%",
           }
         }
+        testID="signup-progress-bar-fill"
         width={25}
       />
     </View>
@@ -1715,16 +1715,15 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
       accessibilityRole="progressbar"
       accessibilityValue={
         {
-          "max": 5,
+          "max": 100,
           "min": 0,
-          "now": 3,
-          "text": "Étape 3 sur 5",
+          "now": 50,
         }
       }
       accessible={true}
-      aria-valuemax={5}
-      aria-valuemin={1}
-      aria-valuenow={3}
+      aria-valuemax={100}
+      aria-valuemin={0}
+      aria-valuenow={50}
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -1747,6 +1746,7 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
             "width": "25%",
           }
         }
+        testID="signup-progress-bar-fill"
         width={50}
       />
     </View>
@@ -3000,16 +3000,15 @@ exports[`Signup Form For each step should render correctly for step 4/5 1`] = `
       accessibilityRole="progressbar"
       accessibilityValue={
         {
-          "max": 5,
+          "max": 100,
           "min": 0,
-          "now": 4,
-          "text": "Étape 4 sur 5",
+          "now": 75,
         }
       }
       accessible={true}
-      aria-valuemax={5}
-      aria-valuemin={1}
-      aria-valuenow={4}
+      aria-valuemax={100}
+      aria-valuemin={0}
+      aria-valuenow={75}
       style={
         {
           "backgroundColor": "#f1f1f4",
@@ -3032,6 +3031,7 @@ exports[`Signup Form For each step should render correctly for step 4/5 1`] = `
             "width": "50%",
           }
         }
+        testID="signup-progress-bar-fill"
         width={75}
       />
     </View>
