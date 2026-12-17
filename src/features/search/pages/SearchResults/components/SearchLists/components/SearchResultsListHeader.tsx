@@ -1,5 +1,5 @@
 import React from 'react'
-import { ScrollViewProps, View } from 'react-native'
+import { ScrollViewProps, View, Platform } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { SearchGroupNameEnumv2 } from 'api/gen'
@@ -23,15 +23,15 @@ type SearchListHeaderProps = ScrollViewProps & {
   title: string
   venuesSection?: React.ReactNode
   artistSection?: React.ReactNode
-  shouldDisplayGridList?: boolean
   searchFilters: FetchSearchResultsArgs
 }
+
+const isWeb = Platform.OS === 'web'
 
 export const SearchResultsListHeader: React.FC<SearchListHeaderProps> = ({
   title,
   venuesSection,
   artistSection,
-  shouldDisplayGridList,
   searchFilters,
 }) => {
   const { designSystem } = useTheme()
@@ -99,12 +99,12 @@ export const SearchResultsListHeader: React.FC<SearchListHeaderProps> = ({
             <Title>{title}</Title>
             <NumberOfItems nbItems={nbHits} />
           </TitleContainer>
-          {shouldDisplayGridList ? (
+          {isWeb ? null : (
             <GridListMenu testID="grid-list-menu">
               <ListLayoutButton {...getLayoutButtonProps(GridListLayout.LIST)} />
               <GridLayoutButton {...getLayoutButtonProps(GridListLayout.GRID)} />
             </GridListMenu>
-          ) : null}
+          )}
         </HeaderSectionContainer>
       ) : null}
     </View>
