@@ -82,6 +82,9 @@ jobs:
     uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
     with:
       ENV: preview
+    secrets:
+      github_app_id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
+      github_app_private_key: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}
 
   report_android:
     name: Report Android preview build result
@@ -95,6 +98,8 @@ jobs:
       platform: android
       status: ${{ needs.deploy_android.result == 'success' && 'ready' || 'failed' }}
       download_url: ${{ needs.deploy_android.outputs.testing_uri }}
+      channel: ${{ needs.deploy_android.outputs.preview_channel }}
+      fingerprint: ${{ needs.deploy_android.outputs.fingerprint_hash }}
 
   mark_ios_building:
     name: Mark iOS preview build as building
@@ -122,6 +127,9 @@ jobs:
     uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
     with:
       ENV: preview
+    secrets:
+      github_app_id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
+      github_app_private_key: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}
 
   report_ios:
     name: Report iOS preview build result
@@ -135,6 +143,8 @@ jobs:
       platform: ios
       status: ${{ needs.deploy_ios.result == 'success' && 'ready' || 'failed' }}
       download_url: ${{ needs.deploy_ios.outputs.testing_uri }}
+      channel: ${{ needs.deploy_ios.outputs.preview_channel }}
+      fingerprint: ${{ needs.deploy_ios.outputs.fingerprint_hash }}
 
   reconcile_removed_labels:
     name: Reset preview comment when a label is removed
