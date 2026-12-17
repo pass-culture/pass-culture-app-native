@@ -7,6 +7,7 @@ import { videoModuleFixture } from 'features/home/fixtures/videoModule.fixture'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
 import { analytics } from 'libs/analytics/provider'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent, waitFor } from 'tests/utils'
 
@@ -38,6 +39,10 @@ const user = userEvent.setup()
 jest.useFakeTimers()
 
 describe('VideoPlayer', () => {
+  beforeEach(() => {
+    setFeatureFlags()
+  })
+
   it('should render error view when showErrorView is true', async () => {
     mockUseState.mockImplementationOnce(() => showErrorUseState(showError))
     mockUseState.mockImplementationOnce(() => showErrorUseState(showError))
