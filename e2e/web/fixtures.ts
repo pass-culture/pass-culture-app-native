@@ -1,6 +1,11 @@
-import { Page, test as base } from '@playwright/test'
+import { APIResponse, expect, Page, test as base } from '@playwright/test'
 
-import { deactivateOffer, generateBeneficiaryUser, generateCinemaOffer } from './helpers/e2eApi'
+import {
+  deactivateOffer,
+  generateBeneficiaryUser,
+  generateCinemaOffer,
+  requestOneTimePassword,
+} from './helpers/e2eApi'
 import { BookingPage } from './pages/BookingPage'
 import { CookieBanner } from './pages/CookieBanner'
 import { FavoritesPage } from './pages/FavoritesPage'
@@ -9,6 +14,7 @@ import { LoginPage } from './pages/LoginPage'
 import { NavigationBar } from './pages/NavigationBar'
 import { OfferPage } from './pages/OfferPage'
 import { OneTimePasswordPage } from './pages/OneTimePasswordPage'
+import { ProfilePage } from './pages/ProfilePage'
 import { SearchPage } from './pages/SearchPage'
 import { SignupPage } from './pages/SignupPage'
 
@@ -22,6 +28,10 @@ type CinemaOffer = {
   name: string
 }
 
+type OneTimePassword = {
+  waitForCode: () => Promise<string>
+}
+
 type Fixtures = {
   homePage: HomePage
   navigationBar: NavigationBar
@@ -29,12 +39,14 @@ type Fixtures = {
   favoritesPage: FavoritesPage
   loginPage: LoginPage
   oneTimePasswordPage: OneTimePasswordPage
+  profilePage: ProfilePage
   signupPage: SignupPage
   offerPage: OfferPage
   bookingPage: BookingPage
   beneficiaryUser: BeneficiaryUser
   authenticatedPage: Page
   cinemaOffer: CinemaOffer
+  oneTimePassword: OneTimePassword
 }
 
 export const test = base.extend<Fixtures>({
@@ -58,6 +70,9 @@ export const test = base.extend<Fixtures>({
   },
   oneTimePasswordPage: async ({ page }, use) => {
     await use(new OneTimePasswordPage(page))
+  },
+  profilePage: async ({ page }, use) => {
+    await use(new ProfilePage(page))
   },
   signupPage: async ({ page }, use) => {
     await use(new SignupPage(page))
@@ -85,6 +100,29 @@ export const test = base.extend<Fixtures>({
     const offer = await generateCinemaOffer(request)
     await use(offer)
     await deactivateOffer(request, offer.id)
+  },
+
+  oneTimePassword: async ({ page }, use) => {
+    let unreadResponse: APIResponse | undefined
+
+    // Le jeton est à usage unique : la demande d'origine ne doit donc pas partir aussi.
+    await page.route('**/native/v3/otp/challenge', async (route) => {
+      const response = await requestOneTimePassword(page.request, route.request().postDataJSON())
+      await route.fulfill({ response })
+      unreadResponse = response
+    })
+
+    await use({
+      waitForCode: async () => {
+        await expect
+          .poll(() => unreadResponse?.status(), { message: 'one-time password', timeout: 15_000 })
+          .toBe(200)
+        const body = await unreadResponse?.json()
+        unreadResponse = undefined
+        return body.otp
+      },
+    })
+    await page.unrouteAll({ behavior: 'ignoreErrors' })
   },
 })
 

@@ -1,5 +1,4 @@
 import { expect, test } from '../../fixtures'
-import { interceptOneTimePassword } from '../../helpers/e2eApi'
 
 test.describe('login with a one-time password', { tag: '@smoke' }, () => {
   test.skip(
@@ -8,21 +7,23 @@ test.describe('login with a one-time password', { tag: '@smoke' }, () => {
   )
 
   test('a beneficiary user can log in with their password then the code received by email', async ({
-    page,
     loginPage,
     oneTimePasswordPage,
+    oneTimePassword,
+    navigationBar,
+    profilePage,
     beneficiaryUser,
   }) => {
-    const getOneTimePassword = await interceptOneTimePassword(page)
-
     await loginPage.goto()
     await loginPage.login(beneficiaryUser.email, process.env.E2E_USER_PASSWORD ?? '')
     await expect(oneTimePasswordPage.heading).toBeVisible()
 
-    await oneTimePasswordPage.submit(await getOneTimePassword())
+    await oneTimePasswordPage.submit(await oneTimePassword.waitForCode())
 
     await expect(oneTimePasswordPage.heading).toBeHidden()
-    await page.goto('/profil')
-    await expect(page.getByText('Déconnexion')).toBeVisible()
+
+    await navigationBar.goToProfile()
+
+    await expect(profilePage.logoutButton).toBeVisible()
   })
 })
