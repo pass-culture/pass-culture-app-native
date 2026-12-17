@@ -17,6 +17,8 @@ onFlowComplete:
 - runFlow: ../common/cookies/AcceptCookies.yml
 - runFlow: ../common/deeplinks/DeeplinkToHome.yml
 - waitForAnimationToEnd
+- runFlow: ../common/navigation/GoToSearchFromTabBar.yml
+- assertVisible: 'Rechercher'
 - runFlow: ../common/helpers/SetEverywhereFromSearch.yml
 
 - openLink: ${output.offerDeeplink}
