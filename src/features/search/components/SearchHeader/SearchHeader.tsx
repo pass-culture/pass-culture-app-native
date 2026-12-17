@@ -29,6 +29,7 @@ type Props = {
   quickAccess?: { targetId: string; title: string }
   // Element focused when leaving the suggestions, defaults to the quick access target
   contentTargetId?: string
+  autoFocus?: boolean
 }
 
 export const SearchHeader = ({
@@ -43,6 +44,7 @@ export const SearchHeader = ({
   shouldDisplayHeader = true,
   quickAccess,
   contentTargetId = quickAccess?.targetId,
+  autoFocus,
   children,
 }: PropsWithChildren<Props>) => {
   const { goBack } = useNavigation()
@@ -92,6 +94,7 @@ export const SearchHeader = ({
               searchInHistory={searchInHistory}
               offerCategories={offerCategories}
               contentTargetId={contentTargetId}
+              autoFocus={autoFocus}
             />
           </SearchBoxContainer>
           {withFilterButton ? (
