@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FieldError, UseFormReset, UseFormWatch } from 'react-hook-form'
+import { FieldError, UseFormGetValues, UseFormReset } from 'react-hook-form'
 import { Keyboard, View } from 'react-native'
 
 import { InseeCountry } from 'api/gen'
@@ -20,7 +20,7 @@ export const CountryPicker: React.FC<{
   setShowCityField: React.Dispatch<React.SetStateAction<boolean>>
   valueInput: string | undefined
   valueSelection: InseeCountry
-  watch: UseFormWatch<FormValues>
+  getValues: UseFormGetValues<FormValues>
 }> = ({
   error,
   birthCountry,
@@ -30,7 +30,7 @@ export const CountryPicker: React.FC<{
   setShowCityField,
   valueInput,
   valueSelection,
-  watch,
+  getValues,
 }) => {
   const { data } = useCountriesQuery()
   const [countryList, setCountryList] = useState(
@@ -86,7 +86,7 @@ export const CountryPicker: React.FC<{
                     onChangeInput(country.libcog)
                     Keyboard.dismiss()
                     setShowCityField(
-                      watch('birthCountrySelection')?.libcog?.toLocaleLowerCase() === 'france'
+                      getValues('birthCountrySelection')?.libcog?.toLocaleLowerCase() === 'france'
                     )
                   }}
                   optionKey={country.libcog}

@@ -59,7 +59,7 @@ export const BonificationBirthPlace = () => {
 
   const [showCityField, setShowCityField] = useState(!!birthCity)
 
-  const { control, formState, handleSubmit, reset, watch } = useForm<FormValues>({
+  const { control, formState, handleSubmit, reset, getValues } = useForm<FormValues>({
     defaultValues: {
       birthCountrySelection: birthCountry ?? {},
       birthCity: birthCity ?? {},
@@ -130,7 +130,7 @@ export const BonificationBirthPlace = () => {
                         setShowCityField={setShowCityField}
                         valueInput={valueInput}
                         valueSelection={valueSelection}
-                        watch={watch}
+                        getValues={getValues}
                       />
                     )
                   }}
