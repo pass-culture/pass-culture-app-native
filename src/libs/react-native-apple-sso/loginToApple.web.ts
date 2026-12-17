@@ -1,4 +1,5 @@
 import { api } from 'api/api'
+import { redirectToUrl } from 'features/navigation/helpers/redirectToUrl'
 import { env } from 'libs/environment/env'
 import {
   loadAppleSSOContext,
@@ -45,5 +46,5 @@ export const loginToApple = async ({ onError }: AppleLoginOptions) => {
   })
 
   const authUrl = `${APPLE_AUTH_ENDPOINT}?${params.toString()}`
-  window.location.href = authUrl
+  redirectToUrl(authUrl)
 }

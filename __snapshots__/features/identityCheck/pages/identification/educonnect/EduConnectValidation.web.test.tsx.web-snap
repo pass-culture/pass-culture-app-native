@@ -248,6 +248,7 @@ exports[`<EduConnectValidation /> should render EduConnectValidation component c
           </div>
           <div
             class="css-view-g5y9jx r-bottom-1p0dtai r-height-1wfhzrg r-left-1d2f490 r-position-u8s1d r-right-zchlnj r-pointerEvents-633pao"
+            style="background-image: linear-gradient(3.141592653589793rad,rgba(255,255,255,0),#ffffff 100%);"
           />
           <div
             class="css-view-g5y9jx r-backgroundColor-14lw9ot r-bottom-1p0dtai r-left-1d2f490 r-paddingBottom-qn3fzs r-paddingInline-cxgwc0 r-paddingTop-ttdzmv r-position-u8s1d r-right-zchlnj"

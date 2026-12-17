@@ -46,7 +46,7 @@ use `MyComponent.web.test.tsx` either if
   - if you used `isTouch` or `isNative`
     -> in that case, you should use userEvent instead of fireEvent
 
-**Do not use** `MyComponent.test.tsx` without `.web` or `.native`
+**Do not use** `MyComponent.test.tsx` without `.web` or `.native`: such a file runs in both the native and the web suites, which doubles its cost without testing anything more when the code under test is the same on both platforms.
 
 It works the same with hooks and helpers.
 
