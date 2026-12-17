@@ -1,6 +1,5 @@
 import { useIsFocused } from '@react-navigation/native'
 import React, { FC, useState } from 'react'
-import { Platform } from 'react-native'
 import styled from 'styled-components/native'
 
 import { AutoScrollSwitch } from 'features/search/components/AutoScrollSwitch/AutoScrollSwitch'
@@ -16,16 +15,12 @@ import { useSearchArtistsQuery } from 'features/search/queries/useSearchArtists/
 import { selectSearchVenues } from 'features/search/queries/useSearchVenuesQuery/selectors/selectSearchVenues'
 import { useSearchVenuesQuery } from 'features/search/queries/useSearchVenuesQuery/useSearchVenuesQuery'
 import { FetchSearchResultsArgs } from 'features/search/types'
-import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { WebMetaHeader } from 'shared/WebMetaHeader/WebMetaHeader'
 
 type Props = {
   header?: React.ReactNode
   searchFilters: FetchSearchResultsArgs
 }
-
-const isWeb = Platform.OS === 'web'
 
 export const AllSearchResultsList: FC<Props> = ({ header, searchFilters }) => {
   const [autoScrollEnabled, setAutoScrollEnabled] = useState(true)
@@ -34,8 +29,6 @@ export const AllSearchResultsList: FC<Props> = ({ header, searchFilters }) => {
 
   const { searchState } = useSearch()
 
-  const enableGridList = useFeatureFlag(RemoteStoreFeatureFlags.WIP_ENABLE_GRID_LIST)
-  const shouldDisplayGridList = enableGridList && !isWeb
   const hasFilters = hasActiveSearchFilters(searchFilters)
   const { data: artists = [] } = useSearchArtistsQuery(searchFilters, {
     select: (data) => selectSearchArtists(data),
@@ -77,7 +70,6 @@ export const AllSearchResultsList: FC<Props> = ({ header, searchFilters }) => {
                     playlistIndex={hasArtistsPlaylist ? 1 : 0}
                   />
                 }
-                shouldDisplayGridList={shouldDisplayGridList}
                 searchFilters={searchFilters}
               />
             </React.Fragment>
