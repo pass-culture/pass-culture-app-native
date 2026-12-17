@@ -33,6 +33,7 @@ const mockSearchState = {
   showSuggestions: jest.fn(),
   hideSuggestions: jest.fn(),
 }
+const firstSearchState = { ...initialSearchState, searchId: 'first-search' }
 
 const mockOffersResponse = {
   ...mockedAlgoliaResponse,
@@ -107,10 +108,7 @@ describe('Search Results V2', () => {
   it('should reset the selected search tab when the user launches a new search', async () => {
     setFeatureFlags()
     const user = userEvent.setup()
-    getUseSearch({
-      ...mockSearchState,
-      searchState: { ...initialSearchState, searchId: 'first-search' },
-    })
+    getUseSearch({ ...mockSearchState, searchState: firstSearchState })
     render(reactQueryProviderHOC(<SearchResultsV2 />))
     await user.press(screen.getByTestId('Artistes-search-tab'))
 
@@ -118,7 +116,7 @@ describe('Search Results V2', () => {
 
     getUseSearch({
       ...mockSearchState,
-      searchState: { ...initialSearchState, searchId: 'second-search' },
+      searchState: { ...firstSearchState, searchId: 'second-search' },
     })
     screen.rerender(reactQueryProviderHOC(<SearchResultsV2 />))
 
@@ -128,14 +126,13 @@ describe('Search Results V2', () => {
   it('should reset the selected search tab when the user changes an advanced filter', async () => {
     setFeatureFlags()
     const user = userEvent.setup()
-    const searchState = { ...initialSearchState, searchId: 'first-search' }
-    getUseSearch({ ...mockSearchState, searchState })
+    getUseSearch({ ...mockSearchState, searchState: firstSearchState })
     render(reactQueryProviderHOC(<SearchResultsV2 />))
     await user.press(screen.getByTestId('Artistes-search-tab'))
 
     getUseSearch({
       ...mockSearchState,
-      searchState: { ...searchState, offerCategories: [SearchGroupNameEnumv2.LIVRES] },
+      searchState: { ...firstSearchState, offerCategories: [SearchGroupNameEnumv2.LIVRES] },
     })
     screen.rerender(reactQueryProviderHOC(<SearchResultsV2 />))
 
@@ -145,14 +142,13 @@ describe('Search Results V2', () => {
   it('should keep the selected search tab when the search state is restored with default values', async () => {
     setFeatureFlags()
     const user = userEvent.setup()
-    const searchState = { ...initialSearchState, searchId: 'first-search' }
-    getUseSearch({ ...mockSearchState, searchState })
+    getUseSearch({ ...mockSearchState, searchState: firstSearchState })
     render(reactQueryProviderHOC(<SearchResultsV2 />))
     await user.press(screen.getByTestId('Artistes-search-tab'))
 
     getUseSearch({
       ...mockSearchState,
-      searchState: { ...searchState, offerNativeCategories: undefined },
+      searchState: { ...firstSearchState, offerNativeCategories: undefined },
     })
     screen.rerender(reactQueryProviderHOC(<SearchResultsV2 />))
 
