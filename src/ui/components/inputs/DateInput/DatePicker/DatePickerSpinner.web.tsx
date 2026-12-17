@@ -62,7 +62,7 @@ const StyledPicker = styled(ReactMobilePicker.default)<ReactMobilePicker.ReactMo
 const SpinnerPickerWrapper = styled.View(({ theme }) => ({
   alignSelf: 'stretch',
   flexDirection: 'row',
-  fontFamily: theme.fontFamily.regular,
+  fontFamily: theme.fontFamily.medium,
   userSelect: 'none',
   width: '100%',
   maxWidth: theme.forms.maxWidth,

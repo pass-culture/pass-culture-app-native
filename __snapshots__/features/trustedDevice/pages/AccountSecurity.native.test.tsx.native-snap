@@ -246,7 +246,7 @@ exports[`<AccountSecurity/> with route params when user is connected and has a p
                   style={
                     {
                       "color": "#161617",
-                      "fontFamily": "Montserrat-Regular",
+                      "fontFamily": "Montserrat-Medium",
                       "fontSize": 14,
                       "lineHeight": 22.4,
                     }
@@ -940,7 +940,7 @@ exports[`<AccountSecurity/> with route params when user is connected and has no 
                   style={
                     {
                       "color": "#161617",
-                      "fontFamily": "Montserrat-Regular",
+                      "fontFamily": "Montserrat-Medium",
                       "fontSize": 14,
                       "lineHeight": 22.4,
                     }
@@ -1530,7 +1530,7 @@ exports[`<AccountSecurity/> without route params should match snapshot when no t
                   style={
                     {
                       "color": "#161617",
-                      "fontFamily": "Montserrat-Regular",
+                      "fontFamily": "Montserrat-Medium",
                       "fontSize": 14,
                       "lineHeight": 22.4,
                     }

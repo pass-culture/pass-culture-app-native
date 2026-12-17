@@ -1592,7 +1592,7 @@ exports[`<SetBirthday /> touch device should render correctly 1`] = `
           role="alert"
         />
         <div
-          class="css-view-g5y9jx r-alignSelf-1pz39u2 r-flexDirection-18u37iz r-fontFamily-yv33h5 r-marginTop-knv0ih r-maxWidth-1ik5qf4 r-userSelect-lrvibr r-width-13qz1uu"
+          class="css-view-g5y9jx r-alignSelf-1pz39u2 r-flexDirection-18u37iz r-fontFamily-g6644c r-marginTop-knv0ih r-maxWidth-1ik5qf4 r-userSelect-lrvibr r-width-13qz1uu"
           data-testid="date-picker-spinner-touch"
         >
           <div

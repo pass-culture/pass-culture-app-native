@@ -664,12 +664,8 @@ exports[`<SetBirthday /> should render correctly 1`] = `
               },
             },
             "fontFamily": {
-              "black": "Montserrat-Black",
               "bold": "Montserrat-Bold",
-              "boldItalic": "Montserrat-BoldItalic",
-              "italic": "Montserrat-Italic",
               "medium": "Montserrat-Medium",
-              "regular": "Montserrat-Regular",
               "semiBold": "Montserrat-SemiBold",
             },
             "forms": {
@@ -1659,12 +1655,8 @@ exports[`<SetBirthday /> should render correctly when account creation token and
               },
             },
             "fontFamily": {
-              "black": "Montserrat-Black",
               "bold": "Montserrat-Bold",
-              "boldItalic": "Montserrat-BoldItalic",
-              "italic": "Montserrat-Italic",
               "medium": "Montserrat-Medium",
-              "regular": "Montserrat-Regular",
               "semiBold": "Montserrat-SemiBold",
             },
             "forms": {

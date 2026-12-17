@@ -69,13 +69,9 @@ export const theme = {
   showTabBar: true as boolean | undefined, // default value, the actual value is computed dynamically in ThemeProvider.tsx
   activeOpacity: ACTIVE_OPACITY,
   fontFamily: {
-    regular: 'Montserrat-Regular',
-    italic: 'Montserrat-Italic',
     medium: 'Montserrat-Medium',
     semiBold: 'Montserrat-SemiBold',
     bold: 'Montserrat-Bold',
-    black: 'Montserrat-Black',
-    boldItalic: 'Montserrat-BoldItalic',
   },
   forms: { maxWidth: DESKTOP_CONTENT_MAX_WIDTH },
   controlComponent: {
