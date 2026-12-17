@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { OAuthSigninRequestV2, SigninRequest } from 'api/gen'
+import { SuggestedCity } from 'libs/place/types'
 import { AccessibleIcon } from 'ui/svg/icons/types'
 
 export enum Provider {
@@ -36,6 +37,7 @@ export type SignupData = {
   marketingEmailSubscription: boolean
   password: string
   birthdate: string
+  city?: SuggestedCity
   accountCreationToken?: string
   ssoProvider?: Provider.GOOGLE | Provider.APPLE
 }

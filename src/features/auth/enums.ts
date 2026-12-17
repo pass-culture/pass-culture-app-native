@@ -2,6 +2,7 @@ export enum PreValidationSignupStep {
   Email = 'Email',
   Password = 'Password',
   Birthday = 'Birthday',
+  City = 'City',
   CGU = 'CGU',
   ConfirmationEmailSent = 'ConfirmationEmailSent',
 }

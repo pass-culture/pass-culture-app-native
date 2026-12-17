@@ -9,7 +9,11 @@ import { useLoginAndRedirect } from 'features/auth/pages/signup/helpers/useLogin
 import { QuitSignupModal } from 'features/auth/pages/signup/QuitSignupModal/QuitSignupModal'
 import { useAppSignupMutation } from 'features/auth/queries/signup/useAppSignupMutation'
 import { useSSOSignupMutation } from 'features/auth/queries/signup/useSSOSignupMutation'
-import { DEFAULT_STEP_CONFIG, SSO_STEP_CONFIG } from 'features/auth/stepConfig'
+import {
+  DEFAULT_STEP_CONFIG,
+  SSO_STEP_CONFIG,
+  getFilteredStepConfig,
+} from 'features/auth/stepConfig'
 import { SignupData } from 'features/auth/types'
 import { navigateToHome } from 'features/navigation/helpers/navigateToHome'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
@@ -64,7 +68,15 @@ export const SignupForm: FunctionComponent<{ currentStep?: number }> = ({ curren
   }, [stepIndex, setParams])
 
   const [isSSOSubscription, setIsSSOSubscription] = React.useState(!!accountCreationToken)
-  const signupStepConfig = isSSOSubscription ? SSO_STEP_CONFIG : DEFAULT_STEP_CONFIG
+  const [signupData, setSignupData] = useState<SignupData>({
+    email: '',
+    marketingEmailSubscription: false,
+    password: '',
+    birthdate: '',
+  })
+
+  const baseStepConfig = isSSOSubscription ? SSO_STEP_CONFIG : DEFAULT_STEP_CONFIG
+  const signupStepConfig = getFilteredStepConfig(baseStepConfig, signupData)
   const stepConfig = signupStepConfig[stepIndex]
   const numberOfSteps = signupStepConfig.length
   const isFirstStep = stepIndex === 0
@@ -138,13 +150,6 @@ export const SignupForm: FunctionComponent<{ currentStep?: number }> = ({ curren
     Keyboard.dismiss()
     showFullPageModal()
   }
-
-  const [signupData, setSignupData] = useState<SignupData>({
-    email: '',
-    marketingEmailSubscription: false,
-    password: '',
-    birthdate: '',
-  })
 
   const { mutateAsync: ssoSignup } = useSSOSignupMutation(signupData.ssoProvider)
 
