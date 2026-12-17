@@ -28,8 +28,10 @@ onFlowComplete:
 - openLink: ${output.offerVenueDeeplink}
 - waitForAnimationToEnd
 
-- assertVisible:
-    text: '.*${output.offerName}.*'
+- scrollUntilVisible:
+    element:
+      text: '.*${output.offerName}.*'
+    centerElement: false
 
 - runFlow:
     when:
