@@ -1,7 +1,6 @@
 import React from 'react'
 
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { render, screen } from 'tests/utils'
 import { PhonePending } from 'ui/svg/icons/PhonePending'
 import { Typo } from 'ui/theme'
@@ -42,7 +41,7 @@ describe('<GenericErrorPage />', () => {
         helmetTitle="HelmetTitle"
         illustration={PhonePending}
         remoteIllustration={{
-          url: remoteIllustrationUrls.mobileDeviceAndParameters,
+          name: 'mobileDeviceAndParameters',
           backgroundColor: 'pending01',
         }}
         title="GenericErrorPage"

@@ -10,6 +10,7 @@ import { useHasAThematicPageList } from 'features/search/helpers/useHasAThematic
 import { useSearchGroupLabelMapping } from 'libs/subcategories/mappings'
 import { useSubcategoriesQuery } from 'queries/subcategories/useSubcategoriesQuery'
 import { CategoryButtonProps } from 'shared/categoryButton/CategoryButton'
+import { CategoryButtonIllustrationName } from 'shared/illustrations/categoryButtonIllustrations'
 import { BackgroundColorKey, BorderColorKey, IllustrationColorKey } from 'theme/types'
 
 export type MappingOutput = Pick<
@@ -19,7 +20,7 @@ export type MappingOutput = Pick<
   searchLandingPosition: number | undefined
   fillColor: BackgroundColorKey | IllustrationColorKey
   borderColor: BorderColorKey
-  illustrationUrl?: string
+  illustrationName?: CategoryButtonIllustrationName
   labelParts?: readonly string[]
 }
 
@@ -67,7 +68,7 @@ export const useSortedSearchCategories = (): ListCategoryButtonProps => {
         searchLandingPosition: category.searchLandingPosition,
         borderColor: category.borderColor,
         fillColor: category.fillColor,
-        illustrationUrl: category.illustrationUrl,
+        illustrationName: category.illustrationName,
         labelParts: getCategoryLabelParts(label),
       }
     })

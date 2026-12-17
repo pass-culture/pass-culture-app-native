@@ -23,7 +23,7 @@ type Props = {
   additionalCTA?: React.ReactNode
   consultFaqAnalytics?: () => Promise<void>
   openInBoxAnalytics?: () => Promise<void>
-  remoteIllustration?: Pick<RemoteIllustrationProps, 'url' | 'backgroundColor'>
+  remoteIllustration?: Pick<RemoteIllustrationProps, 'name' | 'backgroundColor'>
 }
 
 export const EmailSentGeneric: FunctionComponent<Props> = ({

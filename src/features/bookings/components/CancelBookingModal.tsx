@@ -16,7 +16,6 @@ import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useNetInfoContext } from 'libs/network/NetInfoWrapper'
 import { usePacificFrancToEuroRate } from 'queries/settings/useSettings'
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AppModal } from 'ui/components/modals/AppModal'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { Button } from 'ui/designSystem/Button/Button'
@@ -91,11 +90,7 @@ export const CancelBookingModal: FunctionComponent<Props> = ({
       <ModalContent>
         {enableNewVisionUi ? (
           <IllustationContainer>
-            <RemoteIllustration
-              url={remoteIllustrationUrls.emptyWalletSmall}
-              backgroundColor="information03"
-              size="s"
-            />
+            <RemoteIllustration name="emptyWalletSmall" backgroundColor="information03" size="s" />
           </IllustationContainer>
         ) : null}
         <OfferName>{booking.stock.offer.name}</OfferName>

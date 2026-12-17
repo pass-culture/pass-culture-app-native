@@ -6,15 +6,9 @@
 import { StoryFn } from '@storybook/react-vite'
 import React from 'react'
 
-import {
-  buildContentfulIllustrationUrl,
-  contentfulIllustrationNames,
-} from 'shared/illustrations/buildContentfulIllustrationUrl'
-import {
-  categoryButtonIllustrationNames,
-  categoryButtonIllustrationUrls,
-} from 'shared/illustrations/categoryButtonIllustrations'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
+import { contentfulIllustrationSources } from 'shared/illustrations/buildContentfulIllustrationUrl'
+import { categoryButtonIllustrationSources } from 'shared/illustrations/categoryButtonIllustrations'
+import { remoteIllustrationSources } from 'shared/illustrations/remoteIllustrations'
 import { AssetGridTemplate as Illustrations } from 'ui/storybook/AssetGridTemplate'
 import { getSpacing } from 'ui/theme'
 
@@ -22,32 +16,14 @@ export default {
   title: 'Design System/Illustrations',
 }
 
-const getCategoryIllustrationAssetName = (url: string) => {
-  const filename = url.split('/').pop() ?? url
-
-  return filename.replace('%403x.png', '').replace('.png', '')
-}
-
-const categoryButtonImages = Object.fromEntries(
-  categoryButtonIllustrationNames.map((name) => {
-    const url = categoryButtonIllustrationUrls[name]
-
-    return [getCategoryIllustrationAssetName(url), url]
-  })
-)
-
-const contentfulHeaderImages = Object.fromEntries(
-  contentfulIllustrationNames.map((name) => [name, buildContentfulIllustrationUrl(name)])
-)
-
 const CulturalObjectsTemplate: StoryFn = () => (
-  <Illustrations title="Cultural objects" images={categoryButtonImages} isIllustration />
+  <Illustrations title="Cultural objects" images={categoryButtonIllustrationSources} isIllustration />
 )
 
 const CulturalThemesTemplate: StoryFn = () => (
   <Illustrations
     title="Cultural themes"
-    images={contentfulHeaderImages}
+    images={contentfulIllustrationSources}
     imageSize={getSpacing(40)}
     isIllustration
   />
@@ -56,7 +32,7 @@ const CulturalThemesTemplate: StoryFn = () => (
 const ScreensTemplate: StoryFn = () => (
   <Illustrations
     title="Screens"
-    images={remoteIllustrationUrls}
+    images={remoteIllustrationSources}
     imageSize={getSpacing(40)}
     isIllustration
   />

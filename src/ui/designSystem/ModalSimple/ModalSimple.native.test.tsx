@@ -6,7 +6,7 @@
 import React from 'react'
 import { Platform } from 'react-native'
 
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { render, screen } from 'tests/utils'
 import { RemoteIllustrationProps } from 'ui/components/RemoteIllustration'
 import { ModalSimple } from 'ui/designSystem/ModalSimple/ModalSimple'
@@ -24,7 +24,7 @@ const mockSecondaryButton = {
 }
 const mockIllustration: RemoteIllustrationProps = {
   backgroundColor: 'positive02',
-  url: remoteIllustrationUrls.validStampMosaïcLarge,
+  name: 'validStampMosaïcLarge',
 }
 
 const defaultProps = {
@@ -37,6 +37,10 @@ const defaultProps = {
 }
 
 describe('ModalSimple', () => {
+  beforeEach(() => {
+    setFeatureFlags()
+  })
+
   it('should display correctly', () => {
     render(<ModalSimple {...defaultProps} />)
 

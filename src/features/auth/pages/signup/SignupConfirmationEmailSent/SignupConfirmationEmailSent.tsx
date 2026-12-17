@@ -9,7 +9,6 @@ import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { useModal } from 'ui/components/modals/useModal'
 import { Button } from 'ui/designSystem/Button/Button'
 import { Again } from 'ui/svg/icons/Again'
@@ -50,7 +49,7 @@ export const SignupConfirmationEmailSent: FunctionComponent<Props> = ({ email })
         additionalCTA={additionalCTA}
         remoteIllustration={
           enableNewVisionUi
-            ? { url: remoteIllustrationUrls.mailBoxSendingLarge, backgroundColor: 'positive01' }
+            ? { name: 'mailBoxSendingLarge', backgroundColor: 'positive01' }
             : undefined
         }
       />

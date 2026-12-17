@@ -1,5 +1,3 @@
-// eslint-disable-next-line no-restricted-imports
-import FastImage from '@d11/react-native-fast-image'
 import React, { FunctionComponent, useState } from 'react'
 import { LayoutChangeEvent } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
@@ -16,8 +14,10 @@ import {
 } from 'shared/accessibility/helpers/zoomHelpers'
 import {
   CategoryButtonIllustrationName,
+  categoryButtonIllustrationSources,
   categoryButtonIllustrationUrls,
 } from 'shared/illustrations/categoryButtonIllustrations'
+import { IllustrationImage } from 'shared/illustrations/IllustrationImage'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { getSpacing, Typo } from 'ui/theme'
 import { colorMapping } from 'ui/theme/colorMapping'
@@ -88,7 +88,8 @@ export const ArtistEditorialModule: FunctionComponent<ArtistEditorialModuleProps
           {title}
         </TitleText>
         <Sticker
-          source={{ uri: categoryButtonIllustrationUrls[illustration] }}
+          bundledSource={categoryButtonIllustrationSources[illustration]}
+          url={categoryButtonIllustrationUrls[illustration]}
           resizeMode="contain"
         />
       </HeaderCard>
@@ -138,7 +139,7 @@ const TitleText = styled(Typo.Title3)(({ theme }) => ({
   maxWidth: theme.isDesktopViewport ? '20%' : '60%',
 }))
 
-const Sticker = styled(FastImage)(({ theme }) => ({
+const Sticker = styled(IllustrationImage)(({ theme }) => ({
   position: 'absolute',
   top: theme.isDesktopViewport
     ? -theme.designSystem.size.spacing['2xl']
