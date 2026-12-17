@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import React, { useCallback, useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
 import * as yup from 'yup'
 
@@ -43,7 +43,6 @@ export const SetStatus = () => {
   const {
     control,
     handleSubmit,
-    watch,
     formState: { isValid: formIsValid },
   } = useForm<StatusForm>({
     defaultValues: { selectedStatus: defaultStatus ?? undefined },
@@ -51,7 +50,7 @@ export const SetStatus = () => {
     mode: 'onChange',
   })
 
-  const selectedStatus = watch('selectedStatus')
+  const selectedStatus = useWatch({ control, name: 'selectedStatus' })
 
   useEffect(() => {
     if (selectedStatus) setStoreStatus(selectedStatus)

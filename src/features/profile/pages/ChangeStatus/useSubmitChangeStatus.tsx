@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { useCallback } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import * as yup from 'yup'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
@@ -58,7 +58,6 @@ export const useSubmitChangeStatus = () => {
   const {
     control,
     handleSubmit,
-    watch,
     formState: { isValid: formIsValid },
   } = useForm<StatusForm>({
     mode: 'onChange',
@@ -66,7 +65,7 @@ export const useSubmitChangeStatus = () => {
     defaultValues: { selectedStatus: storedStatus ?? user?.activityId ?? undefined },
   })
 
-  const selectedStatus = watch('selectedStatus')
+  const selectedStatus = useWatch({ control, name: 'selectedStatus' })
 
   const submitStatus = useCallback(
     (formValues: StatusForm) => patchProfile({ activityId: formValues.selectedStatus }),

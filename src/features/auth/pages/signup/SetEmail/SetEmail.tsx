@@ -1,6 +1,6 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import React, { FunctionComponent, useCallback } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import styled from 'styled-components/native'
 
 import { setEmailSchema } from 'features/auth/pages/signup/SetEmail/schema/setEmailSchema'
@@ -22,7 +22,7 @@ export const SetEmail: FunctionComponent<PreValidationSignupNormalStepProps> = (
   previousSignupData,
   onDefaultEmailSignup,
 }) => {
-  const { control, handleSubmit, watch } = useForm<FormValues>({
+  const { control, handleSubmit } = useForm<FormValues>({
     defaultValues: {
       email: previousSignupData.email,
       marketingEmailSubscription: previousSignupData.marketingEmailSubscription ?? false,
@@ -43,7 +43,7 @@ export const SetEmail: FunctionComponent<PreValidationSignupNormalStepProps> = (
     void analytics.logHasCorrectedEmail({ from: 'setemail' })
   }, [])
 
-  const disabled = watch('email').trim() === ''
+  const disabled = useWatch({ control, name: 'email' }).trim() === ''
 
   return (
     <Form.MaxWidth>
