@@ -4,6 +4,7 @@ import { SubcategoryListModule } from 'features/home/components/modules/categori
 import { initialSearchState } from 'features/search/context/reducer'
 import { env } from 'libs/environment/env'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { renderAsync, screen } from 'tests/utils'
 
@@ -48,6 +49,14 @@ describe('SubcategoryListModule', () => {
     await renderSubcategoryListModule({ homeEntryId: 'unknownHomeId' })
 
     expect(screen.queryByText('Explorer les spectacles')).not.toBeOnTheScreen()
+  })
+
+  it('should not display anything when the feature flag of the category is activated', async () => {
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_SUBCATEGORY_BLOCKS_HIDDEN_SPECTACLES])
+    await renderSubcategoryListModule({ homeEntryId: SPECTACLES_MASTER_HOME_ID })
+
+    expect(screen.queryByText('Explorer les spectacles')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Abonnements spectacle')).not.toBeOnTheScreen()
   })
 })
 

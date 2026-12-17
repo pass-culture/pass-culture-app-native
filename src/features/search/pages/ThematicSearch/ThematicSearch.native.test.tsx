@@ -199,6 +199,16 @@ describe('<ThematicSearch/>', () => {
     })
 
     describe('Subcategory buttons', () => {
+      it('should not display the "Tout parcourir" block but still display playlists when the category feature flag is activated', async () => {
+        setFeatureFlags([RemoteStoreFeatureFlags.WIP_SUBCATEGORY_BLOCKS_HIDDEN_LIVRES])
+        render(reactQueryProviderHOC(<ThematicSearch />))
+
+        expect(await screen.findByLabelText('GTL playlist')).toBeOnTheScreen()
+        expect(screen.queryByText('Tout parcourir')).not.toBeOnTheScreen()
+        expect(screen.queryByText('Romans et littérature')).not.toBeOnTheScreen()
+        expect(screen.queryByTestId('subcategoryButtonListContainer')).not.toBeOnTheScreen()
+      })
+
       it('should navigate to search results with correct data', async () => {
         render(reactQueryProviderHOC(<ThematicSearch />))
         const subcategoryButton = await screen.findByText('Romans et littérature')

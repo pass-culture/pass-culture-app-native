@@ -12,6 +12,7 @@ import { ThematicSearchCategories } from 'features/navigation/navigators/SearchS
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import {
   SEARCH_SUBCATEGORIES_ANCHOR_ID,
+  HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS,
   TOP_ARTISTS_PLAYLIST_SEARCH_GROUP,
 } from 'features/search/constants'
 import { initialSearchState } from 'features/search/context/reducer'
@@ -239,9 +240,10 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   const content = offerCategory ? (
     <React.Fragment>
-      <SubcategoryButtonListContainer nativeID={subcategoriesAnchorId} tabIndex={-1}>
-        <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
-      </SubcategoryButtonListContainer>
+      <ThematicSearchSubcategoryBlock
+        offerCategory={offerCategory}
+        subcategoriesAnchorId={subcategoriesAnchorId}
+      />
 
       <StyledHorizontalArtistsPlaylist
         artists={data?.artists || []}
@@ -326,6 +328,26 @@ const AlgoliaThematicSearch: React.FC = () => {
     )
 
   return thematicSearch
+}
+
+const ThematicSearchSubcategoryBlock = ({
+  offerCategory,
+  subcategoriesAnchorId,
+}: {
+  offerCategory: ThematicSearchCategories
+  subcategoriesAnchorId: string
+}) => {
+  const isSubcategoryBlockHidden = useFeatureFlag(
+    HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS[offerCategory]
+  )
+
+  if (isSubcategoryBlockHidden) return null
+
+  return (
+    <SubcategoryButtonListContainer nativeID={subcategoriesAnchorId} tabIndex={-1}>
+      <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
+    </SubcategoryButtonListContainer>
+  )
 }
 
 const SubcategoryButtonListContainer = styled.View(({ theme }) => ({
