@@ -16,12 +16,14 @@ import { saveLastLoginInfo } from 'features/auth/helpers/saveLastLoginInfo'
 import { useLoginRoutine } from 'features/auth/helpers/useLoginRoutine'
 import { isOAuthLoginRequest, Provider, LoginRequest } from 'features/auth/types'
 import { FavoriteType } from 'features/favorites/enum'
-import { navigateToHome } from 'features/navigation/helpers/navigateToHome'
+import { useNavigateToHomeWithReset } from 'features/navigation/helpers/useNavigateToHomeWithReset'
 import {
+  RootScreenNames,
   RootStackParamList,
   StepperOrigin,
   UseNavigationType,
 } from 'features/navigation/navigators/RootNavigator/types'
+import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import { getSSOLoginMethod, LoginRoutineMethod, LoginType } from 'libs/analytics/logEventAnalytics'
 import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
@@ -64,7 +66,8 @@ export const useSigninSuccess = (
 
   const loginRoutine = useLoginRoutine()
 
-  const { navigate } = useNavigation<UseNavigationType>()
+  const { navigate, popTo, reset } = useNavigation<UseNavigationType>()
+  const { navigateToHomeWithReset } = useNavigateToHomeWithReset()
   const { data: bonificationBonusAmount } = useBonificationBonusAmount()
 
   const onAddOfferFavoriteSuccess = useCallback((data?: FavoriteOfferResponseV2) => {
@@ -118,6 +121,13 @@ export const useSigninSuccess = (
   const venueId = params?.venueId
   const comeFrom = params?.from
 
+  const resetToPostLoginScreen = useCallback(
+    (screen: RootScreenNames) => {
+      reset({ index: 1, routes: [{ name: homeNavigationConfig[0] }, { name: screen }] })
+    },
+    [reset]
+  )
+
   const navigateForActiveState = useCallback(
     async (user: UserProfileResponse) => {
       const hasSeenEligibleCard = !!(await storage.readObject('has_seen_eligible_card'))
@@ -127,39 +137,39 @@ export const useSigninSuccess = (
           user.recreditTypeToShow === RecreditType.BonusCredit &&
           user.recreditAmountToShow === bonificationBonusAmount
         ) {
-          navigate('BonificationGranted')
+          resetToPostLoginScreen('BonificationGranted')
         } else {
-          navigate('RecreditBirthdayNotification')
+          resetToPostLoginScreen('RecreditBirthdayNotification')
         }
       } else if (!hasSeenEligibleCard && user.showEligibleCard) {
-        navigate('UnlockEighteenCredit')
+        resetToPostLoginScreen('UnlockEighteenCredit')
       } else if (offerId) {
         switch (comeFrom) {
           case StepperOrigin.BOOKING:
-            navigate('Offer', { id: offerId, openModalOnNavigation: true })
+            popTo('Offer', { id: offerId, openModalOnNavigation: true }, { merge: true })
             return
           case StepperOrigin.FAVORITE:
             addOfferFavorite({ offerId })
-            navigate('Offer', { id: offerId })
+            popTo('Offer', { id: offerId }, { merge: true })
             return
           case StepperOrigin.OFFER:
           case StepperOrigin.NOTIFICATION:
-            navigate('Offer', { id: offerId })
+            popTo('Offer', { id: offerId }, { merge: true })
             return
           default:
-            navigateToHome()
+            navigateToHomeWithReset()
             return
         }
       } else if (artistId && comeFrom === StepperOrigin.FAVORITE) {
         addArtistFavorite({ artistId })
-        navigate('Artist', { id: artistId })
+        popTo('Artist', { id: artistId }, { merge: true })
         return
       } else if (venueId && comeFrom === StepperOrigin.FAVORITE) {
         addVenueFavorite({ venueId })
-        navigate('Venue', { id: venueId })
+        popTo('Venue', { id: venueId }, { merge: true })
         return
       } else {
-        navigateToHome()
+        navigateToHomeWithReset()
       }
     },
     [
@@ -167,7 +177,9 @@ export const useSigninSuccess = (
       artistId,
       venueId,
       bonificationBonusAmount,
-      navigate,
+      popTo,
+      navigateToHomeWithReset,
+      resetToPostLoginScreen,
       comeFrom,
       addOfferFavorite,
       addArtistFavorite,
