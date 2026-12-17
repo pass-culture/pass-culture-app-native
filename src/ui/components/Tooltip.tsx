@@ -89,7 +89,7 @@ const Pointer = ({ style }: { style?: ComponentProps<typeof Svg>['style'] }) => 
     <Svg width="12" height="6" viewBox="0 0 12 6" style={style}>
       <Path
         d="M12 6H0L5.293 0.293188C5.684 -0.0978099 6.317 -0.0978098 6.707 0.293189Z"
-        fill={designSystem.color.background.inverted}
+        fill={designSystem.color.background.brandPrimary}
       />
     </Svg>
   )
@@ -117,7 +117,7 @@ const TooltipButton = styledButton(Touchable)(({ theme }) => ({
   padding: theme.designSystem.size.spacing.s,
   paddingLeft: theme.designSystem.size.spacing.l,
   borderRadius: theme.designSystem.size.borderRadius.m,
-  backgroundColor: theme.designSystem.color.background.inverted,
+  backgroundColor: theme.designSystem.color.background.brandPrimary,
 }))
 
 const StyledText = styled(Typo.BodyAccentXs)(({ theme }) => ({
