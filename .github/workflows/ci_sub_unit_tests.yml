@@ -28,12 +28,16 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-node-yarn
-      - uses: $/.github/actions/run-jest-shard
+      - name: Cache Jest
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         with:
-          command: yarn test:unit:web:ci
-          cache-key: web
-          shard: ${{ matrix.shard }}
-          total: ${{ strategy.job-total }}
+          path: .jest/cache
+          key: v1-yarn-test-web-cache-${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
+      - name: Run Web unit tests
+        run: yarn test:unit:web:ci --shard="$SHARD/$TOTAL"
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ strategy.job-total }}
 
   yarn_test_native:
     name: 'Run native unit tests'
@@ -50,12 +54,16 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-node-yarn
-      - uses: $/.github/actions/run-jest-shard
+      - name: Cache Jest
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         with:
-          command: yarn test:unit:ci
-          cache-key: native
-          shard: ${{ matrix.shard }}
-          total: ${{ strategy.job-total }}
+          path: .jest/cache
+          key: v1-yarn-test-native-cache-${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
+      - name: Run native unit tests
+        run: yarn test:unit:ci --shard="$SHARD/$TOTAL"
+        env:
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ strategy.job-total }}
       - run: mv coverage/coverage-final.json "coverage/$SHARD.json"
         env:
           SHARD: ${{ matrix.shard }}
