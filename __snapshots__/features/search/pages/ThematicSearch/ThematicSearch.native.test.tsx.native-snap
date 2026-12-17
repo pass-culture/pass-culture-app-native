@@ -528,6 +528,7 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
             "marginTop": 24,
           }
         }
+        testID="subcategoryButtonListContainer"
       >
         <View>
           <View

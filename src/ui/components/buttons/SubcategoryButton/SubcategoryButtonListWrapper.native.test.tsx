@@ -99,6 +99,22 @@ describe('<SubcategoryButtonListWrapper/>', () => {
     expect(button).toHaveStyle({ backgroundColor: '#eb0055' })
   })
 
+  it('should not display the Livres subcategories block when the Livres hidden feature flag is activated', async () => {
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_SUBCATEGORY_BLOCKS_HIDDEN_LIVRES])
+    await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
+
+    expect(screen.queryByText('Explorer les livres')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Romans et littérature')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Voir tout')).not.toBeOnTheScreen()
+  })
+
+  it('should display the Livres subcategories block when only the Cinema hidden feature flag is activated', async () => {
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_SUBCATEGORY_BLOCKS_HIDDEN_CINEMA])
+    await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
+
+    expect(await screen.findByText('Romans et littérature')).toBeOnTheScreen()
+  })
+
   it('should update searchState with correct params', async () => {
     await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
 

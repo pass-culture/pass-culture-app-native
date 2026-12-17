@@ -10,7 +10,10 @@ import { useAccessibilityFiltersContext } from 'features/accessibility/context/A
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { ThematicSearchCategories } from 'features/navigation/navigators/SearchStackNavigator/types'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
-import { TOP_ARTISTS_PLAYLIST_SEARCH_GROUP } from 'features/search/constants'
+import {
+  HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS,
+  TOP_ARTISTS_PLAYLIST_SEARCH_GROUP,
+} from 'features/search/constants'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getSearchVenuePlaylistTitle } from 'features/search/helpers/getSearchVenuePlaylistTitle/getSearchVenuePlaylistTitle'
@@ -234,9 +237,7 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   const content = offerCategory ? (
     <React.Fragment>
-      <SubcategoryButtonListContainer>
-        <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
-      </SubcategoryButtonListContainer>
+      <ThematicSearchSubcategoryBlock offerCategory={offerCategory} />
 
       <StyledHorizontalArtistsPlaylist
         artists={data?.artists || []}
@@ -314,6 +315,24 @@ const AlgoliaThematicSearch: React.FC = () => {
     )
 
   return thematicSearch
+}
+
+const ThematicSearchSubcategoryBlock = ({
+  offerCategory,
+}: {
+  offerCategory: ThematicSearchCategories
+}) => {
+  const isSubcategoryBlockHidden = useFeatureFlag(
+    HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS[offerCategory]
+  )
+
+  if (isSubcategoryBlockHidden) return null
+
+  return (
+    <SubcategoryButtonListContainer testID="subcategoryButtonListContainer">
+      <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
+    </SubcategoryButtonListContainer>
+  )
 }
 
 const SubcategoryButtonListContainer = styled.View(({ theme }) => ({
