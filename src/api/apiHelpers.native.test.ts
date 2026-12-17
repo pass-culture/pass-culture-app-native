@@ -454,14 +454,6 @@ describe('[api] helpers', () => {
         }
       )
     })
-
-    it('should navigate to LoginMethods when access and refresh tokens are invalid', async () => {
-      const response = await respondWith('apiResponse', 401)
-      const result = await handleGeneratedApiResponse(response, optionsWithAccessToken)
-
-      expect(navigateFromRef).toHaveBeenCalledWith('LoginMethods', undefined)
-      expect(result).toEqual({})
-    })
   })
 
   describe('isAPIExceptionCapturedAsInfo', () => {

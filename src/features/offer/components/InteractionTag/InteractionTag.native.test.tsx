@@ -35,7 +35,14 @@ describe('getTagProps', () => {
   })
 
   it('should return null if all counts are 0 or undefined', () => {
-    expect(getTagProps({ theme: computedTheme, subcategoryId })).toBeNull()
+    expect(
+      getTagProps({
+        theme: computedTheme,
+        likesCount: 0,
+        clubAdvicesCount: undefined,
+        subcategoryId,
+      })
+    ).toBeNull()
   })
 
   it('should use short label when hasSmallLayout is true \u2014 "X avis" when club advices > 0', () => {

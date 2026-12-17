@@ -302,7 +302,7 @@ describe('<FavoriteButton />', () => {
         await user.press(button)
 
         expect(mockRemoveFavorite).toHaveBeenCalledTimes(1)
-        expect(mockRemoveFavorite).toHaveBeenCalledWith(favoriteArtistResponseSnap.id)
+        expect(mockRemoveFavorite).toHaveBeenCalledWith(favoriteVenueResponseSnap.id)
       })
     })
 
@@ -312,7 +312,7 @@ describe('<FavoriteButton />', () => {
       })
 
       it('should display SignIn modal when pressing Favorite with venueId', async () => {
-        renderFavoriteButton(defaultArtistProps)
+        renderFavoriteButton(defaultVenueProps)
 
         await user.press(await screen.findByLabelText('Mettre en favori'))
 

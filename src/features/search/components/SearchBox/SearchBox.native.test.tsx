@@ -536,18 +536,6 @@ describe('SearchBox component', () => {
   })
 
   describe('With autocomplete', () => {
-    it('should unfocus from suggestion when being focus on the suggestions and press back button', async () => {
-      mockIsFocusOnSuggestions = true
-      useRoute.mockReturnValueOnce({ name: SearchView.Landing })
-
-      renderSearchBox()
-      const previousButton = screen.getByLabelText('Revenir en arrière')
-
-      await user.press(previousButton)
-
-      expect(mockHideSuggestions).toHaveBeenNthCalledWith(1)
-    })
-
     it('should hide suggestions when being focus on suggestions and press back button on landing view', async () => {
       mockIsFocusOnSuggestions = true
       useRoute.mockReturnValueOnce({ name: SearchView.Landing })

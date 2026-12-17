@@ -44,8 +44,7 @@ describe('<IdentityCheckEnd/>', () => {
     expect(screen).toMatchSnapshot()
   })
 
-  //TODO(PC-36587): unskip this test
-  it.skip('should navigate to stepper after timeout if nextSubscriptionStep is not null', async () => {
+  it('should navigate to stepper after timeout if nextSubscriptionStep is not null', async () => {
     mockServer.getApi<SubscriptionStepperResponseV3>('/v3/subscription/stepper', {
       ...mockStep,
       nextSubscriptionStep: SubscriptionStep['honor-statement'],
@@ -53,21 +52,31 @@ describe('<IdentityCheckEnd/>', () => {
 
     renderGetStepperInfo()
     await act(async () => {})
+    // react-query notifies its observers with setTimeout(0), which is blocked by fake timers
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(0)
+    })
 
     expect(navigate).not.toHaveBeenCalled()
 
-    jest.advanceTimersByTime(3000)
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(3000)
+    })
 
-    await waitFor(() =>
-      expect(dispatch).toHaveBeenCalledWith({
-        payload: { index: 1, routes: [{ name: 'TabNavigator' }, { name: 'Stepper' }] },
-        type: 'RESET',
-      })
-    )
+    expect(navigateToHome).not.toHaveBeenCalled()
+    expect(dispatch).toHaveBeenCalledWith({
+      payload: {
+        index: 1,
+        routes: [
+          { name: 'TabNavigator' },
+          { name: 'SubscriptionStackNavigator', state: { routes: [{ name: 'Stepper' }] } },
+        ],
+      },
+      type: 'RESET',
+    })
   })
 
-  //TODO(PC-36587): unskip this test
-  it.skip('should navigate to home after timeout if nextSubscriptionStep is null', async () => {
+  it('should navigate to home after timeout if nextSubscriptionStep is null', async () => {
     mockServer.getApi<SubscriptionStepperResponseV3>('/v3/subscription/stepper', {
       ...mockStep,
       nextSubscriptionStep: null,

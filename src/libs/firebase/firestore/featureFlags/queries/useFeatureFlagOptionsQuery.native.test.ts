@@ -2,47 +2,42 @@ import * as getAllFeatureFlagsAPI from 'libs/firebase/firestore/featureFlags/get
 import * as getLaunchArgumentsFeatureFlagsAPI from 'libs/firebase/firestore/featureFlags/getLaunchArgumentsFeatureFlags'
 import { useFeatureFlagOptionsQuery } from 'libs/firebase/firestore/featureFlags/queries/useFeatureFlagOptionsQuery'
 import { FeatureFlagConfig, FeatureFlagDocument } from 'libs/firebase/firestore/featureFlags/types'
-import {
-  FIRESTORE_ROOT_COLLECTION,
-  RemoteStoreDocuments,
-  RemoteStoreFeatureFlags,
-} from 'libs/firebase/firestore/types'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { remoteConfigResponseFixture } from 'libs/firebase/remoteConfig/fixtures/remoteConfigResponse.fixture'
 import * as useRemoteConfigQuery from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { DEFAULT_REMOTE_CONFIG } from 'libs/firebase/remoteConfig/remoteConfig.constants'
-import { doc, getDoc, getFirestore } from 'libs/firebase/shims/firestore'
+import { getDoc } from 'libs/firebase/shims/firestore'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { getAppBuildVersion } from 'libs/packageJson'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, renderHook, waitFor } from 'tests/utils'
+import { renderHook, waitFor } from 'tests/utils'
 
 const buildVersion = getAppBuildVersion()
 
 jest.mock('libs/monitoring/services')
 jest.mock('@react-native-firebase/firestore')
 
-const firestoreInstance = getFirestore()
-
-const mockGet = getDoc as jest.Mock
+const mockFeatureFlagsDocument = (featureFlagConfig: Record<string, unknown>) => {
+  const mockGet = jest.fn(() => featureFlagConfig)
+  jest
+    .mocked(getDoc)
+    .mockResolvedValueOnce({ get: mockGet } as unknown as Awaited<ReturnType<typeof getDoc>>)
+  return mockGet
+}
 
 const featureFlag = RemoteStoreFeatureFlags.WIP_DISABLE_STORE_REVIEW
 const useRemoteConfigSpy = jest
   .spyOn(useRemoteConfigQuery, 'useRemoteConfigQuery')
   .mockReturnValue(remoteConfigResponseFixture)
 
-//TODO(PC-35000): unskip this test
-describe.skip('useFeatureFlagOptionsQuery', () => {
-  beforeAll(() =>
-    doc(firestoreInstance, FIRESTORE_ROOT_COLLECTION, RemoteStoreDocuments.FEATURE_FLAGS)
-  )
-
+describe('useFeatureFlagOptionsQuery', () => {
   it('should deactivate FF when no build number is given', async () => {
     const firestoreData = {}
-    mockGet.mockReturnValueOnce(firestoreData)
+    const mockGet = mockFeatureFlagsDocument(firestoreData)
 
     const { result } = renderUseFeatureFlag(featureFlag)
 
-    await act(async () => {})
+    await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
     expect(result.current.isFeatureFlagActive).toBeFalsy()
   })
@@ -63,11 +58,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
         minimalBuildNumber: number
       }) => {
         const firestoreData = { minimalBuildNumber }
-        mockGet.mockReturnValueOnce(firestoreData)
+        const mockGet = mockFeatureFlagsDocument(firestoreData)
 
         const { result } = renderUseFeatureFlag(featureFlag)
 
-        await act(async () => {})
+        await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
         expect(result.current.isFeatureFlagActive).toBe(firebaseFeatureFlag)
       }
@@ -77,33 +72,33 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
   describe('maximalBuildNumber', () => {
     it('should activate FF when version is below maximalBuildNumber', async () => {
       const firestoreData = { maximalBuildNumber: buildVersion + 1 }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current.isFeatureFlagActive).toBeTruthy()
     })
 
     it('should activate FF when version is equal to maximalBuildNumber', async () => {
       const firestoreData = { maximalBuildNumber: buildVersion }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeTruthy()
     })
 
     it('should deactivate FF when version is greater than maximalBuildNumber', async () => {
       const firestoreData = { maximalBuildNumber: buildVersion - 1 }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current.isFeatureFlagActive).toBeFalsy()
     })
@@ -115,11 +110,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
         minimalBuildNumber: buildVersion - 1,
         maximalBuildNumber: buildVersion + 1,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current.isFeatureFlagActive).toBeTruthy()
     })
@@ -129,11 +124,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
         minimalBuildNumber: buildVersion,
         maximalBuildNumber: buildVersion,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current).toBeTruthy()
     })
@@ -143,11 +138,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
         minimalBuildNumber: buildVersion - 1,
         maximalBuildNumber: buildVersion - 1,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current.isFeatureFlagActive).toBeFalsy()
     })
@@ -157,11 +152,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
         minimalBuildNumber: buildVersion + 1,
         maximalBuildNumber: buildVersion + 1,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current.isFeatureFlagActive).toBeFalsy()
     })
@@ -171,11 +166,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
         minimalBuildNumber: buildVersion + 1,
         maximalBuildNumber: buildVersion,
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current.isFeatureFlagActive).toBeFalsy()
     })
@@ -196,11 +191,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
           minimalBuildNumber: buildVersion + 1,
           maximalBuildNumber: buildVersion,
         }
-        mockGet.mockReturnValueOnce(firestoreData)
+        const mockGet = mockFeatureFlagsDocument(firestoreData)
 
         renderUseFeatureFlag(featureFlag)
 
-        await act(async () => {})
+        await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
         expect(eventMonitoring.captureException).toHaveBeenCalledTimes(0)
       })
@@ -226,11 +221,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
           minimalBuildNumber: buildVersion + 1,
           maximalBuildNumber: buildVersion,
         }
-        mockGet.mockReturnValueOnce(firestoreData)
+        const mockGet = mockFeatureFlagsDocument(firestoreData)
 
         renderUseFeatureFlag(featureFlag)
 
-        await act(async () => {})
+        await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
         expect(eventMonitoring.captureException).toHaveBeenCalledWith(
           `Minimal build number is greater than maximal build number for feature flag ${featureFlag}`,
@@ -250,11 +245,11 @@ describe.skip('useFeatureFlagOptionsQuery', () => {
           option1: 'value1',
         },
       }
-      mockGet.mockReturnValueOnce(firestoreData)
+      const mockGet = mockFeatureFlagsDocument(firestoreData)
 
       const { result } = renderUseFeatureFlag(featureFlag)
 
-      await act(async () => {})
+      await waitFor(() => expect(mockGet).toHaveBeenCalledWith(featureFlag))
 
       expect(result.current.options).toEqual({ option1: 'value1' })
       expect(result.current.owner).toEqual('activation')

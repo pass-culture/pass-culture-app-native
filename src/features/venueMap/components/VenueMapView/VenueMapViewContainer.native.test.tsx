@@ -244,9 +244,7 @@ describe('VenueMapViewContainer', () => {
     expect(await screen.findByText('Voir les offres du lieu')).toBeOnTheScreen()
   })
 
-  // TODO(PC-33564): fix flaky tests
-  // eslint-disable-next-line jest/no-disabled-tests
-  it.skip('should not display venueMapPreview in bottom sheet if selected marker is not found in venue list', async () => {
+  it('should not display venueMapPreview in bottom sheet if selected marker is not found in venue list', async () => {
     await renderVenueMapViewContainer()
     await screen.findByTestId(`marker-${venuesFixture[0].venueId}`)
 
@@ -307,8 +305,7 @@ describe('VenueMapViewContainer', () => {
     expect(screen.getByTestId('RightFilled')).toBeOnTheScreen()
   })
 
-  // eslint-disable-next-line jest/no-disabled-tests
-  it.skip('should center map on bottom sheet animation', async () => {
+  it('should center map on bottom sheet animation', async () => {
     await renderVenueMapViewContainer()
     await screen.findByTestId(`marker-${venuesFixture[0].venueId}`)
 

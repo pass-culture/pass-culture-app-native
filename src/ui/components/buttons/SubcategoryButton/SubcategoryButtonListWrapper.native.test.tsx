@@ -99,7 +99,7 @@ describe('<SubcategoryButtonListWrapper/>', () => {
     expect(button).toHaveStyle({ backgroundColor: '#eb0055' })
   })
 
-  it.skip('should update searchState with correct params', async () => {
+  it('should update searchState with correct params', async () => {
     await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
 
     await screen.findByText('Romans et littérature')

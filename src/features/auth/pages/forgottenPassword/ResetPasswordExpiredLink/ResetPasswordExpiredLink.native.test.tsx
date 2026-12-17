@@ -67,7 +67,7 @@ describe('<ResetPasswordExpiredLink/>', () => {
     )
   })
 
-  it.skip('should NOT redirect to reset password link sent page WHEN clicking on resend email and response is failure', async () => {
+  it('should NOT redirect to reset password link sent page WHEN clicking on resend email and response is failure', async () => {
     mockServer.postApi('/v1/request_password_reset', {
       responseOptions: { statusCode: 401, data: {} },
     })

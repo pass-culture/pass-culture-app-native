@@ -271,7 +271,7 @@ describe('<Login/>', () => {
   })
 
   it('should redirect to SuspiciousLoginSuspendedAccount for suspended account suspicious login report by user', async () => {
-    simulateSignin200(AccountState.SUSPENDED_UPON_USER_REQUEST)
+    simulateSignin200(AccountState.SUSPICIOUS_LOGIN_REPORTED_BY_USER)
     renderLogin()
 
     await fillInputs()
