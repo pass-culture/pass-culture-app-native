@@ -1,0 +1,32 @@
+name: Run a Jest shard
+description: Restore the Jest cache and run one shard. Requires actions/checkout and setup-node-yarn to run first.
+
+inputs:
+  command:
+    description: Jest CI script, without the --shard argument
+    required: true
+  cache-key:
+    description: Cache key segment, for example web or native
+    required: true
+  shard:
+    description: Shard index, starting at 1
+    required: true
+  total:
+    description: Number of shards
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Cache Jest
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+      with:
+        path: .jest/cache
+        key: v1-yarn-test-${{ inputs.cache-key }}-cache-${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
+    - name: ${{ inputs.command }}
+      shell: bash
+      run: $COMMAND --shard="$SHARD/$TOTAL"
+      env:
+        COMMAND: ${{ inputs.command }}
+        SHARD: ${{ inputs.shard }}
+        TOTAL: ${{ inputs.total }}

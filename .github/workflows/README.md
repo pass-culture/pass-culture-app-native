@@ -4,7 +4,7 @@ L'objectif de cette documentation est de présenter l'organisation de la CI/CD v
 
 ## Description détaillée de dev_on_push_workflow_main.yml
 
-Ce workflow est celui initialement lancé pour faire un déploiement en testing/staging/integration/production. Il fait appel à d'autres workflows avec en variable l'environnement souhaité:
+Ce workflow est celui lancé au push sur `master` et sur les tags, pour les checks puis le déploiement en testing/staging/integration/production. Les checks de pull request sont dans `ci_check_pr.yml` (`1 [CI] PR checks`), qui appelle les workflows `ci_sub_*`.
 
 ![schéma main](/doc/ci-cd/github_action_workflows/dev_on_push_workflow_main.drawio.svg)
 
@@ -25,6 +25,7 @@ Ces workflows sont utilisés pour déployer le web sur les buckets GCP, et le pr
 
 | Nom du fichier                             | Type     | Trigger       | Liens vers les runs                                                                                                      |
 | :----------------------------------------- | :------- | :------------ | :----------------------------------------------------------------------------------------------------------------------- | --- |
+| ci_check_pr.yml                            | Workflow | Pull request  |                                                                                                                          |
 | dev_on_pull_request_title_checker.yml      | Helper   | Automatically |                                                                                                                          |
 | dev_on_push_workflow_main.yml              | Workflow | Automatically | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/dev_on_push_workflow_main.yml)          |     |
 | dev_on_workflow_check_folder_change.yml    | Helper   | Automatically |                                                                                                                          |

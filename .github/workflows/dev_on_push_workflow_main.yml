@@ -5,7 +5,6 @@ on:
     branches:
       - master
     tags: '**'
-  pull_request:
 
 permissions: {}
 
@@ -84,8 +83,6 @@ jobs:
       contents: read
       id-token: write # GCP authentication (Workload Identity Federation)
     uses: $/.github/workflows/dev_on_workflow_tester.yml
-    with:
-      HAS_BREAKING_CHANGE_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'breaking change') }}
     secrets:
       PASSCULTURE_GITHUB_ACTION_APP_ID: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
       PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_PRIVATE_KEY }}

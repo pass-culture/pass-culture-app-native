@@ -1,3 +1,4 @@
+import '@pass-culture/design-system/lib/global/font-faces.css'
 import React from 'react'
 import { Preview } from '@storybook/react-vite'
 
