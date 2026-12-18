@@ -51,6 +51,7 @@ export const OneTimePasswordInput = ({
     hasInvalidCharacter,
     focusedIndex,
     setFocusedIndex,
+    handleBlur,
     setInputRef,
     handleChangeText,
     handleKeyPress,
@@ -102,7 +103,7 @@ export const OneTimePasswordInput = ({
             onChangeText={(text) => handleChangeText(index, text)}
             onKeyPress={(key) => handleKeyPress(index, key)}
             onFocus={() => setFocusedIndex(index)}
-            onBlur={() => setFocusedIndex(null)}
+            onBlur={() => handleBlur(index)}
           />
         ))}
       </InputsContainer>

@@ -74,6 +74,55 @@ describe('OneTimePasswordInput', () => {
       expect(onCodeChange).toHaveBeenLastCalledWith(['9', '2', '3', '4', '5', '6'])
     })
 
+    it('should set the typed digit in the input when it already contains the same digit', async () => {
+      const { onCodeChange } = renderOneTimePasswordInput({
+        initialCode: ['4', '', '', '', '', ''],
+      })
+
+      await user.type(getInput(1), '4')
+
+      expect(onCodeChange).toHaveBeenCalledTimes(1)
+      expect(onCodeChange).toHaveBeenCalledWith(['4', '', '', '', '', ''])
+    })
+
+    // In tests, as on iOS when typing fast, the focus does not move before the next characters are typed
+    describe('when the focus is late', () => {
+      it('should enter each typed character in the next input', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.type(getInput(3), '123')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['', '', '1', '2', '3', ''])
+        expect(getInput(3)).toHaveDisplayValue('1')
+      })
+
+      it('should enter the same typed characters in the next inputs', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.type(getInput(1), '1122')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['1', '1', '2', '2', '', ''])
+      })
+
+      it('should go on typing from the first input after the last one', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.type(getInput(5), '1234')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['3', '4', '', '', '1', '2'])
+      })
+
+      it('should erase the previous characters one after the other', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['1', '2', '3', '4', '5', '6'],
+        })
+
+        await user.type(getInput(6), '{Backspace}{Backspace}{Backspace}')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '', '', ''])
+      })
+    })
+
     it('should display a non-digit character in upper case with an error', async () => {
       const { onCodeChange } = renderOneTimePasswordInput()
 
