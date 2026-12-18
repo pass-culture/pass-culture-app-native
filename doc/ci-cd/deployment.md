@@ -18,7 +18,7 @@ Deployments are triggered using tags and pushing them to the remote repository. 
 
 ### ⚡️ Soft deploy (automatic)
 
-Most of the time, when developing a feature, you probably didn't change the native code: if you changed only javascript code, the deployment to the testing application will be **automatic** on the **CI** (see [`soft-deploy-testing`](../../.github/workflows/ci_check_master.yml#L57) job).
+Most of the time, when developing a feature, you probably didn't change the native code: if you changed only javascript code, the deployment to the testing application will be **automatic** on merge to `master` (see [`soft-deploy-testing`](../../.github/workflows/cd_deploy_testing.yml#L57) in `1 [CD] Deploy testing`).
 
 Then the build is faster as only the javascript code is published. The download and installation of the modification will be automatic when you open the app.
 

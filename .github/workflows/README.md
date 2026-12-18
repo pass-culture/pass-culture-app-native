@@ -2,11 +2,11 @@
 
 L'objectif de cette documentation est de présenter l'organisation de la CI/CD via github action sur ce repository.
 
-## Description détaillée de ci_check_master.yml et dev_on_push_workflow_main.yml
+## Description détaillée de cd_deploy_testing.yml et dev_on_push_workflow_main.yml
 
-Les workflows d'entrée (`ci_check_pr.yml`, `ci_check_master.yml`, `dev_on_push_workflow_main.yml`) installent les dépendances via l'action `setup-node-yarn`, puis appellent les subs `ci_sub_lint.yml` et `ci_sub_unit_tests.yml`. Un sub n'appelle pas un autre sub.
+Les workflows d'entrée (`ci_check_pr.yml`, `cd_deploy_testing.yml`, `dev_on_push_workflow_main.yml`) installent les dépendances via l'action `setup-node-yarn`, puis appellent les subs `ci_sub_lint.yml` et `ci_sub_unit_tests.yml`. Un sub n'appelle pas un autre sub.
 
-Au push sur `master`, `ci_check_master.yml` (`1 [CI] Master checks`) lance ces checks, puis le déploiement testing (soft deploy, web, proxy si `server/` a changé), Chromatic et la mise à jour Jira. Les déploiements attendent `yarn-tester`. Chromatic ne bloque pas les déploiements.
+Au push sur `master`, `cd_deploy_testing.yml` (`1 [CD] Deploy testing`) relance lint et tests, puis déploie testing (soft deploy, web, proxy si `server/` a changé), Chromatic et la mise à jour Jira. Les déploiements attendent `yarn-tester`. Chromatic ne bloque pas les déploiements.
 
 Au push d'un tag, `dev_on_push_workflow_main.yml` lance les mêmes checks puis les déploiements testing/staging/integration/production selon le type de tag.
 
@@ -30,7 +30,7 @@ Ces workflows sont utilisés pour déployer le web sur les buckets GCP, et le pr
 | Nom du fichier                             | Type     | Trigger       | Liens vers les runs                                                                                                      |
 | :----------------------------------------- | :------- | :------------ | :----------------------------------------------------------------------------------------------------------------------- | --- |
 | ci_check_pr.yml                            | Workflow | Pull request  |                                                                                                                          |
-| ci_check_master.yml                        | Workflow | Push master   | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/ci_check_master.yml)                   |
+| cd_deploy_testing.yml                      | Workflow | Push master   | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/cd_deploy_testing.yml)                 |
 | ci_sub_lint.yml                            | Helper   | workflow_call |                                                                                                                          |
 | ci_sub_unit_tests.yml                      | Helper   | workflow_call |                                                                                                                          |
 | ci_sub_e2e_web.yml                         | Helper   | workflow_call |                                                                                                                          |
