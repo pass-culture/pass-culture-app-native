@@ -58,6 +58,24 @@ describe('hasUserChangedParameters', () => {
     expect(hasUserChangedParameters({ user, state })).toBe(true)
   })
 
+  it('should ignore unknown themes stored for the user', () => {
+    const user = {
+      ...beneficiaryUser,
+      subscriptions: {
+        marketingEmail: true,
+        marketingPush: true,
+        subscribedThemes: [SubscriptionTheme.CINEMA, 'unknown_theme', SubscriptionTheme.CINEMA],
+      },
+    }
+    const state: NotificationsSettingsState = {
+      allowEmails: true,
+      allowPush: true,
+      themePreferences: [SubscriptionTheme.CINEMA],
+    }
+
+    expect(hasUserChangedParameters({ user, state })).toBe(false)
+  })
+
   it('should return false when user has no subscribedTheme', () => {
     const user = {
       ...beneficiaryUser,
