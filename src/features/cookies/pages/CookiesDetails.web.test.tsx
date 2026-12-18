@@ -2,7 +2,7 @@ import React from 'react'
 
 import { CookiesDetails } from 'features/cookies/pages/CookiesDetails'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, checkAccessibilityFor, render } from 'tests/utils/web'
+import { act, checkAccessibilityFor, render, screen } from 'tests/utils/web'
 
 jest.mock('queries/profile/usePatchProfileMutation')
 
@@ -44,6 +44,31 @@ describe('<CookiesDetails/>', () => {
 
         expect(results).toHaveNoViolations()
       })
+    })
+
+    it('should structure headings without skipping levels', async () => {
+      render(
+        reactQueryProviderHOC(
+          <CookiesDetails
+            settingsCookiesChoice={{
+              marketing: false,
+              performance: false,
+              customization: false,
+              video: false,
+            }}
+            setSettingsCookiesChoice={jest.fn()}
+          />
+        )
+      )
+
+      const headings = await screen.findAllByRole('heading')
+      const levels = headings.map((heading) =>
+        Number(heading.getAttribute('aria-level') ?? heading.tagName.slice(1))
+      )
+      const levelJumps = levels.slice(1).map((level, index) => level - (levels[index] ?? 0))
+
+      expect(levels[0]).toBe(2)
+      expect(Math.max(...levelJumps)).toBeLessThanOrEqual(1)
     })
   })
 })
