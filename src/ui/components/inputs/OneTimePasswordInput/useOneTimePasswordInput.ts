@@ -7,62 +7,28 @@ type UseOneTimePasswordInputParams = {
   onCodeChange: (code: string[]) => void
 }
 
-type CodeUpdate = {
-  values: string[]
-  focusIndex: number | null
+const normalizeCode = (code: string[], numberOfInputs: number) =>
+  Array.from({ length: numberOfInputs }, (_, index) => code[index] ?? '')
+
+const setCharacter = (characters: string[], index: number, character: string) =>
+  characters.map((currentCharacter, currentIndex) =>
+    currentIndex === index ? character : currentCharacter
+  )
+
+// Non-digit characters are kept so the user sees what they entered, along with an error
+export const isInvalidCharacter = (character: string) => character !== '' && !/^\d$/.test(character)
+
+// The character of an input is selected on focus, so what the user enters replaces it.
+// If the cursor was moved next to it, the input contains both characters: we only keep the new one.
+const getEnteredText = (text: string, currentCharacter: string) => {
+  const upperCaseText = text.toUpperCase()
+  const enteredText =
+    currentCharacter && upperCaseText.length === 2 && upperCaseText.includes(currentCharacter)
+      ? upperCaseText.replace(currentCharacter, '')
+      : upperCaseText
+
+  return enteredText.replaceAll(/\s/g, '')
 }
-
-const normalizeValues = (values: string[], numberOfInputs: number) =>
-  Array.from({ length: numberOfInputs }, (_, index) => values[index] ?? '')
-
-const pasteCode = (inputValue: string, numberOfInputs: number): CodeUpdate => {
-  const characters = inputValue.toUpperCase().slice(0, numberOfInputs).split('')
-
-  return {
-    values: normalizeValues(characters, numberOfInputs),
-    focusIndex: characters.length === 0 ? null : characters.length - 1,
-  }
-}
-
-const setCharacter = (
-  values: string[],
-  index: number,
-  inputValue: string,
-  numberOfInputs: number
-): CodeUpdate => {
-  const normalizedValue = inputValue.toUpperCase()
-
-  if (!normalizedValue) return { values, focusIndex: null }
-
-  if (normalizedValue.length > 1) return pasteCode(normalizedValue, numberOfInputs)
-
-  const nextValues = [...values]
-  nextValues[index] = normalizedValue
-
-  return { values: nextValues, focusIndex: (index + 1) % numberOfInputs }
-}
-
-const removeCharacter = (values: string[], index: number): CodeUpdate => {
-  const nextValues = [...values]
-
-  if (nextValues[index]) {
-    nextValues[index] = ''
-    return { values: nextValues, focusIndex: null }
-  }
-
-  if (index === 0) return { values: nextValues, focusIndex: null }
-
-  const previousIndex = index - 1
-  nextValues[previousIndex] = ''
-
-  return { values: nextValues, focusIndex: previousIndex }
-}
-
-const getInvalidIndexes = (values: string[]) =>
-  values.reduce<number[]>((indexes, value, index) => {
-    if (value !== '' && !/^\d$/.test(value)) indexes.push(index)
-    return indexes
-  }, [])
 
 export const useOneTimePasswordInput = ({
   code,
@@ -72,42 +38,82 @@ export const useOneTimePasswordInput = ({
   const inputRefs = useRef<Array<RNTextInput | null>>([])
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null)
 
-  const values = normalizeValues(code, numberOfInputs)
-  const invalidIndexes = getInvalidIndexes(values)
-
-  const focusInput = (index: number | null) => {
-    if (index === null) {
-      return
-    }
-
-    inputRefs.current[index]?.focus()
-  }
+  const characters = normalizeCode(code, numberOfInputs)
+  const hasInvalidCharacter = characters.some(isInvalidCharacter)
 
   const setInputRef = (index: number, ref: RNTextInput | null) => {
     inputRefs.current[index] = ref
   }
 
-  const handleChangeText = (inputValue: string, index: number) => {
-    const update = setCharacter(values, index, inputValue, numberOfInputs)
+  const focusInput = (index: number) => inputRefs.current[index]?.focus()
 
-    onCodeChange(update.values)
-    focusInput(update.focusIndex)
+  // Inputs loop: after the last one comes the first one, before the first one comes the last one
+  const focusNextInput = (index: number) => focusInput((index + 1) % numberOfInputs)
+  const getPreviousIndex = (index: number) => (index - 1 + numberOfInputs) % numberOfInputs
+
+  const handleChangeText = (index: number, text: string) => {
+    // Erasing without a backspace key press (e.g. hardware keyboard on Android, which does not trigger onKeyPress).
+    // Also called on native right after handleBackspace on a filled input: both do the same thing.
+    if (text === '') {
+      if (characters[index] === '') return
+      onCodeChange(setCharacter(characters, index, ''))
+      focusInput(getPreviousIndex(index))
+      return
+    }
+
+    const enteredCharacters = Array.from(getEnteredText(text, characters[index] ?? ''))
+    if (enteredCharacters.length === 0) return
+
+    const isTyping = enteredCharacters.length === 1
+    if (isTyping) {
+      onCodeChange(setCharacter(characters, index, enteredCharacters[0] ?? ''))
+      focusNextInput(index)
+      return
+    }
+
+    // A pasted code always fills the inputs from the first one
+    const pastedCharacters = enteredCharacters.slice(0, numberOfInputs)
+    onCodeChange(normalizeCode(pastedCharacters, numberOfInputs))
+    focusInput(Math.min(pastedCharacters.length, numberOfInputs - 1))
   }
 
+  // Each backspace erases one character and moves to the previous input (from the first one, back to the last one):
+  // - on a filled input, it erases its character
+  // - on an empty input, it erases the character of the previous input
   const handleBackspace = (index: number) => {
-    const update = removeCharacter(values, index)
+    if (characters.every((character) => character === '')) return
 
-    onCodeChange(update.values)
-    focusInput(update.focusIndex)
+    const previousIndex = getPreviousIndex(index)
+    const indexToErase = characters[index] === '' ? previousIndex : index
+
+    onCodeChange(setCharacter(characters, indexToErase, ''))
+    focusInput(previousIndex)
+  }
+
+  // Returns true when the key is fully handled here, so the input must not handle it too
+  const handleKeyPress = (index: number, key: string) => {
+    if (key === 'Backspace') {
+      handleBackspace(index)
+      return true
+    }
+
+    // Typing the character already in the input does not change its text: onChangeText is not called
+    const isSameCharacter = key.length === 1 && key.toUpperCase() === characters[index]
+    if (isSameCharacter) {
+      focusNextInput(index)
+      return true
+    }
+
+    return false
   }
 
   return {
-    values,
-    invalidIndexes,
+    characters,
+    hasInvalidCharacter,
     focusedIndex,
     setFocusedIndex,
     setInputRef,
     handleChangeText,
-    handleBackspace,
+    handleKeyPress,
   }
 }

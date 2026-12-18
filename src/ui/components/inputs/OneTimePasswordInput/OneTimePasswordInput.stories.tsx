@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react-vite'
-import React from 'react'
+import React, { ComponentProps, useState } from 'react'
 
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
@@ -12,9 +12,21 @@ const meta: Meta<typeof OneTimePasswordInput> = {
 
 export default meta
 
+const StatefulOneTimePasswordInput = (props: ComponentProps<typeof OneTimePasswordInput>) => {
+  const [code, setCode] = useState(props.code)
+
+  const handleCodeChange = (nextCode: string[]) => {
+    setCode(nextCode)
+    props.onCodeChange(nextCode)
+  }
+
+  return <OneTimePasswordInput {...props} code={code} onCodeChange={handleCodeChange} />
+}
+
 const baseProps = {
   label: 'Saisis le code de vérification',
-  code: ['', '', '', '', '', ''],
+  code: [] as string[],
+  onCodeChange: () => undefined,
 }
 
 const variantConfig: Variants<typeof OneTimePasswordInput> = [
@@ -39,10 +51,6 @@ const variantConfig: Variants<typeof OneTimePasswordInput> = [
     props: { ...baseProps, size: 'small' },
   },
   {
-    label: 'OneTimePasswordInput Regular',
-    props: { ...baseProps, size: 'regular' },
-  },
-  {
     label: 'OneTimePasswordInput Tall',
     props: { ...baseProps, size: 'tall' },
   },
@@ -55,12 +63,8 @@ const variantConfig: Variants<typeof OneTimePasswordInput> = [
     props: { ...baseProps, requiredIndicator: 'symbol' },
   },
   {
-    label: 'OneTimePasswordInput with code error',
-    props: { ...baseProps, code: ['1', 'A', '3', '4', 'B', '6'] },
-  },
-  {
-    label: 'OneTimePasswordInput with customError',
-    props: { ...baseProps, errorMessage: 'Erreur customisée' },
+    label: 'OneTimePasswordInput with error',
+    props: { ...baseProps, errorMessage: 'Le code renseigné est incorrect' },
   },
   {
     label: 'OneTimePasswordInput Disabled',
@@ -73,7 +77,7 @@ export const Template: VariantsStory<typeof OneTimePasswordInput> = {
   render: (props) => (
     <VariantsTemplate
       variants={variantConfig}
-      Component={OneTimePasswordInput}
+      Component={StatefulOneTimePasswordInput}
       defaultProps={{ ...props }}
     />
   ),
