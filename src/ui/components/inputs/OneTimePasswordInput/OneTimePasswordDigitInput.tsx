@@ -55,6 +55,7 @@ export const OneTimePasswordDigitInput = ({
       disabled={isDisabled}
       keyboardType="number-pad"
       autoComplete="one-time-code"
+      selectTextOnFocus
       onChangeText={onChangeText}
       onKeyPress={(event) => {
         // The focus has moved to another input: on web, the browser would apply the key to it too

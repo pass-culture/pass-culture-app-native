@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-import { render, screen, userEvent } from 'tests/utils'
+import { fireEvent, render, screen, userEvent } from 'tests/utils'
 
 import { OneTimePasswordInput } from './OneTimePasswordInput'
 
@@ -74,15 +74,74 @@ describe('OneTimePasswordInput', () => {
       expect(onCodeChange).toHaveBeenLastCalledWith(['9', '2', '3', '4', '5', '6'])
     })
 
-    it('should set the typed digit in the input when it already contains the same digit', async () => {
+    describe('when typing the character already in the input', () => {
+      const pressKey = (position: number, key: string) =>
+        fireEvent(getInput(position), 'keyPress', {
+          nativeEvent: { key },
+          preventDefault: () => undefined,
+        })
+
+      it('should move to the next input without any text change, as on Android', () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['4', '', '', '', '', ''],
+        })
+
+        pressKey(1, '4')
+        fireEvent.changeText(getInput(1), '45')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['4', '5', '', '', '', ''])
+      })
+
+      it('should ignore the text change following the key press, as on iOS', () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['4', '', '', '', '', ''],
+        })
+
+        pressKey(1, '4')
+        fireEvent.changeText(getInput(1), '4')
+
+        expect(onCodeChange).toHaveBeenCalledTimes(1)
+        expect(onCodeChange).toHaveBeenCalledWith(['4', '', '', '', '', ''])
+      })
+
+      it('should enter the same character in the next input when typing it again fast', () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['4', '', '', '', '', ''],
+        })
+
+        pressKey(1, '4')
+        fireEvent.changeText(getInput(1), '4')
+        pressKey(1, '4')
+        fireEvent.changeText(getInput(1), '44')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['4', '4', '', '', '', ''])
+      })
+
+      it('should enter it only once when the cursor is next to it', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['4', '', '', '', '', ''],
+        })
+
+        await user.type(getInput(1), '4')
+
+        expect(onCodeChange).toHaveBeenCalledTimes(1)
+        expect(onCodeChange).toHaveBeenCalledWith(['4', '', '', '', '', ''])
+      })
+    })
+
+    it('should enter a character only once when its key press comes after the text change, as on Android', () => {
       const { onCodeChange } = renderOneTimePasswordInput({
         initialCode: ['4', '', '', '', '', ''],
       })
 
-      await user.type(getInput(1), '4')
+      fireEvent.changeText(getInput(1), '5')
+      fireEvent(getInput(1), 'keyPress', {
+        nativeEvent: { key: '5' },
+        preventDefault: () => undefined,
+      })
 
       expect(onCodeChange).toHaveBeenCalledTimes(1)
-      expect(onCodeChange).toHaveBeenCalledWith(['4', '', '', '', '', ''])
+      expect(onCodeChange).toHaveBeenCalledWith(['5', '', '', '', '', ''])
     })
 
     // In tests, as on iOS when typing fast, the focus does not move before the next characters are typed

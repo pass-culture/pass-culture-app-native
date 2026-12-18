@@ -18,7 +18,8 @@ const setCharacter = (characters: string[], index: number, character: string) =>
 // Non-digit characters are kept so the user sees what they entered, along with an error
 export const isInvalidCharacter = (character: string) => character !== '' && !/^\d$/.test(character)
 
-// The input contains its previous character next to what the user entered (before or after it, depending on the cursor)
+// The character of an input is selected on focus, so what the user enters replaces it.
+// If the cursor was moved, the input contains its previous character next to what the user entered.
 const getEnteredText = (text: string, currentCharacter: string) => {
   const upperCaseText = text.toUpperCase()
   let enteredText = upperCaseText
@@ -52,7 +53,8 @@ export const useOneTimePasswordInput = ({
   // the focus is leaving (a "late" input). They are entered in the input the focus is moving to (the cursor).
   const cursorRef = useRef(0)
   const lateInputsRef = useRef(new Set<number>())
-  const lastKeyRef = useRef('')
+  // Input where the character already in it was typed again: on iOS, a text change follows, it must be ignored
+  const retypedInputRef = useRef<number | null>(null)
 
   const setInputRef = (index: number, ref: RNTextInput | null) => {
     inputRefs.current[index] = ref
@@ -79,12 +81,20 @@ export const useOneTimePasswordInput = ({
   }
 
   const handleChangeText = (index: number, text: string) => {
+    if (retypedInputRef.current === index) {
+      retypedInputRef.current = null
+      // The text contains the character once, or twice if the cursor was next to it instead of selecting it
+      const retypedCharacter = charactersRef.current[index] ?? ''
+      const upperCaseText = text.toUpperCase()
+      if (upperCaseText === retypedCharacter || upperCaseText === retypedCharacter.repeat(2)) return
+    }
+
     if (lateInputsRef.current.has(index)) {
       // Erasing is handled by handleBackspace. Otherwise, the late input received a typed character, at its end.
       const typedCharacter = text.slice(-1)
-      if (lastKeyRef.current !== 'Backspace' && typedCharacter.trim() !== '') {
-        typeCharacter(cursorRef.current, typedCharacter)
-      }
+      const hasTypedCharacter =
+        text.toUpperCase() !== charactersRef.current[index] && typedCharacter.trim() !== ''
+      if (hasTypedCharacter) typeCharacter(cursorRef.current, typedCharacter)
       return
     }
 
@@ -127,15 +137,30 @@ export const useOneTimePasswordInput = ({
 
   // Returns true when the key is fully handled here, so the input must not handle it too
   const handleKeyPress = (index: number, key: string) => {
-    lastKeyRef.current = key
-    if (key !== 'Backspace') return false
+    retypedInputRef.current = null
+    const isLateInput = lateInputsRef.current.has(index)
 
-    handleBackspace(lateInputsRef.current.has(index) ? cursorRef.current : index)
-    return true
+    if (key === 'Backspace') {
+      handleBackspace(isLateInput ? cursorRef.current : index)
+      return true
+    }
+
+    // The character of the input is selected on focus: typing it again does not change the text,
+    // so Android does not call onChangeText
+    const isSameCharacter =
+      !isLateInput && key.length === 1 && key.toUpperCase() === charactersRef.current[index]
+    if (isSameCharacter) {
+      typeCharacter(index, key)
+      retypedInputRef.current = index
+      return true
+    }
+
+    return false
   }
 
   const handleBlur = (index: number) => {
     lateInputsRef.current.delete(index)
+    if (retypedInputRef.current === index) retypedInputRef.current = null
     setFocusedIndex(null)
   }
 
