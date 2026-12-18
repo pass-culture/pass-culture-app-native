@@ -22,15 +22,23 @@ import { recordProfileCompletionStart } from 'libs/reviewInApp/creditReviewTrigg
 import { useModal } from 'ui/components/modals/useModal'
 import { StepButton } from 'ui/components/StepButton/StepButton'
 import { StepButtonState } from 'ui/components/StepButton/types'
-import { StepList } from 'ui/components/StepList/StepList'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { BannerType } from 'ui/designSystem/Banner/enums'
 import { Button } from 'ui/designSystem/Button/Button'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
+import { Timeline } from 'ui/designSystem/Timeline/Timeline'
+import { TimelineStepProps, TimelineStepStatus } from 'ui/designSystem/Timeline/types'
 import { Page } from 'ui/pages/Page'
 import { Invalidate } from 'ui/svg/icons/Invalidate'
 import { getSpacing, Spacer, Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
+
+const TIMELINE_STATUS_BY_STEP_STATE: Record<StepButtonState, TimelineStepStatus> = {
+  [StepButtonState.COMPLETED]: { time: 'passed', state: 'success' },
+  [StepButtonState.CURRENT]: { time: 'current' },
+  [StepButtonState.RETRY]: { time: 'current', state: 'error' },
+  [StepButtonState.DISABLED]: { time: 'future' },
+}
 
 export const Stepper = () => {
   useShowDisableActivation()
@@ -116,27 +124,26 @@ export const Stepper = () => {
     })
     showQuitIdentityCheckModal()
   }
-  const stepList = (
-    <StepList currentStepIndex={currentStepIndex}>
-      {steps.map((step, index) => (
-        <StepButtonContainer key={step.name}>
-          <StepButton
-            step={step}
-            navigateTo={getSubscriptionPropConfig(step.firstScreen, {
-              type: step.firstScreenType,
-            })}
-            onPress={() => {
-              if (step.name === IdentityCheckStep.PROFILE) {
-                void recordProfileCompletionStart()
-              }
-              void analytics.logIdentityCheckStep(step.name)
-            }}
-          />
-          {index === steps.length - 1 ? null : <Placeholder />}
-        </StepButtonContainer>
-      ))}
-    </StepList>
-  )
+  const timelineSteps: TimelineStepProps[] = steps.map((step) => ({
+    key: step.name,
+    ...TIMELINE_STATUS_BY_STEP_STATE[step.stepState],
+    content: (
+      <StepButtonContainer>
+        <StepButton
+          step={step}
+          navigateTo={getSubscriptionPropConfig(step.firstScreen, {
+            type: step.firstScreenType,
+          })}
+          onPress={() => {
+            if (step.name === IdentityCheckStep.PROFILE) {
+              void recordProfileCompletionStart()
+            }
+            void analytics.logIdentityCheckStep(step.name)
+          }}
+        />
+      </StepButtonContainer>
+    ),
+  }))
 
   return (
     <Page>
@@ -150,7 +157,7 @@ export const Stepper = () => {
             {stepperSubtitle ? <StyledSubtitle subtitle={stepperSubtitle} /> : null}
             {errorMessage ? <StyledErrorMessage errorMessage={errorMessage} /> : null}
           </Container>
-          {stepList}
+          <Timeline steps={timelineSteps} />
         </TopContent>
 
         <QuitButtonContainer>
@@ -194,10 +201,6 @@ const MainContainer = styled.ScrollView.attrs(({ theme }) => ({
 const TopContent = styled.View({
   width: '100%',
 })
-
-const Placeholder = styled.View(({ theme }) => ({
-  height: theme.designSystem.size.spacing.s,
-}))
 
 const StepButtonContainer = styled.View({
   alignItems: 'center',
