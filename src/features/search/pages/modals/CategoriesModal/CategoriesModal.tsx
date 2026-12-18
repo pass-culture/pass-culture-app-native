@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTheme } from 'styled-components/native'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -67,15 +67,18 @@ export const CategoriesModal = ({
   }, [data])
 
   const {
+    control,
     formState: { isSubmitting },
     handleSubmit,
     reset,
     setValue,
-    watch,
   } = useForm<CategoriesModalFormProps>({
     defaultValues: getDefaultFormValues(tree, searchState),
   })
-  const { category, currentView, nativeCategory, genreType } = watch()
+  const [category, currentView, nativeCategory, genreType] = useWatch({
+    control,
+    name: ['category', 'currentView', 'nativeCategory', 'genreType'],
+  })
 
   const hydrateCategoriesFormWhenModalOpens = () => {
     if (!isVisible) return

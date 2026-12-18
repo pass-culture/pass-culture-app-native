@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import { useCallback, useMemo } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 
 import { api } from 'api/api'
 import { ApiError } from 'api/ApiError'
@@ -30,13 +30,15 @@ export const useForgottenPasswordForm = (isRecaptchaEnabled: boolean) => {
     setError,
     clearErrors,
     setValue,
-    watch,
     setFocus,
     formState: { errors },
   } = useForm<FormValues>({
     defaultValues: { email: '', isFetching: false, isDoingReCaptchaChallenge: false },
   })
-  const { email, isFetching, isDoingReCaptchaChallenge } = watch()
+  const [email, isFetching, isDoingReCaptchaChallenge] = useWatch({
+    control,
+    name: ['email', 'isFetching', 'isDoingReCaptchaChallenge'],
+  })
 
   // Little helper method to make it easier to set error
   const setCustomError = useCallback(

@@ -188,6 +188,15 @@ module.exports = [
           allowAny: true,
         },
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "CallExpression:matches([callee.name='watch'], [callee.property.name='watch']):not([arguments.0.type=/FunctionExpression$/])",
+          message:
+            'react-hook-form: use useWatch() to read a value during render (React Compiler memoizes watch() and freezes its value), or getValues() in an event handler. watch(callback) subscriptions are allowed.',
+        },
+      ],
       'react/prop-types': 'off',
       'react-native/sort-styles': 'off',
       'react-native/no-raw-text': 'off',

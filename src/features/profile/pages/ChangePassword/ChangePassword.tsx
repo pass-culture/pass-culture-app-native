@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useNavigation } from '@react-navigation/native'
 import React, { useCallback, useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { Platform } from 'react-native'
 import styled from 'styled-components/native'
 
@@ -45,7 +45,6 @@ export function ChangePassword() {
     clearErrors,
     setError,
     reset,
-    watch,
     trigger,
     setFocus,
     formState: { isSubmitting, isValid, isValidating, isDirty },
@@ -56,7 +55,7 @@ export function ChangePassword() {
   })
 
   // We use this useEffect in order to validate confirmedPassword when newPassword changes and matches
-  const password = watch('newPassword')
+  const password = useWatch({ control, name: 'newPassword' })
   useEffect(() => {
     trigger('confirmedPassword')
   }, [password, trigger])

@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { addMonths, addYears, format, parse } from 'date-fns'
-import React, { ComponentProps, FunctionComponent, useCallback, useMemo, useRef } from 'react'
-import { SetValueConfig, useForm } from 'react-hook-form'
+import React, { ComponentProps, FunctionComponent, useCallback, useMemo, useState } from 'react'
+import { SetValueConfig, useForm, useWatch } from 'react-hook-form'
 import { Platform, View } from 'react-native'
 import { CalendarList, DateData, LocaleConfig } from 'react-native-calendars'
 import styled, { useTheme } from 'styled-components/native'
@@ -50,7 +50,7 @@ export const CalendarModal: FunctionComponent<CalendarModalProps> = ({
   filterBehaviour,
   onClose,
 }) => {
-  const today = useRef(new Date()).current
+  const [today] = useState(() => new Date())
   const twoYearsLater = addYears(today, 2)
   const nextMonth = addMonths(today, 1)
   const nextMonthName = new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(nextMonth)
@@ -71,18 +71,21 @@ export const CalendarModal: FunctionComponent<CalendarModalProps> = ({
   }, [searchState.beginningDatetime, searchState.calendarFilterId, searchState.endingDatetime])
 
   const {
+    control,
     handleSubmit,
     reset,
     setValue,
     formState: { isSubmitting, isValid },
-    watch,
     getValues,
   } = useForm<CalendarModalFormData>({
     mode: 'onChange',
     resolver: yupResolver(getCalendarSchema()),
     defaultValues,
   })
-  const { selectedStartDate, selectedEndDate, selectedFilterMode } = watch()
+  const [selectedStartDate, selectedEndDate, selectedFilterMode] = useWatch({
+    control,
+    name: ['selectedStartDate', 'selectedEndDate', 'selectedFilterMode'],
+  })
 
   const markedDates = useMemo(
     () =>
