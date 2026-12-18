@@ -1,10 +1,11 @@
 appId: ${MAESTRO_APP_ID}
 ---
+# On iOS, the location widget exposes "Ma position - Ouvrir la modale de localisation" as a single label
 - runFlow:
     when:
-      visible: 'Ma position'
+      visible: 'Ma position.*'
     commands:
-      - tapOn: 'Ma position'
+      - tapOn: 'Ma position.*'
       - tapOn: '.*France entière.*'
       - tapOn: 'Valider la localisation'
-      - assertVisible: 'France entière'
+      - assertVisible: 'France entière.*'

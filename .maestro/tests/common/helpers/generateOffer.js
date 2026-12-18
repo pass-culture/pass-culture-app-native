@@ -48,12 +48,9 @@ output.offers = (output.offers || []).concat([
     { id: offerData.id, name: offerData.name, deeplink: output.offerDeeplink },
 ])
 
-const screeningDay = new Date()
-screeningDay.setDate(screeningDay.getDate() + 3)
-
-output.offerScreeningDay = `${DAYS[screeningDay.getDay()]} ${screeningDay.getDate()} ${MONTHS[screeningDay.getMonth()]}`
 output.offerScreeningDays = [0, 1, 2, 3, 6, 7, 8, 9, 13].map((delta) => {
-    const screeningDay = new Date()
-    screeningDay.setDate(screeningDay.getDate() + delta)
-    return `${DAYS[screeningDay.getDay()]} ${screeningDay.getDate()} ${MONTHS[screeningDay.getMonth()]}`
+    const date = new Date(new Date().toLocaleString('en-US', { timeZone: offerData.timezone }))
+    date.setDate(date.getDate() + delta)
+    return `${DAYS[date.getDay()]} ${date.getDate()} ${MONTHS[date.getMonth()]}`
 })
+output.offerScreeningDay = output.offerScreeningDays[3]
