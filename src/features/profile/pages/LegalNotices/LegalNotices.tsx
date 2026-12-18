@@ -7,8 +7,10 @@ import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
+import { Li } from 'ui/components/Li'
 import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
+import { VerticalUl } from 'ui/components/Ul'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { Link } from 'ui/designSystem/Link/Link'
@@ -67,33 +69,41 @@ export function LegalNotices() {
             onBeforeNavigate={() => analytics.logHasClickedContactForm('LegalNotices')}
           />
           <Separator.Horizontal />
-          <ExternalTouchableLink
-            as={Button}
-            variant="tertiary"
-            color="neutral"
-            wording="Conditions Générales d’Utilisation"
-            externalNav={{ url: env.CGU_LINK }}
-            icon={ExternalSiteFilled}
-            numberOfLines={externalLinksNumberOfLines}
-          />
-          <ExternalTouchableLink
-            as={Button}
-            variant="tertiary"
-            color="neutral"
-            wording="Charte des données personnelles"
-            externalNav={{ url: env.PRIVACY_POLICY_LINK }}
-            icon={ExternalSiteFilled}
-            numberOfLines={externalLinksNumberOfLines}
-          />
-          <ExternalTouchableLink
-            as={Button}
-            variant="tertiary"
-            color="neutral"
-            wording="Charte d’utilisation et de bonne conduite"
-            externalNav={{ url: env.CODE_OF_CONDUCT_LINK }}
-            icon={ExternalSiteFilled}
-            numberOfLines={externalLinksNumberOfLines}
-          />
+          <LinksList gap={5}>
+            <LinkItem>
+              <ExternalTouchableLink
+                as={Button}
+                variant="tertiary"
+                color="neutral"
+                wording="Conditions Générales d’Utilisation"
+                externalNav={{ url: env.CGU_LINK }}
+                icon={ExternalSiteFilled}
+                numberOfLines={externalLinksNumberOfLines}
+              />
+            </LinkItem>
+            <LinkItem>
+              <ExternalTouchableLink
+                as={Button}
+                variant="tertiary"
+                color="neutral"
+                wording="Charte des données personnelles"
+                externalNav={{ url: env.PRIVACY_POLICY_LINK }}
+                icon={ExternalSiteFilled}
+                numberOfLines={externalLinksNumberOfLines}
+              />
+            </LinkItem>
+            <LinkItem>
+              <ExternalTouchableLink
+                as={Button}
+                variant="tertiary"
+                color="neutral"
+                wording="Charte d’utilisation et de bonne conduite"
+                externalNav={{ url: env.CODE_OF_CONDUCT_LINK }}
+                icon={ExternalSiteFilled}
+                numberOfLines={externalLinksNumberOfLines}
+              />
+            </LinkItem>
+          </LinksList>
         </Container>
       }
     />
@@ -104,3 +114,11 @@ const Container = styled(ViewGap)(({ theme }) => ({
   alignItems: 'flex-start',
   paddingBottom: theme.designSystem.size.spacing.xl,
 }))
+
+const LinksList = styled(VerticalUl)({
+  alignItems: 'flex-start',
+})
+
+const LinkItem = styled(Li)({
+  display: 'flex',
+})
