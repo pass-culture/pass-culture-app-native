@@ -4,7 +4,10 @@ tags:
 onFlowStart:
   - runScript: ../common/deeplinks/DeepLink.js
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 - runFlow: ../common/deeplinks/DeeplinkToProfile.yml
 
 - assertNotVisible:
