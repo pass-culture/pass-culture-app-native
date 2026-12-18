@@ -2,6 +2,7 @@
 import { NetInfoState } from '@react-native-community/netinfo'
 import React from 'react'
 
+import { SearchGroupNameEnumv2 } from 'api/gen'
 import { initialSearchState } from 'features/search/context/reducer'
 import * as useSearch from 'features/search/context/SearchWrapper'
 import { ISearchContext } from 'features/search/context/SearchWrapper'
@@ -32,6 +33,7 @@ const mockSearchState = {
   showSuggestions: jest.fn(),
   hideSuggestions: jest.fn(),
 }
+const firstSearchState = { ...initialSearchState, searchId: 'first-search' }
 
 const mockOffersResponse = {
   ...mockedAlgoliaResponse,
@@ -106,10 +108,7 @@ describe('Search Results V2', () => {
   it('should reset the selected search tab when the user launches a new search', async () => {
     setFeatureFlags()
     const user = userEvent.setup()
-    getUseSearch({
-      ...mockSearchState,
-      searchState: { ...initialSearchState, searchId: 'first-search' },
-    })
+    getUseSearch({ ...mockSearchState, searchState: firstSearchState })
     render(reactQueryProviderHOC(<SearchResultsV2 />))
     await user.press(screen.getByTestId('Artistes-search-tab'))
 
@@ -117,11 +116,44 @@ describe('Search Results V2', () => {
 
     getUseSearch({
       ...mockSearchState,
-      searchState: { ...initialSearchState, searchId: 'second-search' },
+      searchState: { ...firstSearchState, searchId: 'second-search' },
     })
     screen.rerender(reactQueryProviderHOC(<SearchResultsV2 />))
 
     expect(await screen.findByTestId('searchResults')).toBeOnTheScreen()
+  })
+
+  it('should reset the selected search tab when the user changes an advanced filter', async () => {
+    setFeatureFlags()
+    const user = userEvent.setup()
+    getUseSearch({ ...mockSearchState, searchState: firstSearchState })
+    render(reactQueryProviderHOC(<SearchResultsV2 />))
+    await user.press(screen.getByTestId('Artistes-search-tab'))
+
+    getUseSearch({
+      ...mockSearchState,
+      searchState: { ...firstSearchState, offerCategories: [SearchGroupNameEnumv2.LIVRES] },
+    })
+    screen.rerender(reactQueryProviderHOC(<SearchResultsV2 />))
+
+    expect(await screen.findByTestId('searchResults')).toBeOnTheScreen()
+  })
+
+  it('should keep the selected search tab when the search state is restored with default values', async () => {
+    setFeatureFlags()
+    const user = userEvent.setup()
+    getUseSearch({ ...mockSearchState, searchState: firstSearchState })
+    render(reactQueryProviderHOC(<SearchResultsV2 />))
+    await user.press(screen.getByTestId('Artistes-search-tab'))
+
+    getUseSearch({
+      ...mockSearchState,
+      searchState: { ...firstSearchState, offerNativeCategories: undefined },
+    })
+    screen.rerender(reactQueryProviderHOC(<SearchResultsV2 />))
+
+    expect(await screen.findByText('Les artistes')).toBeOnTheScreen()
+    expect(screen.queryByTestId('searchResults')).not.toBeOnTheScreen()
   })
 })
 
