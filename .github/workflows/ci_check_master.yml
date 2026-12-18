@@ -1,0 +1,87 @@
+name: 1 [CI] Master checks
+
+on:
+  push:
+    branches:
+      - master
+
+permissions: {}
+
+jobs:
+  yarn-install:
+    name: Install yarn dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup-node-yarn
+  yarn-linter:
+    needs: yarn-install
+    permissions:
+      contents: read
+    uses: $/.github/workflows/ci_sub_lint.yml
+  yarn-tester:
+    needs: yarn-linter
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation) for Sonar
+    uses: $/.github/workflows/ci_sub_unit_tests.yml
+  check-server-folder-changes:
+    name: Check server folder changes
+    permissions:
+      contents: read
+    uses: $/.github/workflows/dev_on_workflow_check_folder_change.yml
+    with:
+      folder: server/**
+  check-storybook-folder-changes:
+    name: Check storybook folder changes
+    permissions:
+      contents: read
+    uses: $/.github/workflows/ci_sub_check_folder_changes.yml
+    with:
+      folder: |
+        .storybook/**
+        src/**
+  yarn-chromatic:
+    needs: [yarn-tester, check-storybook-folder-changes]
+    permissions:
+      contents: read
+    uses: $/.github/workflows/ci_sub_chromatic.yml
+    if: needs.check-storybook-folder-changes.outputs.folder_changed == 'true'
+    secrets:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+  soft-deploy-testing:
+    needs: yarn-tester
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_environment_soft_deploy.yml
+    with:
+      ENV: testing
+  deploy-web-testing:
+    needs: soft-deploy-testing
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_web_deploy.yml
+    with:
+      ENV: testing
+      BUCKET_NAME: passculture-metier-ehp-testing-decliweb
+  deploy-web-proxy-testing:
+    needs: [check-server-folder-changes, yarn-tester]
+    if: needs.check-server-folder-changes.outputs.folder_changed == 'true'
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_web_proxy_deploy.yml
+    with:
+      ENV: testing
+  update-jira-issues:
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_update_jira_issues.yml
