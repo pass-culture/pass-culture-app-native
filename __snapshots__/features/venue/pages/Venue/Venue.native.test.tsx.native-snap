@@ -13,9 +13,11 @@ exports[`<Venue /> should match snapshot 1`] = `
 >
   <RCTScrollView
     bounces={false}
+    leftNootch={0}
     onContentSizeChange={[Function]}
     onLayout={[Function]}
     onScroll={[Function]}
+    rightNootch={0}
     scrollEventThrottle={16}
     scrollIndicatorInsets={
       {
@@ -24,6 +26,8 @@ exports[`<Venue /> should match snapshot 1`] = `
     }
     style={
       {
+        "marginLeft": 0,
+        "marginRight": 0,
         "overflow": "visible",
       }
     }
@@ -3384,9 +3388,11 @@ exports[`<Venue /> should match snapshot with headline offer 1`] = `
 >
   <RCTScrollView
     bounces={false}
+    leftNootch={0}
     onContentSizeChange={[Function]}
     onLayout={[Function]}
     onScroll={[Function]}
+    rightNootch={0}
     scrollEventThrottle={16}
     scrollIndicatorInsets={
       {
@@ -3395,6 +3401,8 @@ exports[`<Venue /> should match snapshot with headline offer 1`] = `
     }
     style={
       {
+        "marginLeft": 0,
+        "marginRight": 0,
         "overflow": "visible",
       }
     }
@@ -6755,9 +6763,11 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
 >
   <RCTScrollView
     bounces={false}
+    leftNootch={0}
     onContentSizeChange={[Function]}
     onLayout={[Function]}
     onScroll={[Function]}
+    rightNootch={0}
     scrollEventThrottle={16}
     scrollIndicatorInsets={
       {
@@ -6766,6 +6776,8 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
     }
     style={
       {
+        "marginLeft": 0,
+        "marginRight": 0,
         "overflow": "visible",
       }
     }

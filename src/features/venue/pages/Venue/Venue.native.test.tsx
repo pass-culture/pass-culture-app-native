@@ -18,7 +18,6 @@ import {
 import { Venue } from 'features/venue/pages/Venue/Venue'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { remoteConfigResponseFixture } from 'libs/firebase/remoteConfig/fixtures/remoteConfigResponse.fixture'
 import * as useRemoteConfigQuery from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { DEFAULT_REMOTE_CONFIG } from 'libs/firebase/remoteConfig/remoteConfig.constants'
@@ -311,58 +310,6 @@ describe('<Venue />', () => {
 
         expect(screen.queryByTestId(CineContentCTAID)).not.toBeOnTheScreen()
       })
-    })
-  })
-
-  describe('wipSearchInVenueModal is on', () => {
-    beforeEach(() => {
-      setFeatureFlags([RemoteStoreFeatureFlags.WIP_SEARCH_IN_VENUE_PAGE])
-    })
-
-    it('should open the search in venue modal when pressing on "Rechercher une offre"', async () => {
-      renderVenue(venueId)
-
-      await screen.findByText('Rechercher une offre')
-
-      await user.press(await screen.findByText('Rechercher une offre'))
-
-      expect(await screen.findByText('Rechercher dans ce lieu', { hidden: true })).toBeOnTheScreen()
-    })
-
-    it('should display button "Lancer la recherche" disabled when opening the modal', async () => {
-      renderVenue(venueId)
-
-      await screen.findByText('Rechercher une offre')
-
-      await user.press(await screen.findByText('Rechercher une offre'))
-
-      expect(await screen.findByText('Lancer la recherche')).toBeDisabled()
-    })
-
-    it('should display button "Lancer la recherche" not disabled when there is at least on charcter in searchbar', async () => {
-      renderVenue(venueId)
-
-      await screen.findByText('Rechercher une offre')
-
-      await user.press(await screen.findByText('Rechercher une offre'))
-
-      await user.type(screen.getByTestId('searchInput'), 'Martine')
-
-      expect(await screen.findByText('Lancer la recherche')).not.toBeDisabled()
-    })
-
-    it('should logVenueSeeAllOffersClicked when pressing on "Lancer la recherche"', async () => {
-      renderVenue(venueId)
-
-      await screen.findByText('Rechercher une offre')
-
-      await user.press(await screen.findByText('Rechercher une offre'))
-
-      await user.type(screen.getByTestId('searchInput'), 'Martine')
-
-      await user.press(screen.getByText('Lancer la recherche'))
-
-      expect(analytics.logVenueSeeAllOffersClicked).toHaveBeenCalledWith(5543)
     })
   })
 })
