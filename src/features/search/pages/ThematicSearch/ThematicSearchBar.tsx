@@ -18,11 +18,13 @@ const suggestionsIndex = env.ALGOLIA_SUGGESTIONS_INDEX_NAME
 type Props = {
   offerCategories: SearchGroupNameEnumv2[]
   title: string
+  autoFocus?: boolean
 }
 export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
   children,
   offerCategories,
   title,
+  autoFocus,
 }) => {
   const suggestionsId = useId()
   const { isFocusOnSuggestions } = useSearch()
@@ -57,6 +59,7 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
           addSearchHistory={addToHistory}
           searchInHistory={setQueryHistoryMemoized}
           offerCategories={offerCategories}
+          autoFocus={autoFocus}
         />
       </SearchHeaderContainer>
       {isFocusOnSuggestions ? (

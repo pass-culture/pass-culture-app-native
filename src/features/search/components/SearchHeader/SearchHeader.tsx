@@ -27,6 +27,7 @@ type Props = {
   withFilterButton?: boolean
   shouldDisplayHeader?: boolean
   quickAccess?: { targetId: string; title: string }
+  autoFocus?: boolean
 }
 
 export const SearchHeader = ({
@@ -40,6 +41,7 @@ export const SearchHeader = ({
   withFilterButton = false,
   shouldDisplayHeader = true,
   quickAccess,
+  autoFocus,
   children,
 }: PropsWithChildren<Props>) => {
   const { goBack } = useNavigation()
@@ -88,6 +90,7 @@ export const SearchHeader = ({
               addSearchHistory={addSearchHistory}
               searchInHistory={searchInHistory}
               offerCategories={offerCategories}
+              autoFocus={autoFocus}
             />
           </SearchBoxContainer>
           {withFilterButton ? (

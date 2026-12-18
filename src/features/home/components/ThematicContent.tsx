@@ -30,6 +30,7 @@ import { getSpacing, Typo } from 'ui/theme'
 type Props = {
   homepage: Homepage
   onBackPress: VoidFunction
+  onSearchPress?: VoidFunction
   locationScreenOrigin: ScreenOrigin
   trackingOrigin: 'home' | 'search'
   screenPerformance?: ScreenPerformance
@@ -40,6 +41,7 @@ type Props = {
 export const ThematicContent: FunctionComponent<Props> = ({
   homepage: { id: homeId, modules, thematicHeader },
   onBackPress,
+  onSearchPress,
   locationScreenOrigin,
   trackingOrigin,
   screenPerformance,
@@ -94,6 +96,7 @@ export const ThematicContent: FunctionComponent<Props> = ({
         headerTransition={headerTransition}
         homeId={homeId}
         onBackPress={onBackPress}
+        onSearchPress={onSearchPress}
       />
       {/* Animated header is called only for iOS */}
       {Platform.OS === 'ios' ? (

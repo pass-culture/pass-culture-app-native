@@ -42,6 +42,7 @@ type Props = UseSearchBoxProps & {
   searchInHistory: (search: string) => void
   accessibleHiddenTitle?: string
   offerCategories?: SearchGroupNameEnumv2[]
+  autoFocus?: boolean
 }
 
 const BOOK_KEYWORD_PATTERN = /\bLIVRES?\b$/i
@@ -53,6 +54,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
   addSearchHistory,
   searchInHistory,
   offerCategories,
+  autoFocus,
   ...props
 }) => {
   const accessibilityDescribedBy = useId()
@@ -311,6 +313,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
               onSubmitEditing={onSubmitQuery}
               onClear={resetQuery}
               nativeAutoFocus={Platform.OS !== 'web'}
+              autoFocus={autoFocus}
               onFocus={onFocus}
               onBlur={onBlur}
               focusable={isFocusOnSuggestions}
