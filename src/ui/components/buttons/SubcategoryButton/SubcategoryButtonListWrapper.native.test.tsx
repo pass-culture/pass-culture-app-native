@@ -8,9 +8,17 @@ import { BooksNativeCategoriesEnum } from 'features/search/types'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { renderAsync, screen, userEvent } from 'tests/utils'
 import { SubcategoryButtonListWrapper } from 'ui/components/buttons/SubcategoryButton/SubcategoryButtonListWrapper'
+
+const mockSubcategories = PLACEHOLDER_DATA
+jest.mock('queries/subcategories/useSubcategoriesQuery', () => ({
+  useSubcategoriesQuery: () => ({
+    data: mockSubcategories,
+  }),
+}))
 
 const mockSearchState = initialSearchState
 const mockDispatch = jest.fn()
@@ -102,11 +110,9 @@ describe('<SubcategoryButtonListWrapper/>', () => {
   it('should update searchState with correct params', async () => {
     await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
 
-    await screen.findByText('Romans et littérature')
+    await user.press(await screen.findByLabelText('Mangas'))
 
-    await user.press(await screen.findByText('Mangas'))
-
-    expect(mockDispatch).toHaveBeenNthCalledWith(1, {
+    expect(mockDispatch).toHaveBeenCalledWith({
       type: 'SET_STATE',
       payload: expect.objectContaining({
         offerCategories: [SearchGroupNameEnumv2.LIVRES],

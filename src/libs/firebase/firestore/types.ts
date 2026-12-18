@@ -76,7 +76,6 @@ export enum RemoteStoreFeatureFlags {
   WIP_REVIEW_TRIGGER_LIKE = 'wipReviewTriggerLike',
   WIP_REVIEW_TRIGGER_OFFERS = 'wipReviewTriggerOffers',
   WIP_SCENE_CLUB = 'wipSceneClub',
-  WIP_SEARCH_IN_VENUE_PAGE = 'wipSearchInVenuePage',
   WIP_SIMPLIFIED_ACTIVATION_18 = 'wipSimplifiedActivation18',
   WIP_SUSPEND_PROFILE = 'wipSuspendProfile',
   WIP_USE_MOVIE_SCREENINGS_ENDPOINT = 'wipUseMovieScreeningsEndpoint',
