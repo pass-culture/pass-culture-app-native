@@ -335,6 +335,7 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
           }
         >
           <View
+            nativeID="_r_1_-search-box"
             style={
               {
                 "flexDirection": "row",
@@ -501,7 +502,7 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
               </View>
             </View>
             <Text
-              nativeID="_r_1_"
+              nativeID="_r_2_"
               style={
                 {
                   "display": "none",
@@ -523,11 +524,13 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
   >
     <View>
       <View
+        nativeID="search-subcategories_r_0_"
         style={
           {
             "marginTop": 24,
           }
         }
+        tabIndex={-1}
       >
         <View>
           <View

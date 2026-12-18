@@ -16,9 +16,15 @@ import { SearchGroupNameEnumv2 } from 'api/gen'
 import { defaultDisabilitiesProperties } from 'features/accessibility/context/AccessibilityFiltersWrapper'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
+import { useHideSuggestionsAndFocus } from 'features/search/helpers/useHideSuggestionsAndFocus'
 import { useNavigateToSearch } from 'features/search/helpers/useNavigateToSearch/useNavigateToSearch'
 import { useSearchSuggestionsAccessibility } from 'features/search/helpers/useSearchSuggestionsAccessibility'
-import { useSearchSuggestionsCombobox } from 'features/search/helpers/useSearchSuggestionsCombobox'
+import {
+  getSearchSuggestionsBackButtonId,
+  getSearchSuggestionsSearchBoxId,
+  useSearchSuggestionsCombobox,
+} from 'features/search/helpers/useSearchSuggestionsCombobox'
+import { useSearchSuggestionsFocusLoop } from 'features/search/helpers/useSearchSuggestionsFocusLoop'
 import { CreateHistoryItem, SearchState, SearchView } from 'features/search/types'
 import { analytics } from 'libs/analytics/provider'
 import Animated, { LinearTransition } from 'libs/react-native-reanimated'
@@ -42,6 +48,8 @@ type Props = UseSearchBoxProps & {
   searchInHistory: (search: string) => void
   accessibleHiddenTitle?: string
   offerCategories?: SearchGroupNameEnumv2[]
+  // Element focused when leaving the suggestions with "Revenir en arrière" (web)
+  contentTargetId?: string
 }
 
 const BOOK_KEYWORD_PATTERN = /\bLIVRES?\b$/i
@@ -53,6 +61,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
   addSearchHistory,
   searchInHistory,
   offerCategories,
+  contentTargetId,
   ...props
 }) => {
   const accessibilityDescribedBy = useId()
@@ -62,6 +71,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
     useSearch()
   const [displayedQuery, setDisplayedQuery] = useState<string>(searchState.query)
   const inputRef = useRef<RNTextInput | null>(null)
+  useSearchSuggestionsFocusLoop({ suggestionsId, isOpen: isFocusOnSuggestions })
   const route = useRoute()
   const { navigateToSearch: navigateToSearchResults } = useNavigateToSearch('SearchResults')
   const { navigateToSearch: navigateToThematicSearch } = useNavigateToSearch('ThematicSearch')
@@ -81,6 +91,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
   } = useSearchSuggestionsCombobox({
     suggestionsId,
     isOpen: isFocusOnSuggestions,
+    isQueryEmpty: displayedQuery === '',
     onOpen: appEnableAutocomplete ? showSuggestions : undefined,
     onClose: hideSuggestions,
   })
@@ -173,11 +184,12 @@ export const SearchBox: React.FunctionComponent<Props> = ({
     pushWithSearch,
   ])
 
+  const hideSuggestionsAndFocusContent = useHideSuggestionsAndFocus(contentTargetId)
   const unfocus = useCallback(() => {
     Keyboard.dismiss()
     setQuery(searchState.query)
-    hideSuggestions()
-  }, [hideSuggestions, searchState.query, setQuery])
+    hideSuggestionsAndFocusContent()
+  }, [hideSuggestionsAndFocusContent, searchState.query, setQuery])
 
   const onSubmitQuery = useCallback(
     (event: NativeSyntheticEvent<TextInputSubmitEditingEventData>) => {
@@ -282,7 +294,8 @@ export const SearchBox: React.FunctionComponent<Props> = ({
     !isDesktopViewport
 
   return (
-    <RowContainer>
+    <RowContainer
+      nativeID={suggestionsId ? getSearchSuggestionsSearchBoxId(suggestionsId) : undefined}>
       {accessibleHiddenTitle ? (
         <HiddenAccessibleText {...setTextSemantic('h1')}>
           {accessibleHiddenTitle}
@@ -291,7 +304,10 @@ export const SearchBox: React.FunctionComponent<Props> = ({
       <SearchInputContainer {...props}>
         <SearchInputA11yContainer>
           {isFocusOnSuggestions ? (
-            <StyledView>
+            <StyledView
+              nativeID={
+                suggestionsId ? getSearchSuggestionsBackButtonId(suggestionsId) : undefined
+              }>
               <Button
                 iconButton
                 variant="tertiary"
