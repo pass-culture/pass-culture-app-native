@@ -9,6 +9,7 @@ import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import { useGoBack } from 'features/navigation/useGoBack'
 import { usePushPermission } from 'features/profile/pages/NotificationSettings/usePushPermission'
 import { SUBSCRIPTION_THEMATIC_ICONS } from 'features/subscription/components/subscriptionThematicIcons'
+import { getValidSubscriptionThemes } from 'features/subscription/helpers/getValidSubscriptionThemes'
 import { mapSubscriptionThemeToName } from 'features/subscription/helpers/mapSubscriptionThemeToName'
 import { NotificationsSettingsModal } from 'features/subscription/NotificationsSettingsModal'
 import { SubscriptionTheme, SUSBCRIPTION_THEMES } from 'features/subscription/types'
@@ -44,11 +45,9 @@ export const OnboardingSubscription = () => {
       : (isPushPermissionGranted && user?.subscriptions?.marketingPush) ||
         user?.subscriptions?.marketingEmail
 
-  const initialSubscribedThemes: SubscriptionTheme[] = (user?.subscriptions?.subscribedThemes ??
-    []) as SubscriptionTheme[]
-
-  const [subscribedThemes, setSubscribedThemes] =
-    useState<SubscriptionTheme[]>(initialSubscribedThemes)
+  const [subscribedThemes, setSubscribedThemes] = useState<SubscriptionTheme[]>(() =>
+    getValidSubscriptionThemes(user?.subscriptions?.subscribedThemes)
+  )
 
   const { mutate: patchProfile, isPending: isUpdatingProfile } = usePatchProfileMutation({
     onSuccess: () => {

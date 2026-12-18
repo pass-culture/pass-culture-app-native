@@ -15,6 +15,7 @@ import {
 } from 'features/profile/pages/NotificationSettings/helpers/hasUserChangedParameters'
 import { usePushPermission } from 'features/profile/pages/NotificationSettings/usePushPermission'
 import { NotificationsSettingsState } from 'features/profile/types'
+import { getValidSubscriptionThemes } from 'features/subscription/helpers/getValidSubscriptionThemes'
 import { mapSubscriptionThemeToName } from 'features/subscription/helpers/mapSubscriptionThemeToName'
 import {
   SubscriptionTheme,
@@ -41,8 +42,7 @@ export const NotificationsSettings = () => {
     ? {
         allowEmails: user?.subscriptions.marketingEmail,
         allowPush: user?.subscriptions.marketingPush,
-        themePreferences:
-          (user?.subscriptions.subscribedThemes as unknown as SubscriptionTheme[]) || [],
+        themePreferences: getValidSubscriptionThemes(user?.subscriptions.subscribedThemes),
       }
     : { allowEmails: false, allowPush: false, themePreferences: [] }
 

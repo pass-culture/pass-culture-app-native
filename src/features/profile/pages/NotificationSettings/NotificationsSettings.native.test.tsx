@@ -4,7 +4,7 @@ import { Linking } from 'react-native'
 import * as API from 'api/api'
 import * as usePushPermission from 'features/profile/pages/NotificationSettings/usePushPermission'
 import { UserProfile } from 'features/share/types'
-import { SubscriptionTheme } from 'features/subscription/types'
+import { SubscriptionTheme, SUSBCRIPTION_THEMES } from 'features/subscription/types'
 import { beneficiaryUser } from 'fixtures/user'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -307,6 +307,97 @@ describe('NotificationsSettings', () => {
       await user.press(saveButton)
 
       expect(toggleEmail).toHaveAccessibilityState({ checked: false })
+    })
+  })
+
+  describe('When the stored themes contain an unknown value', () => {
+    afterEach(() => {
+      mockAuthContextWithUser(userWithoutNotificationsOn, { persist: true })
+    })
+
+    it('should not consider the settings as changed', () => {
+      mockAuthContextWithUser(
+        {
+          ...beneficiaryUser,
+          subscriptions: {
+            marketingEmail: true,
+            marketingPush: false,
+            subscribedThemes: [SubscriptionTheme.CINEMA, 'unknown_theme'],
+          },
+        },
+        { persist: true }
+      )
+      render(reactQueryProviderHOC(<NotificationsSettings />))
+
+      expect(screen.getByText('Enregistrer')).toBeDisabled()
+    })
+
+    it('should save the settings without the unknown value', async () => {
+      mockServer.patchApi<UserProfile>('/v1/profile', {})
+      mockAuthContextWithUser(
+        {
+          ...beneficiaryUser,
+          subscriptions: {
+            marketingEmail: true,
+            marketingPush: false,
+            subscribedThemes: [SubscriptionTheme.CINEMA, 'unknown_theme'],
+          },
+        },
+        { persist: true }
+      )
+      render(reactQueryProviderHOC(<NotificationsSettings />))
+
+      await user.press(screen.getByTestId(NOTIFICATIONS_SWITCH))
+      await user.press(screen.getByText('Enregistrer'))
+
+      expect(patchProfileSpy).toHaveBeenCalledWith({
+        subscriptions: {
+          marketingEmail: true,
+          marketingPush: true,
+          subscribedThemes: [SubscriptionTheme.CINEMA],
+        },
+        origin: 'ProfileNotificationsSettings',
+      })
+      expect(screen.getByText('Tes modifications ont été enregistrées !')).toBeOnTheScreen()
+    })
+
+    it('should send the 6 themes without duplicate when the user follows all themes', async () => {
+      mockServer.patchApi<UserProfile>('/v1/profile', {})
+      mockAuthContextWithUser(
+        {
+          ...beneficiaryUser,
+          subscriptions: {
+            marketingEmail: true,
+            marketingPush: false,
+            subscribedThemes: [
+              SubscriptionTheme.CINEMA,
+              SubscriptionTheme.LECTURE,
+              SubscriptionTheme.MUSIQUE,
+              SubscriptionTheme.SPECTACLES,
+              SubscriptionTheme.ACTIVITES,
+              'unknown_theme',
+            ],
+          },
+        },
+        { persist: true }
+      )
+      render(reactQueryProviderHOC(<NotificationsSettings />))
+
+      const allThemesSwitch = screen.getByTestId(ALL_THEMES_SWITCH)
+
+      expect(allThemesSwitch).toHaveAccessibilityState({ checked: false })
+
+      await user.press(allThemesSwitch)
+      await user.press(screen.getByText('Enregistrer'))
+
+      expect(patchProfileSpy).toHaveBeenCalledWith({
+        subscriptions: {
+          marketingEmail: true,
+          marketingPush: false,
+          subscribedThemes: SUSBCRIPTION_THEMES,
+        },
+        origin: 'ProfileNotificationsSettings',
+      })
     })
   })
 
