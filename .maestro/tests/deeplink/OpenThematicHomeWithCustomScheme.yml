@@ -4,7 +4,10 @@ tags:
 onFlowStart:
   - runScript: ../common/deeplinks/DeepLink.js
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 # Keep the app stopped so that the link starts it cold, like a campaign link: the URL then goes through getInitialURL
 # (BatchPush.getInitialURL on iOS) instead of the `url` event received by a running app
 - runFlow: ../common/lifecycle/StopApp.yml

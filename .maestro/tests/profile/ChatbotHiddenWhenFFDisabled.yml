@@ -13,7 +13,7 @@ onFlowStart:
 - runFlow:
     file: ../common/lifecycle/LaunchApp.yml
     env:
-      FEATURE_FLAGS: '{"enableChatbot": false}'
+      FEATURE_FLAGS: '{"enableChatbot": false, "enableOTP": false}'
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 - runFlow: ../common/navigation/GoToProfileFromTabBar.yml
 
