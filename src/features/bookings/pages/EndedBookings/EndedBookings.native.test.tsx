@@ -54,6 +54,7 @@ const mockIsAvailable = InAppReview.isAvailable as jest.Mock
 const mockRequestInAppReview = InAppReview.RequestInAppReview as jest.Mock
 
 const user = userEvent.setup()
+const reactionButtonLabel = `Ouvrir la modale de réaction pour la réservation ${endedBookingsV2ListSnap.bookings[0].stock.offer.name}`
 
 jest.useFakeTimers()
 
@@ -75,7 +76,7 @@ describe('EndedBookings', () => {
   it('should send reaction from cinema offer', async () => {
     renderEndedBookings()
 
-    await user.press(await screen.findByLabelText('Réagis à ta réservation'))
+    await user.press(await screen.findByLabelText(reactionButtonLabel))
 
     await user.press(await screen.findByText('J’aime'))
     await user.press(screen.getByText('Valider la réaction'))
@@ -91,7 +92,7 @@ describe('EndedBookings', () => {
     })
 
     const submitReaction = async (reactionWording: string) => {
-      await user.press(await screen.findByLabelText('Réagis à ta réservation'))
+      await user.press(await screen.findByLabelText(reactionButtonLabel))
       await user.press(await screen.findByText(reactionWording))
       await user.press(screen.getByText('Valider la réaction'))
     }

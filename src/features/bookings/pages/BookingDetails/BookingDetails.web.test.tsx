@@ -12,8 +12,6 @@ import { bookingsSnapV2 } from 'features/bookings/fixtures'
 import * as ongoingOrEndedBookingAPI from 'features/bookings/queries/useOngoingOrEndedBookingQuery'
 import { Booking } from 'features/bookings/types'
 import { withAsyncErrorBoundary } from 'features/errors/hocs/withAsyncErrorBoundary'
-import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { remoteConfigResponseFixture } from 'libs/firebase/remoteConfig/fixtures/remoteConfigResponse.fixture'
 import * as useRemoteConfigQuery from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
@@ -48,6 +46,15 @@ describe('BookingDetails', () => {
   })
 
   describe('BookingDetails', () => {
+    let ongoingBookingV2: BookingResponse = bookingsSnapV2.ongoingBookings[0]
+
+    beforeEach(() => {
+      ongoingBookingV2 = bookingsSnapV2.ongoingBookings[0]
+
+      mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', subcategoriesDataTest)
+      mockUseNetInfoContext.mockReturnValue({ isConnected: true })
+    })
+
     it('should not have basic accessibility issues', async () => {
       const { container } = renderBookingDetails(bookingsSnapV2.ongoingBookings[0])
 
@@ -58,138 +65,113 @@ describe('BookingDetails', () => {
       })
     })
 
-    describe('when FF WIP_NEW_BOOKINGS_ENDED_ONGOING is on', () => {
-      let ongoingBookingV2: BookingResponse = bookingsSnapV2.ongoingBookings[0]
+    it('should display organizer contact when there is a organizer contact', () => {
+      renderBookingDetailsWithBookingById({
+        booking: {
+          ...ongoingBookingV2,
+          stock: {
+            ...ongoingBookingV2.stock,
+            offer: { ...ongoingBookingV2.stock.offer, bookingContact: 'toto@monemail.com' },
+          },
+          ticket: {
+            ...ongoingBookingV2.ticket,
+            display: TicketDisplayEnum.no_ticket,
+            withdrawal: {
+              type: WithdrawalTypeEnum.no_ticket,
+            },
+          },
+        },
 
-      beforeEach(() => {
-        ongoingBookingV2 = bookingsSnapV2.ongoingBookings[0]
-
-        mockServer.getApi<SubcategoriesResponseModelv2>(
-          '/v1/subcategories/v2',
-          subcategoriesDataTest
-        )
-        mockUseNetInfoContext.mockReturnValue({ isConnected: true })
-        setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_BOOKINGS_ENDED_ONGOING])
+        isDesktopViewport: true,
       })
 
-      it('should not have basic accessibility issues', async () => {
-        const { container } = renderBookingDetailsWithBookingById({ booking: ongoingBookingV2 })
+      expect(screen.getByText('toto@monemail.com')).toBeInTheDocument()
+    })
 
-        await act(async () => {
-          const results = await checkAccessibilityFor(container)
+    it('should display details section when there is a withdrawal detail', () => {
+      renderBookingDetailsWithBookingById({
+        booking: {
+          ...ongoingBookingV2,
+          ticket: {
+            ...ongoingBookingV2.ticket,
+            withdrawal: {
+              details: 'Il faudra se présenter 42 minutes avant la représentation au gichet.',
+            },
+          },
+        },
+        isDesktopViewport: true,
+      })
 
-          expect(results).toHaveNoViolations()
+      expect(
+        screen.getByText('Il faudra se présenter 42 minutes avant la représentation au gichet.')
+      ).toBeInTheDocument()
+    })
+
+    it.each`
+      isDesktopViewport | expectedComponent
+      ${true}           | ${'booking_details_desktop'}
+      ${false}          | ${'booking_details_mobile'}
+    `(
+      'should display $expectedComponent when isDesktopViewport is $isDesktopViewport',
+      ({ isDesktopViewport, expectedComponent }) => {
+        renderBookingDetailsWithBookingById({
+          booking: ongoingBookingV2,
+          isDesktopViewport,
         })
-      })
 
-      it('should display organizer contact when there is a organizer contact', async () => {
+        expect(screen.getByTestId(expectedComponent)).toBeInTheDocument()
+      }
+    )
+
+    it.each`
+      isDesktopViewport
+      ${true}
+      ${false}
+    `(
+      'should not render error message when booking is no ticket and isDesktopViewport is $isDesktopViewport',
+      async ({ isDesktopViewport }) => {
         renderBookingDetailsWithBookingById({
           booking: {
             ...ongoingBookingV2,
-            stock: {
-              ...ongoingBookingV2.stock,
-              offer: { ...ongoingBookingV2.stock.offer, bookingContact: 'toto@monemail.com' },
-            },
             ticket: {
-              ...ongoingBookingV2.ticket,
-              display: TicketDisplayEnum.no_ticket,
+              voucher: null,
+              token: null,
               withdrawal: {
+                details: null,
                 type: WithdrawalTypeEnum.no_ticket,
+                delay: null,
               },
+              activationCode: null,
+              externalBooking: null,
+              display: TicketDisplayEnum.no_ticket,
             },
           },
-
-          isDesktopViewport: true,
+          isDesktopViewport,
         })
+        await screen.findByTestId('withdrawal-info-no-ticket')
 
-        expect(screen.getByText('toto@monemail.com')).toBeInTheDocument()
-      })
-
-      it('should display details section when there is a withdrawal detail', async () => {
-        renderBookingDetailsWithBookingById({
-          booking: {
-            ...ongoingBookingV2,
-            ticket: {
-              ...ongoingBookingV2.ticket,
-              withdrawal: {
-                details: 'Il faudra se présenter 42 minutes avant la représentation au gichet.',
-              },
-            },
-          },
-          isDesktopViewport: true,
+        await waitFor(() => {
+          expect(
+            screen.queryByText('Tu n’as pas le droit de céder ou de revendre ton billet.')
+          ).not.toBeInTheDocument()
         })
+      }
+    )
+
+    it.each`
+      isDesktopViewport
+      ${true}
+      ${false}
+    `(
+      'should render error message when booking is ticket and isDesktopViewport is $isDesktopViewport',
+      ({ isDesktopViewport }) => {
+        renderBookingDetailsWithBookingById({ booking: ongoingBookingV2, isDesktopViewport })
 
         expect(
-          screen.getByText('Il faudra se présenter 42 minutes avant la représentation au gichet.')
+          screen.getByText('Tu n’as pas le droit de céder ou de revendre ton billet.')
         ).toBeInTheDocument()
-      })
-
-      it.each`
-        isDesktopViewport | expectedComponent
-        ${true}           | ${'booking_details_desktop'}
-        ${false}          | ${'booking_details_mobile'}
-      `(
-        'should display $expectedComponent when isDesktopViewport is $isDesktopViewport',
-        async ({ isDesktopViewport, expectedComponent }) => {
-          renderBookingDetailsWithBookingById({
-            booking: ongoingBookingV2,
-            isDesktopViewport,
-          })
-
-          expect(screen.getByTestId(expectedComponent)).toBeInTheDocument()
-        }
-      )
-
-      it.each`
-        isDesktopViewport
-        ${true}
-        ${false}
-      `(
-        'should not render error message when booking is no ticket and isDesktopViewport is $isDesktopViewport',
-        async ({ isDesktopViewport }) => {
-          renderBookingDetailsWithBookingById({
-            booking: {
-              ...ongoingBookingV2,
-              ticket: {
-                voucher: null,
-                token: null,
-                withdrawal: {
-                  details: null,
-                  type: WithdrawalTypeEnum.no_ticket,
-                  delay: null,
-                },
-                activationCode: null,
-                externalBooking: null,
-                display: TicketDisplayEnum.no_ticket,
-              },
-            },
-            isDesktopViewport,
-          })
-          await screen.findByTestId('withdrawal-info-no-ticket')
-
-          await waitFor(() => {
-            expect(
-              screen.queryByText('Tu n’as pas le droit de céder ou de revendre ton billet.')
-            ).not.toBeInTheDocument()
-          })
-        }
-      )
-
-      it.each`
-        isDesktopViewport
-        ${true}
-        ${false}
-      `(
-        'should render error message when booking is ticket and isDesktopViewport is $isDesktopViewport',
-        async ({ isDesktopViewport }) => {
-          renderBookingDetailsWithBookingById({ booking: ongoingBookingV2, isDesktopViewport })
-
-          expect(
-            screen.getByText('Tu n’as pas le droit de céder ou de revendre ton billet.')
-          ).toBeInTheDocument()
-        }
-      )
-    })
+      }
+    )
   })
 })
 

@@ -5,27 +5,17 @@ import styled from 'styled-components/native'
 
 import { PostReactionRequest, ReactionTypeEnum } from 'api/gen'
 import { OnGoingBookingsList } from 'features/bookings/components/OnGoingBookingsList'
-import {
-  BookingsTab,
-  mapBookingsStatusToActiveTab,
-  mapBookingsToActiveTab,
-} from 'features/bookings/enum'
+import { BookingsTab, mapBookingsStatusToActiveTab } from 'features/bookings/enum'
 import { createBookingsLabels } from 'features/bookings/helpers/createBookingsLabels'
-import { convertBookingsResponseV2 } from 'features/bookings/helpers/v2/convertBookingsResponseV2'
 import { EndedBookings } from 'features/bookings/pages/EndedBookings/EndedBookings'
 import { convertBookingsListResponseV2DatesToTimezone } from 'features/bookings/queries/selectors/convertBookingsDatesToTimezone'
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { useAvailableReactionQuery } from 'features/reactions/queries/useAvailableReactionQuery'
 import { useReactionMutation } from 'features/reactions/queries/useReactionMutation'
 import { TabLayout } from 'features/venue/components/TabLayout/TabLayout'
-import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { BatchEvent, BatchProfile } from 'libs/react-native-batch'
 import { storage } from 'libs/storage'
-import {
-  useBookingsByStatusQuery,
-  useBookingsV2WithConvertedTimezoneQuery,
-} from 'queries/bookings/useBookingsQuery'
+import { useBookingsByStatusQuery } from 'queries/bookings/useBookingsQuery'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { PageHeader } from 'ui/components/headers/PageHeader'
 
@@ -48,22 +38,12 @@ export const Bookings = () => {
   const [activeTab, setActiveTab] = useState<BookingsTab>(params?.activeTab ?? BookingsTab.CURRENT)
   const [previousTab, setPreviousTab] = useState(activeTab)
 
-  const enableNewBookings = useFeatureFlag(RemoteStoreFeatureFlags.WIP_NEW_BOOKINGS_ENDED_ONGOING)
-
   const useBookingsByStatus = () =>
     useBookingsByStatusQuery(mapBookingsStatusToActiveTab[activeTab], {
       select: convertBookingsListResponseV2DatesToTimezone,
     })
 
-  const useBookingsV2 = () =>
-    useBookingsV2WithConvertedTimezoneQuery(
-      convertBookingsResponseV2,
-      mapBookingsToActiveTab[activeTab]
-    )
-
-  const useActiveBookingsQuery = enableNewBookings ? useBookingsByStatus : useBookingsV2
-
-  const { data: bookings } = useActiveBookingsQuery()
+  const { data: bookings } = useBookingsByStatus()
 
   const { mutateAsync: addReaction, isPending } = useReactionMutation()
   const { bookings: endedBookings = [] } = bookings ?? {}
@@ -106,8 +86,8 @@ export const Bookings = () => {
   )
 
   const tabPanels = {
-    [BookingsTab.CURRENT]: <OnGoingBookingsList useOngoingBookingsQuery={useActiveBookingsQuery} />,
-    [BookingsTab.COMPLETED]: <EndedBookings useEndedBookingsQuery={useActiveBookingsQuery} />,
+    [BookingsTab.CURRENT]: <OnGoingBookingsList useOngoingBookingsQuery={useBookingsByStatus} />,
+    [BookingsTab.COMPLETED]: <EndedBookings useEndedBookingsQuery={useBookingsByStatus} />,
   }
 
   const shouldDisplayChip = numberOfReactableBookings > 0
@@ -131,10 +111,7 @@ export const Bookings = () => {
             chip: shouldDisplayChip ? { label: fullCountLabel, accessibilityLabel } : undefined,
           },
         ]}
-        onTabChange={(key) => {
-          if (activeTab === BookingsTab.COMPLETED) void updateReactions()
-          setActiveTab(key)
-        }}
+        onTabChange={setActiveTab}
       />
     </Container>
   )

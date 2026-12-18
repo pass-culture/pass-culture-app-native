@@ -36,7 +36,6 @@ import { DefaultThemeIllustration } from 'ui/svg/icons/darkTheme/DefaultThemeIll
 import { SystemThemeIllustration } from 'ui/svg/icons/darkTheme/SystemThemeIllustration'
 import { Diagram } from 'ui/svg/icons/Diagram'
 import { Digital } from 'ui/svg/icons/Digital'
-import { Duo } from 'ui/svg/icons/Duo'
 import { Duplicate } from 'ui/svg/icons/Duplicate'
 import { Earth } from 'ui/svg/icons/Earth'
 import { EditPen } from 'ui/svg/icons/EditPen'
@@ -82,7 +81,6 @@ import { Map } from 'ui/svg/icons/Map'
 import { MapPin } from 'ui/svg/icons/MapPin'
 import { NoId } from 'ui/svg/icons/NoId'
 import { NoPhone } from 'ui/svg/icons/NoPhone'
-import { OfferEvent } from 'ui/svg/icons/OfferEvent'
 import { Offers } from 'ui/svg/icons/Offers'
 import { OrderPrice } from 'ui/svg/icons/OrderPrice'
 import { Parameters } from 'ui/svg/icons/Parameters'
@@ -190,7 +188,6 @@ export const SecondaryAndBiggerIcons = {
   Confirmation,
   Connect,
   Diagram,
-  Duo,
   Earth,
   EmailIcon,
   Error,
@@ -222,7 +219,6 @@ export const SecondaryAndBiggerIcons = {
   MapPin,
   NoId,
   NoPhone,
-  OfferEvent,
   Offers,
   OrderPrice,
   PlainMore,
