@@ -51,6 +51,10 @@ const variantConfig: Variants<typeof OneTimePasswordInput> = [
     props: { ...baseProps, size: 'small' },
   },
   {
+    label: 'OneTimePasswordInput Regular',
+    props: { ...baseProps, size: 'regular' },
+  },
+  {
     label: 'OneTimePasswordInput Tall',
     props: { ...baseProps, size: 'tall' },
   },
@@ -63,8 +67,12 @@ const variantConfig: Variants<typeof OneTimePasswordInput> = [
     props: { ...baseProps, requiredIndicator: 'symbol' },
   },
   {
-    label: 'OneTimePasswordInput with error',
-    props: { ...baseProps, errorMessage: 'Le code renseigné est incorrect' },
+    label: 'OneTimePasswordInput with code error',
+    props: { ...baseProps, code: ['1', 'A', '3', '4', 'B', '6'] },
+  },
+  {
+    label: 'OneTimePasswordInput with customError',
+    props: { ...baseProps, errorMessage: 'Erreur customisée' },
   },
   {
     label: 'OneTimePasswordInput Disabled',
