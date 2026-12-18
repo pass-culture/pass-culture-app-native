@@ -2,7 +2,7 @@ import { defineConfig, loadEnv, transformWithOxc } from 'vite'
 import { createHtmlPlugin } from 'vite-plugin-html'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { whiteListEnv } from './whiteListEnv'
-import { execSync } from 'child_process'
+import { execFileSync } from 'child_process'
 import { analyzer } from 'vite-bundle-analyzer'
 
 // Avoid tsc errors, will be corrected after upgrading typescript to 5.6
@@ -23,15 +23,15 @@ const libsThatHaveJSFilesContainingJSX = [
 
 const packageJson = require('./package.json')
 
-const getGitInfo = (command) => {
+const getGitInfo = (args) => {
   try {
-    return execSync(command).toString().trim()
+    return execFileSync('git', args).toString().trim()
   } catch {
     return 'unknown'
   }
 }
 
-const commitHash = getGitInfo('git rev-parse --short HEAD')
+const commitHash = getGitInfo(['rev-parse', '--short', 'HEAD'])
 
 export default ({ mode }) => {
   const isDevMode = mode === 'development'
