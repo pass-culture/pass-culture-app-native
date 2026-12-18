@@ -32,6 +32,7 @@ export const ChangeAddress = () => {
     selectedAddress,
     hasError,
     buttonWording,
+    accessibilityLabelButton,
   } = useSubmitChangeAddress()
 
   const errorMessage =
@@ -91,7 +92,7 @@ export const ChangeAddress = () => {
       fixedBottomChildren={
         <Button
           type="submit"
-          accessibilityLabel="Continuer vers le récapitulatif"
+          accessibilityLabel={accessibilityLabelButton}
           onPress={handleSubmit(onSubmit)}
           wording={buttonWording}
           disabled={!isValid}

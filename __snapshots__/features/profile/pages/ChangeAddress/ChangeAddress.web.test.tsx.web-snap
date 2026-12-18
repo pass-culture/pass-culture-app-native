@@ -298,9 +298,9 @@ exports[`ChangeAddress should render correctly 1`] = `
             class="css-view-g5y9jx r-backgroundColor-14lw9ot r-bottom-1p0dtai r-left-1d2f490 r-paddingBottom-qn3fzs r-paddingInline-cxgwc0 r-paddingTop-ttdzmv r-position-u8s1d r-right-zchlnj"
           >
             <button
-              aria-label="Continuer vers le récapitulatif"
+              aria-label="Valider l'adresse"
               class="c8"
-              data-testid="Continuer vers le récapitulatif"
+              data-testid="Valider l'adresse"
               disabled=""
               type="submit"
             >

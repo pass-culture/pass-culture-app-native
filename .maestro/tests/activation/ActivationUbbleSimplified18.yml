@@ -1,0 +1,39 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - activation
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'UBBLE'
+        step: 'BENEFICIARY'
+        birth_date: '2008-12-07'
+        date_created: '2025-12-07'
+---
+- runFlow:
+    file: ../common/helpers/SetActivationSimplified18.yml
+
+- runFlow:
+    when:
+      visible: 'Je déclare que l’ensemble des informations ci-dessus sont correctes. - obligatoire'
+    commands:
+      - tapOn: 'Je déclare que l’ensemble des informations ci-dessus sont correctes. - obligatoire'
+
+- tapOn: 'Valider mon adresse'
+
+- assertVisible: '150 € viennent d’être crédités sur ton compte pass Culture'
+
+- tapOn: "J'en profite"
+
+- runFlow:
+    when:
+      visible: 'Fermer la modale' # Pop up "Fais tourner le bon plan"
+    commands:
+      - tapOn: 'Fermer la modale' # Pop up "Fais tourner le bon plan"
+
+- assertVisible: '.*200 €.*'
+
+- assertVisible: 'Profite de ton crédit jusqu’au'
+
+- runFlow: ../common/lifecycle/StopApp.yml
