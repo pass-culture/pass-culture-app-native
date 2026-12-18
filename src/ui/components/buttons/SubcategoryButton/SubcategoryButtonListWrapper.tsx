@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import { useTheme } from 'styled-components/native'
 
 import { ThematicSearchCategories } from 'features/navigation/navigators/SearchStackNavigator/types'
+import { HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS } from 'features/search/constants'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { useNativeCategories } from 'features/search/helpers/categoriesHelpers/categoriesHelpers'
 import { analytics } from 'libs/analytics/provider'
@@ -18,6 +19,16 @@ type Props = {
 }
 
 export const SubcategoryButtonListWrapper: React.FC<Props> = ({ offerCategory, title }) => {
+  const isSubcategoryBlockHidden = useFeatureFlag(
+    HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS[offerCategory]
+  )
+
+  if (isSubcategoryBlockHidden) return null
+
+  return <SubcategoryButtonListContent offerCategory={offerCategory} title={title} />
+}
+
+const SubcategoryButtonListContent: React.FC<Props> = ({ offerCategory, title }) => {
   const { data: subcategories = PLACEHOLDER_DATA } = useSubcategoriesQuery()
   const { searchState, dispatch } = useSearch()
   const { designSystem } = useTheme()
