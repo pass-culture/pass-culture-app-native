@@ -13,8 +13,8 @@ import {
   endedBookingsV2ListSnap,
   ongoingBookingsV2ListSnap,
 } from 'features/bookings/fixtures/bookingsSnap'
+import { convertBookingsResponseV2 } from 'features/bookings/fixtures/convertBookingsResponseV2'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import * as useNetInfoContextDefault from 'libs/network/NetInfoWrapper'
 import { BatchEvent, BatchProfile } from 'libs/react-native-batch'
 import { storage } from 'libs/storage'
@@ -63,8 +63,8 @@ describe('Bookings', () => {
   )
 
   beforeEach(() => {
-    storage.clear('has_seen_booking_page')
-    mockServer.getApi<BookingsResponseV2>('/v2/bookings', bookingsSnapV2)
+    void storage.clear('has_seen_booking_page')
+    mockBookingsByStatus(bookingsSnapV2)
     mockUseNetInfoContext.mockReturnValue({ isConnected: true, isInternetReachable: true })
     mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', subcategoriesDataTest)
     setFeatureFlags()
@@ -101,7 +101,7 @@ describe('Bookings', () => {
   })
 
   it('should display the empty bookings dedicated view', async () => {
-    mockServer.getApi('/v2/bookings', emptyBookingsSnapV2)
+    mockBookingsByStatus(emptyBookingsSnapV2)
 
     renderBookings()
 
@@ -168,7 +168,7 @@ describe('Bookings', () => {
   })
 
   it('should not display a chip when there are not bookings without user reaction', async () => {
-    mockServer.getApi<BookingsResponseV2>('/v2/bookings', {
+    mockBookingsByStatus({
       ...bookingsSnapV2,
       endedBookings: [{ ...bookingsSnapV2.endedBookings[1], userReaction: ReactionTypeEnum.LIKE }],
     })
@@ -182,13 +182,12 @@ describe('Bookings', () => {
 
   describe('with bookings api that returns bookings by status ongoing | ended', () => {
     beforeEach(() => {
-      setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_BOOKINGS_ENDED_ONGOING])
       mockServer.getApi<BookingsListResponseV2>('/v2/bookings/ongoing', ongoingBookingsV2ListSnap)
       mockServer.getApi<BookingsListResponseV2>('/v2/bookings/ended', endedBookingsV2ListSnap)
     })
 
     it('should display ongoing bookings', async () => {
-      const offerName = ongoingBookingsV2ListSnap.bookings[0]?.stock.offer.name
+      const offerName = ongoingBookingsV2ListSnap.bookings[0].stock.offer.name
 
       renderBookings()
 
@@ -198,7 +197,7 @@ describe('Bookings', () => {
     })
 
     it('should display ended bookings', async () => {
-      const offerName = endedBookingsV2ListSnap.bookings[0]?.stock.offer.name
+      const offerName = endedBookingsV2ListSnap.bookings[0].stock.offer.name
 
       renderBookings()
 
@@ -211,4 +210,15 @@ describe('Bookings', () => {
 
 const renderBookings = () => {
   return render(reactQueryProviderHOC(<Bookings />))
+}
+
+const mockBookingsByStatus = (bookings: BookingsResponseV2) => {
+  mockServer.getApi<BookingsListResponseV2>(
+    '/v2/bookings/ongoing',
+    convertBookingsResponseV2(bookings, 'ongoingBookings')
+  )
+  mockServer.getApi<BookingsListResponseV2>(
+    '/v2/bookings/ended',
+    convertBookingsResponseV2(bookings, 'endedBookings')
+  )
 }
