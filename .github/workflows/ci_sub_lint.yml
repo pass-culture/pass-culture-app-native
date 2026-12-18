@@ -45,4 +45,11 @@ jobs:
           persist-credentials: false
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag -- local action of this repository, not a third-party tag
       - uses: $/.github/actions/setup-node-yarn
+      - name: Cache ESLint
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+        with:
+          path: .eslintcache
+          key: v1-eslint-cache-${{ runner.os }}-${{ hashFiles('**/yarn.lock', 'eslint.config.js', 'eslint-*.js', 'eslint-custom-rules/**', 'tsconfig.json', '.prettierrc', '.prettierignore') }}-${{ github.sha }}
+          restore-keys: |
+            v1-eslint-cache-${{ runner.os }}-${{ hashFiles('**/yarn.lock', 'eslint.config.js', 'eslint-*.js', 'eslint-custom-rules/**', 'tsconfig.json', '.prettierrc', '.prettierignore') }}-
       - run: yarn test:lint
