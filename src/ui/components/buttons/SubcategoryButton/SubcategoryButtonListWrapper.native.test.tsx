@@ -22,6 +22,7 @@ jest.mock('features/search/context/SearchWrapper', () => ({
 }))
 
 jest.mock('libs/firebase/analytics/analytics')
+jest.mock('queries/subcategories/useSubcategoriesQuery')
 
 const user = userEvent.setup()
 jest.useFakeTimers()
@@ -101,8 +102,6 @@ describe('<SubcategoryButtonListWrapper/>', () => {
 
   it('should update searchState with correct params', async () => {
     await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
-
-    await screen.findByText('Romans et littérature')
 
     await user.press(await screen.findByText('Mangas'))
 
