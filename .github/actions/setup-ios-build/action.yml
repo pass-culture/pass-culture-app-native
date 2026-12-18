@@ -1,21 +1,12 @@
 name: Set up the iOS build
-description: Authenticate to GCP and install the iOS toolchain, pods, signing key and service files of an environment. Requires actions/checkout and setup-node-yarn to run first.
+description: Install the iOS toolchain, pods, signing key and service files of an environment. Requires actions/checkout, setup-node-yarn and GCP authentication to run first.
 
 inputs:
   environment:
     description: Target environment, for example preview or production
     required: true
-  workload-identity-provider:
-    description: GCP workload identity provider
-    required: true
-  service-account:
-    description: GCP service account used to read the secrets and deploy
-    required: true
 
 outputs:
-  credentials-file-path:
-    description: Path of the GCP credentials file
-    value: ${{ steps.openid-auth.outputs.credentials_file_path }}
   fastlane-apple-application-specific-password:
     description: Apple application specific password used by fastlane
     value: ${{ steps.secrets.outputs.FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD }}
@@ -60,13 +51,6 @@ runs:
     - name: Install cocoapods
       shell: bash
       run: cd ios/ && bundle exec pod install
-    - name: Authentification to Google
-      id: openid-auth
-      uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
-      with:
-        create_credentials_file: true
-        workload_identity_provider: ${{ inputs.workload-identity-provider }}
-        service_account: ${{ inputs.service-account }}
     - name: Get Secret from Secret Manager
       id: 'secrets'
       uses: 'google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262' #v3.0.0

@@ -62,13 +62,18 @@ jobs:
           github_app_id: ${{ secrets.github_app_id }}
           github_app_private_key: ${{ secrets.github_app_private_key }}
       - uses: $/.github/actions/setup-node-yarn
+      - name: Authentification to Google
+        id: openid-auth
+        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
+        with:
+          create_credentials_file: true
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service_account: ${{ vars.NATIVE_DEPLOYER_SERVICE_ACCOUNT }}
       - name: Set up the iOS build
         id: setup
         uses: $/.github/actions/setup-ios-build
         with:
           environment: preview
-          workload-identity-provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
-          service-account: ${{ vars.NATIVE_DEPLOYER_SERVICE_ACCOUNT }}
       - name: Embed preview fingerprint hash
         env:
           FINGERPRINT_HASH: ${{ needs.preview_prepare.outputs.fingerprint_hash }}
@@ -82,12 +87,12 @@ jobs:
           MATCH_PASSWORD: ${{ steps.setup.outputs.match-password }}
           MATCH_USERNAME: ${{ steps.setup.outputs.match-username }}
           MATCH_GIT_URL: ${{ steps.setup.outputs.match-git-url }}
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.setup.outputs.credentials-file-path }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
         run: |
           bundle exec fastlane ios deploy firebase_token:"${GOOGLE_APPLICATION_CREDENTIALS}" --env preview --verbose
       - name: Publish preview fingerprint
         env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.setup.outputs.credentials-file-path }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
           COMMIT_SHA: ${{ github.sha }}
           TESTING_URI: ${{ steps.deploy.outputs.testing_uri }}
         run: |

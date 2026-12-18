@@ -48,19 +48,23 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-node-yarn
+      - name: Authentification to Google
+        id: openid-auth
+        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
+        with:
+          create_credentials_file: true
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
+          service_account: ${{ vars.NATIVE_DEPLOYER_SERVICE_ACCOUNT }}
       - name: Set up the Android build
-        id: setup
         uses: $/.github/actions/setup-android-build
         with:
           environment: ${{ inputs.ENV }}
-          workload-identity-provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
-          service-account: ${{ vars.NATIVE_DEPLOYER_SERVICE_ACCOUNT }}
       - name: Deploy hard android for ${{ inputs.ENV }}
         id: deploy
         env:
           LC_ALL: en_US.UTF-8
           LANG: en_US.UTF-8
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.setup.outputs.credentials-file-path }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.openid-auth.outputs.credentials_file_path }}
           ENV: ${{ inputs.ENV }}
         run: |
           if [ "${ENV}" != "production" ]; then
