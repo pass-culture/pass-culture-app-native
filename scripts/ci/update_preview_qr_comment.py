@@ -62,9 +62,13 @@ def qr_code(payload, alt):
     return image(f"https://quickchart.io/qr?{query}", alt, 180)
 
 
-def deeplink(platform, download_url):
-    query = urlencode({"platform": platform, "downloadUrl": download_url})
-    return f"passculturepreview://preview-install?{query}"
+def deeplink(platform, download_url, channel="", fingerprint=""):
+    params = {"platform": platform, "downloadUrl": download_url}
+    if channel:
+        params["channel"] = channel
+    if fingerprint:
+        params["fingerprint"] = fingerprint
+    return f"passculturepreview://preview-install?{urlencode(params)}"
 
 
 def table_row(contents, valign="middle", height=None):
@@ -92,7 +96,10 @@ def render_platform(platform, build):
     if status == "ready" and platform == "web":
         return qr_code(url, f"QR {label}"), f'<a href="{url}">Ouvrir la preview ({label})</a>'
     if status == "ready":
-        qr = qr_code(deeplink(platform, url), f"QR {label}")
+        qr = qr_code(
+            deeplink(platform, url, build.get("channel", ""), build.get("fingerprint", "")),
+            f"QR {label}",
+        )
         return qr, f'<a href="{url}">Lien App Distribution ({label})</a>'
     if status == "failed":
         return "&nbsp;", f"❌ Build {label} échoué"
@@ -160,7 +167,14 @@ def main():
     if platform:
         run_url = "{GITHUB_SERVER_URL}/{GITHUB_REPOSITORY}/actions/runs/{GITHUB_RUN_ID}".format(**env)
         urls = {"building": run_url, "ready": download_url, "failed": ""}
-        state[platform] = {"status": status, "url": urls[status]}
+        entry = {"status": status, "url": urls[status]}
+        if status == "ready" and platform in ("ios", "android"):
+            channel, fingerprint = env.get("PREVIEW_CHANNEL", ""), env.get("FINGERPRINT", "")
+            if not channel or not fingerprint:
+                raise SystemExit("PREVIEW_CHANNEL and FINGERPRINT are required when STATUS is ready")
+            entry["channel"] = channel
+            entry["fingerprint"] = fingerprint
+        state[platform] = entry
 
     labels = {label["name"] for label in github("GET", f"issues/{pr_number}/labels?per_page=100")}
     for name, build in state.items():

@@ -15,6 +15,14 @@ on:
         description: 'Where to get the build, required when status is ready'
         type: string
         default: ''
+      channel:
+        description: 'Hot updater channel, required when a native build is ready'
+        type: string
+        default: ''
+      fingerprint:
+        description: 'Native fingerprint hash, required when a native build is ready'
+        type: string
+        default: ''
 
 permissions: {}
 
@@ -40,4 +48,6 @@ jobs:
           PLATFORM: ${{ inputs.platform }}
           STATUS: ${{ inputs.status }}
           DOWNLOAD_URL: ${{ inputs.download_url }}
+          PREVIEW_CHANNEL: ${{ inputs.channel }}
+          FINGERPRINT: ${{ inputs.fingerprint }}
         run: python3 scripts/ci/update_preview_qr_comment.py
