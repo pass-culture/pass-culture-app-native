@@ -90,7 +90,7 @@ export const OneTimePasswordInput = ({
       <InputsContainer gap={2}>
         {characters.map((character, index) => (
           <OneTimePasswordDigitInput
-            key={index} // Safe to use index as key: inputs are fixed and never reordered
+            key={index} //NOSONAR(typescript:S6479) Inputs are fixed and never reordered
             nativeID={`${inputId}-${index}`}
             accessibilityLabel={`${label} - caractère ${index + 1} sur ${numberOfInputs}`}
             character={character}
