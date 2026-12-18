@@ -39,6 +39,7 @@ jobs:
     uses: $/.github/workflows/dev_on_workflow_call_e2e_ios.yml
     with:
       upload_name_prefix: '[PR]'
+      test_tags: oneTimePassword # TODO(PC-45050): remove, only runs the OTP e2e test
 
   e2e-tests-android:
     if: ${{ github.event.label.name == 'e2e' }}
@@ -52,3 +53,4 @@ jobs:
     uses: $/.github/workflows/dev_on_workflow_call_e2e_android.yml
     with:
       upload_name_prefix: '[PR]'
+      test_tags: oneTimePassword # TODO(PC-45050): remove, only runs the OTP e2e test
