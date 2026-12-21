@@ -24,17 +24,22 @@ describe('useRemoteConfigQuery', () => {
       wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
 
-    await waitFor(() => expect(result.current.data).toEqual(DEFAULT_REMOTE_CONFIG))
+    await waitFor(() => expect(result.current.isError).toBe(true))
+
+    expect(result.current.data).toEqual(DEFAULT_REMOTE_CONFIG)
   })
 
-  it('should capture Sentry exception when there is an error', async () => {
+  it('should not capture Sentry exception when there is an error', async () => {
     const error = new Error('Network error')
     mockRefresh.mockRejectedValueOnce(error)
 
-    renderHook(() => useRemoteConfigQuery(), {
+    const { result } = renderHook(() => useRemoteConfigQuery(), {
       wrapper: ({ children }) => reactQueryProviderHOC(children),
     })
 
-    await waitFor(async () => expect(eventMonitoring.captureException).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(result.current.isError).toBe(true))
+
+    expect(result.current.error?.cause).toBe(error)
+    expect(eventMonitoring.captureException).not.toHaveBeenCalled()
   })
 })

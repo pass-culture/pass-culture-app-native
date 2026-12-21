@@ -86,7 +86,31 @@ describe('useHomeRecommendedIdsQuery', () => {
     })
   })
 
-  it('should not capture an exception with the error message "Network request failed" when fetch call fails', async () => {
+  it('should not capture an exception when fetch call fails because of the network', async () => {
+    mockServer.postApi<EmptyResponse>('/v1/recommendation/playlist', {
+      responseOptions: { statusCode: 'network-error' },
+    })
+
+    const { result } = renderHook(
+      () =>
+        useHomeRecommendedIdsQuery({
+          playlistRequestBody: {},
+          playlistRequestQuery: {},
+          userId: 1,
+          shouldFetch: true,
+        }),
+      {
+        wrapper: ({ children }) => reactQueryProviderHOC(children),
+      }
+    )
+
+    await waitFor(() => expect(result.current.isFetched).toBe(true))
+
+    expect(result.current.data?.playlistRecommendedOffers).toEqual([])
+    expect(eventMonitoring.captureException).not.toHaveBeenCalled()
+  })
+
+  it('should capture an exception with the error message when fetch call fails', async () => {
     jest
       .spyOn(api, 'postNativeV1RecommendationPlaylist')
       .mockRejectedValueOnce(new Error('Network request failed'))
@@ -104,42 +128,17 @@ describe('useHomeRecommendedIdsQuery', () => {
       }
     )
 
-    await waitFor(async () => expect(result.current.isFetched).toEqual(false))
-
-    await waitFor(() => {
-      expect(eventMonitoring.captureException).not.toHaveBeenCalled()
-    })
-  })
-
-  it('should capture an exception with the error message when fetch call fails', async () => {
-    jest
-      .spyOn(api, 'postNativeV1RecommendationPlaylist')
-      .mockRejectedValueOnce(new Error('This is an error'))
-
-    const { result } = renderHook(
-      () =>
-        useHomeRecommendedIdsQuery({
-          playlistRequestBody: {},
-          playlistRequestQuery: {},
-          userId: 1,
-          shouldFetch: true,
-        }),
-      {
-        wrapper: ({ children }) => reactQueryProviderHOC(children),
-      }
-    )
-
-    await waitFor(async () => expect(result.current.isFetched).toEqual(false))
+    await waitFor(() => expect(result.current.isFetched).toBe(true))
 
     await waitFor(() => {
       expect(eventMonitoring.captureException).toHaveBeenCalledWith(
-        new Error('Error This is an error with recommendation endpoint'),
+        new Error('Error Network request failed with recommendation endpoint'),
         {
           extra: {
             playlistRequestBody: '{}',
             playlistRequestQuery: '{}',
             statusCode: 'unknown',
-            errorMessage: 'This is an error',
+            errorMessage: 'Network request failed',
           },
         }
       )
@@ -170,11 +169,9 @@ describe('useHomeRecommendedIdsQuery', () => {
           wrapper: ({ children }) => reactQueryProviderHOC(children),
         }
       )
-      await waitFor(async () => expect(result.current.isFetched).toEqual(false))
+      await waitFor(() => expect(result.current.isFetched).toBe(true))
 
-      await waitFor(() => {
-        expect(eventMonitoring.captureException).not.toHaveBeenCalled()
-      })
+      expect(eventMonitoring.captureException).not.toHaveBeenCalled()
     }
   )
 

@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { eventMonitoring } from 'libs/monitoring/services'
 import { QueryKeys } from 'libs/queryKeys'
 import { getErrorMessage } from 'shared/getErrorMessage/getErrorMessage'
 
@@ -14,11 +13,7 @@ const fetchRemoteConfig = async (): Promise<CustomRemoteConfig> => {
     await remoteConfig.refresh()
     return remoteConfig.getValues()
   } catch (error) {
-    const errorMessage = getErrorMessage(error)
-    eventMonitoring.captureException(`Error fetching remote config: ${errorMessage}`, {
-      extra: { error },
-    })
-    throw new Error(`Error fetching remote config: ${errorMessage}`)
+    throw new Error(`Error fetching remote config: ${getErrorMessage(error)}`, { cause: error })
   }
 }
 

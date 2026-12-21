@@ -3,7 +3,7 @@ import React, { ReactNode, useEffect } from 'react'
 import { FallbackProps } from 'react-error-boundary'
 
 import { ApiError } from 'api/ApiError'
-import { isAPIExceptionCapturedAsInfo, isAPIExceptionNotCaptured } from 'api/apiHelpers'
+import { isAPIExceptionCapturedAsInfo, shouldIgnoreApiError } from 'api/apiHelpers'
 import { useLogTypeFromRemoteConfig } from 'libs/hooks/useLogTypeFromRemoteConfig'
 import { AsyncError, LogTypeEnum, MonitoringError, ScreenError } from 'libs/monitoring/errors'
 import { eventMonitoring } from 'libs/monitoring/services'
@@ -28,37 +28,35 @@ export const AsyncErrorBoundaryWithoutNavigation = ({
   const { reset } = useQueryErrorResetBoundary()
   const { logType } = useLogTypeFromRemoteConfig()
 
-  useEffect(() => {
-    const shouldCapturedApiErrorAsInfo = Boolean(
-      error instanceof ApiError && isAPIExceptionCapturedAsInfo(error.statusCode)
-    )
-    const shouldApiErrorNotCaptured = Boolean(
-      error instanceof ApiError && isAPIExceptionNotCaptured(error.statusCode)
-    )
-    if (shouldCapturedApiErrorAsInfo && logType === LogTypeEnum.INFO) {
-      eventMonitoring.captureException(error.message, { level: logType })
-    }
-    // we already captures MonitoringError exceptions (in AsyncError constructor)
-    // we don't need to capture those errors
-    // we don't capture API errors 5xx
-    const shouldCaptureError =
-      !(error instanceof MonitoringError) &&
-      !(error instanceof ScreenError) &&
-      !shouldCapturedApiErrorAsInfo &&
-      !shouldApiErrorNotCaptured
-
-    if (shouldCaptureError) {
-      const isErrorInstance = error instanceof Error
-      if (isErrorInstance) {
-        eventMonitoring.captureException(error)
-      } else {
-        // When is not an instance of Error
-        eventMonitoring.captureException(new Error('Captured non-error object'), {
-          extra: { error },
-        })
+  useEffect(
+    function reportError() {
+      const shouldCapturedApiErrorAsInfo = Boolean(
+        error instanceof ApiError && isAPIExceptionCapturedAsInfo(error.statusCode)
+      )
+      if (shouldCapturedApiErrorAsInfo && logType === LogTypeEnum.INFO) {
+        eventMonitoring.captureException(error.message, { level: logType })
       }
-    }
-  }, [error, logType])
+      // MonitoringError and ScreenError already report themselves in their constructors.
+      const shouldCaptureError =
+        !(error instanceof MonitoringError) &&
+        !(error instanceof ScreenError) &&
+        !shouldCapturedApiErrorAsInfo &&
+        !shouldIgnoreApiError(error)
+
+      if (shouldCaptureError) {
+        const isErrorInstance = error instanceof Error
+        if (isErrorInstance) {
+          eventMonitoring.captureException(error)
+        } else {
+          // When is not an instance of Error
+          eventMonitoring.captureException(new Error('Captured non-error object'), {
+            extra: { error },
+          })
+        }
+      }
+    },
+    [error, logType]
+  )
 
   const handleRetry = async () => {
     reset()

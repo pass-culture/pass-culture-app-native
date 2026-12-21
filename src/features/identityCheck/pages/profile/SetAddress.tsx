@@ -7,13 +7,11 @@ import styled from 'styled-components/native'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { AddressOption } from 'features/identityCheck/components/AddressOption'
 import { ProfileTypes } from 'features/identityCheck/pages/profile/enums'
-import { IdentityCheckError } from 'features/identityCheck/pages/profile/errors'
 import { addressActions, useAddress } from 'features/identityCheck/pages/profile/store/addressStore'
 import { useCity } from 'features/identityCheck/pages/profile/store/cityStore'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { getSubscriptionHookConfig } from 'features/navigation/navigators/SubscriptionStackNavigator/getSubscriptionHookConfig'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
-import { eventMonitoring } from 'libs/monitoring/services'
 import { useAddressesQuery } from 'libs/place/queries/useAddressesQuery'
 import { useIdCheckAddressAutocompletion } from 'queries/settings/useSettings'
 import { Form } from 'ui/components/Form'
@@ -30,7 +28,6 @@ import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
 const snackbarMessage =
   'Nous avons eu un problème pour trouver l’adresse associée à ton code postal. Réessaie plus tard.'
-const exception = 'Failed to fetch data from API: https://data.geopf.fr/geocodage/search'
 
 export const SetAddress = () => {
   const { params } = useRoute<UseRouteType<'SetAddress'>>()
@@ -78,7 +75,6 @@ export const SetAddress = () => {
   useEffect(() => {
     if (!isError) return
     showErrorSnackBar(snackbarMessage)
-    eventMonitoring.captureException(new IdentityCheckError(exception))
   }, [isError])
 
   const onChangeAddress = (value: string) => {
