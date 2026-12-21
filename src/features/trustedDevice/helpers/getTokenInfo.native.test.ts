@@ -6,6 +6,7 @@ import { eventMonitoring } from 'libs/monitoring/services'
 jest.unmock('jwt-decode')
 
 const VALID_TOKEN =
+  // nosemgrep: generic.secrets.security.detected-jwt-token.detected-jwt-token -- fake JWT used in tests
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJkYXRhIjp7ImRhdGVDcmVhdGVkIjoiMjAyMy0wNi0wOVQxMDowMDowMFoiLCJsb2NhdGlvbiI6IlBhcmlzIiwib3MiOiJpT1MiLCJzb3VyY2UiOiJpUGhvbmUgMTMifSwiZXhwIjoxNzAxOTM4MDE4fQ.quizgw61p4gX_B2Liz-WdoJlWadTx9kHMPKoEV_5tHI'
 const INVALID_TOKEN = 'abc'
 
