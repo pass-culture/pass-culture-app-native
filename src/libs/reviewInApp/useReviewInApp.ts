@@ -4,8 +4,8 @@ import InAppReview from 'react-native-in-app-review'
 import { useAppStateChange } from 'libs/appState'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { eventMonitoring } from 'libs/monitoring/services'
-import { appendHistory, canRequestReview, readHistory } from 'libs/reviewInApp/reviewHistory'
+import { canRequestReview, readHistory } from 'libs/reviewInApp/reviewHistory'
+import { showStoreReview } from 'libs/reviewInApp/showStoreReview'
 import {
   DEFAULT_DELAY_MS,
   REVIEW_TRIGGER_FEATURE_FLAGS,
@@ -60,15 +60,10 @@ export const useReviewInApp = () => {
 
       inFlightRef.current = true
       timeoutRef.current = setTimeout(() => {
-        InAppReview.RequestInAppReview()
-          .catch((error) => {
-            eventMonitoring.captureException(error, { extra: { source, trigger: 'in_app_review' } })
-          })
-          .finally(() => {
-            void appendHistory(Date.now())
-            timeoutRef.current = undefined
-            inFlightRef.current = false
-          })
+        void showStoreReview(source).finally(() => {
+          timeoutRef.current = undefined
+          inFlightRef.current = false
+        })
       }, options?.delayMs ?? DEFAULT_DELAY_MS)
       return true
     },
