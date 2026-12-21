@@ -15,7 +15,7 @@ import { getIsUserEligibleFree } from 'shared/user/checkEligibilityType'
 import { isCurrentOrFormerBeneficiary, isCurrentBeneficiary } from 'shared/user/checkStatusType'
 import { getAvailableCredit } from 'shared/user/getAvailableCredit'
 import { PageHeader } from 'ui/components/headers/PageHeader'
-import { Separator } from 'ui/components/Separator'
+import { VerticalSeparator } from 'ui/components/VerticalSeparator'
 import { Spacer, Typo } from 'ui/theme'
 
 export const HomeHeader: FunctionComponent = function () {
@@ -125,7 +125,7 @@ const LocationWidgetDesktopContainer = styled.View(({ theme }) => ({
   marginLeft: theme.designSystem.size.spacing.s,
 }))
 
-const StyledSeparator = styled(Separator.Vertical)(({ theme }) => ({
+const StyledSeparator = styled(VerticalSeparator)(({ theme }) => ({
   marginLeft: theme.designSystem.size.spacing.xl,
   marginRight: theme.designSystem.size.spacing.l,
 }))
