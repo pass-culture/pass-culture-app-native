@@ -7,10 +7,10 @@ import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { ColorScheme } from 'libs/styled/useColorScheme'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { ExternalSiteFilled } from 'ui/svg/icons/ExternalSiteFilled'
 import { Marianne } from 'ui/svg/icons/Marianne'
@@ -56,9 +56,9 @@ const IdentificationForkEduconnectContent: FunctionComponent = () => {
           inline
         />
       </StyledExternalTouchableLinkContainer>
-      <StyledSeparatorWithText>
-        <SeparatorWithText label="ou" />
-      </StyledSeparatorWithText>
+      <SeparatorContainer>
+        <Separator text="ou" />
+      </SeparatorContainer>
       <IdentificationForkButton
         Title={<Typo.BodyAccent>Ma pièce d’identité</Typo.BodyAccent>}
         Subtitle={<StyledCaption>Carte d’identité ou passeport</StyledCaption>}
@@ -97,7 +97,7 @@ const BannerContainer = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.l,
 }))
 
-const StyledSeparatorWithText = styled.View(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.xl,
 }))
 
