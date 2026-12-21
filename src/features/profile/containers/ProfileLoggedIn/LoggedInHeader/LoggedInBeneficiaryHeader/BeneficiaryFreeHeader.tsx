@@ -2,7 +2,6 @@ import React from 'react'
 
 import { FreeHomeButton } from 'features/profile/components/Buttons/FreeHomeButton/FreeHomeButton'
 import { HelpButton } from 'features/profile/components/Buttons/HelpButton/HelpButton'
-import { GreySeparatorWithBorderDefaultColor } from 'features/profile/components/GreySeparatorWithBorderDefaultColor/GreySeparatorWithBorderDefaultColor'
 import { ContainerHeader } from 'features/profile/components/Header/Container/ContainerHeader'
 import { HighlightedBody } from 'features/profile/components/HighlightedBody/HighlightedBody'
 import { getProfileHeaderTitle } from 'features/profile/helpers/getProfileHeaderTitle'
@@ -11,6 +10,7 @@ import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemo
 import { useDepositAmountsByAge } from 'shared/user/useDepositAmountsByAge'
 import { PageHeader } from 'ui/components/headers/PageHeader'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 type Props = { user: UserProfile }
@@ -30,7 +30,7 @@ export const BeneficiaryFreeHeader = ({ user }: Props) => {
           Tu pourras débloquer ton prochain crédit de {deposit} à 17 ans. En attendant…
         </Typo.Body>
         <FreeHomeButton homeId={data.homeEntryIdFreeOffers} />
-        <GreySeparatorWithBorderDefaultColor />
+        <Separator />
         <HelpButton birthDate={birthDate} />
       </ContainerHeader>
     </ViewGap>

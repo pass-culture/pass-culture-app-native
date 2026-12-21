@@ -18,9 +18,9 @@ import { WebMetaHeader } from 'shared/WebMetaHeader/WebMetaHeader'
 import { useOpacityTransition } from 'ui/animations/helpers/useOpacityTransition'
 import { ContentHeader } from 'ui/components/headers/ContentHeader'
 import { useModal } from 'ui/components/modals/useModal'
-import { Separator } from 'ui/components/Separator'
 import { HorizontalOfferTile } from 'ui/components/tiles/HorizontalOfferTile'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Page } from 'ui/pages/Page'
 import { PressFilled } from 'ui/svg/icons/venueAndCategories/PressFilled'
 
@@ -193,7 +193,7 @@ const ItemSeparatorContainer = styled.View(({ theme }) => ({
 function ItemSeparatorComponent() {
   return (
     <ItemSeparatorContainer>
-      <Separator.Horizontal />
+      <Separator />
     </ItemSeparatorContainer>
   )
 }

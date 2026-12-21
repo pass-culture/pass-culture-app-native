@@ -9,7 +9,7 @@ import { getCheatcodesHookConfig } from 'features/navigation/navigators/Cheatcod
 import { useGoBack } from 'features/navigation/useGoBack'
 import { useForcedCount } from 'shared/useABSegment/abTestOverrideStore'
 import { AB_TESTS_REGISTRY } from 'shared/useABSegment/abTestRegistry'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 
 export function CheatcodesScreenABTest(): React.JSX.Element {
   const { goBack } = useGoBack(...getCheatcodesHookConfig('CheatcodesMenu'))
@@ -19,19 +19,24 @@ export function CheatcodesScreenABTest(): React.JSX.Element {
   return (
     <CheatcodesTemplateScreen title="Cheatcodes AB Test" onGoBack={goBack} flexDirection="column">
       <CheatcodeHeaderABTest forcedCount={forcedCount} total={total} />
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
       <FlatList
         data={AB_TESTS_REGISTRY}
         keyExtractor={(test) => test.id}
         renderItem={({ item }) => <CheatcodesABTestRow item={item} />}
-        ItemSeparatorComponent={StyledSeparator}
+        ItemSeparatorComponent={SeparatorWithMarginVertical}
         scrollEnabled={false}
       />
     </CheatcodesTemplateScreen>
   )
 }
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorWithMarginVertical = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.s,
-  color: theme.designSystem.color.background.default,
 }))

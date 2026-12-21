@@ -433,13 +433,15 @@ exports[`Appearance should render correctly 1`] = `
                 </View>
               </View>
               <View
+                accessibilityRole="none"
                 style={
                   {
-                    "backgroundColor": "#cbcdd2",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <View>
                 <View

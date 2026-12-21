@@ -276,7 +276,7 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
           </View>
         </View>
         <View
-          color="#90949d"
+          accessibilityRole="none"
           style={
             {
               "backgroundColor": "#90949d",
@@ -284,6 +284,7 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
               "width": "100%",
             }
           }
+          weight="thin"
         />
         <View
           style={
@@ -429,13 +430,22 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -714,13 +724,22 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -1000,13 +1019,22 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -1272,13 +1300,22 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -1799,13 +1836,22 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -2024,13 +2070,22 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -2466,13 +2521,15 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
     </View>
   </View>
   <View
+    accessibilityRole="none"
     style={
       {
-        "backgroundColor": "#f1f1f4",
+        "backgroundColor": "#90949d",
         "height": 1,
         "width": "100%",
       }
     }
+    weight="thin"
   />
   <View
     accessibilityLabel="Déconnexion"

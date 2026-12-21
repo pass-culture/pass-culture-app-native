@@ -6,9 +6,9 @@
 import React, { FunctionComponent, ReactNode } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
-import { Separator } from 'ui/components/Separator'
 import { Button } from 'ui/designSystem/Button/Button'
 import { ModalDetailedFooterProps } from 'ui/designSystem/ModalDetailed/types'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export const ModalDetailedFooter: FunctionComponent<ModalDetailedFooterProps> = ({
@@ -17,7 +17,7 @@ export const ModalDetailedFooter: FunctionComponent<ModalDetailedFooterProps> = 
   secondaryButton,
   tertiaryButton,
 }) => {
-  const { designSystem, isDesktopViewport, isTabletViewport } = useTheme()
+  const { isDesktopViewport, isTabletViewport } = useTheme()
   const isLargeViewport = !!(isDesktopViewport || isTabletViewport)
 
   const buttons: ReactNode[] = [
@@ -57,7 +57,7 @@ export const ModalDetailedFooter: FunctionComponent<ModalDetailedFooterProps> = 
 
   return (
     <FooterContainer>
-      {isDesktopViewport ? <Separator.Horizontal color={designSystem.color.border.subtle} /> : null}
+      {isDesktopViewport ? <Separator /> : null}
       <ActionsContainer isLargeViewport={isLargeViewport}>
         {isLargeViewport ? null : description}
         <ButtonsContainer testID="modalDetailedButtonsContainer" isLargeViewport={isLargeViewport}>

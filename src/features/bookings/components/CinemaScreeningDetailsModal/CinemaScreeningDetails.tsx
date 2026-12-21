@@ -2,8 +2,8 @@ import React, { FunctionComponent } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
 import { CINEMA_SCREENING_ACCESSIBILITY_ENTRIES } from 'features/offer/components/CinemaScreeningCard/constants'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Tag } from 'ui/designSystem/Tag/Tag'
 import { TagVariant } from 'ui/designSystem/Tag/types'
 import { Typo } from 'ui/theme'
@@ -19,15 +19,11 @@ export const CinemaScreeningDetails: FunctionComponent<Props> = ({
   details,
   withSeparator = true,
 }) => {
-  const { designSystem } = useTheme()
-
   return (
     <DetailsContainer gap={4}>
       {details.map((detail, index) => (
         <DetailGroup key={`${detail.category}-${detail.label}-${index}`} gap={4}>
-          {withSeparator && index > 0 ? (
-            <Separator.Horizontal color={designSystem.color.border.subtle} />
-          ) : null}
+          {withSeparator && index > 0 ? <Separator /> : null}
 
           <DetailContainer testID={`cinema-screening-detail-${detail.category}-${index}`} gap={1}>
             {detail.type === 'tag' ? (

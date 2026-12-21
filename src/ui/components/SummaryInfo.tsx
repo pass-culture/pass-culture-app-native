@@ -1,7 +1,7 @@
 import React, { ReactElement } from 'react'
 import styled from 'styled-components/native'
 
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export type SummaryInfoProps = {
@@ -20,7 +20,7 @@ export function SummaryInfo({ Icon, title, subtitle }: Readonly<SummaryInfoProps
           {subtitle ? <Subtitle>{subtitle}</Subtitle> : null}
         </TextContainer>
       </Container>
-      <Separator.Horizontal testID="bottomSeparator" />
+      <Separator testID="bottomSeparator" />
     </React.Fragment>
   )
 }

@@ -13,10 +13,10 @@ import {
 import { SocialButton } from 'libs/share/SocialButton'
 import { Li } from 'ui/components/Li'
 import { AppModal } from 'ui/components/modals/AppModal'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { Ul } from 'ui/components/Ul'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Close } from 'ui/svg/icons/Close'
 import { Duplicate } from 'ui/svg/icons/Duplicate'
 import { EmailFilled } from 'ui/svg/icons/EmailFilled'
@@ -93,7 +93,9 @@ export const WebShareModal = ({
       rightIcon={Close}
       onRightIconPress={dismissModal}>
       <Container>
-        <StyledSeparator marginBottom={designSystem.size.spacing.l} />
+        <SeparatorContainer marginBottom={designSystem.size.spacing.l}>
+          <Separator />
+        </SeparatorContainer>
         <NonSocialButtonsContainer>
           <NonSocialButtonsItem>
             <Button
@@ -139,7 +141,9 @@ export const WebShareModal = ({
             ) : null
           }
         </NonSocialButtonsContainer>
-        <StyledSeparator marginBottom={designSystem.size.spacing.xl} />
+        <SeparatorContainer marginBottom={designSystem.size.spacing.xl}>
+          <Separator />
+        </SeparatorContainer>
         <SocialButtonsContainer>
           {socialButtonProps.map((props) => (
             <Li key={props.label}>
@@ -157,12 +161,11 @@ const Container = styled.View({
   alignItems: 'center',
 })
 
-const StyledSeparator = styled(Separator.Horizontal)<{ marginBottom: number }>(
-  ({ theme, marginBottom }) => ({
-    marginTop: theme.designSystem.size.spacing.l,
-    marginBottom,
-  })
-)
+const SeparatorContainer = styled.View<{ marginBottom: number }>(({ theme, marginBottom }) => ({
+  width: '100%',
+  marginTop: theme.designSystem.size.spacing.l,
+  marginBottom,
+}))
 const NonSocialButtonsContainer = styled.View({
   flexDirection: 'row',
   width: '100%',

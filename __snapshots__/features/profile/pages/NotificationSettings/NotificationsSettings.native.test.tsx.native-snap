@@ -669,14 +669,23 @@ exports[`NotificationsSettings should render correctly when user is logged in 1`
                 <View
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
-                      "height": 1,
                       "marginBottom": 32,
                       "marginTop": 16,
-                      "width": "100%",
                     }
                   }
-                />
+                >
+                  <View
+                    accessibilityRole="none"
+                    style={
+                      {
+                        "backgroundColor": "#90949d",
+                        "height": 1,
+                        "width": "100%",
+                      }
+                    }
+                    weight="thin"
+                  />
+                </View>
                 <Text
                   accessibilityLevel="h2"
                   accessibilityRole="header"
@@ -2881,14 +2890,23 @@ exports[`NotificationsSettings should render correctly when user is not logged i
                 <View
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
-                      "height": 1,
                       "marginBottom": 32,
                       "marginTop": 16,
-                      "width": "100%",
                     }
                   }
-                />
+                >
+                  <View
+                    accessibilityRole="none"
+                    style={
+                      {
+                        "backgroundColor": "#90949d",
+                        "height": 1,
+                        "width": "100%",
+                      }
+                    }
+                    weight="thin"
+                  />
+                </View>
                 <Text
                   accessibilityLevel="h2"
                   accessibilityRole="header"

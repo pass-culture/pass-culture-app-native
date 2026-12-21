@@ -1,6 +1,5 @@
 import React from 'react'
 import { Platform, View, useColorScheme as useSystemColorScheme } from 'react-native'
-import styled from 'styled-components/native'
 
 import { getTabHookConfig } from 'features/navigation/TabBar/getTabHookConfig'
 import { useGoBack } from 'features/navigation/useGoBack'
@@ -13,10 +12,10 @@ import {
   useStoredColorScheme,
 } from 'libs/styled/useColorScheme'
 import { useOrientationLocked } from 'shared/hook/useOrientationLocked'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { RadioButtonGroup } from 'ui/designSystem/RadioButtonGroup/RadioButtonGroup'
 import { RadioButtonGroupOption } from 'ui/designSystem/RadioButtonGroup/types'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { useDebounce } from 'ui/hooks/useDebounce'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { DarkThemeIllustration } from 'ui/svg/icons/darkTheme/DarkThemeIllustration'
@@ -99,7 +98,7 @@ export const Appearance = () => {
               }}
             />
           )}
-          {isWeb ? null : <GreySeparator />}
+          {isWeb ? null : <Separator />}
           <View>
             <RadioButtonGroup
               label={radioGroupLabel}
@@ -117,7 +116,3 @@ export const Appearance = () => {
     />
   )
 }
-
-const GreySeparator = styled(Separator.Horizontal)(({ theme }) => ({
-  backgroundColor: theme.designSystem.separator.color.subtle,
-}))

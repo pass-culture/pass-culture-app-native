@@ -25,7 +25,7 @@ import { LIKE_REVIEW_DELAY_MS } from 'libs/reviewInApp/types'
 import { useReviewInApp } from 'libs/reviewInApp/useReviewInApp'
 import { ShareContent } from 'libs/share/types'
 import { useModal } from 'ui/components/modals/useModal'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { TAB_BAR_COMP_HEIGHT_V2 } from 'ui/theme/constants'
 
 const keyExtractor: (item: BookingListItemResponse) => string = (item) => item.id.toString()
@@ -141,7 +141,7 @@ export const EndedBookings: FunctionComponent<Props> = ({ useEndedBookingsQuery 
         data={endedBookings ?? []}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        ItemSeparatorComponent={enableNewBookings ? null : StyledSeparator}
+        ItemSeparatorComponent={enableNewBookings ? null : SeparatorWithMarginVertical}
         ListHeaderComponent={hasEndedBookings ? <Placeholder /> : null}
         ListEmptyComponent={<NoBookingsView />}
         ListFooterComponent={hasEndedBookings ? <Placeholder /> : null}
@@ -179,7 +179,13 @@ const contentContainerStyle = (designSystem) => ({
   paddingBottom: TAB_BAR_COMP_HEIGHT_V2 + designSystem.size.spacing['2xl'],
 })
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorWithMarginVertical = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.l,
 }))
 

@@ -1,8 +1,8 @@
 import React from 'react'
 import styled from 'styled-components/native'
 
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export function ChangeEmailDisclaimer() {
@@ -14,7 +14,7 @@ export function ChangeEmailDisclaimer() {
       <CaptionNeutralInfo>
         Tu ne peux modifier ton adresse e-mail qu’une fois par jour.
       </CaptionNeutralInfo>
-      <Separator.Horizontal />
+      <Separator />
     </ViewGap>
   )
 }

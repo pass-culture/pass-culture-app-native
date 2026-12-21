@@ -5,11 +5,11 @@ import styled from 'styled-components/native'
 import { ReactionTypeEnum, SubcategoryIdEnum } from 'api/gen'
 import { ReactionChoiceValidation } from 'features/reactions/components/ReactionChoiceValidation/ReactionChoiceValidation'
 import { useSubcategory } from 'libs/subcategories'
-import { Separator } from 'ui/components/Separator'
 import { HorizontalTile } from 'ui/components/tiles/HorizontalTile'
 import { OfferName } from 'ui/components/tiles/OfferName'
 import { ValidationMark } from 'ui/components/ValidationMark'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 type Props = {
@@ -35,7 +35,7 @@ export const ReactionChoiceModalBodyWithValidation: FunctionComponent<Props> = (
     <Container gap={6}>
       <Typo.Title3>Partage-nous ton avis&nbsp;!</Typo.Title3>
       <ViewGap gap={4}>
-        <Separator.Horizontal />
+        <Separator />
         <HorizontalTileContainer gap={4}>
           <HorizontalTile categoryId={categoryId} imageUrl={imageUrl}>
             <Column flex={1}>
@@ -52,7 +52,7 @@ export const ReactionChoiceModalBodyWithValidation: FunctionComponent<Props> = (
             </Column>
           </HorizontalTile>
         </HorizontalTileContainer>
-        <Separator.Horizontal />
+        <Separator />
       </ViewGap>
       <StyledReactionChoiceValidation
         reactionStatus={reactionStatus}

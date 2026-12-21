@@ -12,12 +12,12 @@ import { env } from 'libs/environment/env'
 import { WEBAPP_V2_URL } from 'libs/environment/useWebAppUrl'
 import { Blockquote } from 'ui/components/accessibility/Blockquote'
 import { BulletListItem } from 'ui/components/BulletListItem'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { VerticalUl } from 'ui/components/Ul'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Link } from 'ui/designSystem/Link/Link'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { Spacer, Typo } from 'ui/theme'
 import { SPACE } from 'ui/theme/constants'
@@ -87,7 +87,7 @@ export const AccessibilityDeclarationWeb = () => {
               .
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>État de conformité</TitleText>
 
@@ -146,7 +146,7 @@ export const AccessibilityDeclarationWeb = () => {
               à <Typo.Button>{conformityRAWeb} au RAWeb version 1.1</Typo.Button>
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Contenus inaccessibles</TitleText>
 
@@ -176,11 +176,11 @@ export const AccessibilityDeclarationWeb = () => {
 
             <Typo.Body>Pas d’exemption identifiée</Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <AccessibilityFeatures />
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Établissement de cette déclaration d’accessibilité</TitleText>
 
@@ -325,7 +325,7 @@ export const AccessibilityDeclarationWeb = () => {
               />
             </VerticalUl>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Retour d’information et contact</TitleText>
 
@@ -364,7 +364,7 @@ export const AccessibilityDeclarationWeb = () => {
               contenu donnés sous une autre forme).
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Voie de recours</TitleText>
 

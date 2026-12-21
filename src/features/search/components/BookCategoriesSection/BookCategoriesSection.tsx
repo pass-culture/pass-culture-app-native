@@ -7,9 +7,9 @@ import { CategoriesSectionItem } from 'features/search/components/CategoriesSect
 import { MappingTree } from 'features/search/helpers/categoriesHelpers/mapping-tree'
 import { CategoriesMapping } from 'features/search/helpers/categoriesSectionHelpers/categoriesSectionHelpers'
 import { Li } from 'ui/components/Li'
-import { Separator } from 'ui/components/Separator'
 import { VerticalUl } from 'ui/components/Ul'
 import { RadioButton } from 'ui/designSystem/RadioButton/RadioButton'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export function BookCategoriesSection<
@@ -64,7 +64,9 @@ export function BookCategoriesSection<
           handleGetIcon={handleGetIcon}
         />
       ))}
-      <StyledSeparator />
+      <SeparatorContainer>
+        <Separator />
+      </SeparatorContainer>
       <Title>{'Autres'}</Title>
       {otherBookCategories.map(([k, item]) => (
         <CategoriesSectionItem
@@ -89,6 +91,6 @@ const ListItem = styled(Li)({
   display: 'flex',
 })
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.m,
 }))

@@ -267,13 +267,15 @@ exports[`<Venue /> should match snapshot 1`] = `
                   </Text>
                 </View>
                 <View
+                  accessibilityRole="none"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
                 <View
                   style={
@@ -3642,13 +3644,15 @@ exports[`<Venue /> should match snapshot with headline offer 1`] = `
                   </Text>
                 </View>
                 <View
+                  accessibilityRole="none"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
                 <View
                   style={
@@ -7017,13 +7021,15 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                   </Text>
                 </View>
                 <View
+                  accessibilityRole="none"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
                 <View
                   style={
@@ -7552,13 +7558,15 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                   <View
                     style={
@@ -7598,13 +7606,15 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                   <View
                     style={
@@ -7950,13 +7960,15 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </View>
                   </View>
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                   <View
                     style={
@@ -8261,14 +8273,16 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                           </View>
                         </View>
                         <View
+                          accessibilityRole="none"
                           style={
                             {
-                              "backgroundColor": "#f1f1f4",
+                              "backgroundColor": "#90949d",
                               "height": 1,
                               "width": "100%",
                             }
                           }
                           testID="horizontal-separator"
+                          weight="thin"
                         />
                         <View
                           style={
@@ -8530,14 +8544,16 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                           </View>
                         </View>
                         <View
+                          accessibilityRole="none"
                           style={
                             {
-                              "backgroundColor": "#f1f1f4",
+                              "backgroundColor": "#90949d",
                               "height": 1,
                               "width": "100%",
                             }
                           }
                           testID="horizontal-separator"
+                          weight="thin"
                         />
                         <View
                           style={
@@ -8925,14 +8941,16 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                           </View>
                         </View>
                         <View
+                          accessibilityRole="none"
                           style={
                             {
-                              "backgroundColor": "#f1f1f4",
+                              "backgroundColor": "#90949d",
                               "height": 1,
                               "width": "100%",
                             }
                           }
                           testID="horizontal-separator"
+                          weight="thin"
                         />
                         <View
                           style={
@@ -9390,13 +9408,15 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </View>
                   </View>
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                   <View
                     style={

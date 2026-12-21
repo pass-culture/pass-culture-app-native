@@ -6,9 +6,9 @@ import { CheatcodesTemplateScreen } from 'cheatcodes/components/CheatcodesTempla
 import { useVenueQuery } from 'features/venue/queries/useVenueQuery'
 import { getDetailedAccessibilityInfo } from 'shared/accessibility/helpers/getDetailedAccessibilityInfo'
 import { styledButton } from 'ui/components/buttons/styledButton'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { TextInput } from 'ui/designSystem/TextInput/TextInput'
 import { Typo } from 'ui/theme'
 
@@ -65,7 +65,9 @@ export const CheatcodesScreenAccesLibre = () => {
                   </View>
                 ))}
               </StyledViewGap>
-              <StyledSeparator />
+              <SeparatorContainer>
+                <Separator />
+              </SeparatorContainer>
             </View>
           ))
         ) : (
@@ -80,7 +82,7 @@ const SearchVenueButton = styledButton(Button)(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xl,
 }))
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.l,
   marginBottom: theme.designSystem.size.spacing.l,
 }))
