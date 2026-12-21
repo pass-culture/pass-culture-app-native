@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { TextInput as RNTextInput } from 'react-native'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { Platform, TextInput as RNTextInput } from 'react-native'
 
 type UseOneTimePasswordInputParams = {
   code: string[]
@@ -41,6 +41,16 @@ export const useOneTimePasswordInput = ({
   const characters = normalizeCode(code, numberOfInputs)
   const hasInvalidCharacter = characters.some(isInvalidCharacter)
 
+  // iOS only, see handleIosKeyPress
+  const latestCharactersRef = useRef(characters)
+  const cursorRef = useRef(0)
+  const pendingFocusesRef = useRef<number[]>([])
+  const inputsWithIgnoredChangeRef = useRef(new Set<number>())
+
+  useLayoutEffect(() => {
+    latestCharactersRef.current = characters
+  })
+
   const setInputRef = (index: number, ref: RNTextInput | null) => {
     inputRefs.current[index] = ref
   }
@@ -48,10 +58,18 @@ export const useOneTimePasswordInput = ({
   const focusInput = (index: number) => inputRefs.current[index]?.focus()
 
   // Inputs loop: after the last one comes the first one, before the first one comes the last one
-  const focusNextInput = (index: number) => focusInput((index + 1) % numberOfInputs)
+  const getNextIndex = (index: number) => (index + 1) % numberOfInputs
   const getPreviousIndex = (index: number) => (index - 1 + numberOfInputs) % numberOfInputs
+  const focusNextInput = (index: number) => focusInput(getNextIndex(index))
 
   const handleChangeText = (index: number, text: string) => {
+    if (Platform.OS === 'ios') {
+      // The key press has already been handled
+      if (inputsWithIgnoredChangeRef.current.delete(index)) return
+      // No key press before this text change: the code was pasted
+      return handleIosPaste(text)
+    }
+
     // Erasing without a backspace key press (e.g. hardware keyboard on Android, which does not trigger onKeyPress).
     // Also called on native right after handleBackspace on a filled input: both do the same thing.
     if (text === '') {
@@ -71,7 +89,11 @@ export const useOneTimePasswordInput = ({
       return
     }
 
-    // A pasted code always fills the inputs from the first one
+    pasteCode(enteredCharacters)
+  }
+
+  // A pasted code always fills the inputs from the first one
+  const pasteCode = (enteredCharacters: string[]) => {
     const pastedCharacters = enteredCharacters.slice(0, numberOfInputs)
     onCodeChange(normalizeCode(pastedCharacters, numberOfInputs))
     focusInput(Math.min(pastedCharacters.length, numberOfInputs - 1))
@@ -92,6 +114,8 @@ export const useOneTimePasswordInput = ({
 
   // Returns true when the key is fully handled here, so the input must not handle it too
   const handleKeyPress = (index: number, key: string) => {
+    if (Platform.OS === 'ios') return handleIosKeyPress(index, key)
+
     if (key === 'Backspace') {
       handleBackspace(index)
       return true
@@ -107,11 +131,74 @@ export const useOneTimePasswordInput = ({
     return false
   }
 
+  // On iOS, the focus moves to the next input after a delay: when typing fast, the next keys are still
+  // received by the previous input. So the keys are entered at the cursor (the input the focus moves to),
+  // whatever the input receiving them, and the code is read from a ref, up to date before the next render.
+  // iOS always sends the key press before the text change, except for a paste (handled in handleChangeText).
+  const setIosCode = (nextCharacters: string[], nextCursor: number) => {
+    latestCharactersRef.current = nextCharacters
+    onCodeChange(nextCharacters)
+    cursorRef.current = nextCursor
+    pendingFocusesRef.current.push(nextCursor)
+    focusInput(nextCursor)
+  }
+
+  const handleIosKeyPress = (index: number, key: string) => {
+    const latestCharacters = latestCharactersRef.current
+    const cursor = cursorRef.current
+
+    if (key === 'Backspace') {
+      // Erasing an empty input does not change its text
+      if (latestCharacters[index] !== '') inputsWithIgnoredChangeRef.current.add(index)
+      if (latestCharacters.every((character) => character === '')) return true
+
+      const indexToErase = latestCharacters[cursor] === '' ? getPreviousIndex(cursor) : cursor
+      setIosCode(setCharacter(latestCharacters, indexToErase, ''), getPreviousIndex(cursor))
+      return true
+    }
+
+    const enteredText = key.toUpperCase().replaceAll(/\s/g, '')
+    if (key.length !== 1 || enteredText === '') return true
+
+    // The input text changes, even when typing the character it already contains
+    inputsWithIgnoredChangeRef.current.add(index)
+    setIosCode(setCharacter(latestCharacters, cursor, enteredText), getNextIndex(cursor))
+    return true
+  }
+
+  const handleIosPaste = (text: string) => {
+    const enteredCharacters = Array.from(text.toUpperCase().replaceAll(/\s/g, ''))
+    if (enteredCharacters.length === 0) return
+
+    const pastedCharacters = enteredCharacters.slice(0, numberOfInputs)
+    setIosCode(
+      normalizeCode(pastedCharacters, numberOfInputs),
+      Math.min(pastedCharacters.length, numberOfInputs - 1)
+    )
+  }
+
+  // The focus moved by the user (not by setIosCode) sets the cursor
+  const handleFocus = (index: number) => {
+    setFocusedIndex(index)
+
+    const pendingFocuses = pendingFocusesRef.current
+    const pendingFocusPosition = pendingFocuses.indexOf(index)
+    if (pendingFocusPosition === -1) {
+      cursorRef.current = index
+      pendingFocusesRef.current = []
+    } else {
+      pendingFocusesRef.current = pendingFocuses.slice(pendingFocusPosition + 1)
+    }
+  }
+
+  const handleBlur = () => setFocusedIndex(null)
+
   return {
     characters,
     hasInvalidCharacter,
     focusedIndex,
-    setFocusedIndex,
+    handleFocus,
+    handleBlur,
     setInputRef,
     handleChangeText,
     handleKeyPress,
