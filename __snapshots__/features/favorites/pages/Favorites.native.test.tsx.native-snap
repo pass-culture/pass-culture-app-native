@@ -99,7 +99,7 @@ exports[`<Favorites/> should render correctly 1`] = `
         }
         ListHeaderComponent={
           <NumberOfResultsPlaceholder
-            marginTop={8}
+            marginTop={0}
           />
         }
         contentContainerStyle={
@@ -165,12 +165,12 @@ exports[`<Favorites/> should render correctly 1`] = `
             onLayout={[Function]}
           >
             <View
-              marginTop={8}
+              marginTop={0}
               style={
                 {
                   "marginBottom": 24,
                   "marginHorizontal": 24,
-                  "marginTop": 8,
+                  "marginTop": 0,
                 }
               }
             >
