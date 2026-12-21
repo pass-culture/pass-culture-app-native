@@ -13,26 +13,27 @@ export type DisplayableArtistPlaylist = {
 
 export const getDisplayableArtistPlaylists = (
   items: AlgoliaOfferWithArtistAndEan[],
-  baseIndex = 0
+  baseIndex = 0,
+  enableNewThematicSearch = false
 ): DisplayableArtistPlaylist[] =>
-  ARTIST_CATEGORY_PLAYLISTS.reduce<DisplayableArtistPlaylist[]>(
-    (artistPlaylists, { includedSubcategoryIds, label, playlistId, searchGroupName }) => {
-      const playlistItems = items.filter((item) =>
-        includedSubcategoryIds.some((subcategoryId) => subcategoryId === item.offer.subcategoryId)
-      )
+  ARTIST_CATEGORY_PLAYLISTS.reduce<DisplayableArtistPlaylist[]>((artistPlaylists, playlist) => {
+    const { includedSubcategoryIds, label, playlistId, searchGroupName } = playlist
+    const newThematicSearchLabel =
+      'newThematicSearchLabel' in playlist ? playlist.newThematicSearchLabel : undefined
+    const playlistItems = items.filter((item) =>
+      includedSubcategoryIds.some((subcategoryId) => subcategoryId === item.offer.subcategoryId)
+    )
 
-      if (playlistItems.length === 0) return artistPlaylists
+    if (playlistItems.length === 0) return artistPlaylists
 
-      return [
-        ...artistPlaylists,
-        {
-          entryId: playlistId,
-          items: playlistItems,
-          playlistIndex: artistPlaylists.length + baseIndex,
-          searchGroupName,
-          title: label,
-        },
-      ]
-    },
-    []
-  )
+    return [
+      ...artistPlaylists,
+      {
+        entryId: playlistId,
+        items: playlistItems,
+        playlistIndex: artistPlaylists.length + baseIndex,
+        searchGroupName,
+        title: (enableNewThematicSearch && newThematicSearchLabel) || label,
+      },
+    ]
+  }, [])

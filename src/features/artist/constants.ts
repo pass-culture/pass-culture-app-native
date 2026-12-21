@@ -249,6 +249,7 @@ export const ARTIST_CATEGORY_PLAYLISTS = [
     playlistId: 'artistOffersArtsLoisirsCreatifs',
     searchGroupName: SearchGroupNameEnumv2.ARTS_LOISIRS_CREATIFS,
     label: 'Arts et loisirs créatifs',
+    newThematicSearchLabel: 'Cours et loisirs créatifs',
     includedSubcategoryIds: [
       SubcategoryIdEnumv2.ATELIER_PRATIQUE_ART,
       SubcategoryIdEnumv2.OEUVRE_ART,
@@ -261,6 +262,7 @@ export const ARTIST_CATEGORY_PLAYLISTS = [
     playlistId: 'artistOffersMuseesVisites',
     searchGroupName: SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES,
     label: 'Musées et visites',
+    newThematicSearchLabel: 'Visites et sorties',
     includedSubcategoryIds: [
       SubcategoryIdEnumv2.VISITE_GUIDEE,
       SubcategoryIdEnumv2.VISITE,

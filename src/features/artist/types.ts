@@ -17,5 +17,7 @@ export type ArtistCategoryPlaylist = {
   playlistId: ArtistCategoryPlaylistId
   searchGroupName: SearchGroupNameEnumv2
   label: string
+  // Label displayed when WIP_NEW_THEMATIC_SEARCH is enabled, aligned with the Home categories
+  newThematicSearchLabel?: string
   includedSubcategoryIds: readonly SubcategoryIdEnumv2[]
 }
