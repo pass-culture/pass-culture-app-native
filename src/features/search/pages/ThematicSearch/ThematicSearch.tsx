@@ -24,7 +24,7 @@ import { VenuePlaylist } from 'features/search/pages/SearchResults/components/Se
 import { BookPlaylists } from 'features/search/pages/ThematicSearch/Book/BookPlaylists'
 import { CinemaPlaylists } from 'features/search/pages/ThematicSearch/Cinema/CinemaPlaylists'
 import { ConcertsAndFestivalsPlaylists } from 'features/search/pages/ThematicSearch/ConcertsAndFestivals/ConcertsAndFestivalsPlaylists'
-import { ContentfulThematicSearch } from 'features/search/pages/ThematicSearch/ContentfulThematicSearch'
+import { EditorialThematicSearch } from 'features/search/pages/ThematicSearch/EditorialThematicSearch'
 import { FilmsPlaylists } from 'features/search/pages/ThematicSearch/Films/FilmsPlaylists'
 import { MusicPlaylists } from 'features/search/pages/ThematicSearch/Music/MusicPlaylists'
 import { ThematicSearchBar } from 'features/search/pages/ThematicSearch/ThematicSearchBar'
@@ -73,8 +73,15 @@ export const ThematicSearch: React.FC = () => {
     ? getContentfulHomeId(params?.offerCategories?.[0])
     : undefined
 
+  const offerCategories = params?.offerCategories ?? []
+  const offerCategory = offerCategories[0]
+
   return contentfulHomeId ? (
-    <ContentfulThematicSearch homeId={contentfulHomeId} />
+    <EditorialThematicSearch
+      homeId={contentfulHomeId}
+      offerCategories={offerCategories}
+      title={offerCategory ? titles[offerCategory] : ''}
+    />
   ) : (
     <AlgoliaThematicSearch />
   )

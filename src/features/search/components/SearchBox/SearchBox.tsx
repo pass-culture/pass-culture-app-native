@@ -50,6 +50,7 @@ type Props = UseSearchBoxProps & {
   offerCategories?: SearchGroupNameEnumv2[]
   // Element focused when leaving the suggestions with "Revenir en arrière" (web)
   contentTargetId?: string
+  autoFocus?: boolean
 }
 
 const BOOK_KEYWORD_PATTERN = /\bLIVRES?\b$/i
@@ -62,6 +63,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
   searchInHistory,
   offerCategories,
   contentTargetId,
+  autoFocus,
   ...props
 }) => {
   const accessibilityDescribedBy = useId()
@@ -327,6 +329,7 @@ export const SearchBox: React.FunctionComponent<Props> = ({
               onSubmitEditing={onSubmitQuery}
               onClear={resetQuery}
               nativeAutoFocus={Platform.OS !== 'web'}
+              autoFocus={autoFocus}
               onFocus={onFocus}
               onBlur={onBlur}
               focusable={isFocusOnSuggestions}

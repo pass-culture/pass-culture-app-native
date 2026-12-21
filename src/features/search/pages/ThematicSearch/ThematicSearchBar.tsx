@@ -19,12 +19,14 @@ type Props = {
   offerCategories: SearchGroupNameEnumv2[]
   title: string
   contentTargetId?: string
+  autoFocus?: boolean
 }
 export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
   children,
   offerCategories,
   title,
   contentTargetId,
+  autoFocus,
 }) => {
   const suggestionsId = useId()
   const { isFocusOnSuggestions } = useSearch()
@@ -60,6 +62,7 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
           searchInHistory={setQueryHistoryMemoized}
           offerCategories={offerCategories}
           contentTargetId={contentTargetId}
+          autoFocus={autoFocus}
         />
       </SearchHeaderContainer>
       {isFocusOnSuggestions ? (
