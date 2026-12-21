@@ -2,7 +2,6 @@ import React from 'react'
 
 import { FreeHomeButton } from 'features/profile/components/Buttons/FreeHomeButton/FreeHomeButton'
 import { HelpButton } from 'features/profile/components/Buttons/HelpButton/HelpButton'
-import { GreySeparatorWithBorderDefaultColor } from 'features/profile/components/GreySeparatorWithBorderDefaultColor/GreySeparatorWithBorderDefaultColor'
 import { ContainerHeader } from 'features/profile/components/Header/Container/ContainerHeader'
 import { HighlightedBody } from 'features/profile/components/HighlightedBody/HighlightedBody'
 import { Subtitle } from 'features/profile/components/Subtitle/Subtitle'
@@ -17,6 +16,7 @@ import { getAge } from 'shared/user/getAge'
 import { useDepositAmountsByAge } from 'shared/user/useDepositAmountsByAge'
 import { PageHeader } from 'ui/components/headers/PageHeader'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 type Props = { user: UserProfile }
@@ -81,7 +81,7 @@ export const BeneficiaryEmptyHeader = ({ user }: Props) => {
           {ageToShowCreditV3 + 1} ans. En attendant…
         </Typo.Body>
         <FreeHomeButton homeId={remoteConfigData.homeEntryIdFreeOffers} />
-        <GreySeparatorWithBorderDefaultColor />
+        <Separator />
         <HelpButton birthDate={birthDate} />
       </ContainerHeader>
     </ViewGap>

@@ -20,7 +20,7 @@ import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureF
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showErrorSnackBar, showSuccessSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { Invalidate } from 'ui/svg/icons/Invalidate'
@@ -133,7 +133,9 @@ export function ValidateEmailChange({ route: { params }, navigation }: ValidateE
       <Wrapper>
         <Typo.Body>Nouvelle adresse e-mail&nbsp;:</Typo.Body>
         <Typo.BodyAccent>{emailUpdateStatus?.newEmail}</Typo.BodyAccent>
-        <Separator.HorizontalWithMargin />
+        <SeparatorContainer>
+          <Separator />
+        </SeparatorContainer>
         <StyledCaption>
           En cliquant sur valider, tu seras déconnecté.e. Tu devras te reconnecter avec ta nouvelle
           adresse e-mail.
@@ -151,4 +153,9 @@ const Wrapper = styled.View(({ theme }) => ({
 const StyledCaption = styled(Typo.BodyAccentXs)(({ theme }) => ({
   textAlign: 'center',
   color: theme.designSystem.color.text.subtle,
+}))
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  width: '100%',
+  marginVertical: theme.designSystem.size.spacing.l,
 }))

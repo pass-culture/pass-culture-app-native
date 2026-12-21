@@ -26,9 +26,9 @@ import { eventMonitoring } from 'libs/monitoring/services'
 import { usePatchProfileMutation } from 'queries/profile/usePatchProfileMutation'
 import { Form } from 'ui/components/Form'
 import { useModal } from 'ui/components/modals/useModal'
-import { Separator } from 'ui/components/Separator'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showErrorSnackBar, showSuccessSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { Typo } from 'ui/theme'
@@ -181,7 +181,9 @@ export const NotificationsSettings = () => {
                 />
               </SectionWithSwitchContainer>
             )}
-            <StyledSeparator />
+            <SeparatorContainer>
+              <Separator />
+            </SeparatorContainer>
             <Typo.Title4 {...setTextSemantic('h2')}>Tes thèmes suivis</Typo.Title4>
             {!isLoggedIn || areNotificationsEnabled ? null : (
               <BannerThemeContainer>
@@ -236,7 +238,7 @@ export const NotificationsSettings = () => {
   )
 }
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.l,
   marginBottom: theme.designSystem.size.spacing['2xl'],
 }))

@@ -8,7 +8,7 @@ import {
 import { createAccessibilityRow } from 'features/profile/pages/Accessibility/createAccessibilityRow'
 import { env } from 'libs/environment/env'
 import { AccessibleUnorderedList } from 'ui/components/accessibility/AccessibleUnorderedList'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 
 export type AccessibilityRowConfig =
@@ -54,7 +54,7 @@ export const Accessibility = () => {
     <PageWithHeader
       title="Accessibilité"
       scrollChildren={
-        <AccessibleUnorderedList items={items} Separator={<Separator.Horizontal />} withPadding />
+        <AccessibleUnorderedList items={items} Separator={<Separator />} withPadding />
       }
     />
   )

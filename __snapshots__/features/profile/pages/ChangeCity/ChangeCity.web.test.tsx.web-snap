@@ -59,11 +59,6 @@ exports[`ChangeCity should render correctly 1`] = `
   line-height: 1.375rem;
 }
 
-.c3 {
-  width: 100%;
-  max-width: 500px;
-}
-
 .c0 {
   flex-direction: row;
   align-items: center;
@@ -112,6 +107,11 @@ exports[`ChangeCity should render correctly 1`] = `
 
 .c8:disabled {
   cursor: initial;
+}
+
+.c3 {
+  width: 100%;
+  max-width: 500px;
 }
 
 .c4 {

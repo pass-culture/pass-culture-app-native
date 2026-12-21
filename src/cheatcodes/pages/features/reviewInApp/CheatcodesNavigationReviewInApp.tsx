@@ -28,9 +28,9 @@ import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/
 import { useGoBack } from 'features/navigation/useGoBack'
 import { OFFERS_VIEWED_REVIEW_THRESHOLD, ReviewTriggerSource } from 'libs/reviewInApp/types'
 import { useReviewInApp } from 'libs/reviewInApp/useReviewInApp'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showSuccessSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { Typo } from 'ui/theme'
 
@@ -96,7 +96,7 @@ export function CheatcodesNavigationReviewInApp(): React.JSX.Element {
         <StateBlock state={state} />
       </Section>
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Section gap={2}>
         <Typo.Title3>Manipulation du storage</Typo.Title3>
@@ -123,7 +123,7 @@ export function CheatcodesNavigationReviewInApp(): React.JSX.Element {
         />
       </Section>
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Section gap={2}>
         <Typo.Title3>Compteur «&nbsp;offres consultées&nbsp;»</Typo.Title3>
@@ -145,7 +145,7 @@ export function CheatcodesNavigationReviewInApp(): React.JSX.Element {
         />
       </Section>
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Section gap={2}>
         <Typo.Title3>Trigger crédit rapide ⚡</Typo.Title3>
@@ -167,7 +167,7 @@ export function CheatcodesNavigationReviewInApp(): React.JSX.Element {
         />
       </Section>
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Section gap={2}>
         <Typo.Title3>Déclencher manuellement</Typo.Title3>
@@ -184,7 +184,7 @@ export function CheatcodesNavigationReviewInApp(): React.JSX.Element {
         ))}
       </Section>
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Section gap={2}>
         <Typo.Title3>Feature flags</Typo.Title3>
@@ -269,6 +269,12 @@ const RowValue = styled(Typo.Body)<{ emphasis?: 'success' | 'error' }>(({ theme,
   flexShrink: 1,
 }))
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorWithMarginVertical = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.s,
 }))

@@ -799,13 +799,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -1158,13 +1160,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -1517,13 +1521,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -1876,13 +1882,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -2235,13 +2243,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -2594,13 +2604,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -2953,13 +2965,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -3312,13 +3326,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -3671,13 +3687,15 @@ exports[`Bookings should render correctly 1`] = `
                   }
                 >
                   <View
+                    accessibilityRole="none"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>

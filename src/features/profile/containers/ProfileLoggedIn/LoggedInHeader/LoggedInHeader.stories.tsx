@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/react-vite'
 import React from 'react'
+import styled from 'styled-components/native'
 
 import { UserCreditType } from 'features/auth/helpers/getCreditType'
 import { UserEligibilityType } from 'features/auth/helpers/getEligibilityType'
@@ -10,8 +11,8 @@ import { EligibleHeader } from 'features/profile/containers/ProfileLoggedIn/Logg
 import { LoggedInExBeneficiaryHeader } from 'features/profile/containers/ProfileLoggedIn/LoggedInHeader/LoggedInExBeneficiaryHeader/LoggedInExBeneficiaryHeader'
 import { LoggedInGeneralPublicHeader } from 'features/profile/containers/ProfileLoggedIn/LoggedInHeader/LoggedInGeneralPublicHeader/LoggedInGeneralPublicHeader'
 import { beneficiaryUser, exBeneficiaryUser, nonBeneficiaryUser } from 'fixtures/user'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { VariantsStory } from 'ui/storybook/VariantsTemplate'
 import { Typo } from 'ui/theme'
 
@@ -51,22 +52,22 @@ const AllHeadersWrapper = () => (
     <Typo.BodyAccentXs>BeneficiaryEmptyHeader</Typo.BodyAccentXs>
     <BeneficiaryEmptyHeader user={beneficiaryUserWithEmptyCredit} {...commonProps} />
 
-    <Separator.HorizontalWithMargin />
+    <SeparatorWithMarginVertical />
 
     <Typo.BodyAccentXs>BeneficiaryFreeHeader</Typo.BodyAccentXs>
     <BeneficiaryFreeHeader user={freeBeneficiaryUser} {...commonProps} />
 
-    <Separator.HorizontalWithMargin />
+    <SeparatorWithMarginVertical />
 
     <Typo.BodyAccentXs>BeneficiaryHeader</Typo.BodyAccentXs>
     <BeneficiaryHeader user={beneficiaryUser} {...commonProps} />
 
-    <Separator.HorizontalWithMargin />
+    <SeparatorWithMarginVertical />
 
     <Typo.BodyAccentXs>EligibleHeader</Typo.BodyAccentXs>
     <EligibleHeader user={eligibleUser} {...commonProps} />
 
-    <Separator.HorizontalWithMargin />
+    <SeparatorWithMarginVertical />
 
     <Typo.BodyAccentXs>LoggedInExBeneficiaryHeader</Typo.BodyAccentXs>
     <LoggedInExBeneficiaryHeader
@@ -75,7 +76,7 @@ const AllHeadersWrapper = () => (
       remoteConfigData={{ homeEntryIdFreeOffers: 'homeEntryIdFreeOffers' }}
     />
 
-    <Separator.HorizontalWithMargin />
+    <SeparatorWithMarginVertical />
 
     <Typo.BodyAccentXs>LoggedInGeneralPublicHeader</Typo.BodyAccentXs>
     <LoggedInGeneralPublicHeader user={nonBeneficiaryUser} {...commonProps} />
@@ -86,3 +87,13 @@ export const AllHeadersStory: VariantsStory<typeof AllHeadersWrapper> = {
   name: 'LoggedInHeader',
   render: () => <AllHeadersWrapper />,
 }
+
+const SeparatorWithMarginVertical = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  marginVertical: theme.designSystem.size.spacing.l,
+}))

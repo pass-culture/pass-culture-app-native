@@ -8,7 +8,7 @@ import { CookiesChoiceSettings } from 'features/cookies/types'
 import { analytics } from 'libs/analytics/provider'
 import { Accordion } from 'ui/components/Accordion'
 import FilterSwitch from 'ui/components/FilterSwitch'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { InfoPlain } from 'ui/svg/icons/InfoPlain'
 import { Typo } from 'ui/theme'
 
@@ -58,7 +58,7 @@ export const CookiesAccordion = ({
       {info.permanentCaption ? (
         <InfoCaption marginBottom>{info.permanentCaption}</InfoCaption>
       ) : null}
-      <Separator.Horizontal />
+      <Separator />
     </React.Fragment>
   )
 }

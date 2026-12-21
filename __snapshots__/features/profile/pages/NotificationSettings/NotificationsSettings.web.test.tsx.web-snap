@@ -328,8 +328,13 @@ exports[`NotificationsSettings should render correctly 1`] = `
                     </div>
                   </div>
                   <div
-                    class="css-view-g5y9jx r-backgroundColor-14a9t8x r-height-109y4c4 r-marginBottom-zd98yo r-marginTop-1wzrnnt r-width-13qz1uu"
-                  />
+                    class="css-view-g5y9jx r-marginBottom-zd98yo r-marginTop-1wzrnnt"
+                  >
+                    <div
+                      class="css-view-g5y9jx r-backgroundColor-1c6vf7j r-height-109y4c4 r-width-13qz1uu"
+                      role="separator"
+                    />
+                  </div>
                   <h2
                     class="c3"
                   >

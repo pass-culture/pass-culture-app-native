@@ -6,9 +6,9 @@ import { BookingResponse } from 'api/gen'
 import { BookingDetailsCancelButton } from 'features/bookings/components/BookingDetailsCancelButton'
 import { BookingPrecisions } from 'features/bookings/components/BookingPrecision'
 import { BookingDetailsResponse } from 'features/bookings/queries/selectors/selectBookingDetails'
-import { Separator } from 'ui/components/Separator'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { BannerType } from 'ui/designSystem/Banner/enums'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { getSpacing } from 'ui/theme'
 
 export const BookingDetailsContentMobile = ({
@@ -43,7 +43,9 @@ export const BookingDetailsContentMobile = ({
 
       {booking.stock.offer.bookingContact || booking.ticket?.withdrawal.details ? (
         <React.Fragment>
-          <StyledSeparator />
+          <SeparatorContainer>
+            <Separator weight="bold" />
+          </SeparatorContainer>
           <SectionContainer>
             <Container>
               <BookingPrecisions
@@ -57,7 +59,9 @@ export const BookingDetailsContentMobile = ({
         </React.Fragment>
       ) : null}
 
-      <StyledSeparator />
+      <SeparatorContainer>
+        <Separator weight="bold" />
+      </SeparatorContainer>
       <SectionContainer>
         <BookingDetailsCancelButtonContainer paddingBottom={bottom}>
           <BookingDetailsCancelButton
@@ -74,9 +78,8 @@ export const BookingDetailsContentMobile = ({
 
 const MAX_CONTENT_WIDTH = getSpacing(100)
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing['2xl'],
-  height: theme.designSystem.size.spacing.s,
 }))
 
 const SectionContainer = styled.View(({ theme }) => ({

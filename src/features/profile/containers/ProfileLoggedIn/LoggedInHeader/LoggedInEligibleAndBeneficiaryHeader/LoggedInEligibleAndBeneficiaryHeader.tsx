@@ -5,7 +5,6 @@ import { ActivationBanner } from 'features/profile/components/Banners/Activation
 import { BeneficiaryCeilings } from 'features/profile/components/BeneficiaryCeilings/BeneficiaryCeilings'
 import { HelpButton } from 'features/profile/components/Buttons/HelpButton/HelpButton'
 import { CreditInfo } from 'features/profile/components/CreditInfo/CreditInfo'
-import { GreySeparatorWithBorderDefaultColor } from 'features/profile/components/GreySeparatorWithBorderDefaultColor/GreySeparatorWithBorderDefaultColor'
 import { ContainerHeader } from 'features/profile/components/Header/Container/ContainerHeader'
 import { IncomingCreditInfo } from 'features/profile/components/IncomingCreditInfo/IncomingCreditInfo'
 import { Subtitle } from 'features/profile/components/Subtitle/Subtitle'
@@ -17,6 +16,7 @@ import { UserProfile } from 'features/share/types'
 import { DepositAmountsByAge } from 'shared/user/useDepositAmountsByAge'
 import { PageHeader } from 'ui/components/headers/PageHeader'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 
 type Props = {
   user: UserProfile
@@ -64,7 +64,7 @@ export const LoggedInEligibleAndBeneficiaryHeader = ({
           seventeenYearsOldDeposit={depositAmount.seventeenYearsOldDeposit}
           eighteenYearsOldDeposit={depositAmount.eighteenYearsOldDeposit}
         />
-        <GreySeparatorWithBorderDefaultColor />
+        <Separator />
         <HelpButton birthDate={birthDate} />
       </ContainerHeader>
       <ActivationBanner featureFlags={featureFlags} />

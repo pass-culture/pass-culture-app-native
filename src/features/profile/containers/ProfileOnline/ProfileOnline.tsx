@@ -16,10 +16,10 @@ import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import useFunctionOnce from 'libs/hooks/useFunctionOnce'
 import { AccessibilityFooter } from 'shared/AccessibilityFooter/AccessibilityFooter'
 import { Main } from 'shared/Main/Main'
-import { Separator } from 'ui/components/Separator'
 import { Spacer } from 'ui/components/spacer/Spacer'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { ButtonContainerFlexStart } from 'ui/designSystem/Button/ButtonContainerFlexStart'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { useDebounce } from 'ui/hooks/useDebounce'
 import { useVersion } from 'ui/hooks/useVersion'
 import { Page } from 'ui/pages/Page'
@@ -62,7 +62,7 @@ export const ProfileOnline = () => {
               <ProfileLoggedOut user={user} featureFlags={featureFlags} />
             )}
             <ViewGap gap={5}>
-              <Separator.Horizontal />
+              <Separator />
               <Version version={version} commitHash={commitHash} />
               <ButtonContainerFlexStart>
                 <DebugButton />

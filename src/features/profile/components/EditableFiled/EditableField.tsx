@@ -4,7 +4,7 @@ import styled from 'styled-components/native'
 import { getProfilePropConfig } from 'features/navigation/navigators/ProfileStackNavigator/getProfilePropConfig'
 import { ProfileNavigateParams } from 'features/navigation/navigators/RootNavigator/types'
 import { EditButton } from 'features/profile/components/Buttons/EditButton/EditButton'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 type EditableFieldProps = {
@@ -54,7 +54,9 @@ export function EditableField({
           </ButtonContainer>
         ) : null}
       </EditContainer>
-      <StyledSeparator />
+      <SeparatorContainer>
+        <Separator />
+      </SeparatorContainer>
     </React.Fragment>
   )
 }
@@ -87,6 +89,6 @@ const NoEditText = styled(Typo.BodyItalic)(({ theme }) => ({
   color: theme.designSystem.color.text.subtle,
 }))
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.l,
 }))

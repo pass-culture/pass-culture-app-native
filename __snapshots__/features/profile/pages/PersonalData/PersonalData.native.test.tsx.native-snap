@@ -311,13 +311,22 @@ exports[`PersonalData should render personal data success 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 1,
                   "marginVertical": 16,
-                  "width": "100%",
                 }
               }
-            />
+            >
+              <View
+                accessibilityRole="none"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
             <Text
               accessibilityLevel="p"
               accessibilityRole="text"
@@ -492,13 +501,22 @@ exports[`PersonalData should render personal data success 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 1,
                   "marginVertical": 16,
-                  "width": "100%",
                 }
               }
-            />
+            >
+              <View
+                accessibilityRole="none"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
             <Text
               accessibilityLevel="p"
               accessibilityRole="text"
@@ -673,13 +691,22 @@ exports[`PersonalData should render personal data success 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 1,
                   "marginVertical": 16,
-                  "width": "100%",
                 }
               }
-            />
+            >
+              <View
+                accessibilityRole="none"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
             <Text
               accessibilityLevel="p"
               accessibilityRole="text"
@@ -854,13 +881,22 @@ exports[`PersonalData should render personal data success 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 1,
                   "marginVertical": 16,
-                  "width": "100%",
                 }
               }
-            />
+            >
+              <View
+                accessibilityRole="none"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
             <Text
               accessibilityLevel="p"
               accessibilityRole="text"
@@ -1035,13 +1071,22 @@ exports[`PersonalData should render personal data success 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 1,
                   "marginVertical": 16,
-                  "width": "100%",
                 }
               }
-            />
+            >
+              <View
+                accessibilityRole="none"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
             <Text
               accessibilityLevel="p"
               accessibilityRole="text"
@@ -1216,13 +1261,22 @@ exports[`PersonalData should render personal data success 1`] = `
             <View
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 1,
                   "marginVertical": 16,
-                  "width": "100%",
                 }
               }
-            />
+            >
+              <View
+                accessibilityRole="none"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
             <View
               gap={8}
               style={

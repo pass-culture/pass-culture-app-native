@@ -327,13 +327,22 @@ exports[`<ProfileLoggedOut /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -613,13 +622,22 @@ exports[`<ProfileLoggedOut /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -990,13 +1008,22 @@ exports[`<ProfileLoggedOut /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -1396,13 +1423,22 @@ exports[`<ProfileLoggedOut /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={
@@ -1621,13 +1657,22 @@ exports[`<ProfileLoggedOut /> should match snapshot 1`] = `
       <View
         style={
           {
-            "backgroundColor": "#f1f1f4",
-            "height": 1,
             "marginTop": 8,
-            "width": "100%",
           }
         }
-      />
+      >
+        <View
+          accessibilityRole="none"
+          style={
+            {
+              "backgroundColor": "#90949d",
+              "height": 1,
+              "width": "100%",
+            }
+          }
+          weight="thin"
+        />
+      </View>
       <View
         accessibilityRole="list"
         style={

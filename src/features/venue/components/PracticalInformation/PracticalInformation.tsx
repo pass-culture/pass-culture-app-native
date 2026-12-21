@@ -7,7 +7,7 @@ import { NoInformationPlaceholder } from 'features/venue/components/Placeholders
 import { isSectionWithBody } from 'features/venue/helpers/isSectionWithBody/isSectionWithBody'
 import { BasicAccessibilityInfo } from 'ui/components/accessibility/BasicAccessibilityInfo'
 import { DetailedAccessibilityInfo } from 'ui/components/accessibility/DetailedAccessibilityInfo'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
@@ -118,7 +118,7 @@ export const PracticalInformation: FunctionComponent<Props> = ({ venue }) => {
       {sections.map((section, index) => (
         <React.Fragment key={`${section.title}-${index}`}>
           <SectionComponent title={section.title}>{section.body}</SectionComponent>
-          {index < sections.length - 1 ? <Separator.Horizontal /> : null}
+          {index < sections.length - 1 ? <Separator /> : null}
         </React.Fragment>
       ))}
     </Container>

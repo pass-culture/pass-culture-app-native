@@ -33,8 +33,8 @@ import { formatFullAddress } from 'shared/address/addressFormatter'
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
 import { isNullOrUndefined } from 'shared/isNullOrUndefined/isNullOrUndefined'
 import { isCurrentBeneficiary } from 'shared/user/checkStatusType'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { GroupTags } from 'ui/GroupTags/GroupTags'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -274,9 +274,7 @@ const GroupWithSeparator = ({
     <GroupWithoutGap>
       {renderTopComponent()}
 
-      {!showTopComponent && showBottomComponent ? (
-        <Separator.Horizontal testID="topSeparator" />
-      ) : null}
+      {!showTopComponent && showBottomComponent ? <Separator testID="topSeparator" /> : null}
 
       {renderBottomComponent()}
     </GroupWithoutGap>
