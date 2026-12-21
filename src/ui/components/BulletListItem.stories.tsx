@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react-vite'
-import React from 'react'
+import React, { type ComponentProps } from 'react'
 
 import { VerticalUl } from 'ui/components/Ul'
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
@@ -27,11 +27,20 @@ const variantConfig: Variants<typeof BulletListItem> = [
   },
 ]
 
+// Each variant gets its own list so the separators between variants stay outside of the <ul>
+const BulletListItemInList = (props: ComponentProps<typeof BulletListItem>) => (
+  <VerticalUl>
+    <BulletListItem {...props} />
+  </VerticalUl>
+)
+
 export const Template: VariantsStory<typeof BulletListItem> = {
   name: 'BulletListItem',
   render: (props) => (
-    <VerticalUl>
-      <VariantsTemplate variants={variantConfig} Component={BulletListItem} defaultProps={props} />
-    </VerticalUl>
+    <VariantsTemplate
+      variants={variantConfig}
+      Component={BulletListItemInList}
+      defaultProps={props}
+    />
   ),
 }
