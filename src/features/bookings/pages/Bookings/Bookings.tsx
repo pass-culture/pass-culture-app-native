@@ -121,21 +121,23 @@ export const Bookings = () => {
   return (
     <Container>
       <PageHeader title="Mes réservations" numberOfLines={numberOfLines} withMargins />
-      <TabLayout
-        tabPanels={tabPanels}
-        defaultTab={params?.activeTab ?? BookingsTab.CURRENT}
-        tabs={[
-          { key: BookingsTab.CURRENT },
-          {
-            key: BookingsTab.COMPLETED,
-            chip: shouldDisplayChip ? { label: fullCountLabel, accessibilityLabel } : undefined,
-          },
-        ]}
-        onTabChange={(key) => {
-          if (activeTab === BookingsTab.COMPLETED) void updateReactions()
-          setActiveTab(key)
-        }}
-      />
+      <TabsContainer>
+        <TabLayout
+          tabPanels={tabPanels}
+          defaultTab={params?.activeTab ?? BookingsTab.CURRENT}
+          tabs={[
+            { key: BookingsTab.CURRENT },
+            {
+              key: BookingsTab.COMPLETED,
+              chip: shouldDisplayChip ? { label: fullCountLabel, accessibilityLabel } : undefined,
+            },
+          ]}
+          onTabChange={(key) => {
+            if (activeTab === BookingsTab.COMPLETED) void updateReactions()
+            setActiveTab(key)
+          }}
+        />
+      </TabsContainer>
     </Container>
   )
 }
@@ -143,11 +145,15 @@ export const Bookings = () => {
 const ZoomContainer = styled(ScrollView)(({ theme }) => ({
   backgroundColor: theme.designSystem.color.background.default,
   flex: 1,
-  gap: 6,
 }))
 
 const DefaultStepContainer = styled.View(({ theme }) => ({
   backgroundColor: theme.designSystem.color.background.default,
   flex: 1,
-  gap: 6,
+}))
+
+const TabsContainer = styled.View(({ theme }) => ({
+  flexGrow: 1,
+  flexShrink: 1,
+  marginTop: theme.designSystem.size.spacing.xl,
 }))
