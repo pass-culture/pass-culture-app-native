@@ -4,10 +4,10 @@ import styled from 'styled-components/native'
 import { CenteredTitle } from 'features/identityCheck/components/CenteredTitle'
 import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { ExternalSiteFilled } from 'ui/svg/icons/ExternalSiteFilled'
 import { IdCardWithMagnifyingGlass as InitialIdCardWithMagnifyingGlass } from 'ui/svg/icons/IdCardWithMagnifyingGlass'
@@ -47,9 +47,9 @@ export const IdentityCheckDMS = () => {
               icon={ExternalSiteFilled}
             />
             <CaptionNeutralInfo>Carte d’identité ou passeport.</CaptionNeutralInfo>
-            <StyledSeparatorWithText>
-              <SeparatorWithText label="ou" />
-            </StyledSeparatorWithText>
+            <SeparatorContainer>
+              <Separator text="ou" />
+            </SeparatorContainer>
             <ExternalTouchableLink
               as={Button}
               variant="tertiary"
@@ -88,7 +88,7 @@ const ButtonContainer = styled.View(({ theme }) => ({
   paddingVertical: theme.designSystem.size.spacing['3xl'],
 }))
 
-const StyledSeparatorWithText = styled.View(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.xl,
 }))
 

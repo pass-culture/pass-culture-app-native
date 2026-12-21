@@ -8,8 +8,8 @@ import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { HeroButtonList } from 'ui/components/buttons/HeroButtonList'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { Earth as InitialEarth } from 'ui/svg/icons/Earth'
 import { France as FranceIcon } from 'ui/svg/icons/France'
@@ -58,7 +58,7 @@ const SelectIDOriginContent: FunctionComponent = () => {
         accessibilityLabel="J’ai une carte d’identité ou un passeport français"
       />
       <SeparatorContainer>
-        <SeparatorWithText label="ou" />
+        <Separator text="ou" />
       </SeparatorContainer>
       <SecondButtonList
         label="J’ai un titre de séjour, une carte d’identité ou un passeport étranger."

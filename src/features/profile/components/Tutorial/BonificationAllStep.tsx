@@ -24,11 +24,11 @@ import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureF
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { AccessibleUnorderedList } from 'ui/components/accessibility/AccessibleUnorderedList'
 import { InternalStep } from 'ui/components/InternalStep/InternalStep'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { StepVariant } from 'ui/components/VerticalStepper/types'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { ButtonContainerFlexStart } from 'ui/designSystem/Button/ButtonContainerFlexStart'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { ClockFilled } from 'ui/svg/icons/ClockFilled'
 import { Confirmation } from 'ui/svg/icons/Confirmation'
 import { Diagram } from 'ui/svg/icons/Diagram'
@@ -192,7 +192,7 @@ export const BonificationAllStep = ({ amount, isLoggedIn, resetBannerVisibility,
                 </BonficiationTitleContainer>
                 <AccessibleUnorderedList
                   withPadding
-                  Separator={<Separator />}
+                  Separator={<ListItemSpacer />}
                   items={[
                     <BlockDescriptionItem
                       key={1}
@@ -220,7 +220,7 @@ export const BonificationAllStep = ({ amount, isLoggedIn, resetBannerVisibility,
                   </StyledButtonContainerFlexStart>
                 ) : null}
               </DashedStepContainer>
-              <SeparatorWithText label="ou" />
+              <Separator text="ou" />
               <DashedStepContainer bonificationStatus={disabilityBonificationStatus}>
                 <BonficiationTitleContainer>
                   <StyledHandicapMotor />
@@ -228,7 +228,7 @@ export const BonificationAllStep = ({ amount, isLoggedIn, resetBannerVisibility,
                 </BonficiationTitleContainer>
                 <AccessibleUnorderedList
                   withPadding
-                  Separator={<Separator />}
+                  Separator={<ListItemSpacer />}
                   items={[
                     <BlockDescriptionItem
                       key={1}
@@ -306,7 +306,7 @@ const SmallLock = styled(Lock).attrs(({ theme }) => ({
   size: theme.designSystem.size.icon.s,
 }))``
 
-const Separator = styled.View(({ theme }) => ({
+const ListItemSpacer = styled.View(({ theme }) => ({
   height: theme.designSystem.size.spacing.l,
 }))
 

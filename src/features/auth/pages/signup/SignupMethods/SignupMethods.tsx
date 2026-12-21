@@ -15,14 +15,13 @@ import {
 import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { EmailFilled } from 'ui/svg/icons/EmailFilled'
-import { StepperValidate } from 'ui/svg/icons/StepperValidate'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
@@ -63,13 +62,13 @@ export const SignupMethods: FunctionComponent = () => {
           <TitleContainer>
             <Typo.Title3 {...setTextSemantic('h2')}>Crée-toi un compte</Typo.Title3>
           </TitleContainer>
-          <SeparatorWithText label="Méthode recommandée" icon={StepperValidate} color="primary" />
+          <Separator text="Méthode recommandée" />
           <StyledViewGap gap={4}>
             <SSOButtonGoogle type="signup" onSignInFailure={onSSOSignUpFailure} />
             {enableAppleSSO ? (
               <SSOButtonApple type="signup" onSignInFailure={onSSOSignUpFailure} />
             ) : null}
-            <SeparatorWithText label="ou" />
+            <Separator text="ou" />
             <InternalTouchableLink
               as={Button}
               variant="secondary"
