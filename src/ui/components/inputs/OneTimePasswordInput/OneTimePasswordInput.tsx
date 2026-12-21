@@ -108,7 +108,7 @@ export const OneTimePasswordInput = ({
         ))}
       </InputsContainer>
       {displayedErrorMessage ? (
-        <ErrorContainer {...hiddenFromScreenReaderMobile}>
+        <ErrorContainer>
           <ErrorIcon />
           <ErrorText>{displayedErrorMessage}</ErrorText>
         </ErrorContainer>

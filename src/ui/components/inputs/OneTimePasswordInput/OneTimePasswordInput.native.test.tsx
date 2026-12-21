@@ -93,9 +93,7 @@ describe('OneTimePasswordInput', () => {
 
         expect(onCodeChange).toHaveBeenLastCalledWith(['A', '', '', '', '', ''])
         expect(getInput(1)).toHaveDisplayValue('A')
-        expect(
-          screen.getByText(INVALID_CHARACTER_MESSAGE, { includeHiddenElements: true })
-        ).toBeOnTheScreen()
+        expect(screen.getByText(INVALID_CHARACTER_MESSAGE)).toBeOnTheScreen()
       })
 
       it('should hide the non-digit error once the character is replaced by a digit', async () => {
@@ -104,9 +102,7 @@ describe('OneTimePasswordInput', () => {
         await user.type(getInput(1), 'a')
         await user.type(getInput(1), '1')
 
-        expect(
-          screen.queryByText(INVALID_CHARACTER_MESSAGE, { includeHiddenElements: true })
-        ).not.toBeOnTheScreen()
+        expect(screen.queryByText(INVALID_CHARACTER_MESSAGE)).not.toBeOnTheScreen()
       })
 
       it('should hide the non-digit error once the character is erased', async () => {
@@ -115,9 +111,7 @@ describe('OneTimePasswordInput', () => {
         await user.type(getInput(1), 'a')
         await user.type(getInput(1), '{Backspace}')
 
-        expect(
-          screen.queryByText(INVALID_CHARACTER_MESSAGE, { includeHiddenElements: true })
-        ).not.toBeOnTheScreen()
+        expect(screen.queryByText(INVALID_CHARACTER_MESSAGE)).not.toBeOnTheScreen()
       })
     })
 
@@ -151,9 +145,7 @@ describe('OneTimePasswordInput', () => {
         await user.paste(getInput(1), '12a456')
 
         expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', 'A', '4', '5', '6'])
-        expect(
-          screen.getByText(INVALID_CHARACTER_MESSAGE, { includeHiddenElements: true })
-        ).toBeOnTheScreen()
+        expect(screen.getByText(INVALID_CHARACTER_MESSAGE)).toBeOnTheScreen()
       })
     })
 
@@ -306,9 +298,7 @@ describe('OneTimePasswordInput', () => {
     it('should display the given error message', () => {
       renderOneTimePasswordInput({ errorMessage: 'Le code renseigné est incorrect' })
 
-      expect(
-        screen.getByText('Le code renseigné est incorrect', { includeHiddenElements: true })
-      ).toBeOnTheScreen()
+      expect(screen.getByText('Le code renseigné est incorrect')).toBeOnTheScreen()
     })
 
     it('should display the non-digit error instead of the given error message', async () => {
@@ -316,12 +306,8 @@ describe('OneTimePasswordInput', () => {
 
       await user.type(getInput(1), 'a')
 
-      expect(
-        screen.getByText(INVALID_CHARACTER_MESSAGE, { includeHiddenElements: true })
-      ).toBeOnTheScreen()
-      expect(
-        screen.queryByText('Le code renseigné est incorrect', { includeHiddenElements: true })
-      ).not.toBeOnTheScreen()
+      expect(screen.getByText(INVALID_CHARACTER_MESSAGE)).toBeOnTheScreen()
+      expect(screen.queryByText('Le code renseigné est incorrect')).not.toBeOnTheScreen()
     })
   })
 
