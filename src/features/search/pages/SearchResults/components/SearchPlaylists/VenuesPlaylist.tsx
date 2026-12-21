@@ -12,13 +12,13 @@ import { SearchVenueItem } from 'features/search/components/SearchVenueItems/Sea
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getActivitiesFromSearchGroup } from 'features/search/helpers/getActivitiesFromSearchGroup/getActivitiesFromSearchGroup'
 import { venuesFilterActions } from 'features/venueMap/store/venuesFilterStore'
+import { getContentfulLabelFromSearchGroup } from 'libs/algolia/fetchAlgolia/buildAlgoliaParameters/getCategoriesFacetFilters'
 import { AlgoliaVenue, AlgoliaVenueOfferListItem } from 'libs/algolia/types'
 import { analytics } from 'libs/analytics/provider'
 import { ContentfulLabelCategories } from 'libs/contentful/types'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import useFunctionOnce from 'libs/hooks/useFunctionOnce'
-import { useSearchGroupLabelMapping } from 'libs/subcategories/mappings'
 import { NumberOfItems } from 'shared/NumberOfItems/NumberOfItems'
 import { VerticalPlaylist } from 'shared/verticalPlaylist/enums'
 import { Playlist } from 'ui/components/Playlist'
@@ -111,10 +111,7 @@ export const VenuePlaylist: React.FC<Props> = ({
 
   const logAllTilesSeenOnce = useFunctionOnce(() => analytics.logAllTilesSeen({ searchId }))
 
-  const searchGroupLabelMapping = useSearchGroupLabelMapping()
-  const searchGroupLabel = searchGroup
-    ? (searchGroupLabelMapping[searchGroup] as ContentfulLabelCategories)
-    : undefined
+  const searchGroupLabel = searchGroup ? getContentfulLabelFromSearchGroup(searchGroup) : undefined
 
   const isMapWithoutPositionAndNotLocated = !isLocated && !isWeb
 

@@ -4,6 +4,7 @@ import { SubcategoriesResponseModelv2 } from 'api/gen'
 import { VideoEndView } from 'features/home/components/modules/video/VideoEndView'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
 import { analytics } from 'libs/analytics/provider'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategoriesResponse'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
@@ -15,6 +16,7 @@ const mockOffer = mockedAlgoliaResponse.hits[0]
 describe('VideoEndView', () => {
   beforeEach(() => {
     mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', subcategoriesDataTest)
+    setFeatureFlags()
   })
 
   it('should replay video when pressing replay button', async () => {
