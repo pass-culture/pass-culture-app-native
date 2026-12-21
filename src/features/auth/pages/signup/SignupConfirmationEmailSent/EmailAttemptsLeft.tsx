@@ -14,16 +14,18 @@ export const EmailAttemptsLeft: FunctionComponent<Props> = ({ attemptsLeft }) =>
     return null
   }
 
+  // On Android, a text with a nested text is not measured again when the nested text changes, so its
+  // last word is cut: the key remounts it to measure it like on the first render
   if (attemptsLeft < 2) {
     return (
-      <StyledCaption>
+      <StyledCaption key={attemptsLeft}>
         Attention, il te reste&nbsp;:{SPACE}
         <StyledErrorText {...setTextSemantic('span')}>{`${attemptsLeft} demande`}</StyledErrorText>
       </StyledCaption>
     )
   }
   return (
-    <StyledCaption>
+    <StyledCaption key={attemptsLeft}>
       Attention, il te reste&nbsp;:{SPACE}
       <Typo.BodyAccentXs
         {...setTextSemantic('span')}>{`${attemptsLeft} demandes`}</Typo.BodyAccentXs>
