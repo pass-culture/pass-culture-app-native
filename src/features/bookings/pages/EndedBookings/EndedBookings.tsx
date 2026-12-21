@@ -11,21 +11,15 @@ import {
   PostReactionRequest,
   ReactionTypeEnum,
 } from 'api/gen'
-import { EndedBookingItem } from 'features/bookings/components/EndedBookingItem'
 import { EndedBookingListItemWrapper } from 'features/bookings/components/EndedBookingListItemWrapper'
 import { NoBookingsView } from 'features/bookings/components/NoBookingsView'
 import { getEndedBookingDateLabel } from 'features/bookings/helpers/getEndedBookingDateLabel/getEndedBookingDateLabel'
 import { ReactionChoiceModal } from 'features/reactions/components/ReactionChoiceModal/ReactionChoiceModal'
 import { ReactionChoiceModalBodyEnum, ReactionFromEnum } from 'features/reactions/enum'
 import { useReactionMutation } from 'features/reactions/queries/useReactionMutation'
-import { WebShareModal } from 'features/share/pages/WebShareModal'
-import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { LIKE_REVIEW_DELAY_MS } from 'libs/reviewInApp/types'
 import { useReviewInApp } from 'libs/reviewInApp/useReviewInApp'
-import { ShareContent } from 'libs/share/types'
 import { useModal } from 'ui/components/modals/useModal'
-import { Separator } from 'ui/components/Separator'
 import { TAB_BAR_COMP_HEIGHT_V2 } from 'ui/theme/constants'
 
 const keyExtractor: (item: BookingListItemResponse) => string = (item) => item.id.toString()
@@ -35,7 +29,6 @@ type Props = {
 }
 
 export const EndedBookings: FunctionComponent<Props> = ({ useEndedBookingsQuery }) => {
-  const enableNewBookings = useFeatureFlag(RemoteStoreFeatureFlags.WIP_NEW_BOOKINGS_ENDED_ONGOING)
   const { designSystem } = useTheme()
   const { data: bookings = { bookings: [] } } = useEndedBookingsQuery()
 
@@ -47,19 +40,12 @@ export const EndedBookings: FunctionComponent<Props> = ({ useEndedBookingsQuery 
   const [selectedBookingOffer, setSelectedBookingOffer] = useState<BookingListItemOfferResponse>()
   const [selectedBookingOfferEndedDateLabel, setSelectedBookingOfferEndedDateLabel] =
     useState<string>('')
-  const [shareContent, setShareContent] = useState<ShareContent | null>()
   const [userReaction, setUserReaction] = useState<ReactionTypeEnum | null>()
 
   const {
     visible: reactionModalVisible,
     showModal: showReactionModal,
     hideModal: hideReactionModal,
-  } = useModal(false)
-
-  const {
-    visible: shareModalVisible,
-    showModal: showShareOfferModal,
-    hideModal: hideShareOfferModal,
   } = useModal(false)
 
   const hasEndedBookings = endedBookings.length > 0
@@ -84,25 +70,12 @@ export const EndedBookings: FunctionComponent<Props> = ({ useEndedBookingsQuery 
     hideReactionModal()
   }, [hideReactionModal])
 
-  const openShareModal = useCallback(
-    (shareContent: ShareContent | null) => {
-      setShareContent(shareContent)
-      showShareOfferModal()
-    },
-    [showShareOfferModal]
-  )
-
-  const closeShareModal = useCallback(() => {
-    setShareContent(undefined)
-    hideShareOfferModal()
-  }, [hideShareOfferModal])
-
   const onSaveReaction = useCallback(
     ({ offerId, reactionType }: PostOneReactionRequest) => {
       const reactionRequest: PostReactionRequest = {
         reactions: [{ offerId, reactionType }],
       }
-      addReaction(reactionRequest)
+      void addReaction(reactionRequest)
       return Promise.resolve(true)
     },
     [addReaction]
@@ -121,46 +94,31 @@ export const EndedBookings: FunctionComponent<Props> = ({ useEndedBookingsQuery 
 
   const renderItem = useCallback(
     ({ item }) => {
-      return enableNewBookings ? (
+      return (
         <EndedBookingListItemWrapper booking={item} handleShowReactionModal={openReactionModal} />
-      ) : (
-        <EndedBookingItem
-          booking={item}
-          handleShowReactionModal={openReactionModal}
-          handleShowShareOfferModal={openShareModal}
-        />
       )
     },
-    [openReactionModal, openShareModal, enableNewBookings]
+    [openReactionModal]
   )
 
   return (
     <React.Fragment>
       <FlashList
         contentContainerStyle={contentContainerStyle(designSystem)}
-        data={endedBookings ?? []}
+        data={endedBookings}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        ItemSeparatorComponent={enableNewBookings ? null : StyledSeparator}
         ListHeaderComponent={hasEndedBookings ? <Placeholder /> : null}
         ListEmptyComponent={<NoBookingsView />}
         ListFooterComponent={hasEndedBookings ? <Placeholder /> : null}
       />
 
-      {shareContent ? (
-        <WebShareModal
-          visible={shareModalVisible}
-          headerTitle="Partager l’offre"
-          shareContent={shareContent}
-          dismissModal={closeShareModal}
-        />
-      ) : null}
       {selectedBookingOffer ? (
         <ReactionChoiceModal
-          offerId={selectedBookingOffer?.id}
-          offerName={selectedBookingOffer?.name}
-          imageUrl={selectedBookingOffer?.imageUrl ?? ''}
-          subcategoryId={selectedBookingOffer?.subcategoryId}
+          offerId={selectedBookingOffer.id}
+          offerName={selectedBookingOffer.name}
+          imageUrl={selectedBookingOffer.imageUrl ?? ''}
+          subcategoryId={selectedBookingOffer.subcategoryId}
           dateUsed={selectedBookingOfferEndedDateLabel}
           closeModal={closeReactionModal}
           visible={reactionModalVisible}
@@ -178,10 +136,6 @@ const contentContainerStyle = (designSystem) => ({
   flexGrow: 1,
   paddingBottom: TAB_BAR_COMP_HEIGHT_V2 + designSystem.size.spacing['2xl'],
 })
-
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
-  marginVertical: theme.designSystem.size.spacing.l,
-}))
 
 const Placeholder = styled.View(({ theme }) => ({
   height: theme.designSystem.size.spacing.xl,

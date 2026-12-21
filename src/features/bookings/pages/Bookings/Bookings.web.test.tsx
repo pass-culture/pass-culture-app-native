@@ -1,7 +1,8 @@
-import { QueryObserverResult, UseQueryResult } from '@tanstack/react-query'
+import { UseQueryResult } from '@tanstack/react-query'
 import React from 'react'
 
 import {
+  BookingsListResponseV2,
   BookingsResponseV2,
   CategoryIdEnum,
   NativeCategoryIdEnumv2,
@@ -9,6 +10,7 @@ import {
   SubcategoryIdEnum,
 } from 'api/gen'
 import { bookingsSnapV2 } from 'features/bookings/fixtures'
+import { convertBookingsResponseV2 } from 'features/bookings/fixtures/convertBookingsResponseV2'
 import { useAvailableReactionQuery } from 'features/reactions/queries/useAvailableReactionQuery'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import * as bookingsAPI from 'queries/bookings/useBookingsQuery'
@@ -82,12 +84,18 @@ describe('Bookings', () => {
 })
 
 const renderBookings = (bookings: BookingsResponseV2) => {
-  jest
-    .spyOn(bookingsAPI, 'useBookingsV2Query')
-    .mockReturnValue({ data: bookings, isFetching: false } as QueryObserverResult<
-      BookingsResponseV2,
-      Error
-    >)
+  jest.spyOn(bookingsAPI, 'useBookingsByStatusQuery').mockImplementation((status) => {
+    return {
+      data: convertBookingsResponseV2(
+        bookings,
+        status === 'ended' ? 'endedBookings' : 'ongoingBookings'
+      ),
+      isLoading: false,
+      isFetching: false,
+      isError: false,
+      refetch: jest.fn(),
+    } as unknown as UseQueryResult<BookingsListResponseV2, Error>
+  })
 
   return render(reactQueryProviderHOC(<Bookings />))
 }

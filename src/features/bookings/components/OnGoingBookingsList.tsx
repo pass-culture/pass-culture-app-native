@@ -8,8 +8,6 @@ import { OngoingBookingListItemWrapper } from 'features/bookings/components/Ongo
 import { expirationDateUtilsV2 } from 'features/bookings/helpers'
 import { isCloseToBottom } from 'libs/analytics'
 import { analytics } from 'libs/analytics/provider'
-import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import useFunctionOnce from 'libs/hooks/useFunctionOnce'
 import { useIsFalseWithDelay } from 'libs/hooks/useIsFalseWithDelay'
 import { useNetInfoContext } from 'libs/network/NetInfoWrapper'
@@ -24,7 +22,6 @@ import { getSpacing } from 'ui/theme'
 import { TAB_BAR_COMP_HEIGHT_V2 } from 'ui/theme/constants'
 
 import { NoBookingsView } from './NoBookingsView'
-import { OnGoingBookingItem } from './OnGoingBookingItem'
 
 const ANIMATION_DURATION = 700
 
@@ -35,7 +32,6 @@ type Props = {
 export const OnGoingBookingsList: FunctionComponent<Props> = ({ useOngoingBookingsQuery }) => {
   const netInfo = useNetInfoContext()
   const { designSystem } = useTheme()
-  const enableNewBookings = useFeatureFlag(RemoteStoreFeatureFlags.WIP_NEW_BOOKINGS_ENDED_ONGOING)
 
   const {
     data: bookings = { bookings: [] },
@@ -72,13 +68,11 @@ export const OnGoingBookingsList: FunctionComponent<Props> = ({ useOngoingBookin
   if (showSkeleton) return <BookingsPlaceholder />
 
   const renderItem: ListRenderItem<BookingListItemResponse> = ({ item }) => {
-    return enableNewBookings ? (
+    return (
       <OngoingBookingListItemWrapper
         booking={item}
         eligibleBookingsForArchive={eligibleBookingsForArchive}
       />
-    ) : (
-      <OnGoingBookingItem booking={item} eligibleBookingsForArchive={eligibleBookingsForArchive} />
     )
   }
 
@@ -93,7 +87,6 @@ export const OnGoingBookingsList: FunctionComponent<Props> = ({ useOngoingBookin
       contentContainerStyle={contentContainerStyle(designSystem)}
       ListHeaderComponent={hasBookings ? <Placeholder /> : null}
       ListEmptyComponent={<NoBookingsView />}
-      ItemSeparatorComponent={enableNewBookings ? null : ItemSeparatorComponent}
       onScroll={onScroll}
       scrollEventThrottle={16}
     />
