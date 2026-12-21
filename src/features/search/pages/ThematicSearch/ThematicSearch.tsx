@@ -1,5 +1,5 @@
 import { useIsFocused, useRoute } from '@react-navigation/native'
-import React, { ReactNode, useEffect, useMemo, useState } from 'react'
+import React, { ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { Platform } from 'react-native'
 import { IOScrollView as IntersectionObserverScrollView } from 'react-native-intersection-observer'
 import styled from 'styled-components/native'
@@ -10,7 +10,10 @@ import { useAccessibilityFiltersContext } from 'features/accessibility/context/A
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { ThematicSearchCategories } from 'features/navigation/navigators/SearchStackNavigator/types'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
-import { TOP_ARTISTS_PLAYLIST_SEARCH_GROUP } from 'features/search/constants'
+import {
+  SEARCH_SUBCATEGORIES_ANCHOR_ID,
+  TOP_ARTISTS_PLAYLIST_SEARCH_GROUP,
+} from 'features/search/constants'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getSearchVenuePlaylistTitle } from 'features/search/helpers/getSearchVenuePlaylistTitle/getSearchVenuePlaylistTitle'
@@ -78,6 +81,8 @@ export const ThematicSearch: React.FC = () => {
 
 const AlgoliaThematicSearch: React.FC = () => {
   const { params, name: currentView } = useRoute<UseRouteType<'ThematicSearch'>>()
+  // Unique per screen: thematic searches can be stacked and stay mounted
+  const subcategoriesAnchorId = `${SEARCH_SUBCATEGORIES_ANCHOR_ID}${useId()}`
 
   const isWeb = Platform.OS === 'web'
   const { disabilities } = useAccessibilityFiltersContext()
@@ -234,7 +239,7 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   const content = offerCategory ? (
     <React.Fragment>
-      <SubcategoryButtonListContainer>
+      <SubcategoryButtonListContainer nativeID={subcategoriesAnchorId} tabIndex={-1}>
         <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
       </SubcategoryButtonListContainer>
 
@@ -295,19 +300,26 @@ const AlgoliaThematicSearch: React.FC = () => {
   ) : null
 
   const title = offerCategory ? titles[offerCategory] : ''
+  const contentTargetId = offerCategory ? subcategoriesAnchorId : undefined
 
   const thematicSearch =
     isZoomedAt200 || isLandscape ? (
       <Page>
         <IntersectionObserverScrollView>
-          <ThematicSearchBar offerCategories={offerCategories} title={title}>
+          <ThematicSearchBar
+            offerCategories={offerCategories}
+            title={title}
+            contentTargetId={contentTargetId}>
             {content}
           </ThematicSearchBar>
         </IntersectionObserverScrollView>
       </Page>
     ) : (
       <Page>
-        <ThematicSearchBar offerCategories={offerCategories} title={title}>
+        <ThematicSearchBar
+          offerCategories={offerCategories}
+          title={title}
+          contentTargetId={contentTargetId}>
           <IntersectionObserverScrollView>{content}</IntersectionObserverScrollView>
         </ThematicSearchBar>
       </Page>

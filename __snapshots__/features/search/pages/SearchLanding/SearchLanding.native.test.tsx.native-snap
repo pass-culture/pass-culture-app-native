@@ -260,6 +260,7 @@ exports[`<SearchLanding /> should render SearchLanding 1`] = `
             }
           >
             <View
+              nativeID="_r_0_-search-box"
               style={
                 {
                   "flexDirection": "row",
@@ -426,7 +427,7 @@ exports[`<SearchLanding /> should render SearchLanding 1`] = `
                 </View>
               </View>
               <Text
-                nativeID="_r_1_"
+                nativeID="_r_2_"
                 style={
                   {
                     "display": "none",
@@ -463,7 +464,7 @@ exports[`<SearchLanding /> should render SearchLanding 1`] = `
       >
         <View>
           <View
-            nativeID="search-categories"
+            nativeID="search-categories_r_1_"
             style={
               {
                 "width": "100%",

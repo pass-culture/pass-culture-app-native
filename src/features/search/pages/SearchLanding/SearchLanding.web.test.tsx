@@ -11,7 +11,7 @@ import { subcategoriesDataTest } from 'libs/subcategories/fixtures/subcategories
 import { mockedSuggestedVenue } from 'libs/venue/fixtures/mockedSuggestedVenues'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, checkAccessibilityFor, render, screen } from 'tests/utils/web'
+import { act, checkAccessibilityFor, render, screen, userEvent } from 'tests/utils/web'
 
 jest.setTimeout(20000) // to avoid exceeded timeout
 
@@ -25,11 +25,16 @@ const mockSearchState: SearchState = {
   venue,
 }
 
+let mockIsFocusOnSuggestions = false
 jest.mock('features/search/context/SearchWrapper', () => ({
   useSearch: () => ({
     searchState: mockSearchState,
     dispatch: jest.fn(),
-    isFocusOnSuggestions: false,
+    isFocusOnSuggestions: mockIsFocusOnSuggestions,
+    showSuggestions: jest.fn(),
+    hideSuggestions: () => {
+      mockIsFocusOnSuggestions = false
+    },
   }),
 }))
 
@@ -48,11 +53,15 @@ jest.mock('react-instantsearch-core', () => ({
       {
         objectID: '1',
         offer: { name: 'Test1', searchGroupName: 'MUSIQUE' },
+        query: 'Test1',
+        _highlightResult: { query: { value: 'Test1' } },
         _geoloc: {},
       },
       {
         objectID: '2',
         offer: { name: 'Test2', searchGroupName: 'MUSIQUE' },
+        query: 'Test2',
+        _highlightResult: { query: { value: 'Test2' } },
         _geoloc: {},
       },
     ],
@@ -74,6 +83,8 @@ jest.mock('ui/theme/customFocusOutline/customFocusOutline')
 describe('<SearchLanding />', () => {
   describe('Accessibility', () => {
     beforeEach(() => {
+      mockIsFocusOnSuggestions = false
+      mockUseNetInfoContext.mockReturnValue({ isConnected: true })
       mockServer.getApi<SubcategoriesResponseModelv2>('/v1/subcategories/v2', subcategoriesDataTest)
       setFeatureFlags()
     })
@@ -100,6 +111,37 @@ describe('<SearchLanding />', () => {
       const results = await checkAccessibilityFor(container)
 
       expect(results).toHaveNoViolations()
+    })
+
+    it('should focus the "Parcours les catégories" block when leaving the suggestions with "Revenir en arrière"', async () => {
+      mockIsFocusOnSuggestions = true
+      const { rerender } = await renderSearchLanding()
+
+      await userEvent.click(await screen.findByRole('button', { name: 'Revenir en arrière' }))
+      rerender(reactQueryProviderHOC(<SearchLanding />))
+
+      const categoriesBlock = (await screen.findByText('Parcours les catégories')).parentElement
+
+      expect(categoriesBlock).toHaveFocus()
+    })
+
+    it('should focus the categories of its own screen when another landing stays mounted below', async () => {
+      mockIsFocusOnSuggestions = true
+      const stackedLandings = (
+        <React.Fragment>
+          <SearchLanding />
+          <SearchLanding />
+        </React.Fragment>
+      )
+      const { rerender } = await act(async () => render(reactQueryProviderHOC(stackedLandings)))
+
+      const backButtons = await screen.findAllByRole('button', { name: 'Revenir en arrière' })
+      await userEvent.click(backButtons[1] as HTMLElement)
+      rerender(reactQueryProviderHOC(stackedLandings))
+
+      const categoriesBlocks = await screen.findAllByText('Parcours les catégories')
+
+      expect(categoriesBlocks[1]?.parentElement).toHaveFocus()
     })
   })
 })
