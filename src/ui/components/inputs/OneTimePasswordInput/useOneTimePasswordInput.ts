@@ -1,3 +1,4 @@
+import Clipboard from '@react-native-clipboard/clipboard'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Platform, TextInput as RNTextInput } from 'react-native'
 
@@ -17,6 +18,8 @@ const setCharacter = (characters: string[], index: number, character: string) =>
 
 // Non-digit characters are kept so the user sees what they entered, along with an error
 export const isInvalidCharacter = (character: string) => character !== '' && !/^\d$/.test(character)
+
+const getCleanText = (text: string) => text.toUpperCase().replaceAll(/\s/g, '')
 
 // The character of an input is selected on focus, so what the user enters replaces it.
 // If the cursor was moved next to it, the input contains both characters: we only keep the new one.
@@ -67,7 +70,8 @@ export const useOneTimePasswordInput = ({
       // The key press has already been handled
       if (inputsWithIgnoredChangeRef.current.delete(index)) return
       // No key press before this text change: the code was pasted
-      return handleIosPaste(text)
+      void handleIosPaste(text)
+      return
     }
 
     // Erasing without a backspace key press (e.g. hardware keyboard on Android, which does not trigger onKeyPress).
@@ -135,6 +139,8 @@ export const useOneTimePasswordInput = ({
   // received by the previous input. So the keys are entered at the cursor (the input the focus moves to),
   // whatever the input receiving them, and the code is read from a ref, up to date before the next render.
   // iOS always sends the key press before the text change, except for a paste (handled in handleChangeText).
+  // The inputs have a maxLength of 1 on iOS: the text of a filled input does not change when a key is pressed
+  // without its character selected, so a key press is not always followed by a text change.
   const setIosCode = (nextCharacters: string[], nextCursor: number) => {
     latestCharactersRef.current = nextCharacters
     onCodeChange(nextCharacters)
@@ -157,20 +163,33 @@ export const useOneTimePasswordInput = ({
       return true
     }
 
-    const enteredText = key.toUpperCase().replaceAll(/\s/g, '')
-    if (key.length !== 1 || enteredText === '') return true
+    const enteredText = getCleanText(key)
+    if (enteredText === '') return true
 
-    // The input text changes, even when typing the character it already contains
     inputsWithIgnoredChangeRef.current.add(index)
+
+    // A code inserted by the keyboard (e.g. the code received by SMS) is sent whole in the key press,
+    // before maxLength cuts it
+    if (key.length > 1) {
+      pasteIosCode(enteredText)
+      return true
+    }
+
     setIosCode(setCharacter(latestCharacters, cursor, enteredText), getNextIndex(cursor))
     return true
   }
 
-  const handleIosPaste = (text: string) => {
-    const enteredCharacters = Array.from(text.toUpperCase().replaceAll(/\s/g, ''))
-    if (enteredCharacters.length === 0) return
+  // maxLength cuts a pasted code to its first character: the whole code is read from the clipboard
+  const handleIosPaste = async (text: string) => {
+    const enteredText = getCleanText(text)
+    if (enteredText === '') return
 
-    const pastedCharacters = enteredCharacters.slice(0, numberOfInputs)
+    const clipboardText = getCleanText(await Clipboard.getString())
+    pasteIosCode(clipboardText.startsWith(enteredText) ? clipboardText : enteredText)
+  }
+
+  const pasteIosCode = (text: string) => {
+    const pastedCharacters = Array.from(text).slice(0, numberOfInputs)
     setIosCode(
       normalizeCode(pastedCharacters, numberOfInputs),
       Math.min(pastedCharacters.length, numberOfInputs - 1)
@@ -180,6 +199,9 @@ export const useOneTimePasswordInput = ({
   // The focus moved by the user (not by setIosCode) sets the cursor
   const handleFocus = (index: number) => {
     setFocusedIndex(index)
+    // A text change always comes right after its key press, before any focus: the key presses not
+    // followed by a text change (because of maxLength) must not ignore a later paste
+    inputsWithIgnoredChangeRef.current.clear()
 
     const pendingFocuses = pendingFocusesRef.current
     const pendingFocusPosition = pendingFocuses.indexOf(index)

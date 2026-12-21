@@ -1,7 +1,8 @@
+import Clipboard from '@react-native-clipboard/clipboard'
 import React, { useState } from 'react'
 import { Platform } from 'react-native'
 
-import { fireEvent, render, screen, userEvent } from 'tests/utils'
+import { fireEvent, render, screen, userEvent, waitFor } from 'tests/utils'
 
 import { OneTimePasswordInput } from './OneTimePasswordInput'
 
@@ -38,6 +39,10 @@ const renderOneTimePasswordInput = ({
 }
 
 describe('OneTimePasswordInput', () => {
+  beforeEach(() => {
+    Clipboard.setString('')
+  })
+
   it('should render 6 inputs by default', () => {
     renderOneTimePasswordInput()
 
@@ -193,24 +198,41 @@ describe('OneTimePasswordInput', () => {
   })
 
   // On iOS, the focus moves to the next input after a delay: when typing fast, the next keys and the
-  // focus events of the previous inputs are received late. Each key press is followed by its text change.
-  describe('fast typing on iOS', () => {
-    const pressKey = (position: number, key: string, text: string) => {
+  // focus events of the previous inputs are received late. With maxLength, a key press is followed by
+  // a text change only when the input has room for it (empty input or selected character).
+  describe('on iOS with maxLength', () => {
+    const originalPlatform = Platform.OS
+
+    beforeEach(() => {
+      Platform.OS = 'ios'
+    })
+
+    afterAll(() => {
+      Platform.OS = originalPlatform
+    })
+
+    const pressKey = (position: number, key: string, text?: string) => {
       fireEvent(getInput(position), 'keyPress', {
         nativeEvent: { key },
         preventDefault: () => undefined,
       })
-      fireEvent.changeText(getInput(position), text)
+      if (text !== undefined) fireEvent.changeText(getInput(position), text)
     }
     const focus = (position: number) => fireEvent(getInput(position), 'focus')
+
+    it('should limit each input to one character', () => {
+      renderOneTimePasswordInput()
+
+      expect(getInput(1).props.maxLength).toBe(1)
+    })
 
     it('should enter the keys received by the previous input in the next inputs', () => {
       const { onCodeChange } = renderOneTimePasswordInput()
 
       focus(1)
       pressKey(1, '1', '1')
-      pressKey(1, '2', '12')
-      pressKey(1, '3', '123')
+      pressKey(1, '2')
+      pressKey(1, '3')
 
       expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '', '', ''])
       expect(getInput(1)).toHaveDisplayValue('1')
@@ -221,9 +243,9 @@ describe('OneTimePasswordInput', () => {
 
       focus(1)
       pressKey(1, '1', '1')
-      pressKey(1, '2', '12')
+      pressKey(1, '2')
       focus(2)
-      pressKey(2, '3', '3')
+      pressKey(2, '3')
 
       expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '', '', ''])
     })
@@ -246,7 +268,7 @@ describe('OneTimePasswordInput', () => {
 
       focus(6)
       pressKey(6, '6', '6')
-      pressKey(6, '7', '67')
+      pressKey(6, '7')
 
       expect(onCodeChange).toHaveBeenLastCalledWith(['7', '2', '3', '4', '5', '6'])
     })
@@ -258,8 +280,8 @@ describe('OneTimePasswordInput', () => {
 
       focus(1)
       pressKey(1, '1', '1')
-      pressKey(1, '1', '11')
-      pressKey(1, '2', '112')
+      pressKey(1, '1')
+      pressKey(1, '2')
 
       expect(onCodeChange).toHaveBeenLastCalledWith(['1', '1', '2', '', '', ''])
     })
@@ -271,26 +293,60 @@ describe('OneTimePasswordInput', () => {
 
       focus(6)
       pressKey(6, 'Backspace', '')
-      fireEvent(getInput(6), 'keyPress', {
-        nativeEvent: { key: 'Backspace' },
-        preventDefault: () => undefined,
-      })
-      fireEvent(getInput(6), 'keyPress', {
-        nativeEvent: { key: 'Backspace' },
-        preventDefault: () => undefined,
-      })
+      pressKey(6, 'Backspace')
+      pressKey(6, 'Backspace')
 
       expect(onCodeChange).toHaveBeenCalledTimes(3)
       expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '', '', ''])
     })
 
-    it('should fill the inputs from the first one when pasting, without key press', () => {
+    it('should fill the inputs with the whole code inserted by the keyboard', () => {
       const { onCodeChange } = renderOneTimePasswordInput()
 
       focus(4)
-      fireEvent.changeText(getInput(4), '123456')
+      pressKey(4, '123456', '1')
 
+      expect(onCodeChange).toHaveBeenCalledTimes(1)
       expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '4', '5', '6'])
+    })
+
+    it('should fill the inputs from the first one with the whole pasted code, read from the clipboard', async () => {
+      Clipboard.setString(' 123 456 ')
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(4)
+      fireEvent.changeText(getInput(4), '1')
+
+      await waitFor(() =>
+        expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '4', '5', '6'])
+      )
+    })
+
+    it('should paste in a filled input after a key press not followed by a text change', async () => {
+      Clipboard.setString('987654')
+      const { onCodeChange } = renderOneTimePasswordInput({
+        initialCode: ['1', '2', '3', '4', '5', '6'],
+      })
+
+      focus(1)
+      pressKey(1, '7')
+      focus(2)
+      focus(1)
+      fireEvent.changeText(getInput(1), '9')
+
+      await waitFor(() =>
+        expect(onCodeChange).toHaveBeenLastCalledWith(['9', '8', '7', '6', '5', '4'])
+      )
+    })
+
+    it('should paste the received text when it does not come from the clipboard', async () => {
+      Clipboard.setString('987654')
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(1)
+      fireEvent.changeText(getInput(1), '1')
+
+      await waitFor(() => expect(onCodeChange).toHaveBeenLastCalledWith(['1', '', '', '', '', '']))
     })
   })
 

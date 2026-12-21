@@ -1,5 +1,5 @@
 import React from 'react'
-import { TextInput as RNTextInput } from 'react-native'
+import { Platform, TextInput as RNTextInput } from 'react-native'
 import styled, { DefaultTheme } from 'styled-components/native'
 
 import { BaseTextInput } from 'ui/components/inputs/BaseTextInput'
@@ -55,6 +55,9 @@ export const OneTimePasswordDigitInput = ({
       disabled={isDisabled}
       keyboardType="number-pad"
       autoComplete="one-time-code"
+      // On iOS, maxLength prevents an input from displaying several characters, e.g. when the keys are received
+      // faster than the focus moves. The code pasted or inserted by the keyboard is handled in useOneTimePasswordInput.
+      maxLength={Platform.OS === 'ios' ? 1 : undefined}
       selectTextOnFocus
       onChangeText={onChangeText}
       onKeyPress={(event) => {
