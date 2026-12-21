@@ -1,6 +1,7 @@
 import React from 'react'
 import styled from 'styled-components/native'
 
+import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Spacer, Typo } from 'ui/theme'
 
 type Props = {
@@ -22,8 +23,8 @@ export const PageHeader = ({
     <React.Fragment>
       {withMargins ? <Spacer.TopScreen /> : null}
       <HeaderContainer withMargins={withMargins}>
-        <TitleContainer>
-          <TitleText numberOfLines={numberOfLines}>{title}</TitleText>
+        <TitleContainer gap={1}>
+          <Typo.Title1 numberOfLines={numberOfLines}>{title}</Typo.Title1>
           {subtitle ? <StyledBodyAccentXs>{subtitle}</StyledBodyAccentXs> : null}
         </TitleContainer>
         {children}
@@ -40,13 +41,9 @@ const HeaderContainer = styled.View<{ withMargins?: boolean }>(({ theme, withMar
   zIndex: theme.zIndex.header,
 }))
 
-const TitleContainer = styled.View({
+const TitleContainer = styled(ViewGap)({
   flexShrink: 1,
 })
-
-const TitleText = styled(Typo.Title1)(({ theme }) => ({
-  marginBottom: theme.designSystem.size.spacing.xs,
-}))
 
 const StyledBodyAccentXs = styled(Typo.BodyAccentXs)(({ theme }) => ({
   color: theme.designSystem.color.text.subtle,
