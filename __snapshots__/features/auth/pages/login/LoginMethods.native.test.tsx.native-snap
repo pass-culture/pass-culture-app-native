@@ -702,7 +702,7 @@ exports[`<LoginMethods/> should render correctly 1`] = `
                   </View>
                 </View>
                 <View
-                  role="presentation"
+                  accessibilityRole="none"
                   style={
                     {
                       "alignItems": "center",

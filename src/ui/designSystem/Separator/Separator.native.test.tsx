@@ -31,10 +31,10 @@ describe('<Separator />', () => {
     })
   })
 
-  it('should have separator role without content', () => {
+  it('should have no accessibility role on native without content', () => {
     render(<Separator testID="separator" />)
 
-    expect(screen.getByTestId('separator')).toHaveProp('role', 'separator')
+    expect(screen.getByTestId('separator')).toHaveProp('accessibilityRole', 'none')
   })
 
   it('should not render segments without content', () => {
@@ -49,7 +49,7 @@ describe('<Separator />', () => {
     render(<Separator text="ou" testID="separator" />)
 
     expect(screen.getByText('ou')).toBeOnTheScreen()
-    expect(screen.getByTestId('separator')).toHaveProp('role', 'presentation')
+    expect(screen.getByTestId('separator')).toHaveProp('accessibilityRole', 'none')
 
     expect(screen.queryByTestId('separator-segment')).not.toBeOnTheScreen()
 
@@ -71,7 +71,7 @@ describe('<Separator />', () => {
     const onPress = jest.fn()
     render(<Separator button={{ wording: 'Voir plus', onPress }} testID="separator" />)
 
-    expect(screen.getByTestId('separator')).toHaveProp('role', 'presentation')
+    expect(screen.getByTestId('separator')).toHaveProp('accessibilityRole', 'none')
     expect(
       screen.getAllByTestId('separator-segment', { includeHiddenElements: true })
     ).toHaveLength(2)
