@@ -4,6 +4,7 @@ import { LayoutChangeEvent, View } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { AccessibleTitle } from 'features/home/components/AccessibleTitle'
+import { AttachedCardTouchableLink } from 'features/home/components/AttachedModuleCard/AttachedCardTouchableLink'
 import { AttachedThematicCard } from 'features/home/components/AttachedModuleCard/AttachedThematicCard'
 import { VideoMonoOfferTile } from 'features/home/components/modules/video/VideoMonoOfferTile'
 import { VideoMultiOfferPlaylist } from 'features/home/components/modules/video/VideoMultiOfferPlaylist'
@@ -15,7 +16,6 @@ import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getC
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { ColorsType } from 'theme/types'
 import { SeeAllButton } from 'ui/components/SeeAllButton/SeeAllButton'
-import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { InternalNavigationProps } from 'ui/components/touchableLink/types'
 import { Play } from 'ui/svg/icons/Play'
 import { getSpacing, Typo } from 'ui/theme'
@@ -134,7 +134,7 @@ export const VideoModuleMobile: FunctionComponent<VideoModuleMobileProps> = (pro
                 setMonoOfferCardHeight(height)
               }}>
               <VideoMonoOfferTileWrapper>
-                <InternalTouchableLink
+                <AttachedCardTouchableLink
                   navigateTo={{
                     screen: 'ThematicHome',
                     params: {
@@ -146,7 +146,7 @@ export const VideoModuleMobile: FunctionComponent<VideoModuleMobileProps> = (pro
                   accessibilityLabel={getComputedAccessibilityLabel(props.thematicHomeTitle)}
                   accessibilityRole={accessibilityRoleInternalNavigation()}>
                   <AttachedThematicCard title={props.thematicHomeTitle ?? ''} />
-                </InternalTouchableLink>
+                </AttachedCardTouchableLink>
               </VideoMonoOfferTileWrapper>
             </VideoOfferContainer>
           ) : (
