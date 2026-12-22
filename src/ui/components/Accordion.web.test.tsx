@@ -26,13 +26,14 @@ describe('Accordion on web', () => {
     expect(await checkAccessibilityFor(container)).toHaveNoViolations()
   })
 
-  it('uses a level 3 heading by default', () => {
+  it('is not a heading when no heading level is given', () => {
     render(
       <Accordion title="Accordion title">
         <Text>Accordion content</Text>
       </Accordion>
     )
 
-    expect(screen.getByRole('heading', { level: 3 })).toBeInTheDocument()
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Accordion title' })).toBeInTheDocument()
   })
 })

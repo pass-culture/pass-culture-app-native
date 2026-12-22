@@ -55,7 +55,7 @@ export const Accordion = ({
   onOpenOnce,
   onOpen,
   accessibilityLabel,
-  headingLevel = 'h3',
+  headingLevel,
 }: AccordionProps) => {
   const focusProps = useHandleFocus()
   const [open, setOpen] = useState(defaultOpen)
@@ -128,10 +128,10 @@ export const Accordion = ({
         accordionStateDescription
       )
   // On native, only the button is focusable: the heading role stays on its title text
-  const titleTextProps = setTextSemantic(isWeb ? 'span' : headingLevel)
-  const headingProps: ViewProps & { 'aria-level'?: number } = isWeb
-    ? { role: 'heading', 'aria-level': Number(headingLevel.slice(1)) }
-    : {}
+  const titleTextProps = setTextSemantic(isWeb ? 'span' : (headingLevel ?? 'h3'))
+  // On web, the accordion is a heading only when a level is given
+  const headingProps: ViewProps & { 'aria-level'?: number } =
+    isWeb && headingLevel ? { role: 'heading', 'aria-level': Number(headingLevel.slice(1)) } : {}
 
   const AccordionButton = (
     <StyledTouchableOpacity
@@ -147,9 +147,7 @@ export const Accordion = ({
         <Title {...titleTextProps}>{title}</Title>
         <StyledArrowAnimatedView
           style={{ transform: [{ rotateZ: arrowAngle }] }}
-          testID="accordionArrow"
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants">
+          testID="accordionArrow">
           <ArrowNext />
         </StyledArrowAnimatedView>
       </StyledTitleContainer>
@@ -162,7 +160,11 @@ export const Accordion = ({
         {leftComponent ? (
           <LeftComponentView style={titleStyle}>{leftComponent}</LeftComponentView>
         ) : null}
-        <HeadingWrapper {...headingProps}>{AccordionButton}</HeadingWrapper>
+        {isWeb ? (
+          <HeadingWrapper {...headingProps}>{AccordionButton}</HeadingWrapper>
+        ) : (
+          AccordionButton
+        )}
       </SwitchContainer>
       <StyledAnimatedView style={{ height: bodyHeight }} testID="accordionBody">
         <StyledView
@@ -239,10 +241,6 @@ const HeadingWrapper = styled.View({
   flex: 1,
   flexDirection: 'row',
   alignItems: 'center',
-  ...(isWeb
-    ? {
-        margin: 0,
-        padding: 0,
-      }
-    : {}),
+  margin: 0,
+  padding: 0,
 })
