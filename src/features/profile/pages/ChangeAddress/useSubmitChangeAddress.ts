@@ -174,6 +174,9 @@ export const useSubmitChangeAddress = () => {
     ? 'Recherche et sélectionne ton adresse'
     : 'Entre ton adresse'
   const hasError = !isValidAddress && hasNonEmptyQuery
+  const accessibilityLabelButton = isCheckAddress
+    ? 'Continuer vers le récapitulatif'
+    : "Valider l'adresse"
 
   return {
     control,
@@ -190,5 +193,6 @@ export const useSubmitChangeAddress = () => {
     selectedAddress,
     hasError,
     buttonWording,
+    accessibilityLabelButton,
   }
 }
