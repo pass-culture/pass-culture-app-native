@@ -349,3 +349,17 @@ describe('RadioButtonGroup integration', () => {
     expect(screen.getByRole('radio', { name: 'Third' })).toHaveFocus()
   })
 })
+
+describe('RadioButtonGroup label heading level on web', () => {
+  it('keeps the heading level of the label variant by default', () => {
+    render(<ControlledGroup labelVariant="title3" />)
+
+    expect(screen.getByRole('heading', { level: 3, name: 'Choices' })).toBeInTheDocument()
+  })
+
+  it('renders the label with the given heading level', () => {
+    render(<ControlledGroup labelVariant="title3" labelHeadingLevel="h2" />)
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Choices' })).toBeInTheDocument()
+  })
+})

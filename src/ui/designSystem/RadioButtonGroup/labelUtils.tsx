@@ -6,14 +6,24 @@
 import React from 'react'
 
 import { Typo } from 'ui/theme'
+import { TextSemanticLevel } from 'ui/theme/typographyAttrs/types'
 
 export type LabelVariant = 'title2' | 'title3' | 'body'
 
-export const renderRadioGroupLabel = (label: string, labelVariant: LabelVariant, id?: string) => {
+export const renderRadioGroupLabel = (
+  label: string,
+  labelVariant: LabelVariant,
+  id?: string,
+  headingLevel?: TextSemanticLevel
+) => {
   const labelComponentByVariant: Record<LabelVariant, React.ElementType> = {
     title2: Typo.Title2,
     title3: Typo.Title3,
     body: Typo.Body,
   }
-  return React.createElement(labelComponentByVariant[labelVariant], { id }, label)
+  return React.createElement(
+    labelComponentByVariant[labelVariant],
+    { id, accessibilityLevel: headingLevel },
+    label
+  )
 }
