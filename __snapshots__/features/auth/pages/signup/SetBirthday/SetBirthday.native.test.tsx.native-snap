@@ -453,7 +453,7 @@ exports[`<SetBirthday /> should render correctly 1`] = `
                   "selected": "#161617",
                   "subtle": "#cbcdd2",
                   "success": "#15884f",
-                  "warning": "#e1a605",
+                  "warning": "#be8c02",
                 },
                 "icon": {
                   "bookclub": "#14a0be",
@@ -476,7 +476,7 @@ exports[`<SetBirthday /> should render correctly 1`] = `
                   "sceneClub": "#d63d00",
                   "subtle": "#696a6f",
                   "success": "#15884f",
-                  "warning": "#e1a605",
+                  "warning": "#be8c02",
                 },
                 "illustration": {
                   "information01": "#320096",
@@ -1444,7 +1444,7 @@ exports[`<SetBirthday /> should render correctly when account creation token and
                   "selected": "#161617",
                   "subtle": "#cbcdd2",
                   "success": "#15884f",
-                  "warning": "#e1a605",
+                  "warning": "#be8c02",
                 },
                 "icon": {
                   "bookclub": "#14a0be",
@@ -1467,7 +1467,7 @@ exports[`<SetBirthday /> should render correctly when account creation token and
                   "sceneClub": "#d63d00",
                   "subtle": "#696a6f",
                   "success": "#15884f",
-                  "warning": "#e1a605",
+                  "warning": "#be8c02",
                 },
                 "illustration": {
                   "information01": "#320096",
