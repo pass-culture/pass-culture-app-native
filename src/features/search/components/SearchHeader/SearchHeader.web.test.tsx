@@ -148,6 +148,38 @@ describe('SearchHeader component', () => {
       })
     })
 
+    it('should keep the page title as a level 1 heading', async () => {
+      render(
+        <SearchHeader
+          addSearchHistory={jest.fn()}
+          searchInHistory={jest.fn()}
+          title="Cinéma"
+          shouldDisplayHeader={false}
+        />
+      )
+
+      const heading = await screen.findByRole('heading', {
+        level: 1,
+        name: 'Rechercher dans le catalogue pour "Cinéma"',
+      })
+
+      expect(heading.tagName).toBe('H1')
+    })
+
+    it('should keep the default page title as a level 1 heading', async () => {
+      render(
+        <SearchHeader
+          addSearchHistory={jest.fn()}
+          searchInHistory={jest.fn()}
+          shouldDisplayHeader={false}
+        />
+      )
+
+      expect(
+        await screen.findByRole('heading', { level: 1, name: 'Rechercher dans le catalogue' })
+      ).toBeInTheDocument()
+    })
+
     it('should keep rendering the quick access link', async () => {
       render(
         <SearchHeader
