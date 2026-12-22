@@ -17,7 +17,7 @@ end
 node_require('react-native/scripts/react_native_pods.rb')
 node_require('react-native-permissions/scripts/setup.rb')
 
-platform :ios, '15.1'
+platform :ios, '15.5'
 prepare_react_native_project!
 
 # Convert all permission pods into static libraries
@@ -82,5 +82,12 @@ target 'PassCulture' do
       config[:reactNativePath],
       :mac_catalyst_enabled => false,
     )
+
+    # GoogleMLKit/BarcodeScanning 9 (VisionCamera barcode scanner) requires iOS 15.5.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
+      end
+    end
   end
 end

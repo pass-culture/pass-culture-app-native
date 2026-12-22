@@ -107,6 +107,12 @@ export function CheatcodesMenu(): React.JSX.Element {
     },
     {
       id: uuidv4(),
+      title: 'Recherche de livre par scan de code-barres 📚',
+      navigationTarget: { screen: 'CheatcodesScreenBookThematicSearch' },
+      subscreens: [],
+    },
+    {
+      id: uuidv4(),
       title: 'RemoteBanners 🆒',
       navigationTarget: { screen: 'CheatcodesScreenRemoteBanners' },
       subscreens: [],
