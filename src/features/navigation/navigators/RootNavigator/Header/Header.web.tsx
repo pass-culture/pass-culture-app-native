@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React, { memo, MouseEvent } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
@@ -14,7 +14,7 @@ import { QuickAccess } from 'ui/web/link/QuickAccess'
 
 import { Nav } from './Nav'
 
-export const Header = memo(function Header({ navId }: { navId: string }) {
+export const Header = memo(function Header({ mainId }: { mainId: string }) {
   const { contentPage, breakpoints, appContentWidth, navTopHeight } = useTheme()
   const { badgeValues, showFavoritesChip } = useTabBarItemIndicators()
 
@@ -24,12 +24,17 @@ export const Header = memo(function Header({ navId }: { navId: string }) {
   const minWidth = breakpoint + marginHorizontal
   const isDesktopOffset = useMediaQuery({ minWidth })
 
+  const skipToMainContent = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    document.getElementById(mainId)?.focus()
+  }
+
   return (
     <HeaderContainer accessibilityRole={AccessibilityRole.BANNER}>
       <QuickAccess
-        href={`#${navId}`}
+        href={`#${mainId}`}
         title="Aller au contenu principal"
-        onClick={() => document.getElementById(navId)?.focus()}
+        onClick={skipToMainContent}
       />
       {isDesktopOffset ? (
         <LeftContainer>
@@ -46,8 +51,6 @@ export const Header = memo(function Header({ navId }: { navId: string }) {
       ) : null}
       <CenterContainer>
         <Nav
-          nativeID={navId}
-          tabIndex={-1}
           maxWidth={appContentWidth}
           height={navTopHeight}
           badgeValues={badgeValues}

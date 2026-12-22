@@ -13,8 +13,6 @@ import { Ul } from 'ui/components/Ul'
 import { NavItem } from './NavItem'
 
 type Props = {
-  nativeID?: string
-  tabIndex?: 0 | -1
   maxWidth?: number
   height?: number
   badgeValues?: TabBarItemIndicators['badgeValues']
@@ -22,8 +20,6 @@ type Props = {
 }
 
 export const Nav: React.FC<Props> = ({
-  nativeID,
-  tabIndex,
   maxWidth,
   height,
   badgeValues,
@@ -34,8 +30,6 @@ export const Nav: React.FC<Props> = ({
 
   return (
     <NavItemsContainer
-      nativeID={nativeID}
-      tabIndex={tabIndex}
       accessibilityRole={AccessibilityRole.NAVIGATION}
       maxWidth={maxWidth}
       navHeight={height}>

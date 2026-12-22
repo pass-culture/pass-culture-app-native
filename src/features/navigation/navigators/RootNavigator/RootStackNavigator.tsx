@@ -93,8 +93,10 @@ import { QuickAccess } from 'ui/web/link/QuickAccess'
 import { determineAccessibilityRole } from './determineAccessibilityRole'
 import { FILTERS_MODAL_NAV_OPTIONS } from './filtersModalNavOptions'
 import { Header } from './Header/Header'
+import { MainFocusOutline } from './MainFocusOutline'
 import { ROOT_NAVIGATOR_SCREEN_OPTIONS } from './navigationOptions'
 import { RootStackNavigatorBase } from './Stack'
+import { useMainFocusVisible } from './useMainFocusVisible'
 
 const isWeb = Platform.OS === 'web'
 
@@ -626,11 +628,11 @@ const RootStackNavigator = withWebWrapper(
 
 export const RootNavigator: React.FC<{ currentRoute?: Route<string> }> = ({ currentRoute }) => {
   const mainId = uuidv4()
-  const navId = uuidv4()
   const tabBarId = uuidv4()
   const { showTabBar, isMobileViewport } = useTheme()
   const { isLoggedIn } = useAuthContext()
   const { isSplashScreenHidden } = useSplashScreenContext()
+  const { isMainFocusVisible, mainFocusProps } = useMainFocusVisible()
 
   useShowMandatoryUpdatePersonalData()
 
@@ -641,17 +643,20 @@ export const RootNavigator: React.FC<{ currentRoute?: Route<string> }> = ({ curr
     <QuickAccess href={`#${tabBarId}`} title="Accéder au menu de navigation" />
   ) : null
 
-  useEffect(() => {
-    const incrementLoggedInSessionCount = async () => {
-      const loggedInSessionCount =
-        (await storage.readObject<number>('logged_in_session_count')) || 0
-      await storage.saveObject('logged_in_session_count', loggedInSessionCount + 1)
-    }
+  useEffect(
+    function trackLoggedInSessionCount() {
+      const incrementLoggedInSessionCount = async () => {
+        const loggedInSessionCount =
+          (await storage.readObject<number>('logged_in_session_count')) || 0
+        await storage.saveObject('logged_in_session_count', loggedInSessionCount + 1)
+      }
 
-    if (isLoggedIn) {
-      incrementLoggedInSessionCount()
-    }
-  }, [isLoggedIn])
+      if (isLoggedIn) {
+        incrementLoggedInSessionCount()
+      }
+    },
+    [isLoggedIn]
+  )
 
   if (!initialScreen) {
     return <LoadingPage />
@@ -665,9 +670,14 @@ export const RootNavigator: React.FC<{ currentRoute?: Route<string> }> = ({ curr
 
   return (
     <TabNavigationStateProvider>
-      {showTabBar ? headerWithQuickAccess : <Header navId={navId} />}
-      <Main nativeID={mainId} shouldReserveTabBarSpace={shouldReserveTabBarSpace}>
+      {showTabBar ? headerWithQuickAccess : <Header mainId={mainId} />}
+      <Main
+        nativeID={mainId}
+        tabIndex={-1}
+        {...mainFocusProps}
+        shouldReserveTabBarSpace={shouldReserveTabBarSpace}>
         <RootStackNavigator initialRouteName={initialScreen} />
+        {isMainFocusVisible ? <MainFocusOutline /> : null}
       </Main>
       {showTabBar ? <AccessibleTabBar id={tabBarId} /> : null}
       {/* The components below are those for which we do not want their rendering to happen while the splash is displayed. */}

@@ -102,12 +102,12 @@ describe('Header', () => {
       .forEach((tab) => expect(tab.getAttribute('aria-current')).toBeNull())
   })
 
-  it('should focus the navbar when activating the main content quick access link', async () => {
+  it('should focus the main content when activating the main content quick access link', async () => {
     renderHeader({ isLoggedIn: true, user: beneficiaryUserV2 })
 
     await userEvent.click(screen.getByRole('link', { name: 'Aller au contenu principal' }))
 
-    expect(screen.getByRole('navigation')).toHaveFocus()
+    expect(screen.getByTestId('main-content')).toHaveFocus()
   })
 })
 
@@ -122,7 +122,8 @@ function renderHeader({ isLoggedIn, user }: { isLoggedIn: boolean; user: UserPro
       <WebThemeProvider theme={{ ...theme, showTabBar: false }}>
         <ThemeProvider theme={{ ...theme, showTabBar: false }}>
           <TabNavigationStateProvider>
-            <Header navId="navbar" />
+            <Header mainId="main-content" />
+            <div id="main-content" data-testid="main-content" tabIndex={-1} />
           </TabNavigationStateProvider>
         </ThemeProvider>
       </WebThemeProvider>
