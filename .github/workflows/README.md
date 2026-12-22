@@ -2,9 +2,13 @@
 
 L'objectif de cette documentation est de présenter l'organisation de la CI/CD via github action sur ce repository.
 
-## Description détaillée de dev_on_push_workflow_main.yml
+## Description détaillée de cd_deploy_testing.yml et dev_on_push_workflow_main.yml
 
-Ce workflow est celui lancé au push sur `master` et sur les tags, pour les checks puis le déploiement en testing/staging/integration/production. Les checks de pull request sont dans `ci_check_pr.yml` (`1 [CI] PR checks`), qui appelle les workflows `ci_sub_*`.
+Les workflows d'entrée (`ci_check_pr.yml`, `cd_deploy_testing.yml`, `dev_on_push_workflow_main.yml`) installent les dépendances via l'action `setup-node-yarn`, puis appellent les subs `ci_sub_lint.yml` et `ci_sub_unit_tests.yml`. Un sub n'appelle pas un autre sub.
+
+Au push sur `master`, `cd_deploy_testing.yml` (`1 [CD] Deploy testing`) relance lint et tests, puis déploie testing (soft deploy, web, proxy si `server/` a changé), Chromatic et la mise à jour Jira. Les déploiements attendent `yarn-tester`. Chromatic ne bloque pas les déploiements.
+
+Au push d'un tag, `dev_on_push_workflow_main.yml` lance les mêmes checks puis les déploiements testing/staging/integration/production selon le type de tag.
 
 ![schéma main](/doc/ci-cd/github_action_workflows/dev_on_push_workflow_main.drawio.svg)
 
@@ -26,15 +30,17 @@ Ces workflows sont utilisés pour déployer le web sur les buckets GCP, et le pr
 | Nom du fichier                             | Type     | Trigger       | Liens vers les runs                                                                                                      |
 | :----------------------------------------- | :------- | :------------ | :----------------------------------------------------------------------------------------------------------------------- | --- |
 | ci_check_pr.yml                            | Workflow | Pull request  |                                                                                                                          |
+| cd_deploy_testing.yml                      | Workflow | Push master   | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/cd_deploy_testing.yml)                 |
+| ci_sub_lint.yml                            | Helper   | workflow_call |                                                                                                                          |
+| ci_sub_unit_tests.yml                      | Helper   | workflow_call |                                                                                                                          |
+| ci_sub_e2e_web.yml                         | Helper   | workflow_call |                                                                                                                          |
+| ci_sub_chromatic.yml                       | Helper   | workflow_call |                                                                                                                          |
+| ci_sub_check_folder_changes.yml            | Helper   | workflow_call |                                                                                                                          |
 | dev_on_pull_request_title_checker.yml      | Helper   | Automatically |                                                                                                                          |
-| dev_on_push_workflow_main.yml              | Workflow | Automatically | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/dev_on_push_workflow_main.yml)          |     |
+| dev_on_push_workflow_main.yml              | Workflow | Push tags     | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/dev_on_push_workflow_main.yml)          |     |
 | dev_on_workflow_check_folder_change.yml    | Helper   | Automatically |                                                                                                                          |
-| dev_on_workflow_chromatic.yml              | Helper   | Automatically | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/dev_on_push_workflow_chromatic.yml)     |
 | dev_on_workflow_environment_deploy.yml     | Helper   | Automatically |                                                                                                                          |
 | dev_on_workflow_environment_ios_deploy.yml | Helper   | Automatically |                                                                                                                          |
-| dev_on_workflow_install.yml                | Helper   | Automatically |                                                                                                                          |
-| dev_on_workflow_linter_ts.yml              | Helper   | Automatically |                                                                                                                          |
-| dev_on_workflow_tester.yml                 | Helper   | Automatically |                                                                                                                          |
 | dev_on_workflow_update_jira_issues.yml     | Workflow | Automatically | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/dev_on_workflow_update_jira_issues.yml) |
 | dev_on_workflow_web_deploy.yml             | Helper   | Automatically |                                                                                                                          |
 | dev_on_workflow_web_proxy_deploy.yml       | Helper   | Automatically |                                                                                                                          |
