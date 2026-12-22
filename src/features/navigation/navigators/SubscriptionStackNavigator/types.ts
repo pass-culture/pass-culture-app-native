@@ -20,6 +20,7 @@ export type SubscriptionStackParamList = {
   SetEmail: undefined
   SetName?: ProfileScreenType
   SetCityBeforeAddress?: ProfileScreenType
+  SetCity?: ProfileScreenType
   SetAddress?: ProfileScreenType
   SetStatus?: ProfileScreenType
   SetProfileBookingError?: { offerId?: number }
