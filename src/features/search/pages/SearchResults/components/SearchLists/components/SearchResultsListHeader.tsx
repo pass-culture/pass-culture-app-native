@@ -18,6 +18,7 @@ import { ListLayoutButton } from 'ui/components/buttons/ListLayoutButton'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { Error } from 'ui/svg/icons/Error'
 import { Typo } from 'ui/theme'
+import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
 type SearchListHeaderProps = ScrollViewProps & {
   title: string
@@ -133,6 +134,6 @@ const BannerOfferNotPresentContainer = styled.View<{ nbHits: number }>(({ nbHits
   ...(nbHits > 0 && { paddingBottom: theme.designSystem.size.spacing.l }),
 }))
 
-const Title = styled(Typo.Title3)(({ theme }) => ({
+const Title = styled(Typo.Title3).attrs(setTextSemantic('h2'))(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.l,
 }))

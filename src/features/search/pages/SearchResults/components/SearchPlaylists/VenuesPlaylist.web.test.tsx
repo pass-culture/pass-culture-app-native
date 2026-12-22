@@ -56,4 +56,16 @@ describe('<VenuePlaylist />', () => {
       expect(screen.queryByText('Voir sur la carte')).toBeNull()
     })
   })
+
+  it('should render the playlist title as a level 2 heading', () => {
+    render(
+      <VenuePlaylist
+        venuePlaylistTitle="Les cinémas"
+        venues={mockAlgoliaVenues.map(convertAlgoliaVenue2AlgoliaVenueOfferListItem)}
+        currentView="ThematicSearch"
+      />
+    )
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Les cinémas' })).toBeInTheDocument()
+  })
 })
