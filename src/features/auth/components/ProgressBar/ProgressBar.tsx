@@ -11,15 +11,17 @@ interface Props {
   totalStep: number
 }
 
+const getProgressionRatio = (currentStep: number, totalStep: number, isNotInRange: boolean) => {
+  if (isNotInRange) return 0
+  if (totalStep === 1) return 100
+  return ((currentStep - 1) / (totalStep - 1)) * 100
+}
+
 export const ProgressBar = ({ currentStep, totalStep }: Props) => {
   const barRef = useRef<AnimatedViewRefType>(null)
   const isComplete = currentStep === totalStep
   const isNotInRange = totalStep < 1 || currentStep < 1 || currentStep > totalStep
-  const progressionRatio = isNotInRange
-    ? 0
-    : totalStep === 1
-      ? 100
-      : ((currentStep - 1) / (totalStep - 1)) * 100
+  const progressionRatio = getProgressionRatio(currentStep, totalStep, isNotInRange)
   const accessibilityText = `Étape ${currentStep} sur ${totalStep}`
 
   useEffect(
