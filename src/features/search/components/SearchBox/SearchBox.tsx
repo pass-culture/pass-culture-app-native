@@ -147,23 +147,29 @@ export const SearchBox: React.FunctionComponent<Props> = ({
 
   // Track when the InstantSearch query changes to synchronize it with
   // the React state.
-  useEffect(() => {
-    // We bypass the state update if the input is focused to avoid concurrent
-    // updates when typing.
-    if (!inputRef.current?.isFocused() && autocompleteQuery !== displayedQuery) {
-      setQuery(autocompleteQuery)
-    }
+  useEffect(
+    function syncQueryWithAutocomplete() {
+      // We bypass the state update if the input is focused to avoid concurrent
+      // updates when typing.
+      if (!inputRef.current?.isFocused() && autocompleteQuery !== displayedQuery) {
+        setQuery(autocompleteQuery)
+      }
+    },
     // avoid conflicts when local query state is updating
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autocompleteQuery])
+    [autocompleteQuery]
+  )
 
-  useEffect(() => {
-    // If the user select a value in autocomplete list it must be display in search input
-    if (searchState.query !== displayedQuery || searchState.query !== autocompleteQuery) {
-      setQuery(searchState.query)
-    }
+  useEffect(
+    function syncQueryWithSearchState() {
+      // If the user select a value in autocomplete list it must be display in search input
+      if (searchState.query !== displayedQuery || searchState.query !== autocompleteQuery) {
+        setQuery(searchState.query)
+      }
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchState.query])
+    [searchState.query]
+  )
 
   const resetQuery = useCallback(() => {
     inputRef.current?.focus()
@@ -272,7 +278,12 @@ export const SearchBox: React.FunctionComponent<Props> = ({
     ]
   )
 
-  useEffect(() => () => debounceSetAutocompleteQuery.cancel(), [debounceSetAutocompleteQuery])
+  useEffect(
+    function cancelPendingAutocompleteQueryOnUnmount() {
+      return () => debounceSetAutocompleteQuery.cancel()
+    },
+    [debounceSetAutocompleteQuery]
+  )
 
   const onBlur = () => {
     suggestionsAccessibility.setInputFocused(false)

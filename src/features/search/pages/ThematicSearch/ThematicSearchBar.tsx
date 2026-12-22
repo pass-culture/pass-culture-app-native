@@ -76,7 +76,7 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
           offerCategories={offerCategories}
         />
       ) : (
-        <React.Fragment>{children}</React.Fragment>
+        children
       )}
       <SearchSuggestionsAnnouncer
         id={suggestionsId}

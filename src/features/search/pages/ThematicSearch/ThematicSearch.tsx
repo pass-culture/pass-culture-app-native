@@ -144,16 +144,19 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   // Execute log only on search fetch completion (same pattern as SearchResultsContent)
   const previousIsLoading = usePrevious(isLoading)
-  useEffect(() => {
-    if (previousIsLoading && !isLoading) {
-      void analytics.logPerformSearch(
-        thematicSearchState,
-        disabilities,
-        nbHits,
-        SearchView.Thematic
-      )
-    }
-  }, [disabilities, isLoading, nbHits, previousIsLoading, thematicSearchState])
+  useEffect(
+    function logSearchOnceLoaded() {
+      if (previousIsLoading && !isLoading) {
+        void analytics.logPerformSearch(
+          thematicSearchState,
+          disabilities,
+          nbHits,
+          SearchView.Thematic
+        )
+      }
+    },
+    [disabilities, isLoading, nbHits, previousIsLoading, thematicSearchState]
+  )
 
   const shouldDisplayVenuesPlaylist = !thematicSearchState.venue && !!venues?.length
 
@@ -162,14 +165,17 @@ const AlgoliaThematicSearch: React.FC = () => {
     [selectedLocationMode]
   )
 
-  useEffect(() => {
-    if (isFocused && params?.offerCategories && isWeb) {
-      dispatch({
-        type: 'SET_OFFER_CATEGORIES',
-        payload: params.offerCategories,
-      })
-    }
-  }, [dispatch, isFocused, isWeb, params?.offerCategories])
+  useEffect(
+    function syncOfferCategoriesWithRouteOnWeb() {
+      if (isFocused && params?.offerCategories && isWeb) {
+        dispatch({
+          type: 'SET_OFFER_CATEGORIES',
+          payload: params.offerCategories,
+        })
+      }
+    },
+    [dispatch, isFocused, isWeb, params?.offerCategories]
+  )
 
   const offerCategories = (params?.offerCategories ?? []) as ThematicSearchCategories[]
   const offerCategory = offerCategories[0]
