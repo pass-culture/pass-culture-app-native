@@ -28,7 +28,7 @@ const config: StorybookConfig = {
     },
   },
   viteFinal: (config) => {
-    const excludePlugins = ['vite:html', 'sentry-noop-plugin']
+    const excludePlugins = ['vite:html', 'sentry-noop-plugin', 'preload-design-system-fonts']
 
     if (Array.isArray(config.plugins)) {
       config.plugins = config.plugins.filter((plugin) => {
