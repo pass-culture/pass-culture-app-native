@@ -1,6 +1,14 @@
 import { useRoute } from '@react-navigation/native'
 import { debounce } from 'lodash'
-import React, { useCallback, useId, useEffect, useRef, useState } from 'react'
+import React, {
+  Ref,
+  useCallback,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import { useSearchBox, UseSearchBoxProps } from 'react-instantsearch-core'
 import {
   Keyboard,
@@ -8,6 +16,7 @@ import {
   Platform,
   TextInput as RNTextInput,
   TextInputSubmitEditingEventData,
+  View,
 } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 import { v4 as uuidv4 } from 'uuid'
@@ -50,7 +59,10 @@ type Props = UseSearchBoxProps & {
   offerCategories?: SearchGroupNameEnumv2[]
   // Element focused when leaving the suggestions with "Revenir en arrière" (web)
   contentTargetId?: string
-  autoFocus?: boolean
+  inputRef?: Ref<RNTextInput | null>
+  inputContainerRef?: Ref<View>
+  onCloseSuggestions?: VoidFunction
+  onTabOutOfSuggestions?: VoidFunction
 }
 
 const BOOK_KEYWORD_PATTERN = /\bLIVRES?\b$/i
@@ -63,7 +75,10 @@ export const SearchBox: React.FunctionComponent<Props> = ({
   searchInHistory,
   offerCategories,
   contentTargetId,
-  autoFocus,
+  inputRef: externalInputRef,
+  inputContainerRef,
+  onCloseSuggestions,
+  onTabOutOfSuggestions,
   ...props
 }) => {
   const accessibilityDescribedBy = useId()
@@ -73,6 +88,11 @@ export const SearchBox: React.FunctionComponent<Props> = ({
     useSearch()
   const [displayedQuery, setDisplayedQuery] = useState<string>(searchState.query)
   const inputRef = useRef<RNTextInput | null>(null)
+  useImperativeHandle<RNTextInput | null, RNTextInput | null>(
+    externalInputRef,
+    () => inputRef.current,
+    []
+  )
   useSearchSuggestionsFocusLoop({ suggestionsId, isOpen: isFocusOnSuggestions })
   const route = useRoute()
   const { navigateToSearch: navigateToSearchResults } = useNavigateToSearch('SearchResults')
@@ -95,7 +115,8 @@ export const SearchBox: React.FunctionComponent<Props> = ({
     isOpen: isFocusOnSuggestions,
     isQueryEmpty: displayedQuery === '',
     onOpen: appEnableAutocomplete ? showSuggestions : undefined,
-    onClose: hideSuggestions,
+    onClose: onCloseSuggestions ?? hideSuggestions,
+    onTabOut: onTabOutOfSuggestions,
   })
 
   const setQuery = useCallback(
@@ -326,31 +347,32 @@ export const SearchBox: React.FunctionComponent<Props> = ({
                 variant="tertiary"
                 color="neutral"
                 icon={ArrowPrevious}
-                onPress={unfocus}
+                onPress={onCloseSuggestions ?? unfocus}
                 accessibilityLabel="Revenir en arrière"
               />
             </StyledView>
           ) : null}
           <FlexView layout={LinearTransition.duration(250)}>
-            <SearchInput
-              label="Rechercher dans le catalogue"
-              ref={inputRef}
-              value={displayedQuery}
-              onChangeText={onChangeText}
-              onSubmitEditing={onSubmitQuery}
-              onClear={resetQuery}
-              nativeAutoFocus={Platform.OS !== 'web'}
-              autoFocus={autoFocus}
-              onFocus={onFocus}
-              onBlur={onBlur}
-              focusable={isFocusOnSuggestions}
-              testID="searchInput"
-              disableClearButton={disableInputClearButton}
-              aria-describedby={[accessibilityDescribedBy, suggestionsAccessibility.descriptionId]
-                .filter(Boolean)
-                .join(' ')}
-              {...comboboxInputProps}
-            />
+            <InputContainer ref={inputContainerRef}>
+              <SearchInput
+                label="Rechercher dans le catalogue"
+                ref={inputRef}
+                value={displayedQuery}
+                onChangeText={onChangeText}
+                onSubmitEditing={onSubmitQuery}
+                onClear={resetQuery}
+                nativeAutoFocus={Platform.OS !== 'web'}
+                onFocus={onFocus}
+                onBlur={onBlur}
+                focusable={isFocusOnSuggestions}
+                testID="searchInput"
+                disableClearButton={disableInputClearButton}
+                aria-describedby={[accessibilityDescribedBy, suggestionsAccessibility.descriptionId]
+                  .filter(Boolean)
+                  .join(' ')}
+                {...comboboxInputProps}
+              />
+            </InputContainer>
           </FlexView>
         </SearchInputA11yContainer>
       </SearchInputContainer>
@@ -391,4 +413,8 @@ const StyledView = styled.View(({ theme }) => ({
 const FlexView = styled(Animated.View)({
   flex: 1,
   flexDirection: 'row',
+})
+
+const InputContainer = styled.View({
+  flex: 1,
 })

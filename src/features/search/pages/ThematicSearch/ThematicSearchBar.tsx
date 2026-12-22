@@ -19,14 +19,12 @@ type Props = {
   offerCategories: SearchGroupNameEnumv2[]
   title: string
   contentTargetId?: string
-  autoFocus?: boolean
 }
 export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
   children,
   offerCategories,
   title,
   contentTargetId,
-  autoFocus,
 }) => {
   const suggestionsId = useId()
   const { isFocusOnSuggestions } = useSearch()
@@ -38,20 +36,9 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
     (query: string) => setQueryHistory(query),
     [setQueryHistory]
   )
-  const facetFilters =
-    offerCategories.length > 0
-      ? [
-          `${env.ALGOLIA_OFFERS_INDEX_NAME}.facets.analytics.${FACETS_FILTERS_ENUM.OFFER_SEARCH_GROUPS}.value:${String(offerCategories[0])}`,
-        ]
-      : []
 
   return (
-    <InstantSearch
-      searchClient={getSearchClient}
-      indexName={suggestionsIndex}
-      future={{ preserveSharedStateOnUnmount: true }}
-      insights={{ insightsClient: AlgoliaSearchInsights }}>
-      <Configure facetFilters={[facetFilters]} clickAnalytics analytics hitsPerPage={5} />
+    <ThematicSuggestionsInstantSearch offerCategories={offerCategories}>
       <SearchHeaderContainer>
         <SearchHeader
           suggestionsId={suggestionsId}
@@ -62,7 +49,6 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
           searchInHistory={setQueryHistoryMemoized}
           offerCategories={offerCategories}
           contentTargetId={contentTargetId}
-          autoFocus={autoFocus}
         />
       </SearchHeaderContainer>
       {isFocusOnSuggestions ? (
@@ -83,6 +69,29 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
         query={queryHistory}
         visible={isFocusOnSuggestions}
       />
+    </ThematicSuggestionsInstantSearch>
+  )
+}
+
+// Suggestions restricted to the category of the thematic search
+export const ThematicSuggestionsInstantSearch: FC<
+  PropsWithChildren<{ offerCategories: SearchGroupNameEnumv2[] }>
+> = ({ offerCategories, children }) => {
+  const facetFilters =
+    offerCategories.length > 0
+      ? [
+          `${env.ALGOLIA_OFFERS_INDEX_NAME}.facets.analytics.${FACETS_FILTERS_ENUM.OFFER_SEARCH_GROUPS}.value:${String(offerCategories[0])}`,
+        ]
+      : []
+
+  return (
+    <InstantSearch
+      searchClient={getSearchClient}
+      indexName={suggestionsIndex}
+      future={{ preserveSharedStateOnUnmount: true }}
+      insights={{ insightsClient: AlgoliaSearchInsights }}>
+      <Configure facetFilters={[facetFilters]} clickAnalytics analytics hitsPerPage={5} />
+      {children}
     </InstantSearch>
   )
 }

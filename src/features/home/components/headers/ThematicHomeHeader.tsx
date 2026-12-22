@@ -1,5 +1,5 @@
-import React, { FunctionComponent } from 'react'
-import { Animated } from 'react-native'
+import React, { FunctionComponent, Ref } from 'react'
+import { Animated, View } from 'react-native'
 import styled from 'styled-components/native'
 
 import { SubscribeButtonWithModals } from 'features/home/components/SubscribeButtonWithModals'
@@ -15,6 +15,7 @@ type Props = {
   homeId: string
   onBackPress: VoidFunction
   onSearchPress?: VoidFunction
+  searchButtonRef?: Ref<View>
 }
 
 export const ThematicHomeHeader: FunctionComponent<Props> = ({
@@ -23,6 +24,7 @@ export const ThematicHomeHeader: FunctionComponent<Props> = ({
   homeId,
   onBackPress,
   onSearchPress,
+  searchButtonRef,
 }) => {
   const subscribeButton =
     thematicHeader?.type === ThematicHeaderType.Category ? (
@@ -37,14 +39,16 @@ export const ThematicHomeHeader: FunctionComponent<Props> = ({
       RightElement={
         onSearchPress ? (
           <RightElementContainer gap={2}>
-            <Button
-              iconButton
-              icon={Search}
-              onPress={onSearchPress}
-              accessibilityLabel="Rechercher dans cette catégorie"
-              variant="secondary"
-              color="neutral"
-            />
+            <View ref={searchButtonRef} collapsable={false}>
+              <Button
+                iconButton
+                icon={Search}
+                onPress={onSearchPress}
+                accessibilityLabel="Rechercher dans cette catégorie"
+                variant="secondary"
+                color="neutral"
+              />
+            </View>
             {subscribeButton}
           </RightElementContainer>
         ) : (

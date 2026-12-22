@@ -73,14 +73,10 @@ export const ThematicSearch: React.FC = () => {
     ? getContentfulHomeId(params?.offerCategories?.[0])
     : undefined
 
-  const offerCategories = params?.offerCategories ?? []
-  const offerCategory = offerCategories[0]
-
   return contentfulHomeId ? (
     <EditorialThematicSearch
       homeId={contentfulHomeId}
-      offerCategories={offerCategories}
-      title={offerCategory ? titles[offerCategory] : ''}
+      offerCategories={params?.offerCategories ?? []}
     />
   ) : (
     <AlgoliaThematicSearch />

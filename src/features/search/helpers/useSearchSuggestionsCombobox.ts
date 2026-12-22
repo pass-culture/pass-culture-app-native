@@ -30,6 +30,9 @@ type Params = {
   isQueryEmpty?: boolean
   onOpen?: () => void
   onClose: () => void
+  // With nothing to tab into, Tab calls it instead of closing the suggestions: the caller closes
+  // them and moves the focus itself (e.g. when the page content is not reachable yet)
+  onTabOut?: () => void
 }
 
 type SearchSuggestionsCombobox = {
@@ -102,6 +105,7 @@ export function useSearchSuggestionsCombobox({
   isQueryEmpty = false,
   onOpen,
   onClose,
+  onTabOut,
 }: Params): SearchSuggestionsCombobox {
   const hasOptions = useHasOptions(suggestionsId)
   const activeOptionId = useActiveOptionId(suggestionsId)
@@ -125,6 +129,21 @@ export function useSearchSuggestionsCombobox({
     resetActiveOption()
     if (!isOpen) onOpen?.()
   }, [resetActiveOption, isOpen, onOpen])
+
+  // The suggestions replace the page content: with nothing to tab into, close them so that the
+  // browser moves the focus to the content instead of leaving the page, or let the caller do it
+  const closeOnTab = useCallback(
+    (event: KeyPressEvent) => {
+      if (!onTabOut) {
+        closeSuggestions()
+        return
+      }
+      event.preventDefault()
+      resetActiveOption()
+      onTabOut()
+    },
+    [onTabOut, closeSuggestions, resetActiveOption]
+  )
 
   const onKeyPress = useCallback(
     (event: KeyPressEvent) => {
@@ -159,10 +178,8 @@ export function useSearchSuggestionsCombobox({
         return
       }
 
-      // The suggestions replace the page content: with nothing to tab into, close them so that
-      // the browser moves the focus to the content instead of leaving the page
       if (shouldCloseOnTab({ event, isOpen, isQueryEmpty, contentId })) {
-        closeSuggestions()
+        closeOnTab(event)
         return
       }
 
@@ -178,6 +195,7 @@ export function useSearchSuggestionsCombobox({
       setActiveOption,
       resetActiveOption,
       closeSuggestions,
+      closeOnTab,
     ]
   )
 

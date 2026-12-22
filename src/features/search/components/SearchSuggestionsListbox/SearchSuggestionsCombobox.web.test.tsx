@@ -59,10 +59,12 @@ function Search({
   history = HISTORY,
   suggestions = SUGGESTIONS,
   disabled = false,
+  onTabOutOfSuggestions,
 }: {
   history?: string[]
   suggestions?: string[]
   disabled?: boolean
+  onTabOutOfSuggestions?: VoidFunction
 }) {
   const suggestionsId = useId()
   return (
@@ -72,6 +74,7 @@ function Search({
         addSearchHistory={mockAddSearchHistory}
         searchInHistory={jest.fn()}
         contentTargetId={PAGE_CONTENT_ID}
+        onTabOutOfSuggestions={onTabOutOfSuggestions}
       />
       {mockIsFocusOnSuggestions ? (
         <View nativeID={getSearchSuggestionsContentId(suggestionsId)}>
@@ -272,6 +275,18 @@ describe('Search suggestions combobox on the web', () => {
     await userEvent.tab()
 
     expect(mockHideSuggestions).toHaveBeenCalledTimes(1)
+  })
+
+  it('lets the caller close the suggestions and move the focus with Tab on an empty field when it handles it', async () => {
+    const onTabOutOfSuggestions = jest.fn()
+    render(<Search history={[]} suggestions={[]} onTabOutOfSuggestions={onTabOutOfSuggestions} />)
+    focusInput()
+
+    await userEvent.tab()
+
+    expect(onTabOutOfSuggestions).toHaveBeenCalledTimes(1)
+    expect(mockHideSuggestions).not.toHaveBeenCalled()
+    expect(getInput()).toHaveFocus()
   })
 
   it('keeps the suggestions open with Tab when they contain focusable elements', async () => {
