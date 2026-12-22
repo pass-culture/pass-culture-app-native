@@ -59,7 +59,11 @@ export const BookingEventChoices: React.FC<Props> = ({ stocks, offerIsDuo }) => 
       ) : null}
       {step >= Step.DUO ? (
         <Wrapper>
-          <DuoChoiceSelector label="Nombre de places" labelVariant="title3" />
+          <DuoChoiceSelector
+            label="Nombre de places"
+            labelVariant="title3"
+            labelHeadingLevel="h2"
+          />
         </Wrapper>
       ) : null}
     </Container>

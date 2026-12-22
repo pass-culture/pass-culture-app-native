@@ -286,7 +286,11 @@ export const BookingDetails = ({ stocks, onPressBookOffer, isLoading }: BookingD
         <React.Fragment>
           <Separator />
           <Container>
-            <DuoChoiceSelector label="Nombre de places" labelVariant="title3" />
+            <DuoChoiceSelector
+              label="Nombre de places"
+              labelVariant="title3"
+              labelHeadingLevel="h2"
+            />
           </Container>
         </React.Fragment>
       ) : null}
