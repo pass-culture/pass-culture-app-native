@@ -11,6 +11,7 @@ import { initialSearchState } from 'features/search/context/reducer'
 import { UserProfile } from 'features/share/types'
 import { beneficiaryUserV2, nonBeneficiaryUserV2 } from 'fixtures/user'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { accessibilityFooterActions } from 'shared/AccessibilityFooter/accessibilityFooter.store'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { screen } from 'tests/utils/web'
 import { theme } from 'theme'
@@ -38,6 +39,10 @@ jest.mock('libs/firebase/analytics/analytics')
 describe('Header', () => {
   beforeEach(() => {
     setFeatureFlags()
+  })
+
+  afterEach(() => {
+    accessibilityFooterActions.unregisterFooter('footer')
   })
 
   beforeAll(() => {
@@ -109,6 +114,29 @@ describe('Header', () => {
 
     expect(screen.getByTestId('main-content')).toHaveFocus()
   })
+
+  it('should focus the navbar when activating the menu quick access link', async () => {
+    renderHeader({ isLoggedIn: true, user: beneficiaryUserV2 })
+
+    await userEvent.click(screen.getByRole('link', { name: 'Aller au menu' }))
+
+    expect(screen.getByRole('navigation')).toHaveFocus()
+  })
+
+  it('should not display the footer quick access link when the screen has no footer', () => {
+    renderHeader({ isLoggedIn: true, user: beneficiaryUserV2 })
+
+    expect(screen.queryByRole('link', { name: 'Aller au pied de page' })).not.toBeInTheDocument()
+  })
+
+  it('should focus the footer when activating the footer quick access link', async () => {
+    accessibilityFooterActions.registerFooter('footer')
+    renderHeader({ isLoggedIn: true, user: beneficiaryUserV2 })
+
+    await userEvent.click(screen.getByRole('link', { name: 'Aller au pied de page' }))
+
+    expect(screen.getByTestId('footer')).toHaveFocus()
+  })
 })
 
 function renderHeader({ isLoggedIn, user }: { isLoggedIn: boolean; user: UserProfile }) {
@@ -124,6 +152,7 @@ function renderHeader({ isLoggedIn, user }: { isLoggedIn: boolean; user: UserPro
           <TabNavigationStateProvider>
             <Header mainId="main-content" />
             <div id="main-content" data-testid="main-content" tabIndex={-1} />
+            <div id="footer" data-testid="footer" tabIndex={-1} />
           </TabNavigationStateProvider>
         </ThemeProvider>
       </WebThemeProvider>

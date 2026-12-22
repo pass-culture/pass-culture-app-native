@@ -1,4 +1,4 @@
-import React, { memo, MouseEvent } from 'react'
+import React, { memo, MouseEvent, useId } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
@@ -6,6 +6,7 @@ import { useTabBarItemIndicators } from 'features/navigation/helpers/useTabBarIt
 import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { useMediaQuery } from 'libs/react-responsive/useMediaQuery'
+import { useFooterId } from 'shared/AccessibilityFooter/accessibilityFooter.store'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { LogoPassCulture } from 'ui/svg/icons/LogoPassCulture'
 import { LogoFrenchRepublic } from 'ui/svg/LogoFrenchRepublic'
@@ -24,9 +25,12 @@ export const Header = memo(function Header({ mainId }: { mainId: string }) {
   const minWidth = breakpoint + marginHorizontal
   const isDesktopOffset = useMediaQuery({ minWidth })
 
-  const skipToMainContent = (event: MouseEvent<HTMLAnchorElement>) => {
+  const navId = useId()
+  const footerId = useFooterId()
+
+  const skipTo = (targetId: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
-    document.getElementById(mainId)?.focus()
+    document.getElementById(targetId)?.focus()
   }
 
   return (
@@ -34,8 +38,16 @@ export const Header = memo(function Header({ mainId }: { mainId: string }) {
       <QuickAccess
         href={`#${mainId}`}
         title="Aller au contenu principal"
-        onClick={skipToMainContent}
+        onClick={skipTo(mainId)}
       />
+      <QuickAccess href={`#${navId}`} title="Aller au menu" onClick={skipTo(navId)} />
+      {footerId ? (
+        <QuickAccess
+          href={`#${footerId}`}
+          title="Aller au pied de page"
+          onClick={skipTo(footerId)}
+        />
+      ) : null}
       {isDesktopOffset ? (
         <LeftContainer>
           <LogoContainer
@@ -51,6 +63,8 @@ export const Header = memo(function Header({ mainId }: { mainId: string }) {
       ) : null}
       <CenterContainer>
         <Nav
+          nativeID={navId}
+          tabIndex={-1}
           maxWidth={appContentWidth}
           height={navTopHeight}
           badgeValues={badgeValues}

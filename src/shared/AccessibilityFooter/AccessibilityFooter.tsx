@@ -1,10 +1,12 @@
-import React from 'react'
+import { useIsFocused } from '@react-navigation/native'
+import React, { useEffect, useId } from 'react'
 import { View } from 'react-native'
 import styled from 'styled-components/native'
 
 import { getProfilePropConfig } from 'features/navigation/navigators/ProfileStackNavigator/getProfilePropConfig'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { env } from 'libs/environment/env'
+import { accessibilityFooterActions } from 'shared/AccessibilityFooter/accessibilityFooter.store'
 import { Li } from 'ui/components/Li'
 import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
@@ -21,8 +23,23 @@ import { getSpacing, Spacer } from 'ui/theme'
 type AccessibilityFooterProps = { withHorizontalMargin?: boolean }
 
 export const AccessibilityFooter = ({ withHorizontalMargin = false }: AccessibilityFooterProps) => {
+  const footerId = useId()
+  const isFocused = useIsFocused()
+
+  // Stacked screens stay mounted on web: only the focused screen's footer is the quick access target
+  useEffect(
+    function registerFooterAsQuickAccessTarget() {
+      if (!isFocused) return
+      accessibilityFooterActions.registerFooter(footerId)
+      return () => accessibilityFooterActions.unregisterFooter(footerId)
+    },
+    [isFocused, footerId]
+  )
+
   return (
     <AccessibilityFooterContainer
+      nativeID={footerId}
+      tabIndex={-1}
       testID="accessibility-footer-container"
       withHorizontalMargin={withHorizontalMargin}
       accessibilityRole={AccessibilityRole.FOOTER}>
