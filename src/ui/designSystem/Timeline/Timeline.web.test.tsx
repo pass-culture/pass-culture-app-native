@@ -24,6 +24,19 @@ describe('<Timeline />', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(3)
   })
 
+  it('should render an ordered list', () => {
+    render(<Timeline steps={steps} />)
+
+    expect(screen.getByRole('list').tagName).toBe('OL')
+    expect(screen.getByRole('list')).not.toHaveAttribute('reversed')
+  })
+
+  it('should set the reversed attribute on the list when reversed', () => {
+    render(<Timeline steps={steps} reversed />)
+
+    expect(screen.getByRole('list')).toHaveAttribute('reversed')
+  })
+
   it('should announce the position and the status of each step', () => {
     render(<Timeline steps={steps} />)
 

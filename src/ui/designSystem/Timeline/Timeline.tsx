@@ -9,8 +9,8 @@ import styled, { useTheme } from 'styled-components/native'
 
 import { HiddenAccessibleText } from 'ui/components/HiddenAccessibleText'
 import { Li } from 'ui/components/Li'
-import { VerticalUl } from 'ui/components/Ul'
 import { TimelineConnector } from 'ui/designSystem/Timeline/components/TimelineConnector'
+import { TimelineList } from 'ui/designSystem/Timeline/components/TimelineList'
 import { TimelineNode } from 'ui/designSystem/Timeline/components/TimelineNode'
 import { getTimelineStepAccessibilityLabel } from 'ui/designSystem/Timeline/helpers/getTimelineStepAccessibilityLabel'
 import { getTimelineStepColors } from 'ui/designSystem/Timeline/helpers/getTimelineStepColors'
@@ -28,7 +28,7 @@ export const Timeline: FunctionComponent<TimelineProps> = ({ steps, reversed = f
   }
 
   return (
-    <List testID={testID}>
+    <TimelineList reversed={reversed} testID={testID}>
       {steps.map((step, index) => {
         const state = step.state ?? 'default'
         const isLast = index === total - 1
@@ -63,15 +63,9 @@ export const Timeline: FunctionComponent<TimelineProps> = ({ steps, reversed = f
           </Li>
         )
       })}
-    </List>
+    </TimelineList>
   )
 }
-
-const List = styled(VerticalUl)(({ theme }) => ({
-  gap: theme.designSystem.size.spacing['2xs'],
-  // the halo of the current node overflows the line
-  overflow: 'visible',
-}))
 
 const WebStepLabel = styled(HiddenAccessibleText)({
   position: 'absolute',

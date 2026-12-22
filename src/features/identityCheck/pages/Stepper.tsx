@@ -157,7 +157,7 @@ export const Stepper = () => {
             {stepperSubtitle ? <StyledSubtitle subtitle={stepperSubtitle} /> : null}
             {errorMessage ? <StyledErrorMessage errorMessage={errorMessage} /> : null}
           </Container>
-          <Timeline steps={timelineSteps} />
+          {timelineSteps.length > 0 ? <Timeline steps={timelineSteps} /> : null}
         </TopContent>
 
         <QuitButtonContainer>

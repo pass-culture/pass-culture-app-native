@@ -104,7 +104,6 @@ exports[`Stepper navigation should render correctly 1`] = `
             {
               "flexDirection": "column",
               "gap": 2,
-              "overflow": "visible",
               "paddingLeft": 0,
             }
           }

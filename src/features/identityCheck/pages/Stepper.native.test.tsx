@@ -109,6 +109,17 @@ describe('Stepper navigation', () => {
     await waitFor(() => expect(screen).toMatchSnapshot())
   })
 
+  it('should not render the timeline while the steps are loading', async () => {
+    mockUseStepperInfo.mockReturnValueOnce({ stepsDetails: [], title: '' })
+    const warnSpy = jest.spyOn(console, 'warn')
+
+    render(reactQueryProviderHOC(<Stepper />))
+
+    await screen.findByText('Abandonner')
+
+    expect(warnSpy).not.toHaveBeenCalledWith(expect.stringContaining('[Timeline]'))
+  })
+
   it('should display an error message if the identification step failed', async () => {
     mockUseStepperInfo.mockReturnValueOnce({
       stepsDetails: stepsDetailsFixture,
