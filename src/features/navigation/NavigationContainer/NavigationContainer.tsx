@@ -13,6 +13,8 @@ import { DefaultTheme as NativeDefaultThemeType, useTheme } from 'styled-compone
 
 import { RootNavigator } from 'features/navigation/navigators/RootNavigator'
 import { linking } from 'features/navigation/navigators/RootNavigator/linking/linking'
+import { initPreviewChannel } from 'features/preview/initPreviewChannel'
+import { usePreviewBundleArrival } from 'features/preview/usePreviewBundleArrival'
 import { useSplashScreenContext } from 'libs/splashscreen/splashscreen'
 import { storage } from 'libs/storage'
 import { useColorScheme } from 'libs/styled/useColorScheme'
@@ -42,6 +44,7 @@ export const AppNavigationContainer = () => {
   const { hideSplashScreen } = useSplashScreenContext()
   const theme = useTheme()
 
+  usePreviewBundleArrival()
   useLogger(navigationRef)
 
   const [isNavReady, setIsNavReady] = useState(false)
@@ -49,20 +52,16 @@ export const AppNavigationContainer = () => {
   const [currentRoute, setCurrentRoute] = useState<Route<string> | undefined>()
 
   useEffect(() => {
-    async function restoreNavStateOnReload() {
+    async function boot() {
       try {
-        if (Platform.OS !== 'web') return // Only restore state if we're on web
-        if (!hasWindowReloaded()) return // Only restore state if we can detect window reload
-
-        const savedState = await storage.readObject<NavigationState>('react_navigation_persistence')
-        if (!savedState) return // Only restore state if there is a saved state
-
-        setInitialNavigationState(savedState)
+        const savedState = await readNavStateOnReload()
+        if (savedState) setInitialNavigationState(savedState)
+        await initPreviewChannel()
       } finally {
         setIsNavReady(true)
       }
     }
-    restoreNavStateOnReload()
+    void boot()
   }, [])
 
   useEffect(() => {
@@ -101,6 +100,11 @@ export const AppNavigationContainer = () => {
       <RootNavigator currentRoute={currentRoute} />
     </NavigationContainer>
   )
+}
+
+async function readNavStateOnReload() {
+  if (!hasWindowReloaded()) return null // Only web can detect a window reload
+  return storage.readObject<NavigationState>('react_navigation_persistence')
 }
 
 function hasWindowReloaded() {
