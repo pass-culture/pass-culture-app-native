@@ -36,9 +36,9 @@ import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
 import { Offer } from 'shared/offer/types'
 import { useOpacityTransition } from 'ui/animations/helpers/useOpacityTransition'
 import { AccessibleFlashList } from 'ui/components/AccessibleFlashList/AccessibleFlashList'
-import { LineSeparator } from 'ui/components/LineSeparator'
 import { ScrollToTopButton } from 'ui/components/ScrollToTopButton'
 import { Ul } from 'ui/components/Ul'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { useCustomSafeInsets } from 'ui/theme/useCustomSafeInsets'
 
 const searchIdGenerated = v4()
@@ -197,7 +197,7 @@ export const OffersList: FC<PropsWithChildren<Props>> = ({
               paddingBottom: tabBar.height + designSystem.size.spacing['3xl'],
               paddingHorizontal: designSystem.size.spacing.xl,
             }}
-            ItemSeparatorComponent={isGridLayout ? undefined : LineSeparator}
+            ItemSeparatorComponent={isGridLayout ? undefined : ItemSeparator}
             numColumns={isGridLayout ? nbrOfTilesToDisplay : undefined}
             refreshing={isRefetching}
             onRefresh={refetch}
@@ -245,3 +245,14 @@ const FloatingButtonsWrapper = styled(Animated.View)<{ tabBarHeight: number }>(
     zIndex: theme.zIndex.floatingButton,
   })
 )
+
+const ItemSeparator = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  marginHorizontal: theme.designSystem.size.spacing.xl,
+  marginVertical: theme.designSystem.size.spacing.l,
+}))
