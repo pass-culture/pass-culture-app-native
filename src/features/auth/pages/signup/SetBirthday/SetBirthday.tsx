@@ -1,7 +1,7 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useRoute } from '@react-navigation/native'
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTheme } from 'styled-components'
 import styled from 'styled-components/native'
 import { v4 as uuidv4 } from 'uuid'
@@ -60,14 +60,13 @@ export const SetBirthday: FunctionComponent<PreValidationSignupNormalStepProps> 
     formState: { isValid, errors },
     handleSubmit,
     setValue,
-    watch,
   } = useForm<BirthdayForm>({
     resolver: yupResolver(setBirthdaySchema),
     defaultValues: { birthdate: initialDate },
     mode: 'onChange',
   })
 
-  const birthdate = watch('birthdate')
+  const birthdate = useWatch({ control, name: 'birthdate' })
 
   useEffect(() => {
     const fetchUserAge = async () => {

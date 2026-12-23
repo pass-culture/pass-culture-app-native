@@ -40,27 +40,13 @@ describe('LoggedInEligibleHeader', () => {
     expect(screen.getByTestId('eligible-header')).toBeOnTheScreen()
   })
 
-  it('should render EligibleFreeHeader with age 15 for V3_15', async () => {
+  it('should render EligibleFreeHeader for V3_15_16', async () => {
     await renderLoggedInEligibleHeader(UserEligibilityType.ELIGIBLE_CREDIT_V3_15_16)
 
     expect(screen.getByTestId('eligible-free-header')).toBeOnTheScreen()
   })
 
-  it('should render EligibleFreeBanner when age 15 and not free beneficiary', async () => {
-    await renderLoggedInEligibleHeader(UserEligibilityType.ELIGIBLE_CREDIT_V3_15_16, {
-      subscriptionStatus: SubscriptionStatus.has_to_complete_subscription,
-    })
-
-    expect(screen.getByText('Profite d’offres gratuites')).toBeOnTheScreen()
-  })
-
-  it('should render EligibleFreeBanner with age 16 for V3_16', async () => {
-    await renderLoggedInEligibleHeader(UserEligibilityType.ELIGIBLE_CREDIT_V3_15_16)
-
-    expect(screen.getByTestId('eligible-free-header')).toBeOnTheScreen()
-  })
-
-  it('should render EligibleFreeBanner when age 16 and not free beneficiary', async () => {
+  it('should render EligibleFreeBanner for V3_15_16 when not free beneficiary', async () => {
     await renderLoggedInEligibleHeader(UserEligibilityType.ELIGIBLE_CREDIT_V3_15_16, {
       subscriptionStatus: SubscriptionStatus.has_to_complete_subscription,
     })

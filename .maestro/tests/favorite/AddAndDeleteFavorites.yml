@@ -21,7 +21,10 @@ onFlowStart:
 onFlowComplete:
   - runScript: ../common/helpers/deactivateOffer.js
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 
 - runFlow:

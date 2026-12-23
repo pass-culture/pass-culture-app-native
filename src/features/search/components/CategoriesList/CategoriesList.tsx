@@ -10,9 +10,10 @@ import { LocationMode } from 'libs/location/types'
 
 type Props = {
   enableNewCategoryBlocks?: boolean
+  anchorId?: string
 }
 
-export const CategoriesList: FC<Props> = ({ enableNewCategoryBlocks }) => {
+export const CategoriesList: FC<Props> = ({ enableNewCategoryBlocks, anchorId }) => {
   const isWeb = Platform.OS === 'web'
 
   const sortedCategories = useSortedSearchCategories()
@@ -28,6 +29,7 @@ export const CategoriesList: FC<Props> = ({ enableNewCategoryBlocks }) => {
       shouldDisplayVenueMap={shouldDisplayVenueMap}
       isMapWithoutPositionAndNotLocated={isMapWithoutPositionAndNotLocated}
       enableNewCategoryBlocks={enableNewCategoryBlocks}
+      anchorId={anchorId}
       onPressVenueMap={() => navigate('VenueMapLocationModal', { openedFrom: 'searchLanding' })}
     />
   )

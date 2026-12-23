@@ -8,9 +8,17 @@ import { BooksNativeCategoriesEnum } from 'features/search/types'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
+import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { renderAsync, screen, userEvent } from 'tests/utils'
 import { SubcategoryButtonListWrapper } from 'ui/components/buttons/SubcategoryButton/SubcategoryButtonListWrapper'
+
+const mockSubcategories = PLACEHOLDER_DATA
+jest.mock('queries/subcategories/useSubcategoriesQuery', () => ({
+  useSubcategoriesQuery: () => ({
+    data: mockSubcategories,
+  }),
+}))
 
 const mockSearchState = initialSearchState
 const mockDispatch = jest.fn()
@@ -99,14 +107,28 @@ describe('<SubcategoryButtonListWrapper/>', () => {
     expect(button).toHaveStyle({ backgroundColor: '#eb0055' })
   })
 
-  it.skip('should update searchState with correct params', async () => {
+  it('should not display the Livres subcategories block when the Livres hidden feature flag is activated', async () => {
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_SUBCATEGORY_BLOCKS_HIDDEN_LIVRES])
     await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
 
-    await screen.findByText('Romans et littérature')
+    expect(screen.queryByText('Explorer les livres')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Romans et littérature')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Voir tout')).not.toBeOnTheScreen()
+  })
 
-    await user.press(await screen.findByText('Mangas'))
+  it('should display the Livres subcategories block when only the Cinema hidden feature flag is activated', async () => {
+    setFeatureFlags([RemoteStoreFeatureFlags.WIP_SUBCATEGORY_BLOCKS_HIDDEN_CINEMA])
+    await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
 
-    expect(mockDispatch).toHaveBeenNthCalledWith(1, {
+    expect(await screen.findByText('Romans et littérature')).toBeOnTheScreen()
+  })
+
+  it('should update searchState with correct params', async () => {
+    await renderSubcategoryButtonListWrapper(SearchGroupNameEnumv2.LIVRES)
+
+    await user.press(await screen.findByLabelText('Mangas'))
+
+    expect(mockDispatch).toHaveBeenCalledWith({
       type: 'SET_STATE',
       payload: expect.objectContaining({
         offerCategories: [SearchGroupNameEnumv2.LIVRES],

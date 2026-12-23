@@ -33,15 +33,20 @@ export function SearchSuggestionsGroup({ title, children }: GroupProps) {
   )
 }
 
-type GroupItemProps = PropsWithChildren<{ style?: StyleProp<ViewStyle>; testID?: string }>
+type GroupItemProps = PropsWithChildren<{
+  style?: StyleProp<ViewStyle>
+  testID?: string
+  nativeID?: string
+}>
 
-export function SearchSuggestionsGroupItem({ style, testID, children }: GroupItemProps) {
+export function SearchSuggestionsGroupItem({ style, testID, nativeID, children }: GroupItemProps) {
   const listbox = useSearchSuggestionsListbox()
 
   return (
     <View
       style={style}
       testID={testID}
+      nativeID={nativeID}
       accessibilityRole={listbox ? undefined : AccessibilityRole.LISTITEM}>
       {children}
     </View>

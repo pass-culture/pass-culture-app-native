@@ -1,4 +1,5 @@
 export const ALGOLIA_PRODUCTION_APPLICATION_ID = 'E2IKXJ325N'
+// nosemgrep: generic.secrets.security.detected-generic-api-key.detected-generic-api-key -- public search-only Algolia key, same as ALGOLIA_SEARCH_API_PUBLIC_KEY in .env.production
 export const ALGOLIA_PRODUCTION_SEARCH_API_KEY = 'b451e96ac8d8323c321d8cc86e4a8b0a'
 const PRODUCTION_WEBAPP_URL = 'https://passculture.app'
 const PRODUCTION_IMAGE_RESIZING_URL = 'https://image-resizing.passculture.app'

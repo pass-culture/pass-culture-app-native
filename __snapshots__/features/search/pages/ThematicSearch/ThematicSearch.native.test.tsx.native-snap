@@ -335,6 +335,7 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
           }
         >
           <View
+            nativeID="_r_1_-search-box"
             style={
               {
                 "flexDirection": "row",
@@ -377,131 +378,141 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
                   <View
                     style={
                       {
-                        "alignItems": "flex-start",
-                        "width": "100%",
+                        "flexBasis": 0,
+                        "flexGrow": 1,
+                        "flexShrink": 1,
                       }
                     }
                   >
-                    <View>
-                      <View
-                        accessibilityElementsHidden={true}
-                        accessible={false}
-                        importantForAccessibility="no"
-                        style={
-                          {
-                            "alignItems": "flex-end",
-                            "flexDirection": "row",
-                            "justifyContent": "space-between",
-                            "width": "100%",
-                          }
-                        }
-                      >
-                        <View>
-                          <Text
-                            accessibilityLevel="p"
-                            accessibilityRole="text"
-                            style={
-                              {
-                                "color": "#161617",
-                                "fontFamily": "Montserrat-Medium",
-                                "fontSize": 16,
-                                "lineHeight": 25.6,
-                              }
-                            }
-                          >
-                            Rechercher dans le catalogue
-                          </Text>
-                        </View>
-                      </View>
-                    </View>
                     <View
-                      isDisabled={false}
-                      isError={false}
-                      isFocused={false}
-                      isHover={false}
-                      size="small"
                       style={
                         {
-                          "alignItems": "center",
-                          "backgroundColor": "#ffffff",
-                          "borderBottomLeftRadius": 8,
-                          "borderBottomRightRadius": 8,
-                          "borderColor": "#90949d",
-                          "borderStyle": "solid",
-                          "borderTopLeftRadius": 8,
-                          "borderTopRightRadius": 8,
-                          "borderWidth": 1,
-                          "flexDirection": "row",
-                          "height": 40,
-                          "marginTop": 4,
-                          "paddingBottom": 0,
-                          "paddingLeft": 9,
-                          "paddingRight": 9,
-                          "paddingTop": 0,
+                          "alignItems": "flex-start",
                           "width": "100%",
                         }
                       }
-                      testID="styled-input-container"
                     >
-                      <View
-                        style={
-                          {
-                            "flexShrink": 0,
-                            "marginRight": 8,
-                          }
-                        }
-                      >
+                      <View>
                         <View
-                          height={24}
-                          width={24}
+                          accessibilityElementsHidden={true}
+                          accessible={false}
+                          importantForAccessibility="no"
+                          style={
+                            {
+                              "alignItems": "flex-end",
+                              "flexDirection": "row",
+                              "justifyContent": "space-between",
+                              "width": "100%",
+                            }
+                          }
                         >
-                          <Text>
-                            undefined-SVG-Mock
-                          </Text>
+                          <View>
+                            <Text
+                              accessibilityLevel="p"
+                              accessibilityRole="text"
+                              style={
+                                {
+                                  "color": "#161617",
+                                  "fontFamily": "Montserrat-Medium",
+                                  "fontSize": 16,
+                                  "lineHeight": 25.6,
+                                }
+                              }
+                            >
+                              Rechercher dans le catalogue
+                            </Text>
+                          </View>
                         </View>
                       </View>
-                      <TextInput
-                        accessibilityLabel="Champs de texte - Rechercher dans le catalogue"
-                        accessibilityRequired={false}
-                        editable={true}
-                        isEmpty={true}
-                        multiline={false}
-                        nativeID="searchInput"
-                        onBlur={[Function]}
-                        onChangeText={[Function]}
-                        onFocus={[Function]}
-                        onSubmitEditing={[Function]}
-                        placeholder=""
-                        placeholderTextColor="#696a6f"
-                        returnKeyType="search"
+                      <View
+                        isDisabled={false}
+                        isError={false}
+                        isFocused={false}
+                        isHover={false}
+                        size="small"
                         style={
                           {
-                            "color": "#161617",
-                            "flexBasis": 0,
-                            "flexGrow": 1,
-                            "flexShrink": 1,
-                            "fontFamily": "Montserrat",
-                            "fontSize": 16,
-                            "fontStyle": "italic",
-                            "fontWeight": "500",
-                            "height": "100%",
+                            "alignItems": "center",
+                            "backgroundColor": "#ffffff",
+                            "borderBottomLeftRadius": 8,
+                            "borderBottomRightRadius": 8,
+                            "borderColor": "#90949d",
+                            "borderStyle": "solid",
+                            "borderTopLeftRadius": 8,
+                            "borderTopRightRadius": 8,
+                            "borderWidth": 1,
+                            "flexDirection": "row",
+                            "height": 40,
+                            "marginTop": 4,
                             "paddingBottom": 0,
-                            "paddingLeft": 0,
-                            "paddingRight": 0,
+                            "paddingLeft": 9,
+                            "paddingRight": 9,
                             "paddingTop": 0,
+                            "width": "100%",
                           }
                         }
-                        testID="searchInput"
-                        textAlignVertical="center"
-                        value=""
-                      />
+                        testID="styled-input-container"
+                      >
+                        <View
+                          style={
+                            {
+                              "flexShrink": 0,
+                              "marginRight": 8,
+                            }
+                          }
+                        >
+                          <View
+                            height={24}
+                            width={24}
+                          >
+                            <Text>
+                              undefined-SVG-Mock
+                            </Text>
+                          </View>
+                        </View>
+                        <TextInput
+                          accessibilityLabel="Champs de texte - Rechercher dans le catalogue"
+                          accessibilityRequired={false}
+                          editable={true}
+                          isEmpty={true}
+                          multiline={false}
+                          nativeID="searchInput"
+                          onBlur={[Function]}
+                          onChangeText={[Function]}
+                          onFocus={[Function]}
+                          onSubmitEditing={[Function]}
+                          placeholder=""
+                          placeholderTextColor="#696a6f"
+                          returnKeyType="search"
+                          style={
+                            {
+                              "color": "#161617",
+                              "flexBasis": 0,
+                              "flexGrow": 1,
+                              "flexShrink": 1,
+                              "fontFamily": "Montserrat",
+                              "fontSize": 16,
+                              "fontStyle": "italic",
+                              "fontWeight": "500",
+                              "height": "100%",
+                              "paddingBottom": 0,
+                              "paddingLeft": 0,
+                              "paddingRight": 0,
+                              "paddingTop": 0,
+                            }
+                          }
+                          testID="searchInput"
+                          textAlignVertical="center"
+                          value=""
+                        />
+                      </View>
                     </View>
                   </View>
                 </View>
               </View>
             </View>
             <Text
-              nativeID="_r_1_"
+              nativeID="_r_2_"
               style={
                 {
                   "display": "none",
@@ -523,11 +534,13 @@ exports[`<ThematicSearch/> book offerCategory should render <ThematicSearch /> 1
   >
     <View>
       <View
+        nativeID="search-subcategories_r_0_"
         style={
           {
             "marginTop": 24,
           }
         }
+        tabIndex={-1}
       >
         <View>
           <View

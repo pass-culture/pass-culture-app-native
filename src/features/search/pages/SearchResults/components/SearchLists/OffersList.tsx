@@ -30,8 +30,6 @@ import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { useTransformOfferHits } from 'libs/algolia/fetchAlgolia/transformOfferHit'
 import { asOfferId, asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
-import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useIsFalseWithDelay } from 'libs/hooks/useIsFalseWithDelay'
 import { useGetHeaderHeight } from 'shared/header/useGetHeaderHeight'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
@@ -83,10 +81,8 @@ export const OffersList: FC<PropsWithChildren<Props>> = ({
     breakpoint: breakpoints.lg,
   })
 
-  const enableGridList = useFeatureFlag(RemoteStoreFeatureFlags.WIP_ENABLE_GRID_LIST)
   const gridListLayout = useGridListLayout()
-  const shouldDisplayGridList = enableGridList && !isWeb
-  const isGridLayout = shouldDisplayGridList && gridListLayout === GridListLayout.GRID
+  const isGridLayout = !isWeb && gridListLayout === GridListLayout.GRID
 
   const { searchState } = useSearch()
 

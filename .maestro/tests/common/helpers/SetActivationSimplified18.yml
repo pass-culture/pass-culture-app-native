@@ -1,0 +1,23 @@
+appId: ${MAESTRO_APP_ID}
+---
+- runFlow: ../lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../deeplinks/OpenDeeplink.yml
+    env:
+      LINK: ${output.deeplink}
+- evalScript: '${console.log(output.userEmail)}'
+- waitForAnimationToEnd
+
+- runFlow: ../cookies/AcceptCookiesOptional.yml
+
+- tapOn: 'Vérifier mon identité plus tard'
+
+- assertVisible: 'Tu as 50 € sur ton pass'
+
+- tapOn: 'Débloque tes 150 € Confirme tes informations'
+
+- assertVisible: 'Vérifie tes informations pour débloquer tes 150 €.'
+
+- tapOn: 'Débloquer mon crédit'
+
+- assertVisible: 'Habites-tu toujours à cette adresse ?'

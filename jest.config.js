@@ -65,6 +65,8 @@ module.exports = {
       ').+\\.(js|jsx|mjs|cjs|ts|tsx)$',
   ],
   testMatch: ['**/*(?<!.(web)).(?:test|spec).[jt]s?(x)'],
+  // server/ has its own Jest config: ignoring it avoids crawling server/build (duplicate mocks)
+  modulePathIgnorePatterns: ['<rootDir>/server/'],
   testPathIgnorePatterns: [
     '\\.snap$',
     '\\.native-snap$',

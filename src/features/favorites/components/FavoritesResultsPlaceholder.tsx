@@ -34,7 +34,7 @@ export const FavoritesResultsPlaceholder: FunctionComponent<Props> = ({ selected
       <FlatList
         data={FAVORITE_LIST_PLACEHOLDER}
         renderItem={renderItem}
-        ListHeaderComponent={<NumberOfResultsPlaceholder marginTop={designSystem.size.spacing.s} />}
+        ListHeaderComponent={<NumberOfResultsPlaceholder marginTop={0} />}
         ItemSeparatorComponent={LineSeparator}
         scrollEnabled={false}
         contentContainerStyle={contentContainerStyle(designSystem)}

@@ -7,8 +7,6 @@ import { useSearch } from 'features/search/context/SearchWrapper'
 import { getGridTileRatio } from 'features/search/helpers/getGridTileRatio'
 import { useGridListLayout } from 'features/search/store/gridListLayoutStore'
 import { GridListLayout } from 'features/search/types'
-import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { Offer } from 'shared/offer/types'
 import { HorizontalOfferTile } from 'ui/components/tiles/HorizontalOfferTile'
 import { RATIO_HOME_IMAGE } from 'ui/theme'
@@ -36,9 +34,8 @@ export const SearchOfferItemWrapper: FC<SearchOfferItemWrapper> = ({ item, index
     breakpoint: breakpoints.lg,
   })
 
-  const enableGridList = useFeatureFlag(RemoteStoreFeatureFlags.WIP_ENABLE_GRID_LIST)
   const gridListLayout = useGridListLayout()
-  const isGridLayout = enableGridList && !isWeb && gridListLayout === GridListLayout.GRID
+  const isGridLayout = !isWeb && gridListLayout === GridListLayout.GRID
 
   return isGridLayout ? (
     <OfferTileWrapper

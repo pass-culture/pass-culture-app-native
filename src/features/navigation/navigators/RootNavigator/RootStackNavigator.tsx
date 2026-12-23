@@ -527,6 +527,13 @@ const rootScreens: RouteConfig[] = [
   ...(isPreviewEnvironment() ? previewScreens : []),
 ]
 
+// HOCs must be applied once at module level: calling withAsyncErrorBoundary during render creates
+// a new component type on each render, which remounts every screen of the stack
+// (e.g. on device rotation, or when initialRouteName changes after login)
+const rootScreensWithErrorBoundary: RouteConfig[] = rootScreens.map((screen) => ({
+  ...screen,
+  component: withAsyncErrorBoundary(screen.component),
+}))
 // For some reason, inlining "withAsyncErrorBoundary" directly in the Screen's component prop causes unexpected behavior with a Youtube player when pressing fullscreen button
 // Youtube player in fullscreen opens and closes 1 second later automatically
 const OfferVideoPreviewWithAsyncErrorBoundry = withAsyncErrorBoundary(OfferVideoPreview)
@@ -589,11 +596,11 @@ const RootStackNavigator = withWebWrapper(
               }
             />
           )}
-          {rootScreens.map(({ name, component, options }) => (
+          {rootScreensWithErrorBoundary.map(({ name, component, options }) => (
             <RootStackNavigatorBase.Screen
               key={name}
               name={name}
-              component={withAsyncErrorBoundary(component)}
+              component={component}
               options={options}
             />
           ))}

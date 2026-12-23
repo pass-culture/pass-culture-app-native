@@ -1,5 +1,5 @@
-import React, { FunctionComponent } from 'react'
-import { Animated, Platform } from 'react-native'
+import React, { FunctionComponent, Ref } from 'react'
+import { Animated, Platform, View } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import {
@@ -30,6 +30,8 @@ import { getSpacing, Typo } from 'ui/theme'
 type Props = {
   homepage: Homepage
   onBackPress: VoidFunction
+  onSearchPress?: VoidFunction
+  searchButtonRef?: Ref<View>
   locationScreenOrigin: ScreenOrigin
   trackingOrigin: 'home' | 'search'
   screenPerformance?: ScreenPerformance
@@ -40,6 +42,8 @@ type Props = {
 export const ThematicContent: FunctionComponent<Props> = ({
   homepage: { id: homeId, modules, thematicHeader },
   onBackPress,
+  onSearchPress,
+  searchButtonRef,
   locationScreenOrigin,
   trackingOrigin,
   screenPerformance,
@@ -94,6 +98,8 @@ export const ThematicContent: FunctionComponent<Props> = ({
         headerTransition={headerTransition}
         homeId={homeId}
         onBackPress={onBackPress}
+        onSearchPress={onSearchPress}
+        searchButtonRef={searchButtonRef}
       />
       {/* Animated header is called only for iOS */}
       {Platform.OS === 'ios' ? (

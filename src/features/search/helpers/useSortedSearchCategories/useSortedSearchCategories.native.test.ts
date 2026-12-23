@@ -69,14 +69,15 @@ describe('useSortedSearchCategories', () => {
   })
 
   describe('Category does not have ThematicSearch', () => {
-    it('should navigate to search results with search param when a category is selected', async () => {
+    it('should navigate to search results with search param when a category is selected', () => {
       const { result } = renderHook(useSortedSearchCategories)
+      const category = result.current.find((item) => item.label === 'Spectacles')
 
-      expect(result.current[0]?.navigateTo.params).toEqual({
+      expect(category?.navigateTo.params).toEqual({
         params: {
           params: {
             isFullyDigitalOffersCategory: false,
-            offerCategories: ['CONCERTS_FESTIVALS'],
+            offerCategories: ['SPECTACLES'],
             searchId: 'testUuidV4',
           },
           screen: 'SearchResults',
@@ -85,7 +86,7 @@ describe('useSortedSearchCategories', () => {
       })
     })
 
-    it('should navigate to search results with isFullyDigitalOffersCategory param when category selected is only online platform', async () => {
+    it('should navigate to search results with isFullyDigitalOffersCategory param when category selected is only online platform', () => {
       const { result } = renderHook(useSortedSearchCategories)
 
       expect(result.current[12]?.navigateTo.params).toEqual({
@@ -122,21 +123,23 @@ describe('useSortedSearchCategories', () => {
       )
     })
 
-    it.each(['Spectacles', 'Musées et visites', 'Arts et loisirs créatifs'])(
-      'should navigate to ThematicSearch for %s',
-      (label) => {
-        env.CONTENTFUL_ENVIRONMENT = 'master'
-        setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
-        const { result } = renderHook(useSortedSearchCategories)
-        const category = result.current.find((item) => item.label === label)
+    it.each([
+      'Concerts et festivals',
+      'Spectacles',
+      'Musées et visites',
+      'Arts et loisirs créatifs',
+    ])('should navigate to ThematicSearch for %s', (label) => {
+      env.CONTENTFUL_ENVIRONMENT = 'master'
+      setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
+      const { result } = renderHook(useSortedSearchCategories)
+      const category = result.current.find((item) => item.label === label)
 
-        expect(category?.navigateTo.params).toEqual(
-          expect.objectContaining({
-            params: expect.objectContaining({ screen: 'ThematicSearch' }),
-          })
-        )
-      }
-    )
+      expect(category?.navigateTo.params).toEqual(
+        expect.objectContaining({
+          params: expect.objectContaining({ screen: 'ThematicSearch' }),
+        })
+      )
+    })
 
     it.each(['Spectacles', 'Musées et visites', 'Arts et loisirs créatifs'])(
       'should navigate to SearchResults for %s when the new thematic search FF is off',
@@ -153,40 +156,6 @@ describe('useSortedSearchCategories', () => {
         )
       }
     )
-
-    it('should navigate to ThematicSearch when FF on', () => {
-      setFeatureFlags([RemoteStoreFeatureFlags.WIP_THEMATIC_SEARCH_CONCERTS_AND_FESTIVALS])
-      const { result } = renderHook(useSortedSearchCategories)
-
-      expect(result.current[0]?.navigateTo.params).toEqual({
-        params: {
-          params: {
-            isFullyDigitalOffersCategory: false,
-            offerCategories: ['CONCERTS_FESTIVALS'],
-            searchId: 'testUuidV4',
-          },
-          screen: 'ThematicSearch',
-        },
-        screen: 'SearchStackNavigator',
-      })
-    })
-
-    it('should navigate to SearchResult when FF off', () => {
-      setFeatureFlags()
-      const { result } = renderHook(useSortedSearchCategories)
-
-      expect(result.current[0]?.navigateTo.params).toEqual({
-        params: {
-          params: {
-            isFullyDigitalOffersCategory: false,
-            offerCategories: ['CONCERTS_FESTIVALS'],
-            searchId: 'testUuidV4',
-          },
-          screen: 'SearchResults',
-        },
-        screen: 'SearchStackNavigator',
-      })
-    })
   })
 })
 

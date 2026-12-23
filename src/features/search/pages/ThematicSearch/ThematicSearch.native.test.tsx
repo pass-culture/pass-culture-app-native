@@ -31,7 +31,7 @@ import { QueryKeys } from 'libs/queryKeys'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, render, screen, userEvent } from 'tests/utils'
+import { act, render, screen, userEvent, waitFor } from 'tests/utils'
 
 jest.mock('libs/firebase/analytics/analytics')
 jest.mock('libs/adjust/adjust')
@@ -199,6 +199,16 @@ describe('<ThematicSearch/>', () => {
     })
 
     describe('Subcategory buttons', () => {
+      it('should not display the "Tout parcourir" block but still display playlists when the category feature flag is activated', async () => {
+        setFeatureFlags([RemoteStoreFeatureFlags.WIP_SUBCATEGORY_BLOCKS_HIDDEN_LIVRES])
+        render(reactQueryProviderHOC(<ThematicSearch />))
+
+        expect(await screen.findByLabelText('GTL playlist')).toBeOnTheScreen()
+        expect(screen.queryByText('Tout parcourir')).not.toBeOnTheScreen()
+        expect(screen.queryByText('Romans et littérature')).not.toBeOnTheScreen()
+        expect(screen.queryByTestId('subcategoryButtonListContainer')).not.toBeOnTheScreen()
+      })
+
       it('should navigate to search results with correct data', async () => {
         render(reactQueryProviderHOC(<ThematicSearch />))
         const subcategoryButton = await screen.findByText('Romans et littérature')
@@ -383,6 +393,83 @@ describe('<ThematicSearch/>', () => {
 
       expect(mockUseSearchOffersQuery).not.toHaveBeenCalled()
       expect(screen.queryByTestId('searchInput')).not.toBeOnTheScreen()
+    })
+
+    it('should display the suggestions when pressing the search button', async () => {
+      mockContentfulHome('3g0blWv0UfxJC2XQ2KSkcG')
+      mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+      render(reactQueryProviderHOC(<ThematicSearch />))
+
+      await user.press(await screen.findByLabelText('Rechercher dans cette catégorie'))
+
+      expect(mockShowSuggestions).toHaveBeenCalledTimes(1)
+    })
+
+    describe('while searching', () => {
+      let isFocusOnSuggestions = true
+
+      beforeEach(() => {
+        isFocusOnSuggestions = true
+        mockedUseSearch.mockImplementation(() => ({ ...defaultUseSearch, isFocusOnSuggestions }))
+        mockContentfulHome('3g0blWv0UfxJC2XQ2KSkcG')
+        mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
+      })
+
+      const openSearch = async () => {
+        render(reactQueryProviderHOC(<ThematicSearch />))
+        await user.press(await screen.findByLabelText('Rechercher dans cette catégorie'))
+      }
+
+      it('should display the search over the thematic content, hidden from screen readers', async () => {
+        await openSearch()
+
+        expect(await screen.findByTestId('searchInput')).toBeOnTheScreen()
+        expect(
+          screen.getByText(CONTENTFUL_HEADER_SUBTITLE, { includeHiddenElements: true })
+        ).toBeOnTheScreen()
+        expect(screen.queryByText(CONTENTFUL_HEADER_SUBTITLE)).not.toBeOnTheScreen()
+        expect(screen.getAllByLabelText('Revenir en arrière')).toHaveLength(1)
+      })
+
+      it('should close the search when pressing its back button', async () => {
+        await openSearch()
+
+        await user.press(await screen.findByLabelText('Revenir en arrière'))
+
+        expect(screen.queryByTestId('searchInput')).not.toBeOnTheScreen()
+        expect(mockHideSuggestions).toHaveBeenCalledTimes(1)
+        expect(screen.getByText(CONTENTFUL_HEADER_SUBTITLE)).toBeOnTheScreen()
+      })
+
+      it('should close the search when the suggestions are closed', async () => {
+        await openSearch()
+        await screen.findByTestId('searchInput')
+
+        isFocusOnSuggestions = false
+        screen.rerender(reactQueryProviderHOC(<ThematicSearch />))
+
+        await waitFor(() => expect(screen.queryByTestId('searchInput')).not.toBeOnTheScreen())
+      })
+
+      it('should navigate to search results filtered on the category', async () => {
+        await openSearch()
+
+        await user.type(await screen.findByTestId('searchInput'), 'Molière', {
+          submitEditing: true,
+        })
+
+        expect(popTo).toHaveBeenCalledWith(
+          'TabNavigator',
+          expect.objectContaining({
+            params: expect.objectContaining({
+              params: expect.objectContaining({
+                offerCategories: [SearchGroupNameEnumv2.SPECTACLES],
+                query: 'Molière',
+              }),
+            }),
+          })
+        )
+      })
     })
 
     it('should display the location badge of the thematic home', async () => {

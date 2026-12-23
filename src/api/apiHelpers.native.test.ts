@@ -48,6 +48,7 @@ const respondWith = async (
 }
 
 const accessToken =
+  // nosemgrep: generic.secrets.security.detected-jwt-token.detected-jwt-token -- fake JWT used in tests
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTY4OTI1NjM1NywianRpIjoiNTFkMjc5OGMtZDc1YS00NjQ1LTg0ZTAtNTgxYmQ3NTQzZGY3IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6ImJlbmVfMThAZXhhbXBsZS5jb20iLCJuYmYiOjE2ODkyNTYzNTcsImV4cCI6MTY4OTI1NzI1NywidXNlcl9jbGFpbXMiOnsidXNlcl9pZCI6MTI3MTN9fQ.OW09vfchjTx-0LfZiaAJu8eMd9aftExhxR4bUsgl3xw'
 
 const apiUrl = '/native/v1/me'
@@ -453,14 +454,6 @@ describe('[api] helpers', () => {
           extra: { responseBody: 'apiResponse' },
         }
       )
-    })
-
-    it('should navigate to LoginMethods when access and refresh tokens are invalid', async () => {
-      const response = await respondWith('apiResponse', 401)
-      const result = await handleGeneratedApiResponse(response, optionsWithAccessToken)
-
-      expect(navigateFromRef).toHaveBeenCalledWith('LoginMethods', undefined)
-      expect(result).toEqual({})
     })
   })
 

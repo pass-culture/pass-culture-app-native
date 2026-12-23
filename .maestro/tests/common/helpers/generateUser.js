@@ -3,7 +3,7 @@ const response = http.post(`${MAESTRO_E2E_BASE_URL}/account`, {
     'Content-Type': 'application/json',
     'x-api-key': `${MAESTRO_E2E_API_KEY}`,
   },
-  body: JSON.stringify({ id_provider, step, age, credit }),
+  body: JSON.stringify({ id_provider, step, age, credit, birth_date, date_created }),
 })
 
 if (response.status !== 200) {

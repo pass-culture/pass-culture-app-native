@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback } from 'react'
-import { Controller, ControllerRenderProps, useForm } from 'react-hook-form'
+import { Controller, ControllerRenderProps, useForm, useWatch } from 'react-hook-form'
 import { useTheme } from 'styled-components'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -46,7 +46,6 @@ export const OfferDuoModal: FunctionComponent<OfferDuoModalProps> = ({
     getValues,
     setValue,
     formState: { isSubmitting },
-    watch,
   } = useForm<SearchTypeFormData>({
     mode: 'onChange',
     defaultValues: {
@@ -54,7 +53,7 @@ export const OfferDuoModal: FunctionComponent<OfferDuoModalProps> = ({
     },
   })
 
-  const { offerIsDuo } = watch()
+  const offerIsDuo = useWatch({ control, name: 'offerIsDuo' })
 
   const toggleLimitDuoOfferSearch = useCallback(() => {
     const toggleLimitDuoOffer = !getValues('offerIsDuo')

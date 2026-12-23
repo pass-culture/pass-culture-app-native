@@ -21,14 +21,18 @@ type ComboboxInputProps = Pick<
 >
 
 type KeyPressEvent = NativeSyntheticEvent<
-  TextInputKeyPressEventData & { isComposing?: boolean; keyCode?: number }
+  TextInputKeyPressEventData & { isComposing?: boolean; keyCode?: number; shiftKey?: boolean }
 >
 
 type Params = {
   suggestionsId?: string
   isOpen: boolean
+  isQueryEmpty?: boolean
   onOpen?: () => void
   onClose: () => void
+  // With nothing to tab into, Tab calls it instead of closing the suggestions: the caller closes
+  // them and moves the focus itself (e.g. when the page content is not reachable yet)
+  onTabOut?: () => void
 }
 
 type SearchSuggestionsCombobox = {
@@ -38,6 +42,8 @@ type SearchSuggestionsCombobox = {
 }
 
 const OPTION_SELECTOR = `[role="${AccessibilityRole.OPTION}"]`
+export const TABBABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
 const CARET_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'Home', 'End'])
 const IME_PROCESSING_KEY_CODE = 229
 
@@ -49,6 +55,34 @@ const disabledCombobox: SearchSuggestionsCombobox = {
 }
 
 export const getSearchSuggestionsListboxId = (suggestionsId: string) => `${suggestionsId}-listbox`
+export const getSearchSuggestionsContentId = (suggestionsId: string) => `${suggestionsId}-content`
+export const getSearchSuggestionsSearchBoxId = (suggestionsId: string) =>
+  `${suggestionsId}-search-box`
+export const getSearchSuggestionsBackButtonId = (suggestionsId: string) =>
+  `${suggestionsId}-back-button`
+
+export const focusFirstTabbableElement = (containerId: string) =>
+  document.getElementById(containerId)?.querySelector<HTMLElement>(TABBABLE_SELECTOR)?.focus()
+
+const hasTabbableElement = (containerId: string) =>
+  !!document.getElementById(containerId)?.querySelector(TABBABLE_SELECTOR)
+
+const shouldCloseOnTab = ({
+  event,
+  isOpen,
+  isQueryEmpty,
+  contentId,
+}: {
+  event: KeyPressEvent
+  isOpen: boolean
+  isQueryEmpty: boolean
+  contentId: string
+}) =>
+  event.nativeEvent.key === 'Tab' &&
+  !event.nativeEvent.shiftKey &&
+  isOpen &&
+  isQueryEmpty &&
+  !hasTabbableElement(contentId)
 
 const getOptionElements = (listboxId: string): HTMLElement[] => {
   const listbox = document.getElementById(listboxId)
@@ -68,12 +102,15 @@ const getNextOption = (
 export function useSearchSuggestionsCombobox({
   suggestionsId = '',
   isOpen,
+  isQueryEmpty = false,
   onOpen,
   onClose,
+  onTabOut,
 }: Params): SearchSuggestionsCombobox {
   const hasOptions = useHasOptions(suggestionsId)
   const activeOptionId = useActiveOptionId(suggestionsId)
   const listboxId = getSearchSuggestionsListboxId(suggestionsId)
+  const contentId = getSearchSuggestionsContentId(suggestionsId)
 
   const setActiveOption = useCallback(
     (optionId: string | null) =>
@@ -83,10 +120,30 @@ export function useSearchSuggestionsCombobox({
 
   const resetActiveOption = useCallback(() => setActiveOption(null), [setActiveOption])
 
+  const closeSuggestions = useCallback(() => {
+    resetActiveOption()
+    onClose()
+  }, [resetActiveOption, onClose])
+
   const onQueryChange = useCallback(() => {
     resetActiveOption()
     if (!isOpen) onOpen?.()
   }, [resetActiveOption, isOpen, onOpen])
+
+  // The suggestions replace the page content: with nothing to tab into, close them so that the
+  // browser moves the focus to the content instead of leaving the page, or let the caller do it
+  const closeOnTab = useCallback(
+    (event: KeyPressEvent) => {
+      if (!onTabOut) {
+        closeSuggestions()
+        return
+      }
+      event.preventDefault()
+      resetActiveOption()
+      onTabOut()
+    },
+    [onTabOut, closeSuggestions, resetActiveOption]
+  )
 
   const onKeyPress = useCallback(
     (event: KeyPressEvent) => {
@@ -115,17 +172,31 @@ export function useSearchSuggestionsCombobox({
         return
       }
 
-      if (key === 'Escape') {
-        if (!isOpen) return
+      if (key === 'Escape' && isOpen) {
         event.preventDefault()
-        resetActiveOption()
-        onClose()
+        closeSuggestions()
+        return
+      }
+
+      if (shouldCloseOnTab({ event, isOpen, isQueryEmpty, contentId })) {
+        closeOnTab(event)
         return
       }
 
       if (CARET_KEYS.has(key)) resetActiveOption()
     },
-    [isOpen, onOpen, onClose, listboxId, activeOptionId, setActiveOption, resetActiveOption]
+    [
+      isOpen,
+      isQueryEmpty,
+      onOpen,
+      listboxId,
+      contentId,
+      activeOptionId,
+      setActiveOption,
+      resetActiveOption,
+      closeSuggestions,
+      closeOnTab,
+    ]
   )
 
   if (Platform.OS !== 'web' || !suggestionsId) return disabledCombobox

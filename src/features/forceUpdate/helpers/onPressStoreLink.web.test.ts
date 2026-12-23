@@ -1,8 +1,14 @@
+/**
+ * @jest-environment-options {"url": "https://example.com"}
+ */
+import { redirectToUrl } from 'features/navigation/helpers/redirectToUrl'
+
 import { onPressStoreLink } from './onPressStoreLink'
 
 jest.mock('libs/firebase/analytics/analytics')
+jest.mock('features/navigation/helpers/redirectToUrl')
 
-const mockAssign = jest.fn()
+const mockRedirectToUrl = jest.mocked(redirectToUrl)
 
 describe('onPressStoreLink', () => {
   beforeEach(() => {
@@ -13,11 +19,6 @@ describe('onPressStoreLink', () => {
 
     Object.defineProperty(global, 'localStorage', {
       value: { clear: jest.fn() },
-      writable: true,
-    })
-
-    Object.defineProperty(globalThis, 'window', {
-      value: { location: { href: 'https://example.com', assign: mockAssign } },
       writable: true,
     })
 
@@ -38,8 +39,8 @@ describe('onPressStoreLink', () => {
 
   it('should reload the page with a fixed URL parameter', () => {
     onPressStoreLink()
-    const assignedUrlCall = mockAssign.mock.calls[0][0].toString()
+    const redirectUrl = mockRedirectToUrl.mock.calls[0]?.[0]?.toString()
 
-    expect(assignedUrlCall).toBe('https://example.com/?force=123456')
+    expect(redirectUrl).toBe('https://example.com/?force=123456')
   })
 })

@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react'
+import React, { MouseEvent } from 'react'
 
-import { useSearch } from 'features/search/context/SearchWrapper'
+import { useHideSuggestionsAndFocus } from 'features/search/helpers/useHideSuggestionsAndFocus'
 import { QuickAccess } from 'ui/web/link/QuickAccess'
 
 type SearchQuickAccessProps = {
@@ -9,26 +9,12 @@ type SearchQuickAccessProps = {
 }
 
 export const SearchQuickAccess = ({ targetId, title }: SearchQuickAccessProps) => {
-  const { isFocusOnSuggestions, hideSuggestions } = useSearch()
-  const isTargetFocusPending = useRef(false)
+  const hideSuggestionsAndFocusTarget = useHideSuggestionsAndFocus(targetId)
 
-  const focusTargetOnceMounted = () => {
-    if (!isTargetFocusPending.current) return
-    const target = document.getElementById(targetId)
-    if (!target) return
-    isTargetFocusPending.current = false
-    target.focus()
-  }
-
-  useEffect(focusTargetOnceMounted, [focusTargetOnceMounted, isFocusOnSuggestions])
-
-  const skipToTarget = () => {
-    if (isFocusOnSuggestions) {
-      isTargetFocusPending.current = true
-      hideSuggestions()
-      return
-    }
-    document.getElementById(targetId)?.focus()
+  // The focus is moved here: following the anchor would make the navigation remount the screen
+  const skipToTarget = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    hideSuggestionsAndFocusTarget()
   }
 
   return <QuickAccess href={`#${targetId}`} title={title} onClick={skipToTarget} />

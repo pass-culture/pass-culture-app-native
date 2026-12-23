@@ -10,7 +10,10 @@ onFlowStart:
         step: 'EMAIL_VALIDATION'
         age: 17
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 
 - runFlow:

@@ -166,6 +166,14 @@ describe('ThematicHome', () => {
     ).toBeOnTheScreen()
   })
 
+  it('should not display the search button', async () => {
+    renderThematicHome()
+
+    await screen.findByLabelText('Suivre le thème')
+
+    expect(screen.queryByLabelText('Rechercher dans cette catégorie')).not.toBeOnTheScreen()
+  })
+
   describe('header', () => {
     it('should show highlight header when provided', async () => {
       mockUseHomepageData.mockReturnValueOnce({

@@ -1,4 +1,4 @@
-# v1.420.0
+# v1.421.0
 To find the diff, use `git diff tag_min_required_version tag_current_version -- route_usage_changelog.md`
 ## Used routes:
 - /native/v1/me/reminders/{reminder_id}
@@ -81,6 +81,9 @@ To find the diff, use `git diff tag_min_required_version tag_current_version -- 
 - /native/v2/refresh_access_token
 - /native/v2/signin
 - /native/v3/offers/stocks
+- /native/v3/otp/challenge
+- /native/v3/otp/response
+- /native/v3/signin
 - /native/v1/profile/email_update/validate
 ## Unused routes:
 - /native/v1/me/favorites/{favorite_id}

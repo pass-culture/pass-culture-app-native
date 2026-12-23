@@ -65,7 +65,7 @@ describe('Header', () => {
   })
 
   it('should render Header without Bookings item for non-beneficiary and logged in users', () => {
-    renderHeader({ isLoggedIn: false, user: nonBeneficiaryUserV2 })
+    renderHeader({ isLoggedIn: true, user: nonBeneficiaryUserV2 })
 
     expect(screen.getByText('Accueil')).toBeInTheDocument()
     expect(screen.getByText('Recherche')).toBeInTheDocument()

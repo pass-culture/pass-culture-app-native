@@ -18,6 +18,7 @@ type Props = {
   shouldDisplayVenueMap: boolean
   isMapWithoutPositionAndNotLocated: boolean
   enableNewCategoryBlocks?: boolean
+  anchorId?: string
   children?: never
   onPressVenueMap: () => void
 }
@@ -36,6 +37,7 @@ export const CategoriesListDumb: FunctionComponent<Props> = ({
   shouldDisplayVenueMap,
   isMapWithoutPositionAndNotLocated,
   enableNewCategoryBlocks,
+  anchorId = SEARCH_CATEGORIES_ANCHOR_ID,
   onPressVenueMap,
 }) => {
   const { designSystem } = useTheme()
@@ -60,7 +62,7 @@ export const CategoriesListDumb: FunctionComponent<Props> = ({
           </ContainerVenueMapBlock>
         </Container>
       ) : null}
-      <CategoriesTitleAnchor nativeID={SEARCH_CATEGORIES_ANCHOR_ID} tabIndex={-1}>
+      <CategoriesTitleAnchor nativeID={anchorId} tabIndex={-1}>
         <CategoriesTitleV2 />
       </CategoriesTitleAnchor>
       <CategoriesButtonsContainer>

@@ -10,7 +10,10 @@ onFlowStart:
         step: 'BENEFICIARY'
         age: 18
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 
 - runFlow: ../common/navigation/GoToSearchFromTabBar.yml
@@ -37,8 +40,37 @@ onFlowStart:
     from:
       text: 'Les offres'
     direction: UP
-- tapOn: 'Abonnement presse en ligne'
+- evalScript: ${output.pressOfferIndex = 0}
+- scrollUntilVisible:
+    element:
+      text: 'Abonnement presse en ligne'
+      index: 0
+- tapOn:
+    text: 'Abonnement presse en ligne'
+    index: 0
+- extendedWaitUntil:
+    visible: 'Partager'
+    timeout: 10000
 
+- repeat:
+    times: 10
+    while:
+      notVisible: 'Réserver l’offre'
+    commands:
+      - tapOn: 'Revenir en arrière'
+      - evalScript: ${output.pressOfferIndex = output.pressOfferIndex + 1}
+      - scrollUntilVisible:
+          element:
+            text: 'Abonnement presse en ligne'
+            index: ${output.pressOfferIndex}
+      - tapOn:
+          text: 'Abonnement presse en ligne'
+          index: ${output.pressOfferIndex}
+      - extendedWaitUntil:
+          visible: 'Partager'
+          timeout: 10000
+
+- assertVisible: 'Réserver l’offre'
 - tapOn: 'Réserver l’offre'
 - runFlow:
     when:

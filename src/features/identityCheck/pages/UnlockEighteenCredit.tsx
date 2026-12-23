@@ -69,7 +69,7 @@ export function UnlockEighteenCredit() {
       }}
       buttonTertiary={{
         wording: 'Plus tard',
-        navigateTo: { screen: 'TabNavigator', params: { screen: 'Home' } },
+        navigateTo: { screen: 'TabNavigator', params: { screen: 'Home' }, withReset: true },
         icon: ClockFilled,
       }}
     />

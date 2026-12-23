@@ -26,7 +26,6 @@ interface Props {
   playlists: GtlPlaylistData[]
   headlineOfferData?: HeadlineOfferData | null
   arePlaylistsLoading: boolean
-  shouldDisplayVenueCalendar?: boolean
 }
 
 export const VenueBody: FunctionComponent<Props> = ({
@@ -36,7 +35,6 @@ export const VenueBody: FunctionComponent<Props> = ({
   playlists,
   headlineOfferData,
   arePlaylistsLoading,
-  shouldDisplayVenueCalendar,
 }) => {
   const currency = useGetCurrencyToDisplay()
 
@@ -87,18 +85,9 @@ export const VenueBody: FunctionComponent<Props> = ({
       </React.Fragment>
     ),
     [Tab.INFOS]: <PracticalInformation venue={venue} />,
-    [Tab.AGENDA]: shouldDisplayVenueCalendar ? (
-      <Typo.Title3>
-        Bientôt&nbsp;: agenda présentant les dates de l’evènement unique de ce lieu
-      </Typo.Title3>
-    ) : null,
   }
 
-  const tabs = [
-    { key: Tab.OFFERS },
-    { key: Tab.INFOS },
-    ...(shouldDisplayVenueCalendar ? [{ key: Tab.AGENDA }] : []),
-  ]
+  const tabs = [{ key: Tab.OFFERS }, { key: Tab.INFOS }]
 
   return (
     <SectionContainer visible gap={6}>

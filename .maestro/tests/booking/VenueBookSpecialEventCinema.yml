@@ -18,16 +18,23 @@ onFlowStart:
 onFlowComplete:
   - runScript: ../common/helpers/deactivateOffer.js
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 - runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
 
+- runFlow: ../common/navigation/GoToSearchFromTabBar.yml
+- assertVisible: 'Rechercher'
 - runFlow: ../common/helpers/SetEverywhereFromSearch.yml
 
 - openLink: ${output.offerVenueDeeplink}
 - waitForAnimationToEnd
 
-- assertVisible:
-    text: '.*${output.offerName}.*'
+- scrollUntilVisible:
+    element:
+      text: '.*${output.offerName}.*'
+    centerElement: false
 
 - runFlow:
     when:

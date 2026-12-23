@@ -1,7 +1,6 @@
 import { ReactNode } from 'react'
 
 import { Activity } from 'api/gen'
-import { RootNavigateParams } from 'features/navigation/navigators/RootNavigator/types'
 import { Geoloc } from 'libs/algolia/types'
 import { Offer } from 'shared/offer/types'
 import { AccessibleIcon } from 'ui/svg/icons/types'
@@ -21,7 +20,6 @@ export interface Venue {
 export enum Tab {
   OFFERS = 'Offres disponibles',
   INFOS = 'Infos pratiques',
-  AGENDA = 'Agenda',
 }
 
 export type TabProps<TabKeyType extends string> = {
@@ -76,14 +74,6 @@ export type Artist = {
 }
 
 export type VenueOffersArtists = { artists: Artist[] }
-
-export type SearchNavigationConfig = {
-  screen: RootNavigateParams[0]
-  params?: RootNavigateParams[1]
-  withPush?: boolean
-  withReset?: boolean
-  fromRef?: boolean
-}
 
 export type PracticalInformationSection = {
   title: string

@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { BatchProfile } from '__mocks__/@batch.com/react-native-plugin'
-import { navigate, useRoute } from '__mocks__/@react-navigation/native'
+import { navigate, popTo, reset, useRoute } from '__mocks__/@react-navigation/native'
 import * as API from 'api/api'
 import {
   AccountState,
@@ -20,7 +20,6 @@ import { favoriteArtistResponseSnap } from 'features/favorites/fixtures/favorite
 import { favoriteOfferResponseSnap } from 'features/favorites/fixtures/favoriteOfferResponseSnap'
 import { favoriteResponseSnap } from 'features/favorites/fixtures/favoriteResponseSnap'
 import { favoriteVenueResponseSnap } from 'features/favorites/fixtures/favoriteVenueResponseSnap'
-import { navigateToHome } from 'features/navigation/helpers/navigateToHome'
 import { StepperOrigin } from 'features/navigation/navigators/RootNavigator/types'
 import { UserProfile } from 'features/share/types'
 import { FAKE_USER_ID } from 'fixtures/fakeUserId'
@@ -45,7 +44,6 @@ import { Login } from './Login'
 jest.mock('libs/network/NetInfoWrapper')
 jest.mock('libs/firebase/analytics/analytics')
 jest.mock('libs/monitoring/services')
-jest.mock('features/navigation/helpers/navigateToHome')
 jest.mock('features/navigation/helpers/usePreviousRouteName')
 
 const mockResetSearch = jest.fn()
@@ -165,7 +163,7 @@ describe('<Login/>', () => {
 
     expect(BatchProfile.identify).toHaveBeenCalledWith(FAKE_USER_ID.toString())
     expect(firebaseAnalytics.setUserId).toHaveBeenCalledWith(FAKE_USER_ID)
-    expect(navigateToHome).toHaveBeenCalledTimes(1)
+    expect(reset).toHaveBeenCalledWith({ index: 0, routes: [{ name: 'TabNavigator' }] })
     expect(mockResetSearch).toHaveBeenCalledTimes(1)
     expect(mockIdentityCheckDispatch).toHaveBeenNthCalledWith(1, { type: 'INIT' })
   })
@@ -177,7 +175,7 @@ describe('<Login/>', () => {
     await fillInputs()
     await user.press(screen.getByText('Se connecter'))
 
-    expect(navigateToHome).toHaveBeenCalledTimes(1)
+    expect(reset).toHaveBeenCalledWith({ index: 0, routes: [{ name: 'TabNavigator' }] })
   })
 
   it('should redirect to UnlockEighteenCredit WHEN signin is successful and user has not seen eligible card and needs to see it', async () => {
@@ -187,7 +185,11 @@ describe('<Login/>', () => {
     await fillInputs()
     await user.press(screen.getByText('Se connecter'))
 
-    expect(navigate).toHaveBeenCalledWith('UnlockEighteenCredit')
+    expect(reset).toHaveBeenCalledWith({
+      index: 1,
+      routes: [{ name: 'TabNavigator' }, { name: 'UnlockEighteenCredit' }],
+    })
+    expect(navigate).not.toHaveBeenCalled()
   })
 
   it('should redirect to BonificationGranted WHEN signin is successful and recreditTypeToShow is BonusCredit and recreditAmountToShow is eq to bonus amount', async () => {
@@ -201,7 +203,10 @@ describe('<Login/>', () => {
     await fillInputs()
     await user.press(screen.getByText('Se connecter'))
 
-    expect(navigate).toHaveBeenNthCalledWith(1, 'BonificationGranted')
+    expect(reset).toHaveBeenCalledWith({
+      index: 1,
+      routes: [{ name: 'TabNavigator' }, { name: 'BonificationGranted' }],
+    })
   })
 
   it('should redirect to RecreditBirthdayNotification WHEN signin is successful and user has recreditAmountToShow not null and recreditTypeToShow is not BonusCredit', async () => {
@@ -211,7 +216,10 @@ describe('<Login/>', () => {
     await fillInputs()
     await user.press(screen.getByText('Se connecter'))
 
-    expect(navigate).toHaveBeenNthCalledWith(1, 'RecreditBirthdayNotification')
+    expect(reset).toHaveBeenCalledWith({
+      index: 1,
+      routes: [{ name: 'TabNavigator' }, { name: 'RecreditBirthdayNotification' }],
+    })
   })
 
   it('should redirect to RecreditBirthdayNotification WHEN signin is successful and recreditTypeToShow is BonusCredit and recreditAmountToShow is not eq to bonus amount', async () => {
@@ -225,7 +233,10 @@ describe('<Login/>', () => {
     await fillInputs()
     await user.press(screen.getByText('Se connecter'))
 
-    expect(navigate).toHaveBeenNthCalledWith(1, 'RecreditBirthdayNotification')
+    expect(reset).toHaveBeenCalledWith({
+      index: 1,
+      routes: [{ name: 'TabNavigator' }, { name: 'RecreditBirthdayNotification' }],
+    })
   })
 
   it('should redirect to SignupConfirmationEmailSent page WHEN signin has failed with EMAIL_NOT_VALIDATED code', async () => {
@@ -271,7 +282,7 @@ describe('<Login/>', () => {
   })
 
   it('should redirect to SuspiciousLoginSuspendedAccount for suspended account suspicious login report by user', async () => {
-    simulateSignin200(AccountState.SUSPENDED_UPON_USER_REQUEST)
+    simulateSignin200(AccountState.SUSPICIOUS_LOGIN_REPORTED_BY_USER)
     renderLogin()
 
     await fillInputs()
@@ -447,9 +458,7 @@ describe('<Login/>', () => {
       await fillInputs()
       await user.press(screen.getByText('Se connecter'))
 
-      expect(navigate).toHaveBeenNthCalledWith(1, 'Offer', {
-        id: OFFER_ID,
-      })
+      expect(popTo).toHaveBeenCalledWith('Offer', { id: OFFER_ID }, { merge: true })
     })
 
     it('should add the previous offer to favorites when signin is successful', async () => {
@@ -493,9 +502,7 @@ describe('<Login/>', () => {
       await fillInputs()
       await user.press(screen.getByText('Se connecter'))
 
-      expect(navigate).toHaveBeenNthCalledWith(1, 'Artist', {
-        id: ARTIST_ID,
-      })
+      expect(popTo).toHaveBeenCalledWith('Artist', { id: ARTIST_ID }, { merge: true })
     })
 
     it('should add the previous artist to favorites when signin is successful', async () => {
@@ -535,9 +542,7 @@ describe('<Login/>', () => {
       await fillInputs()
       await user.press(screen.getByText('Se connecter'))
 
-      expect(navigate).toHaveBeenNthCalledWith(1, 'Venue', {
-        id: VENUE_ID,
-      })
+      expect(popTo).toHaveBeenCalledWith('Venue', { id: VENUE_ID }, { merge: true })
     })
 
     it('should add the previous venue to favorites when signin is successful', async () => {
@@ -578,10 +583,11 @@ describe('<Login/>', () => {
       await fillInputs()
       await user.press(screen.getByText('Se connecter'))
 
-      expect(navigate).toHaveBeenNthCalledWith(1, 'Offer', {
-        id: OFFER_ID,
-        openModalOnNavigation: true,
-      })
+      expect(popTo).toHaveBeenCalledWith(
+        'Offer',
+        { id: OFFER_ID, openModalOnNavigation: true },
+        { merge: true }
+      )
     })
   })
 
@@ -787,7 +793,7 @@ describe('<Login/>', () => {
       await user.press(screen.getByText('Se connecter'))
 
       expect(navigate).toHaveBeenCalledWith('LoginWithOneTimePassword', { mfaToken: MFA_TOKEN })
-      expect(navigateToHome).not.toHaveBeenCalled()
+      expect(reset).not.toHaveBeenCalled()
     })
 
     describe('when login comes with from, offer, artist and venue params', () => {

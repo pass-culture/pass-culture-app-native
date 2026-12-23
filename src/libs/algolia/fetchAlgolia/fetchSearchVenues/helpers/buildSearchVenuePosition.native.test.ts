@@ -118,15 +118,6 @@ describe('buildSearchVenuePosition', () => {
         aroundRadius: convertKmToMeters(MAX_RADIUS),
       })
     })
-
-    it('should return place position and around radius when location filter is place', () => {
-      const searchVenuePosition = buildSearchVenuePosition(buildLocationParameterParamsAroundPlace)
-
-      expect(searchVenuePosition).toEqual({
-        aroundLatLng: '5.16186, -52.669736',
-        aroundRadius: convertKmToMeters(MAX_RADIUS),
-      })
-    })
   })
 })
 

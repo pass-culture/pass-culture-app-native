@@ -15,6 +15,8 @@ CONFIG_FILE = "/tmp/.maestro_e2e_last_config.json"
 SECRET_FILE = ".maestro/.env.secret"
 MOCK_ANALYTICS_PORT = 4001
 LOGBOX_RELOAD_WAIT_SECONDS = 3
+PARIS_LATITUDE = 48.8566
+PARIS_LONGITUDE = 2.3522
 
 CLOUD_IOS_DEVICE_OS = "iOS-26-2"
 CLOUD_IOS_DEVICE_MODEL = "iPhone-17-Pro-Max"
@@ -443,6 +445,9 @@ def setup_environment(config: dict) -> bool:
     if config["target"] == "test" and config["platform"] == "android":
         _adb_reverse()
 
+    if config["target"] == "test" and config["platform"] == "ios":
+        _set_ios_simulator_location()
+
     if config["target"] == "test":
         _stop_mock_server()
         _start_mock_server()
@@ -479,6 +484,27 @@ def _adb_reverse():
         )
     except (subprocess.CalledProcessError, FileNotFoundError):
         warn("adb reverse failed — assure-toi que ton device est connecté")
+
+
+def _set_ios_simulator_location():
+    # The iOS simulator defaults to San Francisco, tests expect "Ma position" to be in Paris
+    try:
+        subprocess.run(
+            [
+                "xcrun",
+                "simctl",
+                "location",
+                "booted",
+                "set",
+                f"{PARIS_LATITUDE},{PARIS_LONGITUDE}",
+            ],
+            check=True,
+            capture_output=True,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        warn(
+            "simctl location failed — assure-toi qu'un simulateur iOS est démarré"
+        )
 
 
 def _stop_mock_server():

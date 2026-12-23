@@ -53,12 +53,14 @@ Les tests cloud nécessitent un build de debug (`.apk` Android ou `.app` iOS) up
 
 **Option locale :**
 
-```bash
 # Android
-ENVFILE=.env.staging ./gradlew assembleDebug
-# → android/app/build/outputs/apk/staging/debug/app-staging-debug.apk
+```bash
+cd android ENVFILE=.env.staging ./gradlew assembleDebug
+``` 
+→android/app/build/outputs/apk/staging/debug/app-staging-debug.apk
 
 # iOS
+```
 bundle exec fastlane ios build_e2e --env staging
 ```
 
@@ -177,6 +179,23 @@ Pour ouvrir un autre lien :
 [Liste des commandes disponibles](https://maestro.mobile.dev/api-reference/commands)
 
 [Maestro Studio](https://docs.maestro.dev/maestro-studio/run-tests-with-maestro-studio) permet d'explorer les sélecteurs en live via une application dédiée (l'ancienne commande CLI `maestro studio` n'est plus maintenue).
+
+## Forcer des feature flags
+
+Pour activer ou désactiver des feature flags indépendamment de Firestore, passez `FEATURE_FLAGS` (JSON `nom du FF: booléen`) à `LaunchApp.yml` :
+
+```yaml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"wipNewVisionUi": true, "enableChatbot": false}'
+```
+
+Les noms sont les valeurs de `RemoteStoreFeatureFlags` (`src/libs/firebase/firestore/types.ts`). Les FF absents du JSON gardent leur valeur Firestore. Les noms inconnus (FF supprimé, faute de frappe) et les valeurs non booléennes sont ignorés sans erreur : vérifiez que le FF existe toujours dans l'enum.
+
+L'override s'applique à tous les FF lus via `useFeatureFlag` ou `useFeatureFlagOptionsQuery`, y compris avant la réponse de Firestore ou s'il est indisponible.
+
+Les FF sont transmis en launch arguments (`react-native-launch-arguments`) : ils ne fonctionnent que sur Android et iOS, et sont ignorés en production. Ils sont lus une seule fois au démarrage, il faut donc relancer l'app (`launchApp`) pour les changer.
 
 ## Générer un utilisateur de test
 

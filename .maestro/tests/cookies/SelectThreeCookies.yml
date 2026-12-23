@@ -2,7 +2,10 @@ appId: ${MAESTRO_APP_ID}
 tags:
   - cookies
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 - runFlow:
     when:
       visible: 'Autorisez-vous.*'

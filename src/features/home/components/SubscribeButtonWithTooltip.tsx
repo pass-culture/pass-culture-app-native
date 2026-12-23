@@ -95,7 +95,7 @@ const TooltipAnchor = styled.View({ alignSelf: 'flex-start', position: 'relative
 
 const StyledTooltip = styled(Tooltip)<{ offset: number }>(({ theme, offset }) => ({
   position: 'absolute',
-  top: offset,
+  top: offset + theme.designSystem.size.spacing.xs,
   right: 0,
   zIndex: theme.zIndex.header,
   width: TOOLTIP_WIDTH,

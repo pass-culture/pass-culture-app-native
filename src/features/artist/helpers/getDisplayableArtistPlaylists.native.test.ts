@@ -93,6 +93,39 @@ describe('getDisplayableArtistPlaylists', () => {
 
     expect(playlists.map(({ playlistIndex }) => playlistIndex)).toEqual([1, 2])
   })
+
+  it.each`
+    enableNewThematicSearch | expectedTitles
+    ${false}                | ${['Arts et loisirs créatifs', 'Musées et visites', 'Prochains évènements culturels']}
+    ${true}                 | ${['Cours et loisirs créatifs', 'Visites et sorties', 'Prochains évènements culturels']}
+  `(
+    'should expose titles $expectedTitles when new thematic search is $enableNewThematicSearch',
+    ({ enableNewThematicSearch, expectedTitles }) => {
+      const playlists = getDisplayableArtistPlaylists(
+        [
+          buildArtistOffer({
+            objectID: '1',
+            name: 'Atelier',
+            subcategoryId: SubcategoryIdEnum.ATELIER_PRATIQUE_ART,
+          }),
+          buildArtistOffer({
+            objectID: '2',
+            name: 'Visite',
+            subcategoryId: SubcategoryIdEnum.VISITE,
+          }),
+          buildArtistOffer({
+            objectID: '3',
+            name: 'Festival art visuel',
+            subcategoryId: SubcategoryIdEnum.FESTIVAL_ART_VISUEL,
+          }),
+        ],
+        0,
+        enableNewThematicSearch
+      )
+
+      expect(playlists.map(({ title }) => title)).toEqual(expectedTitles)
+    }
+  )
 })
 
 const buildArtistOffer = ({

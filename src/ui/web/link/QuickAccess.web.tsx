@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { MouseEvent } from 'react'
 import styled from 'styled-components'
 
 import { getSpacingString } from 'ui/theme'
@@ -7,7 +7,7 @@ import { displayOnFocus } from 'ui/web/displayOnFocus/displayOnFocus'
 type QuickAccessProps = {
   href: string
   title: string
-  onClick?: () => void
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
 }
 
 export const QuickAccess = ({ href, title, onClick }: QuickAccessProps) => (
@@ -16,7 +16,11 @@ export const QuickAccess = ({ href, title, onClick }: QuickAccessProps) => (
   </StyledA>
 )
 
-const StyledA: React.FC<{ href: string; children: string; onClick?: () => void }> = displayOnFocus(
+const StyledA: React.FC<{
+  href: string
+  children: string
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
+}> = displayOnFocus(
   styled.a(({ theme }) => ({
     ...theme.designSystem.typography.button,
     color: theme.designSystem.color.border.brandPrimary,

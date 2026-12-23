@@ -94,6 +94,7 @@ export const ArtistBody: FunctionComponent<Props> = ({
     RemoteStoreFeatureFlags.WIP_ARTIST_CATEGORY_PLAYLISTS
   )
   const enableFavoriteButton = useFeatureFlag(RemoteStoreFeatureFlags.WIP_FAVORITES_HUB)
+  const enableNewThematicSearch = useFeatureFlag(RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH)
 
   const { top, bottom } = useSafeAreaInsets()
   const headerHeight = appBarHeight + top
@@ -172,7 +173,7 @@ export const ArtistBody: FunctionComponent<Props> = ({
   const hasArtistTopOffers = artistTopOffers.length > 0
   const playlistBaseIndex = hasArtistTopOffers ? 1 : 0
   const displayableArtistPlaylists = enablePlaylistByCategory
-    ? getDisplayableArtistPlaylists(artistPlaylist, playlistBaseIndex)
+    ? getDisplayableArtistPlaylists(artistPlaylist, playlistBaseIndex, enableNewThematicSearch)
     : []
   const artistPlaylistModuleItemsCount = offersArtistPlaylistModulesData?.playlistItems.length ?? 0
   const isArtistPlaylistModuleVisible =

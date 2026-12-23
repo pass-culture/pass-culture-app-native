@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event'
 import React from 'react'
 
 import { useIsFocused, useRoute } from '__mocks__/@react-navigation/native'
@@ -32,14 +33,20 @@ jest.mock('ui/theme/customFocusOutline/customFocusOutline')
 
 const mockDispatch = jest.fn()
 
-jest.spyOn(useSearch, 'useSearch').mockReturnValue({
+let mockIsFocusOnSuggestions = false
+
+jest.spyOn(useSearch, 'useSearch').mockImplementation(() => ({
   searchState: initialSearchState,
   dispatch: mockDispatch,
   resetSearch: jest.fn(),
-  isFocusOnSuggestions: false,
-  showSuggestions: jest.fn(),
-  hideSuggestions: jest.fn(),
-})
+  isFocusOnSuggestions: mockIsFocusOnSuggestions,
+  showSuggestions: () => {
+    mockIsFocusOnSuggestions = true
+  },
+  hideSuggestions: () => {
+    mockIsFocusOnSuggestions = false
+  },
+}))
 const mockUseNetInfoContext = jest.spyOn(useNetInfoContextDefault, 'useNetInfoContext') as jest.Mock
 
 const defaultVenuesQueryResult = {
@@ -70,6 +77,7 @@ jest.mock('features/search/queries/useSearchOffersQuery/useSearchOffersQuery', (
 
 describe('<ThematicSearch/>', () => {
   beforeEach(() => {
+    mockIsFocusOnSuggestions = false
     useIsFocused.mockReturnValue(true)
     useLocation.setState(defaultLocationState)
     mockServer.universalGet(
@@ -144,6 +152,20 @@ describe('<ThematicSearch/>', () => {
     expect(mockDispatch).not.toHaveBeenCalled()
   })
 
+  it('should focus the "Tout parcourir" block when leaving the suggestions with "Revenir en arrière"', async () => {
+    mockIsFocusOnSuggestions = true
+    const { rerender } = render(reactQueryProviderHOC(<ThematicSearch />))
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Revenir en arrière' }))
+    rerender(reactQueryProviderHOC(<ThematicSearch />))
+
+    const subcategoriesBlock = (await screen.findByText('Tout parcourir')).closest(
+      '[tabindex="-1"]'
+    )
+
+    expect(subcategoriesBlock).toHaveFocus()
+  })
+
   it('should not have basic accessibility issues', async () => {
     mockUseNetInfoContext.mockReturnValueOnce({ isConnected: true })
 
@@ -173,6 +195,7 @@ describe('<ThematicSearch /> with a Contentful home', () => {
   const originalContentfulEnvironment = env.CONTENTFUL_ENVIRONMENT
 
   beforeEach(() => {
+    mockIsFocusOnSuggestions = false
     env.CONTENTFUL_ENVIRONMENT = 'master'
     setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
     useIsFocused.mockReturnValue(true)
@@ -224,6 +247,38 @@ describe('<ThematicSearch /> with a Contentful home', () => {
     const results = await checkAccessibilityFor(container)
 
     expect(results).toHaveNoViolations()
+  })
+
+  it('should make the page unreachable while searching and focus the search button back once closed', async () => {
+    render(reactQueryProviderHOC(<ThematicSearch />))
+    const searchButton = await screen.findByRole('button', {
+      name: 'Rechercher dans cette catégorie',
+    })
+
+    await userEvent.click(searchButton)
+
+    expect(await screen.findByTestId('searchInput')).toBeInTheDocument()
+    expect(searchButton.closest('[inert]')).not.toBeNull()
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(screen.queryByTestId('searchInput')).not.toBeInTheDocument()
+    expect(searchButton.closest('[inert]')).toBeNull()
+    expect(searchButton).toHaveFocus()
+  })
+
+  it('should focus the search button back when tabbing out of an empty search', async () => {
+    render(reactQueryProviderHOC(<ThematicSearch />))
+    const searchButton = await screen.findByRole('button', {
+      name: 'Rechercher dans cette catégorie',
+    })
+    await userEvent.click(searchButton)
+    await userEvent.click(await screen.findByTestId('searchInput'))
+
+    await userEvent.tab()
+
+    expect(screen.queryByTestId('searchInput')).not.toBeInTheDocument()
+    expect(searchButton).toHaveFocus()
   })
 })
 

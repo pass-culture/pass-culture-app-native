@@ -12,11 +12,16 @@ onFlowStart:
 onFlowComplete:
   - runScript: ../common/helpers/deactivateOffer.js
 ---
-- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
 - waitForAnimationToEnd
 - runFlow: ../common/cookies/AcceptCookies.yml
 - runFlow: ../common/deeplinks/DeeplinkToHome.yml
 - waitForAnimationToEnd
+- runFlow: ../common/navigation/GoToSearchFromTabBar.yml
+- assertVisible: 'Rechercher'
 - runFlow: ../common/helpers/SetEverywhereFromSearch.yml
 
 - openLink: ${output.offerDeeplink}

@@ -12,7 +12,6 @@ import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { SearchInVenueModal } from 'features/search/pages/modals/SearchInVenueModal/SearchInVenueModal'
 import { VenueBody } from 'features/venue/components/VenueBody/VenueBody'
-import { OldVenueContent } from 'features/venue/components/VenueContent/OldVenueContent'
 import { VenueContent } from 'features/venue/components/VenueContent/VenueContent'
 import { VenueMessagingApps } from 'features/venue/components/VenueMessagingApps/VenueMessagingApps'
 import { VenueThematicSection } from 'features/venue/components/VenueThematicSection/VenueThematicSection'
@@ -24,8 +23,6 @@ import { Venue as VenueType } from 'features/venue/types'
 import { useAdaptOffersPlaylistParameters } from 'libs/algolia/fetchAlgolia/fetchMultipleOffers/helpers/useAdaptOffersPlaylistParameters'
 import { useTransformOfferHits } from 'libs/algolia/fetchAlgolia/transformOfferHit'
 import { analytics } from 'libs/analytics/provider'
-import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
-import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { useUserLocation, useLocationMode } from 'libs/location/location.store'
 import { QueryKeys } from 'libs/queryKeys'
@@ -47,7 +44,6 @@ export const Venue: FunctionComponent = () => {
   const { params } = useRoute<UseRouteType<'Venue'>>()
   const { data: venue } = useVenueQuery(params.id)
 
-  const enableSearchWithQuery = useFeatureFlag(RemoteStoreFeatureFlags.WIP_SEARCH_IN_VENUE_PAGE)
   const {
     visible: searchInVenueModalVisible,
     hideModal: hideSearchInVenueModal,
@@ -98,8 +94,6 @@ export const Venue: FunctionComponent = () => {
   const { data: euroToPacificFrancRate } = usePacificFrancToEuroRate()
   const mapping = useCategoryIdMapping()
   const labelMapping = useCategoryHomeLabelMapping()
-  const enableVenueCalendar = useFeatureFlag(RemoteStoreFeatureFlags.WIP_ENABLE_VENUE_CALENDAR)
-  const shouldDisplayVenueCalendar = enableVenueCalendar && venueOffers?.hits.length === 1
 
   const headlineOfferData = offerToHeadlineOfferData({
     offer: venueOffers?.headlineOffer,
@@ -144,7 +138,6 @@ export const Venue: FunctionComponent = () => {
             venueArtists={venueArtists}
             headlineOfferData={headlineOfferData}
             arePlaylistsLoading={arePlaylistsLoading}
-            shouldDisplayVenueCalendar={shouldDisplayVenueCalendar}
           />
           <VenueThematicSection venue={venue} />
           <VenueMessagingApps venue={venue} />
@@ -154,30 +147,20 @@ export const Venue: FunctionComponent = () => {
     </React.Fragment>
   ) : null
 
-  const venueSelected = getVenueFromVenueResponse(venue)
-
   return venue ? (
     <OfferCTAProvider>
-      {enableSearchWithQuery && venueSelected ? (
-        <React.Fragment>
-          <VenueContent
-            venue={venue}
-            isCTADisplayed={isCTADisplayed}
-            showSearchInVenueModal={showSearchInVenueModal}>
-            {VenueContentChildren}
-          </VenueContent>
-          <SearchInVenueModal
-            visible={searchInVenueModalVisible}
-            dismissModal={hideSearchInVenueModal}
-            venueSelected={venueSelected}
-            onBeforeNavigate={() => analytics.logVenueSeeAllOffersClicked(venue.id)}
-          />
-        </React.Fragment>
-      ) : (
-        <OldVenueContent venue={venue} isCTADisplayed={isCTADisplayed}>
-          {VenueContentChildren}
-        </OldVenueContent>
-      )}
+      <VenueContent
+        venue={venue}
+        isCTADisplayed={isCTADisplayed}
+        showSearchInVenueModal={showSearchInVenueModal}>
+        {VenueContentChildren}
+      </VenueContent>
+      <SearchInVenueModal
+        visible={searchInVenueModalVisible}
+        dismissModal={hideSearchInVenueModal}
+        venueSelected={getVenueFromVenueResponse(venue)}
+        onBeforeNavigate={() => analytics.logVenueSeeAllOffersClicked(venue.id)}
+      />
     </OfferCTAProvider>
   ) : null
 }
@@ -194,8 +177,7 @@ const EmptySectionContainer = styled.View(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xl,
 }))
 
-const getVenueFromVenueResponse = (venue?: VenueResponse): VenueType | null => {
-  if (!venue) return null
+const getVenueFromVenueResponse = (venue: VenueResponse): VenueType => {
   return {
     label: venue.name,
     venueId: venue.id,

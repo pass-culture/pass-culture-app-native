@@ -1,7 +1,6 @@
 import 'cross-fetch/polyfill'
 import { EmitterSubscription, Keyboard } from 'react-native'
 import mockRNDeviceInfo from 'react-native-device-info/jest/react-native-device-info-mock'
-import 'react-native-gesture-handler/jestSetup'
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
 jest.mock('react-native-reanimated', () => require('react-native-reanimated/mock'))

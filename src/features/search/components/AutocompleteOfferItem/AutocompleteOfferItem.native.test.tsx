@@ -171,10 +171,21 @@ describe('AutocompleteOfferItem component', () => {
           wrapper: ({ children }) => reactQueryProviderHOC(children),
         }
       )
+      await user.press(screen.getByTestId('autocompleteOfferItem_1'))
 
-      await screen.findByText('cinéma')
-
-      expect(screen.queryByText('Films à l’affiche')).not.toBeOnTheScreen()
+      expect(mockDispatch).toHaveBeenNthCalledWith(1, {
+        type: 'SET_STATE',
+        payload: {
+          ...initialSearchState,
+          query: mockHit.query,
+          locationFilter: mockSearchState.locationFilter,
+          venue: mockSearchState.venue,
+          searchId,
+          isAutocomplete: true,
+          offerNativeCategories: [],
+          isFromHistory: undefined,
+        },
+      })
     })
 
     it('should not display the most popular native category of the query suggestion', async () => {
@@ -569,7 +580,7 @@ describe('AutocompleteOfferItem component', () => {
       it('when native category associated to only one category', async () => {
         render(
           <AutocompleteOfferItem
-            hit={mockHitSeveralCategoriesWithAssociationToNativeCategory}
+            hit={mockHit}
             sendEvent={mockSendEvent}
             shouldShowCategory
             addSearchHistory={jest.fn()}
@@ -579,9 +590,9 @@ describe('AutocompleteOfferItem component', () => {
           }
         )
 
-        await screen.findByText('cinéma')
+        await screen.findByText('Films à l’affiche')
 
-        expect(screen.queryByText('Musées et visites')).not.toBeOnTheScreen()
+        expect(screen.queryByText('Cinéma')).not.toBeOnTheScreen()
       })
 
       it('when native category associated to the most popular category', async () => {

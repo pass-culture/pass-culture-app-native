@@ -7,6 +7,7 @@ import { videoModuleFixture } from 'features/home/fixtures/videoModule.fixture'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { mockedAlgoliaResponse } from 'libs/algolia/fixtures/algoliaFixtures'
 import { analytics } from 'libs/analytics/provider'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { render, screen, userEvent, waitFor } from 'tests/utils'
 
@@ -38,6 +39,10 @@ const user = userEvent.setup()
 jest.useFakeTimers()
 
 describe('VideoPlayer', () => {
+  beforeEach(() => {
+    setFeatureFlags()
+  })
+
   it('should render error view when showErrorView is true', async () => {
     mockUseState.mockImplementationOnce(() => showErrorUseState(showError))
     mockUseState.mockImplementationOnce(() => showErrorUseState(showError))
@@ -64,9 +69,7 @@ describe('VideoPlayer', () => {
     expect(errorMessage).not.toBeOnTheScreen()
   })
 
-  // TODO(PC-35751): Fix this test
-  // eslint-disable-next-line jest/no-disabled-tests
-  it.skip('should not have replay button visible after clicked', async () => {
+  it('should not have replay button visible after clicked', async () => {
     MockedYouTubePlayer.setPlayerState(PLAYER_STATES.ENDED)
     renderVideoPlayer()
 
@@ -79,9 +82,7 @@ describe('VideoPlayer', () => {
   })
 
   describe('analytics', () => {
-    // TODO(PC-35751): Fix this test
-    // eslint-disable-next-line jest/no-disabled-tests
-    it.skip('should logHasSeenAllVideo when all video were seen', async () => {
+    it('should logHasSeenAllVideo when all video were seen', async () => {
       MockedYouTubePlayer.setPlayerState(PLAYER_STATES.ENDED)
 
       renderVideoPlayer()

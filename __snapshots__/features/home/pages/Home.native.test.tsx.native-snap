@@ -169,9 +169,11 @@ exports[`Home page should render correctly 1`] = `
                 withMargins={true}
               >
                 <View
+                  gap={1}
                   style={
                     {
                       "flexShrink": 1,
+                      "gap": 4,
                     }
                   }
                 >
@@ -185,7 +187,6 @@ exports[`Home page should render correctly 1`] = `
                         "fontFamily": "Montserrat-Bold",
                         "fontSize": 28,
                         "lineHeight": 44.8,
-                        "marginBottom": 4,
                       }
                     }
                   >

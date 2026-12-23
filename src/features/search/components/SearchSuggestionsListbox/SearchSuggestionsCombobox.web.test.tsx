@@ -1,5 +1,5 @@
 import React, { useId } from 'react'
-import { Text } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { SearchBox } from 'features/search/components/SearchBox/SearchBox'
 import { SearchSuggestionOption } from 'features/search/components/SearchSuggestionsListbox/SearchSuggestionOption'
@@ -8,6 +8,7 @@ import {
   SearchSuggestionsGroupItem,
 } from 'features/search/components/SearchSuggestionsListbox/SearchSuggestionsGroup'
 import { SearchSuggestionsListbox } from 'features/search/components/SearchSuggestionsListbox/SearchSuggestionsListbox'
+import { getSearchSuggestionsContentId } from 'features/search/helpers/useSearchSuggestionsCombobox'
 import { searchSuggestionsAccessibilityStore } from 'features/search/store/searchSuggestionsAccessibility.store'
 import { act, checkAccessibilityFor, fireEvent, render, screen, userEvent } from 'tests/utils/web'
 
@@ -58,10 +59,12 @@ function Search({
   history = HISTORY,
   suggestions = SUGGESTIONS,
   disabled = false,
+  onTabOutOfSuggestions,
 }: {
   history?: string[]
   suggestions?: string[]
   disabled?: boolean
+  onTabOutOfSuggestions?: VoidFunction
 }) {
   const suggestionsId = useId()
   return (
@@ -70,24 +73,32 @@ function Search({
         suggestionsId={suggestionsId}
         addSearchHistory={mockAddSearchHistory}
         searchInHistory={jest.fn()}
+        contentTargetId={PAGE_CONTENT_ID}
+        onTabOutOfSuggestions={onTabOutOfSuggestions}
       />
       {mockIsFocusOnSuggestions ? (
-        <SearchSuggestionsListbox suggestionsId={suggestionsId} disabled={disabled}>
-          {history.length > 0 ? (
-            <SearchSuggestionsGroup title="Historique de recherche">
-              <Options labels={history} />
-            </SearchSuggestionsGroup>
-          ) : null}
-          {suggestions.length > 0 ? (
-            <SearchSuggestionsGroup title="Suggestions">
-              <Options labels={suggestions} />
-            </SearchSuggestionsGroup>
-          ) : null}
-        </SearchSuggestionsListbox>
-      ) : null}
+        <View nativeID={getSearchSuggestionsContentId(suggestionsId)}>
+          <SearchSuggestionsListbox suggestionsId={suggestionsId} disabled={disabled}>
+            {history.length > 0 ? (
+              <SearchSuggestionsGroup title="Historique de recherche">
+                <Options labels={history} />
+              </SearchSuggestionsGroup>
+            ) : null}
+            {suggestions.length > 0 ? (
+              <SearchSuggestionsGroup title="Suggestions">
+                <Options labels={suggestions} />
+              </SearchSuggestionsGroup>
+            ) : null}
+          </SearchSuggestionsListbox>
+        </View>
+      ) : (
+        <View nativeID={PAGE_CONTENT_ID} tabIndex={-1} testID="pageContent" />
+      )}
     </React.Fragment>
   )
 }
+
+const PAGE_CONTENT_ID = 'page-content'
 
 const getInput = () => screen.getByRole('combobox')
 const getOption = (name: string) => screen.getByRole('option', { name })
@@ -255,6 +266,77 @@ describe('Search suggestions combobox on the web', () => {
     expect(input).toHaveValue('man')
     expect(input).toHaveFocus()
     expect(input).not.toHaveAttribute('aria-activedescendant')
+  })
+
+  it('closes the suggestions with Tab on an empty field when they have nothing to tab into, to reach the page content', async () => {
+    render(<Search history={[]} suggestions={[]} />)
+    focusInput()
+
+    await userEvent.tab()
+
+    expect(mockHideSuggestions).toHaveBeenCalledTimes(1)
+  })
+
+  it('lets the caller close the suggestions and move the focus with Tab on an empty field when it handles it', async () => {
+    const onTabOutOfSuggestions = jest.fn()
+    render(<Search history={[]} suggestions={[]} onTabOutOfSuggestions={onTabOutOfSuggestions} />)
+    focusInput()
+
+    await userEvent.tab()
+
+    expect(onTabOutOfSuggestions).toHaveBeenCalledTimes(1)
+    expect(mockHideSuggestions).not.toHaveBeenCalled()
+    expect(getInput()).toHaveFocus()
+  })
+
+  it('keeps the suggestions open with Tab when they contain focusable elements', async () => {
+    render(<Search disabled />)
+    focusInput()
+
+    await userEvent.tab()
+
+    expect(mockHideSuggestions).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'manga' })).toHaveFocus()
+  })
+
+  it('brings the focus back to the "Revenir en arrière" button when tabbing past the last suggestion', async () => {
+    render(<Search disabled />)
+    focusInput()
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.tab()
+
+    expect(screen.getByRole('button', { name: 'manga one piece' })).toHaveFocus()
+
+    await userEvent.tab()
+
+    expect(screen.getByRole('button', { name: 'Revenir en arrière' })).toHaveFocus()
+  })
+
+  it('focuses the page content once "Revenir en arrière" has hidden the suggestions', async () => {
+    const { rerender } = render(<Search />)
+    focusInput()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Revenir en arrière' }))
+
+    expect(mockHideSuggestions).toHaveBeenCalledTimes(1)
+
+    mockIsFocusOnSuggestions = false
+    rerender(<Search />)
+
+    expect(screen.getByTestId('pageContent')).toHaveFocus()
+  })
+
+  it('keeps the suggestions open with Shift+Tab or when a query is typed', async () => {
+    render(<Search history={[]} suggestions={[]} />)
+    focusInput()
+
+    await userEvent.tab({ shift: true })
+    focusInput()
+    await userEvent.type(getInput(), 'man')
+    await userEvent.tab()
+
+    expect(mockHideSuggestions).not.toHaveBeenCalled()
   })
 
   it('resets the active option when the user types', async () => {

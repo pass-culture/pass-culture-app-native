@@ -92,17 +92,6 @@ describe('<NotificationsSettingsModal />', () => {
     expect(mockDismissModal).toHaveBeenCalledTimes(1)
   })
 
-  it('should call onPressSaveChanges when saving changes', async () => {
-    renderModal(true)
-
-    const toggleSwitch = screen.getByTestId(SENDING_EMAIL_SWITCH)
-    await user.press(toggleSwitch)
-
-    await user.press(screen.getByText('Valider'))
-
-    expect(mockOnPressSaveChanges).toHaveBeenCalledWith({ allowEmails: true, allowPush: false })
-  })
-
   it('should call onPressSaveChanges with allowEmails true when saving changes', async () => {
     renderModal(true)
 

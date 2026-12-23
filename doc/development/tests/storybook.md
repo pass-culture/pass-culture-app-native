@@ -15,7 +15,7 @@ To run the **storybook** on your browser (testing environment), simply run:
 
 ### Visual tests
 
-Visual regressions are caught by [Chromatic](https://www.chromatic.com/docs/) on every PR (`.github/workflows/dev_on_workflow_chromatic.yml`). You can also run them locally, from the storybook:
+Visual regressions are caught by [Chromatic](https://www.chromatic.com/docs/) on every PR and on `master` (`.github/workflows/ci_sub_chromatic.yml`). You can also run them locally, from the storybook:
 
 1. Run `yarn storybook` and open the **Visual Tests** panel
 2. Sign in with your Chromatic account (the project is set in `chromatic.config.json`)

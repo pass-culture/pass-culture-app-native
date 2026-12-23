@@ -1,0 +1,26 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - FF
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+  - runScript:
+      file: ../common/helpers/generateUser.js
+      env:
+        id_provider: 'UBBLE'
+        step: 'BENEFICIARY'
+        age: 18
+---
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableChatbot": false, "enableOTP": false}'
+- runFlow: ../common/deeplinks/DeeplinkGeneratedAccount.yml
+- runFlow: ../common/navigation/GoToProfileFromTabBar.yml
+
+- scrollUntilVisible:
+    element: 'Aide'
+    centerElement: true
+- assertVisible: '.*Chercher une info'
+- assertNotVisible: 'Poser une question'
+
+- runFlow: ../common/lifecycle/StopApp.yml

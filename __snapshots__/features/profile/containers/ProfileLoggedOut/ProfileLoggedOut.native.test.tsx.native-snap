@@ -17,9 +17,11 @@ exports[`<ProfileLoggedOut /> should match snapshot 1`] = `
     withMargins={false}
   >
     <View
+      gap={1}
       style={
         {
           "flexShrink": 1,
+          "gap": 4,
         }
       }
     >
@@ -33,7 +35,6 @@ exports[`<ProfileLoggedOut /> should match snapshot 1`] = `
             "fontFamily": "Montserrat-Bold",
             "fontSize": 28,
             "lineHeight": 44.8,
-            "marginBottom": 4,
           }
         }
       >

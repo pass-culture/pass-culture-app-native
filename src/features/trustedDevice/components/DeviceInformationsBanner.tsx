@@ -41,5 +41,5 @@ const Container = styled.View(({ theme }) => ({
 }))
 
 const CaptionRegular = styled(Typo.BodyAccentS)(({ theme }) => ({
-  fontFamily: theme.fontFamily.regular,
+  fontFamily: theme.fontFamily.medium,
 }))

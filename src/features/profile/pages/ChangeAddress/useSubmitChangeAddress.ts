@@ -1,7 +1,7 @@
 import { CommonActions, useNavigation, useRoute } from '@react-navigation/native'
 import { debounce } from 'lodash'
 import { useEffect, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { Keyboard } from 'react-native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
@@ -55,7 +55,6 @@ export const useSubmitChangeAddress = () => {
   const {
     control,
     handleSubmit,
-    watch,
     setValue,
     formState: { isValid },
   } = useForm<AddressForm>({
@@ -63,7 +62,8 @@ export const useSubmitChangeAddress = () => {
     defaultValues: { address: initialAddress },
   })
 
-  const query = watch('address')
+  // useWatch instead of watch(): React Compiler memoizes watch() on its stable reference, freezing the value
+  const query = useWatch({ control, name: 'address' })
   const [selectedAddress, setSelectedAddress] = useState<string | null>(null)
 
   const debouncedSetQuery = useRef(
@@ -174,6 +174,9 @@ export const useSubmitChangeAddress = () => {
     ? 'Recherche et sélectionne ton adresse'
     : 'Entre ton adresse'
   const hasError = !isValidAddress && hasNonEmptyQuery
+  const accessibilityLabelButton = isCheckAddress
+    ? 'Continuer vers le récapitulatif'
+    : "Valider l'adresse"
 
   return {
     control,
@@ -190,5 +193,6 @@ export const useSubmitChangeAddress = () => {
     selectedAddress,
     hasError,
     buttonWording,
+    accessibilityLabelButton,
   }
 }

@@ -13,4 +13,6 @@ export type FeatureFlagConfig = {
 
 type FeatureFlagStore = Record<RemoteStoreFeatureFlags, FeatureFlagConfig>
 
+export type LaunchArgumentsFeatureFlags = Partial<Record<RemoteStoreFeatureFlags, boolean>>
+
 export type FeatureFlagDocument = DocumentSnapshot<FeatureFlagStore>

@@ -1,5 +1,5 @@
 import { useIsFocused, useRoute } from '@react-navigation/native'
-import React, { ReactNode, useEffect, useMemo, useState } from 'react'
+import React, { ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { Platform } from 'react-native'
 import { IOScrollView as IntersectionObserverScrollView } from 'react-native-intersection-observer'
 import styled from 'styled-components/native'
@@ -10,7 +10,11 @@ import { useAccessibilityFiltersContext } from 'features/accessibility/context/A
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { ThematicSearchCategories } from 'features/navigation/navigators/SearchStackNavigator/types'
 import { useIsUserUnderage } from 'features/profile/helpers/useIsUserUnderage'
-import { TOP_ARTISTS_PLAYLIST_SEARCH_GROUP } from 'features/search/constants'
+import {
+  SEARCH_SUBCATEGORIES_ANCHOR_ID,
+  HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS,
+  TOP_ARTISTS_PLAYLIST_SEARCH_GROUP,
+} from 'features/search/constants'
 import { initialSearchState } from 'features/search/context/reducer'
 import { useSearch } from 'features/search/context/SearchWrapper'
 import { getSearchVenuePlaylistTitle } from 'features/search/helpers/getSearchVenuePlaylistTitle/getSearchVenuePlaylistTitle'
@@ -20,7 +24,7 @@ import { VenuePlaylist } from 'features/search/pages/SearchResults/components/Se
 import { BookPlaylists } from 'features/search/pages/ThematicSearch/Book/BookPlaylists'
 import { CinemaPlaylists } from 'features/search/pages/ThematicSearch/Cinema/CinemaPlaylists'
 import { ConcertsAndFestivalsPlaylists } from 'features/search/pages/ThematicSearch/ConcertsAndFestivals/ConcertsAndFestivalsPlaylists'
-import { ContentfulThematicSearch } from 'features/search/pages/ThematicSearch/ContentfulThematicSearch'
+import { EditorialThematicSearch } from 'features/search/pages/ThematicSearch/EditorialThematicSearch'
 import { FilmsPlaylists } from 'features/search/pages/ThematicSearch/Films/FilmsPlaylists'
 import { MusicPlaylists } from 'features/search/pages/ThematicSearch/Music/MusicPlaylists'
 import { ThematicSearchBar } from 'features/search/pages/ThematicSearch/ThematicSearchBar'
@@ -70,7 +74,10 @@ export const ThematicSearch: React.FC = () => {
     : undefined
 
   return contentfulHomeId ? (
-    <ContentfulThematicSearch homeId={contentfulHomeId} />
+    <EditorialThematicSearch
+      homeId={contentfulHomeId}
+      offerCategories={params?.offerCategories ?? []}
+    />
   ) : (
     <AlgoliaThematicSearch />
   )
@@ -78,6 +85,8 @@ export const ThematicSearch: React.FC = () => {
 
 const AlgoliaThematicSearch: React.FC = () => {
   const { params, name: currentView } = useRoute<UseRouteType<'ThematicSearch'>>()
+  // Unique per screen: thematic searches can be stacked and stay mounted
+  const subcategoriesAnchorId = `${SEARCH_SUBCATEGORIES_ANCHOR_ID}${useId()}`
 
   const isWeb = Platform.OS === 'web'
   const { disabilities } = useAccessibilityFiltersContext()
@@ -131,16 +140,19 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   // Execute log only on search fetch completion (same pattern as SearchResultsContent)
   const previousIsLoading = usePrevious(isLoading)
-  useEffect(() => {
-    if (previousIsLoading && !isLoading) {
-      void analytics.logPerformSearch(
-        thematicSearchState,
-        disabilities,
-        nbHits,
-        SearchView.Thematic
-      )
-    }
-  }, [disabilities, isLoading, nbHits, previousIsLoading, thematicSearchState])
+  useEffect(
+    function logSearchOnceLoaded() {
+      if (previousIsLoading && !isLoading) {
+        void analytics.logPerformSearch(
+          thematicSearchState,
+          disabilities,
+          nbHits,
+          SearchView.Thematic
+        )
+      }
+    },
+    [disabilities, isLoading, nbHits, previousIsLoading, thematicSearchState]
+  )
 
   const shouldDisplayVenuesPlaylist = !thematicSearchState.venue && !!venues?.length
 
@@ -149,14 +161,17 @@ const AlgoliaThematicSearch: React.FC = () => {
     [selectedLocationMode]
   )
 
-  useEffect(() => {
-    if (isFocused && params?.offerCategories && isWeb) {
-      dispatch({
-        type: 'SET_OFFER_CATEGORIES',
-        payload: params.offerCategories,
-      })
-    }
-  }, [dispatch, isFocused, isWeb, params?.offerCategories])
+  useEffect(
+    function syncOfferCategoriesWithRouteOnWeb() {
+      if (isFocused && params?.offerCategories && isWeb) {
+        dispatch({
+          type: 'SET_OFFER_CATEGORIES',
+          payload: params.offerCategories,
+        })
+      }
+    },
+    [dispatch, isFocused, isWeb, params?.offerCategories]
+  )
 
   const offerCategories = (params?.offerCategories ?? []) as ThematicSearchCategories[]
   const offerCategory = offerCategories[0]
@@ -234,9 +249,10 @@ const AlgoliaThematicSearch: React.FC = () => {
 
   const content = offerCategory ? (
     <React.Fragment>
-      <SubcategoryButtonListContainer>
-        <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
-      </SubcategoryButtonListContainer>
+      <ThematicSearchSubcategoryBlock
+        offerCategory={offerCategory}
+        subcategoriesAnchorId={subcategoriesAnchorId}
+      />
 
       <StyledHorizontalArtistsPlaylist
         artists={data?.artists || []}
@@ -295,25 +311,52 @@ const AlgoliaThematicSearch: React.FC = () => {
   ) : null
 
   const title = offerCategory ? titles[offerCategory] : ''
+  const contentTargetId = offerCategory ? subcategoriesAnchorId : undefined
 
   const thematicSearch =
     isZoomedAt200 || isLandscape ? (
       <Page>
         <IntersectionObserverScrollView>
-          <ThematicSearchBar offerCategories={offerCategories} title={title}>
+          <ThematicSearchBar
+            offerCategories={offerCategories}
+            title={title}
+            contentTargetId={contentTargetId}>
             {content}
           </ThematicSearchBar>
         </IntersectionObserverScrollView>
       </Page>
     ) : (
       <Page>
-        <ThematicSearchBar offerCategories={offerCategories} title={title}>
+        <ThematicSearchBar
+          offerCategories={offerCategories}
+          title={title}
+          contentTargetId={contentTargetId}>
           <IntersectionObserverScrollView>{content}</IntersectionObserverScrollView>
         </ThematicSearchBar>
       </Page>
     )
 
   return thematicSearch
+}
+
+const ThematicSearchSubcategoryBlock = ({
+  offerCategory,
+  subcategoriesAnchorId,
+}: {
+  offerCategory: ThematicSearchCategories
+  subcategoriesAnchorId: string
+}) => {
+  const isSubcategoryBlockHidden = useFeatureFlag(
+    HIDE_SUBCATEGORY_BLOCK_FEATURE_FLAGS[offerCategory]
+  )
+
+  if (isSubcategoryBlockHidden) return null
+
+  return (
+    <SubcategoryButtonListContainer nativeID={subcategoriesAnchorId} tabIndex={-1}>
+      <SubcategoryButtonListWrapper offerCategory={offerCategory} title="Tout parcourir" />
+    </SubcategoryButtonListContainer>
+  )
 }
 
 const SubcategoryButtonListContainer = styled.View(({ theme }) => ({
