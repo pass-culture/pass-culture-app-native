@@ -32,11 +32,11 @@ jobs:
         run: |
           echo "::error::commitHash is required when versionType is minor"
           exit 1
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+      - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
       - name: Authenticate through github app ghactionci
-        uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
+        uses: actions/create-github-app-token@v3.1.1
         id: github-app-token
         with:
           app-id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
@@ -62,14 +62,14 @@ jobs:
           TOKEN: ${{ steps.github-app-token.outputs.token }}
           OWNER: ${{ github.repository_owner }}
       - name: 'Checkout commit hash'
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        uses: actions/checkout@v6.0.2
         with:
           token: ${{ steps.github-app-token.outputs.token }}
           ref: ${{ inputs.commitHash }}
           persist-credentials: true
       - name: 'get package version'
         id: package-version
-        uses: martinbeentjes/npm-get-version-action@3cf273023a0dda27efcd3164bdfb51908dd46a5b #v1.3.1
+        uses: martinbeentjes/npm-get-version-action@v1.3.1
       - name: 'Create and push tag from package version'
         id: create_tag
         run: |
@@ -86,11 +86,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+      - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
       - name: Authenticate through github app ghactionci
-        uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
+        uses: actions/create-github-app-token@v3.1.1
         id: github-app-token
         with:
           app-id: ${{ secrets.PASSCULTURE_GITHUB_ACTION_APP_ID }}
@@ -115,13 +115,13 @@ jobs:
           USER_ID: ${{ steps.get-user-id.outputs.user-id }}
           TOKEN: ${{ steps.github-app-token.outputs.token }}
           OWNER: ${{ github.repository_owner }}
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+      - uses: actions/checkout@v6.0.2
         with:
           token: ${{ steps.github-app-token.outputs.token }}
           ref: master
           persist-credentials: true
       - name: 'Bump package version'
-        uses: phips28/gh-action-bump-version@63bc5b97aade4390bf3f33416b8adb891a0f28d7 #v12.0.2
+        uses: phips28/gh-action-bump-version@v12.0.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -131,7 +131,7 @@ jobs:
           skip-tag: 'true'
           skip-push: 'true'
       - name: 'Bump server package version'
-        uses: phips28/gh-action-bump-version@63bc5b97aade4390bf3f33416b8adb891a0f28d7 #v12.0.2
+        uses: phips28/gh-action-bump-version@v12.0.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PACKAGEJSON_DIR: 'server'
@@ -143,7 +143,7 @@ jobs:
           skip-push: 'true'
       - name: 'Get package version'
         id: package-version
-        uses: martinbeentjes/npm-get-version-action@3cf273023a0dda27efcd3164bdfb51908dd46a5b #v1.3.1
+        uses: martinbeentjes/npm-get-version-action@v1.3.1
       - name: 'Bump build number'
         id: build-number
         run: |
