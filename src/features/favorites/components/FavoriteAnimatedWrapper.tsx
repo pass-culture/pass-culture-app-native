@@ -1,8 +1,9 @@
 import React, { useCallback, useState } from 'react'
 import { Animated } from 'react-native'
+import styled from 'styled-components/native'
 
 import { ANIMATION_USE_NATIVE_DRIVER } from 'ui/components/animationUseNativeDriver'
-import { LineSeparator } from 'ui/components/LineSeparator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { useLayout } from 'ui/hooks/useLayout'
 
 type FavoriteAnimatedWrapperProps = {
@@ -48,8 +49,15 @@ export const FavoriteAnimatedWrapper = ({
     <Animated.View onLayout={onLayout} style={animatedCollapseStyle}>
       <Animated.View style={{ opacity: animatedOpacity }}>
         {children(triggerRemoveAnimation)}
-        <LineSeparator />
+        <SeparatorContainer>
+          <Separator />
+        </SeparatorContainer>
       </Animated.View>
     </Animated.View>
   )
 }
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  marginHorizontal: theme.designSystem.size.spacing.xl,
+  marginVertical: theme.designSystem.size.spacing.l,
+}))

@@ -16,7 +16,6 @@ import { accessibilityRoleInternalNavigation } from 'shared/accessibility/helper
 import { useGetHeaderHeight } from 'shared/header/useGetHeaderHeight'
 import { NumberOfItems } from 'shared/NumberOfItems/NumberOfItems'
 import { Offer } from 'shared/offer/types'
-import { LineSeparator } from 'shared/verticalPlaylist/components/LineSeparator'
 import { useOpacityTransition } from 'ui/animations/helpers/useOpacityTransition'
 import { Avatar } from 'ui/components/Avatar/Avatar'
 import { DefaultAvatar } from 'ui/components/Avatar/DefaultAvatar'
@@ -26,6 +25,7 @@ import { ContentHeader } from 'ui/components/headers/ContentHeader'
 import { InfoHeader } from 'ui/components/InfoHeader/InfoHeader'
 import { HorizontalOfferTile } from 'ui/components/tiles/HorizontalOfferTile'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Page } from 'ui/pages/Page'
 import { RightFilled } from 'ui/svg/icons/RightFilled'
 import { RATIO_HOME_IMAGE, Spacer, Typo } from 'ui/theme'
@@ -152,7 +152,7 @@ export const VerticalPlaylistOffersView = ({
         key={isGridLayout ? 'grid' : 'list'}
         renderItem={renderItem}
         numColumns={isGridLayout ? numColumns : undefined}
-        ItemSeparatorComponent={isGridLayout ? GridSeparator : LineSeparator}
+        ItemSeparatorComponent={isGridLayout ? GridSeparator : ItemSeparator}
         ListHeaderComponent={
           <React.Fragment>
             <Placeholder height={headerHeight} />
@@ -261,4 +261,14 @@ const ArtistImage = styled(FastImage)(({ theme }) => ({
   backgroundColor: theme.designSystem.color.background.subtle,
   borderWidth: 1,
   borderColor: theme.designSystem.color.border.subtle,
+}))
+
+const ItemSeparator = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  marginVertical: theme.designSystem.size.spacing.l,
 }))

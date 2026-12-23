@@ -15,21 +15,7 @@ exports[`<VerticalPlaylistOffersView /> should render correctly 1`] = `
   }
 >
   <RCTScrollView
-    ItemSeparatorComponent={
-      {
-        "$$typeof": Symbol(react.forward_ref),
-        "attrs": [],
-        "inlineStyle": le {
-          "rules": [
-            [Function],
-          ],
-        },
-        "render": [Function],
-        "shouldForwardProp": undefined,
-        "styledComponentId": true,
-        "target": [Function],
-      }
-    }
+    ItemSeparatorComponent={[Function]}
     ListFooterComponent={<BottomScreenSpacer />}
     ListHeaderComponent={
       <React.Fragment>
@@ -701,51 +687,24 @@ exports[`<VerticalPlaylistOffersView /> should render correctly 1`] = `
           </View>
         </View>
         <View
-          highlighted={false}
-          leadingItem={
-            {
-              "_geoloc": {
-                "lat": 48.94374,
-                "lng": 2.48171,
-              },
-              "artists": [
-                {
-                  "id": "1",
-                  "name": "Artist 1",
-                },
-              ],
-              "objectID": "102280",
-              "offer": {
-                "dates": [],
-                "isDigital": false,
-                "isDuo": false,
-                "name": "La nuit des temps",
-                "prices": [
-                  28,
-                ],
-                "subcategoryId": "LIVRE_PAPIER",
-                "thumbUrl": "https://storage.googleapis.com/passculture-metier-prod-production-assets-fine-grained/thumbs/mediations/CDNQ",
-              },
-              "venue": {
-                "activity": "BOOKSTORE",
-                "address": "1 rue de la paix",
-                "city": "Paris",
-                "id": 1,
-                "isPermanent": true,
-                "name": "Lieu 1",
-                "postalCode": "75000",
-                "publicName": "Lieu 1",
-              },
-            }
-          }
           style={
             {
-              "backgroundColor": "#f1f1f4",
-              "height": 2,
               "marginVertical": 16,
             }
           }
-        />
+        >
+          <View
+            accessibilityRole="none"
+            style={
+              {
+                "backgroundColor": "#90949d",
+                "height": 1,
+                "width": "100%",
+              }
+            }
+            weight="thin"
+          />
+        </View>
       </View>
       <View
         onFocusCapture={[Function]}
@@ -972,55 +931,24 @@ exports[`<VerticalPlaylistOffersView /> should render correctly 1`] = `
           </View>
         </View>
         <View
-          highlighted={false}
-          leadingItem={
-            {
-              "_geoloc": {
-                "lat": 48.91265,
-                "lng": 2.4513,
-              },
-              "artists": [
-                {
-                  "id": "2",
-                  "name": "Artist 2",
-                },
-                {
-                  "id": "3",
-                  "name": "Artist 3",
-                },
-              ],
-              "objectID": "102272",
-              "offer": {
-                "dates": [],
-                "isDigital": false,
-                "isDuo": false,
-                "name": "I want something more",
-                "prices": [
-                  23,
-                ],
-                "subcategoryId": "CONCERT",
-                "thumbUrl": "https://storage.googleapis.com/passculture-metier-prod-production-assets-fine-grained/thumbs/mediations/CDKQ",
-              },
-              "venue": {
-                "activity": "PERFORMANCE_HALL",
-                "address": "2 rue de la paix",
-                "city": "Paris",
-                "id": 2,
-                "isPermanent": true,
-                "name": "Lieu 2",
-                "postalCode": "75000",
-                "publicName": "Lieu 2",
-              },
-            }
-          }
           style={
             {
-              "backgroundColor": "#f1f1f4",
-              "height": 2,
               "marginVertical": 16,
             }
           }
-        />
+        >
+          <View
+            accessibilityRole="none"
+            style={
+              {
+                "backgroundColor": "#90949d",
+                "height": 1,
+                "width": "100%",
+              }
+            }
+            weight="thin"
+          />
+        </View>
       </View>
       <View
         onFocusCapture={[Function]}

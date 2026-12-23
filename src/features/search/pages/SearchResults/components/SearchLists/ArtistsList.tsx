@@ -17,6 +17,7 @@ import { analytics } from 'libs/analytics/provider'
 import { useIsFalseWithDelay } from 'libs/hooks/useIsFalseWithDelay'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
 import { Ul } from 'ui/components/Ul'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 
 export const ArtistsList: FC<{ searchFilters: FetchSearchResultsArgs }> = ({ searchFilters }) => {
   const {
@@ -59,7 +60,7 @@ export const ArtistsList: FC<{ searchFilters: FetchSearchResultsArgs }> = ({ sea
             ListHeaderComponent={
               <ListHeaderComponent title="Les artistes" nbItems={artistsResponse.length} />
             }
-            ItemSeparatorComponent={LineSeparator}
+            ItemSeparatorComponent={ItemSeparator}
             renderItem={({ item, index }) => (
               <SearchArtistItemWrapper item={item} position={index} queryID={queryID} />
             )}
@@ -82,8 +83,12 @@ const Container = styled(Ul)({
   flex: 1,
 })
 
-const LineSeparator = styled.View(({ theme }) => ({
-  height: 2,
-  backgroundColor: theme.designSystem.color.background.subtle,
+const ItemSeparator = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.l,
 }))

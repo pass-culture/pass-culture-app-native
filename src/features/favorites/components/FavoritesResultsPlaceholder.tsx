@@ -3,13 +3,13 @@ import { FlatList } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { Tab } from 'features/favorites/types'
-import { LineSeparator } from 'ui/components/LineSeparator'
 import {
   FavoriteOfferHitPlaceholder,
   FavoriteArtistHitPlaceholder,
   FavoriteVenueHitPlaceholder,
   NumberOfResultsPlaceholder,
 } from 'ui/components/placeholders/Placeholders'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { TAB_BAR_COMP_HEIGHT } from 'ui/theme/constants'
 
 const FAVORITE_LIST_PLACEHOLDER = Array.from({ length: 10 }).map((_, index) => ({
@@ -35,7 +35,7 @@ export const FavoritesResultsPlaceholder: FunctionComponent<Props> = ({ selected
         data={FAVORITE_LIST_PLACEHOLDER}
         renderItem={renderItem}
         ListHeaderComponent={<NumberOfResultsPlaceholder marginTop={0} />}
-        ItemSeparatorComponent={LineSeparator}
+        ItemSeparatorComponent={ItemSeparator}
         scrollEnabled={false}
         contentContainerStyle={contentContainerStyle(designSystem)}
       />
@@ -52,3 +52,14 @@ const contentContainerStyle = (designSystem) => ({
   flexGrow: 1,
   paddingBottom: TAB_BAR_COMP_HEIGHT + designSystem.size.spacing.l,
 })
+
+const ItemSeparator = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  marginHorizontal: theme.designSystem.size.spacing.xl,
+  marginVertical: theme.designSystem.size.spacing.l,
+}))
