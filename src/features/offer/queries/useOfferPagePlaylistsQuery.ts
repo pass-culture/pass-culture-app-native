@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { api } from 'api/api'
 import { ApiError } from 'api/ApiError'
-import { isAPIExceptionNotCaptured } from 'api/apiHelpers'
+import { isAPIExceptionNotCaptured, isNetworkRequestFailed } from 'api/apiHelpers'
 import { Position } from 'libs/location/location'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { QueryKeys } from 'libs/queryKeys'
@@ -28,9 +28,9 @@ export const useOfferPagePlaylistsQuery = ({ offerId, shouldFetch, position, use
       } catch (err) {
         const statusCode = err instanceof ApiError ? err.statusCode : 'unknown'
         const errorMessage = err instanceof Error ? err.message : JSON.stringify(err)
-        const shouldApiErrorNotCaptured = Boolean(
-          err instanceof ApiError && isAPIExceptionNotCaptured(err.statusCode)
-        )
+        const shouldApiErrorNotCaptured =
+          Boolean(err instanceof ApiError && isAPIExceptionNotCaptured(err.statusCode)) ||
+          isNetworkRequestFailed(err)
 
         if (!shouldApiErrorNotCaptured) {
           eventMonitoring.captureException(

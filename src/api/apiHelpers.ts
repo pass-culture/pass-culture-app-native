@@ -201,3 +201,8 @@ const notCapturedStatusCodes = new Set([500, 502, 503, 504])
 export function isAPIExceptionNotCaptured(statusCode: number) {
   return notCapturedStatusCodes.has(statusCode)
 }
+
+// React Native fetch rejects with this message when the request gets no response
+export function isNetworkRequestFailed(error: unknown): boolean {
+  return error instanceof Error && error.message === 'Network request failed'
+}

@@ -1,5 +1,6 @@
 import { onlineManager } from '@tanstack/react-query'
 
+import { api } from 'api/api'
 import { OfferPagePlaylistResponse } from 'api/gen'
 import { useOfferPagePlaylistsQuery } from 'features/offer/queries/useOfferPagePlaylistsQuery'
 import { env } from 'libs/environment/fixtures'
@@ -233,6 +234,28 @@ describe('useOfferPagePlaylistsQuery', () => {
         })
       }
     )
+
+    it('should not capture an exception when fetch call fails with "Network request failed"', async () => {
+      jest
+        .spyOn(api, 'getNativeV1RecommendationOfferPagePlaylistsofferId')
+        .mockRejectedValueOnce(new TypeError('Network request failed'))
+
+      const { result } = renderHook(
+        () =>
+          useOfferPagePlaylistsQuery({
+            offerId: mockOfferId,
+            shouldFetch: true,
+            position: null,
+          }),
+        {
+          wrapper: ({ children }) => reactQueryProviderHOC(children),
+        }
+      )
+
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+
+      expect(eventMonitoring.captureException).not.toHaveBeenCalled()
+    })
 
     it('should not call offer page playlists API when connection is disabled', () => {
       onlineManager.setOnline(false)
