@@ -31,7 +31,7 @@ import { QueryKeys } from 'libs/queryKeys'
 import { PLACEHOLDER_DATA } from 'libs/subcategories/placeholderData'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
-import { act, render, screen, userEvent } from 'tests/utils'
+import { act, render, screen, userEvent, waitFor } from 'tests/utils'
 
 jest.mock('libs/firebase/analytics/analytics')
 jest.mock('libs/adjust/adjust')
@@ -406,22 +406,53 @@ describe('<ThematicSearch/>', () => {
     })
 
     describe('while searching', () => {
+      let isFocusOnSuggestions = true
+
       beforeEach(() => {
-        mockedUseSearch.mockReturnValue({ ...defaultUseSearch, isFocusOnSuggestions: true })
+        isFocusOnSuggestions = true
+        mockedUseSearch.mockImplementation(() => ({ ...defaultUseSearch, isFocusOnSuggestions }))
         mockContentfulHome('3g0blWv0UfxJC2XQ2KSkcG')
         mockOfferCategoriesParams({ offerCategories: [SearchGroupNameEnumv2.SPECTACLES] })
       })
 
-      it('should replace the thematic content by the search bar', async () => {
+      const openSearch = async () => {
         render(reactQueryProviderHOC(<ThematicSearch />))
+        await user.press(await screen.findByLabelText('Rechercher dans cette catégorie'))
+      }
+
+      it('should display the search over the thematic content, hidden from screen readers', async () => {
+        await openSearch()
 
         expect(await screen.findByTestId('searchInput')).toBeOnTheScreen()
+        expect(
+          screen.getByText(CONTENTFUL_HEADER_SUBTITLE, { includeHiddenElements: true })
+        ).toBeOnTheScreen()
         expect(screen.queryByText(CONTENTFUL_HEADER_SUBTITLE)).not.toBeOnTheScreen()
         expect(screen.getAllByLabelText('Revenir en arrière')).toHaveLength(1)
       })
 
+      it('should close the search when pressing its back button', async () => {
+        await openSearch()
+
+        await user.press(await screen.findByLabelText('Revenir en arrière'))
+
+        expect(screen.queryByTestId('searchInput')).not.toBeOnTheScreen()
+        expect(mockHideSuggestions).toHaveBeenCalledTimes(1)
+        expect(screen.getByText(CONTENTFUL_HEADER_SUBTITLE)).toBeOnTheScreen()
+      })
+
+      it('should close the search when the suggestions are closed', async () => {
+        await openSearch()
+        await screen.findByTestId('searchInput')
+
+        isFocusOnSuggestions = false
+        screen.rerender(reactQueryProviderHOC(<ThematicSearch />))
+
+        await waitFor(() => expect(screen.queryByTestId('searchInput')).not.toBeOnTheScreen())
+      })
+
       it('should navigate to search results filtered on the category', async () => {
-        render(reactQueryProviderHOC(<ThematicSearch />))
+        await openSearch()
 
         await user.type(await screen.findByTestId('searchInput'), 'Molière', {
           submitEditing: true,

@@ -19,14 +19,12 @@ type Props = {
   offerCategories: SearchGroupNameEnumv2[]
   title: string
   contentTargetId?: string
-  autoFocus?: boolean
 }
 export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
   children,
   offerCategories,
   title,
   contentTargetId,
-  autoFocus,
 }) => {
   const suggestionsId = useId()
   const { isFocusOnSuggestions } = useSearch()
@@ -38,6 +36,47 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
     (query: string) => setQueryHistory(query),
     [setQueryHistory]
   )
+
+  return (
+    <ThematicSuggestionsInstantSearch offerCategories={offerCategories}>
+      <SearchHeaderContainer>
+        <SearchHeader
+          suggestionsId={suggestionsId}
+          title={title}
+          withArrow
+          shouldDisplayHeader={!isFocusOnSuggestions}
+          addSearchHistory={addToHistory}
+          searchInHistory={setQueryHistoryMemoized}
+          offerCategories={offerCategories}
+          contentTargetId={contentTargetId}
+        />
+      </SearchHeaderContainer>
+      {isFocusOnSuggestions ? (
+        <SearchSuggestions
+          suggestionsId={suggestionsId}
+          queryHistory={queryHistory}
+          addToHistory={addToHistory}
+          removeFromHistory={removeFromHistory}
+          filteredHistory={filteredHistory}
+          shouldNavigateToSearchResults
+          offerCategories={offerCategories}
+        />
+      ) : (
+        children
+      )}
+      <SearchSuggestionsAnnouncer
+        id={suggestionsId}
+        query={queryHistory}
+        visible={isFocusOnSuggestions}
+      />
+    </ThematicSuggestionsInstantSearch>
+  )
+}
+
+// Suggestions restricted to the category of the thematic search
+export const ThematicSuggestionsInstantSearch: FC<
+  PropsWithChildren<{ offerCategories: SearchGroupNameEnumv2[] }>
+> = ({ offerCategories, children }) => {
   const facetFilters =
     offerCategories.length > 0
       ? [
@@ -52,37 +91,7 @@ export const ThematicSearchBar: FC<PropsWithChildren<Props>> = ({
       future={{ preserveSharedStateOnUnmount: true }}
       insights={{ insightsClient: AlgoliaSearchInsights }}>
       <Configure facetFilters={[facetFilters]} clickAnalytics analytics hitsPerPage={5} />
-      <SearchHeaderContainer>
-        <SearchHeader
-          suggestionsId={suggestionsId}
-          title={title}
-          withArrow
-          shouldDisplayHeader={!isFocusOnSuggestions}
-          addSearchHistory={addToHistory}
-          searchInHistory={setQueryHistoryMemoized}
-          offerCategories={offerCategories}
-          contentTargetId={contentTargetId}
-          autoFocus={autoFocus}
-        />
-      </SearchHeaderContainer>
-      {isFocusOnSuggestions ? (
-        <SearchSuggestions
-          suggestionsId={suggestionsId}
-          queryHistory={queryHistory}
-          addToHistory={addToHistory}
-          removeFromHistory={removeFromHistory}
-          filteredHistory={filteredHistory}
-          shouldNavigateToSearchResults
-          offerCategories={offerCategories}
-        />
-      ) : (
-        <React.Fragment>{children}</React.Fragment>
-      )}
-      <SearchSuggestionsAnnouncer
-        id={suggestionsId}
-        query={queryHistory}
-        visible={isFocusOnSuggestions}
-      />
+      {children}
     </InstantSearch>
   )
 }

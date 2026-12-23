@@ -40,7 +40,9 @@ jest.spyOn(useSearch, 'useSearch').mockImplementation(() => ({
   dispatch: mockDispatch,
   resetSearch: jest.fn(),
   isFocusOnSuggestions: mockIsFocusOnSuggestions,
-  showSuggestions: jest.fn(),
+  showSuggestions: () => {
+    mockIsFocusOnSuggestions = true
+  },
   hideSuggestions: () => {
     mockIsFocusOnSuggestions = false
   },
@@ -193,6 +195,7 @@ describe('<ThematicSearch /> with a Contentful home', () => {
   const originalContentfulEnvironment = env.CONTENTFUL_ENVIRONMENT
 
   beforeEach(() => {
+    mockIsFocusOnSuggestions = false
     env.CONTENTFUL_ENVIRONMENT = 'master'
     setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_THEMATIC_SEARCH])
     useIsFocused.mockReturnValue(true)
@@ -244,6 +247,38 @@ describe('<ThematicSearch /> with a Contentful home', () => {
     const results = await checkAccessibilityFor(container)
 
     expect(results).toHaveNoViolations()
+  })
+
+  it('should make the page unreachable while searching and focus the search button back once closed', async () => {
+    render(reactQueryProviderHOC(<ThematicSearch />))
+    const searchButton = await screen.findByRole('button', {
+      name: 'Rechercher dans cette catégorie',
+    })
+
+    await userEvent.click(searchButton)
+
+    expect(await screen.findByTestId('searchInput')).toBeInTheDocument()
+    expect(searchButton.closest('[inert]')).not.toBeNull()
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(screen.queryByTestId('searchInput')).not.toBeInTheDocument()
+    expect(searchButton.closest('[inert]')).toBeNull()
+    expect(searchButton).toHaveFocus()
+  })
+
+  it('should focus the search button back when tabbing out of an empty search', async () => {
+    render(reactQueryProviderHOC(<ThematicSearch />))
+    const searchButton = await screen.findByRole('button', {
+      name: 'Rechercher dans cette catégorie',
+    })
+    await userEvent.click(searchButton)
+    await userEvent.click(await screen.findByTestId('searchInput'))
+
+    await userEvent.tab()
+
+    expect(screen.queryByTestId('searchInput')).not.toBeInTheDocument()
+    expect(searchButton).toHaveFocus()
   })
 })
 
