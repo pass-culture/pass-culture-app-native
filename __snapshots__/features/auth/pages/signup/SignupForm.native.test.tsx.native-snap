@@ -2227,7 +2227,7 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
                         "selected": "#161617",
                         "subtle": "#cbcdd2",
                         "success": "#15884f",
-                        "warning": "#e1a605",
+                        "warning": "#be8c02",
                       },
                       "icon": {
                         "bookclub": "#14a0be",
@@ -2250,7 +2250,7 @@ exports[`Signup Form For each step should render correctly for step 3/5 1`] = `
                         "sceneClub": "#d63d00",
                         "subtle": "#696a6f",
                         "success": "#15884f",
-                        "warning": "#e1a605",
+                        "warning": "#be8c02",
                       },
                       "illustration": {
                         "information01": "#320096",
