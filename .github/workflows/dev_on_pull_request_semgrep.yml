@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6
+        uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -26,4 +26,6 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          semgrep scan --config=p/security-audit --baseline-commit "$BASE_SHA"
+          # Pinning is enforced by .github/workflows/actions.lock, so tag refs are expected.
+          semgrep scan --config=p/security-audit --baseline-commit "$BASE_SHA" \
+            --exclude-rule yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag

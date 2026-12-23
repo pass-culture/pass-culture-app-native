@@ -1,0 +1,21 @@
+name: 3 [on_pr] Verify actions lockfile
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  verify:
+    name: Verify actions.lock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1

@@ -2,6 +2,14 @@
 
 L'objectif de cette documentation est de présenter l'organisation de la CI/CD via github action sur ce repository.
 
+## Lockfile des GitHub Actions
+
+Les workflows référencent les actions par tag (`actions/checkout@v6.0.2`). Le commit réellement exécuté est enregistré dans [`.github/workflows/actions.lock`](./actions.lock), généré par `gh actions-lock`. Les actions composites (`.github/actions/*/action.yml`) restent pinnées par SHA : le lockfile ne les couvre pas encore, et le check `[ORGA] CI Security Checks` l'exige.
+
+Installer l'extension une fois avec `gh extension install github/gh-actions-lock`. Après avoir ajouté, retiré ou modifié une référence `uses:`, lancer `gh actions-lock` et committer le lockfile avec les workflows.
+
+Ne pas éditer `actions.lock` à la main. Dependabot met à jour le lockfile en même temps que les tags. Le workflow `ci_verify_lockfile.yml` vérifie que le lockfile est à jour sur chaque pull request.
+
 ## Description détaillée de cd_deploy_testing.yml et dev_on_push_workflow_main.yml
 
 Les workflows d'entrée (`ci_check_pr.yml`, `cd_deploy_testing.yml`, `dev_on_push_workflow_main.yml`) installent les dépendances via l'action `setup-node-yarn`, puis appellent les subs `ci_sub_lint.yml` et `ci_sub_unit_tests.yml`. Un sub n'appelle pas un autre sub.
@@ -30,6 +38,7 @@ Ces workflows sont utilisés pour déployer le web sur les buckets GCP, et le pr
 | Nom du fichier                             | Type     | Trigger       | Liens vers les runs                                                                                                      |
 | :----------------------------------------- | :------- | :------------ | :----------------------------------------------------------------------------------------------------------------------- | --- |
 | ci_check_pr.yml                            | Workflow | Pull request  |                                                                                                                          |
+| ci_verify_lockfile.yml                     | Workflow | Pull request  |                                                                                                                          |
 | cd_deploy_testing.yml                      | Workflow | Push master   | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/cd_deploy_testing.yml)                 |
 | ci_sub_lint.yml                            | Helper   | workflow_call |                                                                                                                          |
 | ci_sub_unit_tests.yml                      | Helper   | workflow_call |                                                                                                                          |

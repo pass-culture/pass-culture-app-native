@@ -27,7 +27,7 @@ jobs:
     continue-on-error: true
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
           fetch-depth: 0 # Fetch all history for "git rev-list --count HEAD" info
@@ -39,26 +39,26 @@ jobs:
           echo "commit-hash=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Setup gajira cli
-        uses: atlassian/gajira-cli@7b8487d76cd88bf5d50ba00c6cca6edff1ddd507 # v3
+        uses: atlassian/gajira-cli@v3.0.0
         with:
           version: 1.0.20
 
       - name: Authentification to Google
-        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
+        uses: 'google-github-actions/auth@v3.0.0'
         with:
           workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
           service_account: ${{ vars.NATIVE_CI_SERVICE_ACCOUNT }}
 
       - name: Get Secret
         id: 'secrets'
-        uses: 'google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262' # v3.0.0
+        uses: 'google-github-actions/get-secretmanager-secrets@v3.0.0'
         with:
           secrets: |-
             JIRA_USER_EMAIL:pc-native-production/jira-user-email
             JIRA_API_TOKEN:pc-native-production/jira-api-token
 
       - name: Login
-        uses: atlassian/gajira-login@ca13f8850ea309cf44a6e4e0c49d9aa48ac3ca4c # v3
+        uses: atlassian/gajira-login@v3.0.0
         env:
           JIRA_BASE_URL: ${{ env.JIRA_BASE_URL }}
           JIRA_USER_EMAIL: ${{ steps.secrets.outputs.JIRA_USER_EMAIL }}
@@ -67,7 +67,7 @@ jobs:
       # jira issue key example : PC-24026
       - name: Get jira issue key in commit
         id: get_jira_key
-        uses: atlassian/gajira-find-issue-key@7d9cbdfce900a0fcf608050ce728620a928be8b6 # v3
+        uses: atlassian/gajira-find-issue-key@v3.0.0
         with:
           from: commits
 
@@ -97,32 +97,32 @@ jobs:
     continue-on-error: true
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.3
+        uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
           fetch-depth: 1
 
       - name: Setup gajira cli
-        uses: atlassian/gajira-cli@7b8487d76cd88bf5d50ba00c6cca6edff1ddd507 # v3
+        uses: atlassian/gajira-cli@v3.0.0
         with:
           version: 1.0.20
 
       - name: Authentification to Google
-        uses: 'google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093' # v3.0.0
+        uses: 'google-github-actions/auth@v3.0.0'
         with:
           workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PRD }}
           service_account: ${{ vars.NATIVE_CI_SERVICE_ACCOUNT }}
 
       - name: Get Secret
         id: 'secrets'
-        uses: 'google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262' #v3.0.0
+        uses: 'google-github-actions/get-secretmanager-secrets@v3.0.0'
         with:
           secrets: |-
             JIRA_USER_EMAIL:pc-native-production/jira-user-email
             JIRA_API_TOKEN:pc-native-production/jira-api-token
 
       - name: Login
-        uses: atlassian/gajira-login@ca13f8850ea309cf44a6e4e0c49d9aa48ac3ca4c # v3
+        uses: atlassian/gajira-login@v3.0.0
         env:
           JIRA_BASE_URL: ${{ env.JIRA_BASE_URL }}
           JIRA_USER_EMAIL: ${{ steps.secrets.outputs.JIRA_USER_EMAIL }}
