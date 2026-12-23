@@ -1,5 +1,5 @@
-import React, { forwardRef } from 'react'
-import { Platform, TextInput as RNTextInput } from 'react-native'
+import React, { useState } from 'react'
+import { Platform } from 'react-native'
 import styled from 'styled-components/native'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -8,69 +8,69 @@ import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHe
 import { FlexInputLabel } from 'ui/components/InputLabel/FlexInputLabel'
 import { LabelContainer } from 'ui/components/inputs/LabelContainer'
 import {
-  OneTimePasswordInputField,
-  SIZE_TO_HEIGHT,
-} from 'ui/components/inputs/OneTimePasswordInput/OneTimePasswordInputField'
-import { useOneTimePasswordInput } from 'ui/components/inputs/OneTimePasswordInput/useOneTimePasswordInput'
+  OneTimePasswordDigitInput,
+  OtpInputSize,
+} from 'ui/components/inputs/OneTimePasswordInput/OneTimePasswordDigitInput'
 import {
-  getCustomTextInputProps,
-  getRNTextInputProps,
-  TextInputProps,
-} from 'ui/components/inputs/types'
+  isInvalidCharacter,
+  useOneTimePasswordInput,
+} from 'ui/components/inputs/OneTimePasswordInput/useOneTimePasswordInput'
+import { RequiredIndicator } from 'ui/components/inputs/types'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { ErrorFilled } from 'ui/svg/icons/ErrorFilled'
 import { Typo } from 'ui/theme'
 
 const hiddenFromScreenReaderMobile = Platform.OS === 'web' ? {} : hiddenFromScreenReader()
 const FORMAT_EXAMPLE_BASE = '538299'
+const INVALID_CHARACTER_MESSAGE = 'Le code ne doit contenir que des chiffres'
 
-export interface OneTimePasswordInputProps extends Omit<TextInputProps, 'value' | 'onChangeText'> {
+type Props = {
+  label: string
   code: string[]
   onCodeChange: (code: string[]) => void
   numberOfInputs?: number
-  size?: keyof ReturnType<typeof SIZE_TO_HEIGHT>
+  errorMessage?: string
+  disabled?: boolean
+  requiredIndicator?: RequiredIndicator
+  size?: OtpInputSize
 }
 
-const WithRefOneTimePasswordInput: React.ForwardRefRenderFunction<
-  RNTextInput,
-  OneTimePasswordInputProps
-> = ({ code, onCodeChange, numberOfInputs = 6, size = 'regular', ...props }, forwardedRef) => {
+export const OneTimePasswordInput = ({
+  label,
+  code,
+  onCodeChange,
+  numberOfInputs = 6,
+  errorMessage,
+  disabled = false,
+  requiredIndicator,
+  size = 'regular',
+}: Props) => {
+  const [inputId] = useState(() => uuidv4())
   const {
-    values,
-    invalidIndexes,
+    characters,
+    hasInvalidCharacter,
     focusedIndex,
-    setFocusedIndex,
+    handleFocus,
+    handleBlur,
     setInputRef,
     handleChangeText,
-    handleBackspace,
-  } = useOneTimePasswordInput({
-    code,
-    numberOfInputs,
-    onCodeChange,
-  })
+    handleKeyPress,
+  } = useOneTimePasswordInput({ code, numberOfInputs, onCodeChange })
 
-  const nativeProps = getRNTextInputProps(props)
-  const customProps = getCustomTextInputProps(props)
-
-  const textInputID = nativeProps.testID ?? uuidv4()
-
-  const inputLabel =
-    customProps.requiredIndicator === 'symbol' ? `${customProps.label}\u00A0*` : customProps.label
+  const inputLabel = requiredIndicator === 'symbol' ? `${label}\u00A0*` : label
 
   const formatExample = Array.from(
     { length: numberOfInputs },
     (_, index) => FORMAT_EXAMPLE_BASE[index % FORMAT_EXAMPLE_BASE.length]
   ).join('')
 
-  const description = `Format\u00a0: ${formatExample}`
-
   const descriptionAndRequired = (
     <React.Fragment>
       <LabelTextContainer>
-        <Typo.Body style={props.labelStyle}>{inputLabel}</Typo.Body>
-        <Description>{description}</Description>
+        <Typo.Body>{inputLabel}</Typo.Body>
+        <Description>{`Format\u00a0: ${formatExample}`}</Description>
       </LabelTextContainer>
-      {customProps.requiredIndicator === 'explicit' ? (
+      {requiredIndicator === 'explicit' ? (
         <StyledBodyAccentXs>Obligatoire</StyledBodyAccentXs>
       ) : null}
     </React.Fragment>
@@ -81,65 +81,41 @@ const WithRefOneTimePasswordInput: React.ForwardRefRenderFunction<
     at200PercentZoom: <FlexViewColumn>{descriptionAndRequired}</FlexViewColumn>,
   })
 
-  const errorMessage =
-    invalidIndexes.length > 0
-      ? 'Le code ne doit contenir que des chiffres'
-      : customProps.errorMessage
-
-  const hasGenericError = !!customProps.errorMessage
-
-  const handleInputRef = (index: number, ref: RNTextInput | null) => {
-    setInputRef(index, ref)
-    if (index === 0) {
-      if (typeof forwardedRef === 'function') forwardedRef(ref)
-      else if (forwardedRef) forwardedRef.current = ref
-    }
-  }
+  const displayedErrorMessage = hasInvalidCharacter ? INVALID_CHARACTER_MESSAGE : errorMessage
 
   return (
     <Container>
-      <FlexInputLabel htmlFor={textInputID}>
+      <FlexInputLabel htmlFor={`${inputId}-0`}>
         <LabelContainer {...hiddenFromScreenReaderMobile}>{labels}</LabelContainer>
       </FlexInputLabel>
       <InputsContainer gap={2}>
-        {Array.from({ length: numberOfInputs }).map((_, index) => {
-          const value = values[index] ?? ''
-          const isInvalidInput = invalidIndexes.includes(index)
-          const isError = hasGenericError || isInvalidInput
-          return (
-            <OneTimePasswordInputField
-              key={index}
-              index={index} // Safe to use index as key: inputs are fixed and never reordered.
-              value={value}
-              numberOfInputs={numberOfInputs}
-              size={size}
-              label={customProps.label}
-              isError={isError}
-              isDisabled={!!customProps.disabled}
-              isFocused={focusedIndex === index}
-              textInputID={textInputID}
-              textInputProps={nativeProps}
-              setInputRef={handleInputRef}
-              handleChangeText={handleChangeText}
-              handleBackspace={handleBackspace}
-              setFocusedIndex={setFocusedIndex}
-            />
-          )
-        })}
+        {characters.map((character, index) => (
+          <OneTimePasswordDigitInput
+            key={index} //NOSONAR(typescript:S6479) Inputs are fixed and never reordered
+            nativeID={`${inputId}-${index}`}
+            accessibilityLabel={`${label} - caractère ${index + 1} sur ${numberOfInputs}`}
+            character={character}
+            size={size}
+            isError={!!errorMessage || isInvalidCharacter(character)}
+            isDisabled={disabled}
+            isFocused={focusedIndex === index}
+            inputRef={(ref) => setInputRef(index, ref)}
+            onChangeText={(text) => handleChangeText(index, text)}
+            onKeyPress={(key) => handleKeyPress(index, key)}
+            onFocus={() => handleFocus(index)}
+            onBlur={handleBlur}
+          />
+        ))}
       </InputsContainer>
-      {errorMessage ? (
-        <ErrorContainer {...hiddenFromScreenReaderMobile}>
+      {displayedErrorMessage ? (
+        <ErrorContainer>
           <ErrorIcon />
-          <ErrorText>{errorMessage}</ErrorText>
+          <ErrorText>{displayedErrorMessage}</ErrorText>
         </ErrorContainer>
       ) : null}
     </Container>
   )
 }
-
-export const OneTimePasswordInput = forwardRef<RNTextInput, OneTimePasswordInputProps>(
-  WithRefOneTimePasswordInput
-)
 
 const Container = styled.View({
   alignItems: 'flex-start',

@@ -17,7 +17,9 @@ export const RemainingCodeAttempts = ({ remainingAttempts }: RemainingCodeAttemp
 
   return (
     <Container>
-      <Typo.BodyXs>
+      {/* On Android, a text with a nested text is not measured again when the nested text changes, so its
+      last word is cut: the key remounts it to measure it like on the first render */}
+      <Typo.BodyXs key={remainingAttempts}>
         Attention, il te reste{SPACE}
         <Typo.BodyAccentXs>{remainingAttemptsText}</Typo.BodyAccentXs>
       </Typo.BodyXs>

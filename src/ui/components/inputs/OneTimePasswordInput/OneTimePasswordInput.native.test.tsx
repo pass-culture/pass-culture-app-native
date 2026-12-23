@@ -1,145 +1,383 @@
-import React from 'react'
+import Clipboard from '@react-native-clipboard/clipboard'
+import React, { useState } from 'react'
+import { Platform } from 'react-native'
 
-import { render, screen, userEvent } from 'tests/utils'
+import { fireEvent, render, screen, userEvent, waitFor } from 'tests/utils'
 
 import { OneTimePasswordInput } from './OneTimePasswordInput'
 
 const user = userEvent.setup()
 
-const defaultProps = {
-  label: 'Saisis le code de vérification',
-  code: ['', '', '', '', '', ''],
-  onCodeChange: jest.fn(),
+const LABEL = 'Saisis le code de vérification'
+const INVALID_CHARACTER_MESSAGE = 'Le code ne doit contenir que des chiffres'
+
+const getInput = (position: number, numberOfInputs = 6) =>
+  screen.getByLabelText(`${LABEL} - caractère ${position} sur ${numberOfInputs}`)
+
+const renderOneTimePasswordInput = ({
+  initialCode = [],
+  ...props
+}: Partial<React.ComponentProps<typeof OneTimePasswordInput>> & {
+  initialCode?: string[]
+} = {}) => {
+  const onCodeChange = jest.fn()
+
+  const OneTimePasswordInputWithState = () => {
+    const [code, setCode] = useState(initialCode)
+    const handleCodeChange = (nextCode: string[]) => {
+      setCode(nextCode)
+      onCodeChange(nextCode)
+    }
+    return (
+      <OneTimePasswordInput label={LABEL} code={code} onCodeChange={handleCodeChange} {...props} />
+    )
+  }
+
+  render(<OneTimePasswordInputWithState />)
+
+  return { onCodeChange }
 }
 
 describe('OneTimePasswordInput', () => {
-  beforeEach(() => jest.clearAllMocks())
-
-  it('should render the expected number of inputs', () => {
-    render(<OneTimePasswordInput {...defaultProps} />)
-
-    expect(screen.getAllByLabelText(/Saisis le code de vérification - caractère/)).toHaveLength(6)
+  beforeEach(() => {
+    Clipboard.setString('')
   })
 
-  it('should render the custom number of inputs', () => {
-    render(<OneTimePasswordInput {...defaultProps} numberOfInputs={4} code={['', '', '', '']} />)
+  it('should render 6 inputs by default', () => {
+    renderOneTimePasswordInput()
 
-    expect(screen.getAllByLabelText(/Saisis le code de vérification - caractère/)).toHaveLength(4)
+    expect(screen.getAllByLabelText(new RegExp(`${LABEL} - caractère`))).toHaveLength(6)
   })
 
-  it('should display the expected format according to the number of inputs', () => {
-    const { rerender } = render(<OneTimePasswordInput {...defaultProps} />)
+  it('should render as many inputs as requested', () => {
+    renderOneTimePasswordInput({ numberOfInputs: 4 })
 
-    expect(screen.getByText('Format : 538299', { includeHiddenElements: true })).toBeOnTheScreen()
+    expect(screen.getAllByLabelText(new RegExp(`${LABEL} - caractère`))).toHaveLength(4)
+  })
 
-    rerender(<OneTimePasswordInput {...defaultProps} numberOfInputs={4} code={['', '', '', '']} />)
-
-    expect(screen.getByText('Format : 5382', { includeHiddenElements: true })).toBeOnTheScreen()
-
-    rerender(
-      <OneTimePasswordInput
-        {...defaultProps}
-        numberOfInputs={8}
-        code={['', '', '', '', '', '', '', '']}
-      />
-    )
+  it('should display the format according to the number of inputs', () => {
+    renderOneTimePasswordInput({ numberOfInputs: 8 })
 
     expect(screen.getByText('Format : 53829953', { includeHiddenElements: true })).toBeOnTheScreen()
   })
 
-  it('should call onCodeChange when a character is entered', async () => {
-    const onCodeChange = jest.fn()
-    render(<OneTimePasswordInput {...defaultProps} onCodeChange={onCodeChange} />)
+  describe.each(['ios', 'android'] as const)('on %s', (os) => {
+    const originalPlatform = Platform.OS
 
-    const firstInput = screen.getByLabelText('Saisis le code de vérification - caractère 1 sur 6')
-    await user.type(firstInput, '1')
+    beforeEach(() => {
+      Platform.OS = os
+    })
 
-    expect(onCodeChange).toHaveBeenCalledWith(['1', '', '', '', '', ''])
+    afterAll(() => {
+      Platform.OS = originalPlatform
+    })
+
+    describe('typing', () => {
+      it('should set the typed digit in the input', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.type(getInput(2), '7')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['', '7', '', '', '', ''])
+      })
+
+      it('should replace the digit of a filled input', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['1', '2', '3', '4', '5', '6'],
+        })
+
+        await user.type(getInput(1), '9')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['9', '2', '3', '4', '5', '6'])
+      })
+
+      it('should display a non-digit character in upper case with an error', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.type(getInput(1), 'a')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['A', '', '', '', '', ''])
+        expect(getInput(1)).toHaveDisplayValue('A')
+        expect(screen.getByText(INVALID_CHARACTER_MESSAGE)).toBeOnTheScreen()
+      })
+
+      it('should hide the non-digit error once the character is replaced by a digit', async () => {
+        renderOneTimePasswordInput()
+
+        await user.type(getInput(1), 'a')
+        await user.type(getInput(1), '1')
+
+        expect(screen.queryByText(INVALID_CHARACTER_MESSAGE)).not.toBeOnTheScreen()
+      })
+
+      it('should hide the non-digit error once the character is erased', async () => {
+        renderOneTimePasswordInput()
+
+        await user.type(getInput(1), 'a')
+        await user.type(getInput(1), '{Backspace}')
+
+        expect(screen.queryByText(INVALID_CHARACTER_MESSAGE)).not.toBeOnTheScreen()
+      })
+    })
+
+    describe('pasting', () => {
+      it.each`
+        case                                                  | position | pastedText
+        ${'from the first input wherever the code is pasted'} | ${4}     | ${'123456'}
+        ${'with only the digits fitting in the inputs'}       | ${1}     | ${'123456789'}
+        ${'without the spaces of the pasted code'}            | ${1}     | ${' 123 456 '}
+      `('should fill the inputs $case', async ({ position, pastedText }) => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.paste(getInput(position), pastedText)
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '4', '5', '6'])
+      })
+
+      it('should replace the whole code when pasting a shorter code', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['1', '2', '3', '4', '5', '6'],
+        })
+
+        await user.paste(getInput(5), '987')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['9', '8', '7', '', '', ''])
+      })
+
+      it('should display the non-digit characters of a pasted code in upper case with an error', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.paste(getInput(1), '12a456')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', 'A', '4', '5', '6'])
+        expect(screen.getByText(INVALID_CHARACTER_MESSAGE)).toBeOnTheScreen()
+      })
+    })
+
+    describe('erasing', () => {
+      it('should erase the character of a filled input only once', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['1', '2', '3', '4', '5', '6'],
+        })
+
+        await user.type(getInput(3), '{Backspace}')
+
+        expect(onCodeChange).toHaveBeenCalledTimes(1)
+        expect(onCodeChange).toHaveBeenCalledWith(['1', '2', '', '4', '5', '6'])
+      })
+
+      it('should erase the previous character when erasing an empty input', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['1', '2', '', '', '', ''],
+        })
+
+        await user.type(getInput(3), '{Backspace}')
+
+        expect(onCodeChange).toHaveBeenCalledTimes(1)
+        expect(onCodeChange).toHaveBeenCalledWith(['1', '', '', '', '', ''])
+      })
+
+      it('should erase the last character when erasing the first input while empty', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput({
+          initialCode: ['', '2', '3', '4', '5', '6'],
+        })
+
+        await user.type(getInput(1), '{Backspace}')
+
+        expect(onCodeChange).toHaveBeenLastCalledWith(['', '2', '3', '4', '5', ''])
+      })
+
+      it('should do nothing when erasing while all inputs are empty', async () => {
+        const { onCodeChange } = renderOneTimePasswordInput()
+
+        await user.type(getInput(3), '{Backspace}')
+
+        expect(onCodeChange).not.toHaveBeenCalled()
+      })
+    })
   })
 
-  it('should transform letters to uppercase', async () => {
-    const onCodeChange = jest.fn()
-    render(<OneTimePasswordInput {...defaultProps} onCodeChange={onCodeChange} />)
+  // On iOS, the focus moves to the next input after a delay: when typing fast, the next keys and the
+  // focus events of the previous inputs are received late. With maxLength, a key press is followed by
+  // a text change only when the input has room for it (empty input or selected character).
+  describe('on iOS with maxLength', () => {
+    const originalPlatform = Platform.OS
 
-    const firstInput = screen.getByLabelText('Saisis le code de vérification - caractère 1 sur 6')
-    await user.type(firstInput, 'a')
+    beforeEach(() => {
+      Platform.OS = 'ios'
+    })
 
-    expect(onCodeChange).toHaveBeenCalledWith(['A', '', '', '', '', ''])
+    afterAll(() => {
+      Platform.OS = originalPlatform
+    })
+
+    const pressKey = (position: number, key: string, text?: string) => {
+      fireEvent(getInput(position), 'keyPress', {
+        nativeEvent: { key },
+        preventDefault: () => undefined,
+      })
+      if (text !== undefined) fireEvent.changeText(getInput(position), text)
+    }
+    const focus = (position: number) => fireEvent(getInput(position), 'focus')
+
+    it('should limit each input to one character', () => {
+      renderOneTimePasswordInput()
+
+      expect(getInput(1).props.maxLength).toBe(1)
+    })
+
+    it('should enter the keys received by the previous input in the next inputs', () => {
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(1)
+      pressKey(1, '1', '1')
+      pressKey(1, '2')
+      pressKey(1, '3')
+
+      expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '', '', ''])
+      expect(getInput(1)).toHaveDisplayValue('1')
+    })
+
+    it('should not move the cursor back when the focus of a previous input is received late', () => {
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(1)
+      pressKey(1, '1', '1')
+      pressKey(1, '2')
+      focus(2)
+      pressKey(2, '3')
+
+      expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '', '', ''])
+    })
+
+    it('should enter the keys in the input focused by the user', () => {
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(1)
+      pressKey(1, '1', '1')
+      focus(5)
+      pressKey(5, '5', '5')
+
+      expect(onCodeChange).toHaveBeenLastCalledWith(['1', '', '', '', '5', ''])
+    })
+
+    it('should loop back to the first input', () => {
+      const { onCodeChange } = renderOneTimePasswordInput({
+        initialCode: ['1', '2', '3', '4', '5', ''],
+      })
+
+      focus(6)
+      pressKey(6, '6', '6')
+      pressKey(6, '7')
+
+      expect(onCodeChange).toHaveBeenLastCalledWith(['7', '2', '3', '4', '5', '6'])
+    })
+
+    it('should enter the character already in the input', () => {
+      const { onCodeChange } = renderOneTimePasswordInput({
+        initialCode: ['1', '1', '', '', '', ''],
+      })
+
+      focus(1)
+      pressKey(1, '1', '1')
+      pressKey(1, '1')
+      pressKey(1, '2')
+
+      expect(onCodeChange).toHaveBeenLastCalledWith(['1', '1', '2', '', '', ''])
+    })
+
+    it('should erase one character per backspace received by the previous input', () => {
+      const { onCodeChange } = renderOneTimePasswordInput({
+        initialCode: ['1', '2', '3', '4', '5', '6'],
+      })
+
+      focus(6)
+      pressKey(6, 'Backspace', '')
+      pressKey(6, 'Backspace')
+      pressKey(6, 'Backspace')
+
+      expect(onCodeChange).toHaveBeenCalledTimes(3)
+      expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '', '', ''])
+    })
+
+    it('should fill the inputs with the whole code inserted by the keyboard', () => {
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(4)
+      pressKey(4, '123456', '1')
+
+      expect(onCodeChange).toHaveBeenCalledTimes(1)
+      expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '4', '5', '6'])
+    })
+
+    it('should fill the inputs from the first one with the whole pasted code, read from the clipboard', async () => {
+      Clipboard.setString(' 123 456 ')
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(4)
+      fireEvent.changeText(getInput(4), '1')
+
+      await waitFor(() =>
+        expect(onCodeChange).toHaveBeenLastCalledWith(['1', '2', '3', '4', '5', '6'])
+      )
+    })
+
+    it('should paste in a filled input after a key press not followed by a text change', async () => {
+      Clipboard.setString('987654')
+      const { onCodeChange } = renderOneTimePasswordInput({
+        initialCode: ['1', '2', '3', '4', '5', '6'],
+      })
+
+      focus(1)
+      pressKey(1, '7')
+      focus(2)
+      focus(1)
+      fireEvent.changeText(getInput(1), '9')
+
+      await waitFor(() =>
+        expect(onCodeChange).toHaveBeenLastCalledWith(['9', '8', '7', '6', '5', '4'])
+      )
+    })
+
+    it('should paste the received text when it does not come from the clipboard', async () => {
+      Clipboard.setString('987654')
+      const { onCodeChange } = renderOneTimePasswordInput()
+
+      focus(1)
+      fireEvent.changeText(getInput(1), '1')
+
+      await waitFor(() => expect(onCodeChange).toHaveBeenLastCalledWith(['1', '', '', '', '', '']))
+    })
   })
 
-  it('should transform pasted letters to uppercase', async () => {
-    const onCodeChange = jest.fn()
-    render(<OneTimePasswordInput {...defaultProps} onCodeChange={onCodeChange} />)
+  describe('errors', () => {
+    it('should display the given error message', () => {
+      renderOneTimePasswordInput({ errorMessage: 'Le code renseigné est incorrect' })
 
-    const firstInput = screen.getByLabelText('Saisis le code de vérification - caractère 1 sur 6')
-    await user.paste(firstInput, 'aBc123')
+      expect(screen.getByText('Le code renseigné est incorrect')).toBeOnTheScreen()
+    })
 
-    expect(onCodeChange).toHaveBeenCalledWith(['A', 'B', 'C', '1', '2', '3'])
+    it('should display the non-digit error instead of the given error message', async () => {
+      renderOneTimePasswordInput({ errorMessage: 'Le code renseigné est incorrect' })
+
+      await user.type(getInput(1), 'a')
+
+      expect(screen.getByText(INVALID_CHARACTER_MESSAGE)).toBeOnTheScreen()
+      expect(screen.queryByText('Le code renseigné est incorrect')).not.toBeOnTheScreen()
+    })
   })
 
-  it('should only keep the expected number of characters when pasting', async () => {
-    const onCodeChange = jest.fn()
-    render(<OneTimePasswordInput {...defaultProps} onCodeChange={onCodeChange} />)
+  describe('required indicator', () => {
+    it('should display "Obligatoire" when explicitly requested', () => {
+      renderOneTimePasswordInput({ requiredIndicator: 'explicit' })
 
-    const firstInput = screen.getByLabelText('Saisis le code de vérification - caractère 1 sur 6')
-    await user.paste(firstInput, '123456789')
+      expect(screen.getByText('Obligatoire', { includeHiddenElements: true })).toBeOnTheScreen()
+    })
 
-    expect(onCodeChange).toHaveBeenCalledWith(['1', '2', '3', '4', '5', '6'])
-  })
+    it('should display the required symbol when requested', () => {
+      renderOneTimePasswordInput({ requiredIndicator: 'symbol' })
 
-  it('should update the character at the focused index', async () => {
-    const onCodeChange = jest.fn()
-    render(
-      <OneTimePasswordInput
-        {...defaultProps}
-        code={['1', '', '', '', '', '']}
-        onCodeChange={onCodeChange}
-      />
-    )
-
-    const secondInput = screen.getByLabelText('Saisis le code de vérification - caractère 2 sur 6')
-    await user.type(secondInput, '2')
-
-    expect(onCodeChange).toHaveBeenCalledWith(['1', '2', '', '', '', ''])
-  })
-
-  it('should display an error when the code contains invalid characters', () => {
-    render(<OneTimePasswordInput {...defaultProps} code={['1', 'A', '3', '4', '5', '6']} />)
-
-    expect(
-      screen.getByText('Le code ne doit contenir que des chiffres', { includeHiddenElements: true })
-    ).toBeOnTheScreen()
-  })
-
-  it('should display the custom error message', () => {
-    render(<OneTimePasswordInput {...defaultProps} errorMessage="Erreur customisée" />)
-
-    expect(screen.getByText('Erreur customisée', { includeHiddenElements: true })).toBeOnTheScreen()
-  })
-
-  it('should display the required indicator when explicitly requested', () => {
-    render(<OneTimePasswordInput {...defaultProps} requiredIndicator="explicit" />)
-
-    expect(screen.getByText('Obligatoire', { includeHiddenElements: true })).toBeOnTheScreen()
-  })
-
-  it('should display the required symbol when requested', () => {
-    render(<OneTimePasswordInput {...defaultProps} requiredIndicator="symbol" />)
-
-    expect(
-      screen.getByText('Saisis le code de vérification *', { includeHiddenElements: true })
-    ).toBeOnTheScreen()
-  })
-
-  it('should expose an accessible label for each input', () => {
-    render(<OneTimePasswordInput {...defaultProps} />)
-
-    expect(
-      screen.getByLabelText('Saisis le code de vérification - caractère 1 sur 6')
-    ).toBeOnTheScreen()
-
-    expect(
-      screen.getByLabelText('Saisis le code de vérification - caractère 6 sur 6')
-    ).toBeOnTheScreen()
+      expect(screen.getByText(`${LABEL} *`, { includeHiddenElements: true })).toBeOnTheScreen()
+    })
   })
 })

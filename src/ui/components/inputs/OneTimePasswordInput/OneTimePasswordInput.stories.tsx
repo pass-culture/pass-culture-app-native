@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react-vite'
-import React from 'react'
+import React, { ComponentProps, useState } from 'react'
 
 import { VariantsTemplate, type Variants, type VariantsStory } from 'ui/storybook/VariantsTemplate'
 
@@ -12,9 +12,21 @@ const meta: Meta<typeof OneTimePasswordInput> = {
 
 export default meta
 
+const StatefulOneTimePasswordInput = (props: ComponentProps<typeof OneTimePasswordInput>) => {
+  const [code, setCode] = useState(props.code)
+
+  const handleCodeChange = (nextCode: string[]) => {
+    setCode(nextCode)
+    props.onCodeChange(nextCode)
+  }
+
+  return <OneTimePasswordInput {...props} code={code} onCodeChange={handleCodeChange} />
+}
+
 const baseProps = {
   label: 'Saisis le code de vérification',
-  code: ['', '', '', '', '', ''],
+  code: [] as string[],
+  onCodeChange: () => undefined,
 }
 
 const variantConfig: Variants<typeof OneTimePasswordInput> = [
@@ -73,7 +85,7 @@ export const Template: VariantsStory<typeof OneTimePasswordInput> = {
   render: (props) => (
     <VariantsTemplate
       variants={variantConfig}
-      Component={OneTimePasswordInput}
+      Component={StatefulOneTimePasswordInput}
       defaultProps={{ ...props }}
     />
   ),
