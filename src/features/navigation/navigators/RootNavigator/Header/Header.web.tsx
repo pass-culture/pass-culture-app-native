@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React, { memo, MouseEvent, useId } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
@@ -6,6 +6,7 @@ import { useTabBarItemIndicators } from 'features/navigation/helpers/useTabBarIt
 import { homeNavigationConfig } from 'features/navigation/TabBar/helpers'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { useMediaQuery } from 'libs/react-responsive/useMediaQuery'
+import { useFooterId } from 'shared/AccessibilityFooter/accessibilityFooter.store'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { LogoPassCulture } from 'ui/svg/icons/LogoPassCulture'
 import { LogoFrenchRepublic } from 'ui/svg/LogoFrenchRepublic'
@@ -14,7 +15,7 @@ import { QuickAccess } from 'ui/web/link/QuickAccess'
 
 import { Nav } from './Nav'
 
-export const Header = memo(function Header({ navId }: { navId: string }) {
+export const Header = memo(function Header({ mainId }: { mainId: string }) {
   const { contentPage, breakpoints, appContentWidth, navTopHeight } = useTheme()
   const { badgeValues, showFavoritesChip } = useTabBarItemIndicators()
 
@@ -24,13 +25,29 @@ export const Header = memo(function Header({ navId }: { navId: string }) {
   const minWidth = breakpoint + marginHorizontal
   const isDesktopOffset = useMediaQuery({ minWidth })
 
+  const navId = useId()
+  const footerId = useFooterId()
+
+  const skipTo = (targetId: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    document.getElementById(targetId)?.focus()
+  }
+
   return (
     <HeaderContainer accessibilityRole={AccessibilityRole.BANNER}>
       <QuickAccess
-        href={`#${navId}`}
+        href={`#${mainId}`}
         title="Aller au contenu principal"
-        onClick={() => document.getElementById(navId)?.focus()}
+        onClick={skipTo(mainId)}
       />
+      <QuickAccess href={`#${navId}`} title="Aller au menu" onClick={skipTo(navId)} />
+      {footerId ? (
+        <QuickAccess
+          href={`#${footerId}`}
+          title="Aller au pied de page"
+          onClick={skipTo(footerId)}
+        />
+      ) : null}
       {isDesktopOffset ? (
         <LeftContainer>
           <LogoContainer

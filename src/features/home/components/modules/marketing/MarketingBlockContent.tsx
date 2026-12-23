@@ -1,5 +1,5 @@
 import React from 'react'
-import { PixelRatio } from 'react-native'
+import { PixelRatio, Platform } from 'react-native'
 import styled from 'styled-components/native'
 
 import { BlackGradient } from 'features/home/components/BlackGradient'
@@ -20,7 +20,7 @@ export const MarketingBlockContent = ({
   gradientHeight,
 }: MarketingBlockProps) => {
   return (
-    <InternalTouchableLink
+    <StyledTouchableLink
       navigateTo={navigateTo}
       onBeforeNavigate={onBeforeNavigate}
       accessibilityLabel={accessibilityLabel}
@@ -42,15 +42,23 @@ export const MarketingBlockContent = ({
         )}
         <AttachedOfferCardContainer>{AttachedCardComponent}</AttachedOfferCardContainer>
       </BackgroundImageContainer>
-    </InternalTouchableLink>
+    </StyledTouchableLink>
   )
 }
+
+// The block is full width and its parent clips overflow: the focus outline is drawn inside the link
+// and the block content is placed below it, so that the outline is not covered (web only)
+const StyledTouchableLink = styled(InternalTouchableLink)(({ theme }) => ({
+  outlineOffset: -theme.outline.width,
+  outlineColor: '-webkit-focus-ring-color',
+}))
 
 const BackgroundImageContainer = styled.View(({ theme }) => ({
   maxHeight: getSpacing(118.75),
   height: PixelRatio.roundToNearestPixel(theme.appContentWidth * RATIO_MARKETING_BLOCK),
   backgroundColor: theme.designSystem.color.background.subtle,
   overflow: 'hidden',
+  zIndex: Platform.OS === 'web' ? -1 : undefined,
 }))
 
 const ImageBackground = styled.ImageBackground({

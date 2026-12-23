@@ -1,21 +1,23 @@
 import colorAlpha from 'color-alpha'
 import React, { FunctionComponent, useState } from 'react'
-import { LayoutChangeEvent, View } from 'react-native'
+import { LayoutChangeEvent, Platform, View } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { AccessibleTitle } from 'features/home/components/AccessibleTitle'
+import { AttachedCardTouchableLink } from 'features/home/components/AttachedModuleCard/AttachedCardTouchableLink'
 import { AttachedThematicCard } from 'features/home/components/AttachedModuleCard/AttachedThematicCard'
 import { VideoMonoOfferTile } from 'features/home/components/modules/video/VideoMonoOfferTile'
 import { VideoMultiOfferPlaylist } from 'features/home/components/modules/video/VideoMultiOfferPlaylist'
+import { videoThumbnailFocusOutline } from 'features/home/components/modules/video/videoThumbnailFocusOutline'
 import { VideoModuleProps } from 'features/home/types'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { analytics } from 'libs/analytics/provider'
+import { useHandleFocus } from 'libs/hooks/useHandleFocus'
 import { accessibilityRoleInternalNavigation } from 'shared/accessibility/helpers/accessibilityRoleInternalNavigation'
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { ColorsType } from 'theme/types'
 import { SeeAllButton } from 'ui/components/SeeAllButton/SeeAllButton'
-import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { InternalNavigationProps } from 'ui/components/touchableLink/types'
 import { Play } from 'ui/svg/icons/Play'
 import { getSpacing, Typo } from 'ui/theme'
@@ -33,6 +35,7 @@ interface VideoModuleMobileProps extends VideoModuleProps {
 
 export const VideoModuleMobile: FunctionComponent<VideoModuleMobileProps> = (props) => {
   const { designSystem } = useTheme()
+  const thumbnailFocus = useHandleFocus()
 
   const numberOfLines = useMobileFontScaleToDisplay({ default: 1, at200PercentZoom: 3 })
   const [monoOfferCardHeight, setMonoOfferCardHeight] = useState<number>(0)
@@ -111,6 +114,9 @@ export const VideoModuleMobile: FunctionComponent<VideoModuleMobileProps> = (pro
       <View testID="mobile-video-module">
         <StyledTouchableHighlight
           onPress={props.onVideoPlaceholderPress}
+          onFocus={thumbnailFocus.onFocus}
+          onBlur={thumbnailFocus.onBlur}
+          isFocus={thumbnailFocus.isFocus}
           testID="video-thumbnail"
           accessibilityRole={AccessibilityRole.BUTTON}
           accessibilityLabel={`Ouvrir la page et lire la vidéo ${props.videoTitle}. Transcription disponible.`}>
@@ -134,7 +140,7 @@ export const VideoModuleMobile: FunctionComponent<VideoModuleMobileProps> = (pro
                 setMonoOfferCardHeight(height)
               }}>
               <VideoMonoOfferTileWrapper>
-                <InternalTouchableLink
+                <AttachedCardTouchableLink
                   navigateTo={{
                     screen: 'ThematicHome',
                     params: {
@@ -146,7 +152,7 @@ export const VideoModuleMobile: FunctionComponent<VideoModuleMobileProps> = (pro
                   accessibilityLabel={getComputedAccessibilityLabel(props.thematicHomeTitle)}
                   accessibilityRole={accessibilityRoleInternalNavigation()}>
                   <AttachedThematicCard title={props.thematicHomeTitle ?? ''} />
-                </InternalTouchableLink>
+                </AttachedCardTouchableLink>
               </VideoMonoOfferTileWrapper>
             </VideoOfferContainer>
           ) : (
@@ -186,13 +192,15 @@ const StyledTitleContainer = styled.View(({ theme }) => ({
 
 const StyledTouchableHighlight = styled.TouchableHighlight.attrs(({ theme }) => ({
   underlayColor: theme.designSystem.color.background.lockedInverted,
-}))(({ theme }) => ({
+}))<{ isFocus: boolean }>(({ theme, isFocus }) => ({
   borderRadius: theme.designSystem.size.borderRadius.m,
+  ...videoThumbnailFocusOutline(theme, isFocus, { inset: true }),
 }))
 
 const Thumbnail = styled.ImageBackground({
   height: THUMBNAIL_HEIGHT,
   width: '100%',
+  zIndex: Platform.OS === 'web' ? -1 : undefined,
 })
 
 const BlackView = styled.View(({ theme }) => ({

@@ -2,7 +2,6 @@ import React from 'react'
 import styled from 'styled-components/native'
 
 import { CategoryIdEnum } from 'api/gen'
-import { accessibilityRoleInternalNavigation } from 'shared/accessibility/helpers/accessibilityRoleInternalNavigation'
 import { OfferName } from 'ui/components/tiles/OfferName'
 import { Tag } from 'ui/designSystem/Tag/Tag'
 import { TagVariant } from 'ui/designSystem/Tag/types'
@@ -44,7 +43,6 @@ export const AttachedCardDisplay: React.FC<AttachedCardDisplayProps> = ({
     <React.Fragment>
       <Container
         accessible
-        accessibilityRole={accessibilityRoleInternalNavigation()}
         accessibilityLabel={accessibilityLabel}
         shouldFixHeight={shouldFixHeight}
         bottomBannerText={bottomBannerText}>

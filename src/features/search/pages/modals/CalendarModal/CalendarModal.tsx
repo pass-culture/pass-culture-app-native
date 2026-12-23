@@ -15,6 +15,7 @@ import { getCalendarFormData } from 'features/search/helpers/getCalendarFormData
 import { getMarkedDates } from 'features/search/helpers/getMarkedDates/getMarkedDates'
 import { getPastScrollRange } from 'features/search/helpers/getPastScrollRange/getPastScrollRange'
 import { getCalendarSchema } from 'features/search/helpers/schema/calendarSchema/getCalendarSchema'
+import { CalendarDaysFocusOutline } from 'features/search/pages/modals/CalendarModal/CalendarDaysFocusOutline'
 import { CalendarFilterId, CalendarModalFormData, SearchState } from 'features/search/types'
 import { capitalize } from 'libs/formatter/capitalize'
 import { DAYS, dayNamesShort } from 'shared/date/days'
@@ -274,53 +275,55 @@ export const CalendarModal: FunctionComponent<CalendarModalProps> = ({
           }
         />
       </View>
-      <StyledCalendarList
-        current={
-          searchState.beginningDatetime
-            ? format(new Date(searchState.beginningDatetime), 'yyyy-MM-dd')
-            : format(today, 'yyyy-MM-dd')
-        }
-        minDate={format(today, 'yyyy-MM-dd')}
-        maxDate={format(twoYearsLater, 'yyyy-MM-dd')}
-        futureScrollRange={12} // 1 year to have scrolling
-        pastScrollRange={
-          searchState.beginningDatetime
-            ? getPastScrollRange(new Date(searchState.beginningDatetime), today)
-            : 0
-        }
-        markingType="period" // to have visible period
-        onDayPress={onDayPress}
-        markedDates={markedDates}
-        testID="calendar"
-        firstDay={1}
-        customProps={{ marginTop: designSystem.size.spacing.l }}
-        calendarTheme={{
-          // UX decision: align with disabled background token for the muted state
-          textDisabledColor: designSystem.color.background.disabled,
-          calendarBackground: designSystem.color.background.default,
-          dayTextColor: designSystem.color.text.default,
-          todayTextColor: designSystem.color.text.default,
-          monthTextColor: designSystem.color.text.default,
-          textSectionTitleColor: designSystem.color.text.subtle,
-          backgroundColor: designSystem.color.background.default,
-          textDayFontFamily:
-            Platform.OS === 'ios'
-              ? designSystem.typography.bodyItalic.fontFamily
-              : designSystem.typography.body.fontFamily,
-          textMonthFontFamily:
-            Platform.OS === 'ios'
-              ? designSystem.typography.bodyItalic.fontFamily
-              : designSystem.typography.body.fontFamily,
-          textDayHeaderFontFamily:
-            Platform.OS === 'ios'
-              ? designSystem.typography.bodyItalic.fontFamily
-              : designSystem.typography.body.fontFamily,
-          textDayFontWeight: 500,
-          textMonthFontWeight: 500,
-          textDayHeaderFontWeight: 500,
-          todayButtonFontWeight: 600,
-        }}
-      />
+      <CalendarDaysFocusOutline>
+        <StyledCalendarList
+          current={
+            searchState.beginningDatetime
+              ? format(new Date(searchState.beginningDatetime), 'yyyy-MM-dd')
+              : format(today, 'yyyy-MM-dd')
+          }
+          minDate={format(today, 'yyyy-MM-dd')}
+          maxDate={format(twoYearsLater, 'yyyy-MM-dd')}
+          futureScrollRange={12} // 1 year to have scrolling
+          pastScrollRange={
+            searchState.beginningDatetime
+              ? getPastScrollRange(new Date(searchState.beginningDatetime), today)
+              : 0
+          }
+          markingType="period" // to have visible period
+          onDayPress={onDayPress}
+          markedDates={markedDates}
+          testID="calendar"
+          firstDay={1}
+          customProps={{ marginTop: designSystem.size.spacing.l }}
+          calendarTheme={{
+            // UX decision: align with disabled background token for the muted state
+            textDisabledColor: designSystem.color.background.disabled,
+            calendarBackground: designSystem.color.background.default,
+            dayTextColor: designSystem.color.text.default,
+            todayTextColor: designSystem.color.text.default,
+            monthTextColor: designSystem.color.text.default,
+            textSectionTitleColor: designSystem.color.text.subtle,
+            backgroundColor: designSystem.color.background.default,
+            textDayFontFamily:
+              Platform.OS === 'ios'
+                ? designSystem.typography.bodyItalic.fontFamily
+                : designSystem.typography.body.fontFamily,
+            textMonthFontFamily:
+              Platform.OS === 'ios'
+                ? designSystem.typography.bodyItalic.fontFamily
+                : designSystem.typography.body.fontFamily,
+            textDayHeaderFontFamily:
+              Platform.OS === 'ios'
+                ? designSystem.typography.bodyItalic.fontFamily
+                : designSystem.typography.body.fontFamily,
+            textDayFontWeight: 500,
+            textMonthFontWeight: 500,
+            textDayHeaderFontWeight: 500,
+            todayButtonFontWeight: 600,
+          }}
+        />
+      </CalendarDaysFocusOutline>
     </AppModal>
   )
 }

@@ -5,17 +5,19 @@ import { ImageBackground, View } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { AccessibleTitle } from 'features/home/components/AccessibleTitle'
+import { AttachedCardTouchableLink } from 'features/home/components/AttachedModuleCard/AttachedCardTouchableLink'
 import { AttachedThematicCard } from 'features/home/components/AttachedModuleCard/AttachedThematicCard'
 import { VideoMonoOfferTile } from 'features/home/components/modules/video/VideoMonoOfferTile'
+import { videoThumbnailFocusOutline } from 'features/home/components/modules/video/videoThumbnailFocusOutline'
 import { VideoModuleProps } from 'features/home/types'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
+import { useHandleFocus } from 'libs/hooks/useHandleFocus'
 import { accessibilityRoleInternalNavigation } from 'shared/accessibility/helpers/accessibilityRoleInternalNavigation'
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
 import { Offer } from 'shared/offer/types'
 import { ColorsType } from 'theme/types'
 import { Separator } from 'ui/components/Separator'
 import { HorizontalOfferTile } from 'ui/components/tiles/HorizontalOfferTile'
-import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { Play } from 'ui/svg/icons/Play'
 import { getSpacing, Typo } from 'ui/theme'
 import { videoModuleColorsMapping } from 'ui/theme/videoModuleColorsMapping'
@@ -28,6 +30,7 @@ const COLOR_CATEGORY_BACKGROUND_WIDTH = getSpacing(160)
 
 export const VideoModuleDesktop: FunctionComponent<VideoModuleProps> = (props) => {
   const { designSystem } = useTheme()
+  const thumbnailFocus = useHandleFocus()
   const hasOnlyTwoOffers = props.offers.length === 2
   const nbOfSeparators = hasOnlyTwoOffers ? 1 : 2
 
@@ -84,6 +87,9 @@ export const VideoModuleDesktop: FunctionComponent<VideoModuleProps> = (props) =
           hasThematicHomeEntry={hasThematicHomeEntry}>
           <StyledTouchableHighlight
             onPress={props.onVideoPlaceholderPress}
+            onFocus={thumbnailFocus.onFocus}
+            onBlur={thumbnailFocus.onBlur}
+            isFocus={thumbnailFocus.isFocus}
             testID="video-thumbnail"
             accessibilityRole={AccessibilityRole.BUTTON}
             accessibilityLabel={`Ouvrir la page et lire la vidéo ${props.videoTitle}. Transcription disponible.`}>
@@ -102,7 +108,7 @@ export const VideoModuleDesktop: FunctionComponent<VideoModuleProps> = (props) =
           {hasThematicHomeEntry ? (
             <StyledView>
               <VideoMonoOfferTileWrapper>
-                <InternalTouchableLink
+                <AttachedCardTouchableLink
                   navigateTo={{
                     screen: 'ThematicHome',
                     params: {
@@ -114,7 +120,7 @@ export const VideoModuleDesktop: FunctionComponent<VideoModuleProps> = (props) =
                   accessibilityLabel={getComputedAccessibilityLabel(props.thematicHomeTitle)}
                   accessibilityRole={accessibilityRoleInternalNavigation()}>
                   <AttachedThematicCard title={props.thematicHomeTitle ?? ''} />
-                </InternalTouchableLink>
+                </AttachedCardTouchableLink>
               </VideoMonoOfferTileWrapper>
             </StyledView>
           ) : (
@@ -207,10 +213,11 @@ const VideoTitle = styled(Typo.Title4)(({ theme }) => ({
 
 const StyledTouchableHighlight = styled.TouchableHighlight.attrs(({ theme }) => ({
   underlayColor: theme.designSystem.color.background.lockedInverted,
-}))({
+}))<{ isFocus: boolean }>(({ theme, isFocus }) => ({
   height: THUMBNAIL_HEIGHT,
   width: THUMBNAIL_WIDTH,
-})
+  ...videoThumbnailFocusOutline(theme, isFocus),
+}))
 
 const StyledTitleContainer = styled.View(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xs,

@@ -2,6 +2,7 @@ import { useRoute } from '@react-navigation/native'
 import React, { FunctionComponent } from 'react'
 import styled from 'styled-components/native'
 
+import { AttachedCardTouchableLink } from 'features/home/components/AttachedModuleCard/AttachedCardTouchableLink'
 import { AttachedThematicCard } from 'features/home/components/AttachedModuleCard/AttachedThematicCard'
 import { VideoMonoOfferTile } from 'features/home/components/modules/video/VideoMonoOfferTile'
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
@@ -10,7 +11,6 @@ import { formatToFrenchDate } from 'libs/parsers/formatDates'
 import { accessibilityRoleInternalNavigation } from 'shared/accessibility/helpers/accessibilityRoleInternalNavigation'
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
 import { Offer } from 'shared/offer/types'
-import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { Tag } from 'ui/designSystem/Tag/Tag'
 import { TagVariant } from 'ui/designSystem/Tag/types'
 import { Typo } from 'ui/theme'
@@ -78,7 +78,7 @@ export const VideoModuleHeader: FunctionComponent<Props> = ({
 
       {hasThematicHomeEntry ? (
         <VideoMonoOfferTileContainer>
-          <InternalTouchableLink
+          <AttachedCardTouchableLink
             navigateTo={{
               screen: 'ThematicHome',
               params: {
@@ -90,7 +90,7 @@ export const VideoModuleHeader: FunctionComponent<Props> = ({
             accessibilityLabel={getComputedAccessibilityLabel(thematicHomeTitle)}
             accessibilityRole={accessibilityRoleInternalNavigation()}>
             <AttachedThematicCard title={thematicHomeTitle ?? ''} />
-          </InternalTouchableLink>
+          </AttachedCardTouchableLink>
         </VideoMonoOfferTileContainer>
       ) : null}
     </React.Fragment>
