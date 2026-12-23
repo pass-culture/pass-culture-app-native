@@ -118,6 +118,35 @@ describe('OnboardingSubscription', () => {
     })
   })
 
+  it('should not send unknown stored themes when user presses "Suivre la sélection"', async () => {
+    mockServer.patchApi('/v1/profile', {})
+    mockAuthContextWithUser(
+      {
+        ...beneficiaryUser,
+        subscriptions: {
+          marketingEmail: true,
+          marketingPush: true,
+          subscribedThemes: [SubscriptionTheme.CINEMA, 'unknown_theme'],
+        },
+      },
+      { persist: true }
+    )
+
+    render(reactQueryProviderHOC(<OnboardingSubscription />))
+
+    await user.press(screen.getByText('Activités créatives'))
+    await user.press(screen.getByText('Suivre la sélection'))
+
+    expect(patchProfileSpy).toHaveBeenCalledWith({
+      subscriptions: {
+        marketingEmail: true,
+        marketingPush: true,
+        subscribedThemes: [SubscriptionTheme.CINEMA, SubscriptionTheme.ACTIVITES],
+      },
+      origin: 'OnboardingSubscription',
+    })
+  })
+
   it('should navigate to home on subscription success', async () => {
     mockServer.patchApi('/v1/profile', {})
 
