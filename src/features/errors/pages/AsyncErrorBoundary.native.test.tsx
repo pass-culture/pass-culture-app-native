@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
 
 import { ApiError } from 'api/ApiError'
+import { HttpError } from 'api/HttpError'
 import { AsyncErrorBoundary } from 'features/errors/pages/AsyncErrorBoundary'
 import { MaintenanceErrorPage } from 'features/maintenance/pages/MaintenanceErrorPage'
 import { useMaintenanceQuery } from 'features/maintenance/queries/useMaintenanceQuery'
@@ -130,6 +131,17 @@ describe('AsyncErrorBoundary component', () => {
       expect(eventMonitoring.captureException).not.toHaveBeenCalledWith(error)
     }
   )
+
+  it('should not capture exception when error is HttpError', () => {
+    render(
+      <AsyncErrorBoundary
+        error={new HttpError('Network request failed')}
+        resetErrorBoundary={jest.fn()}
+      />
+    )
+
+    expect(eventMonitoring.captureException).not.toHaveBeenCalled()
+  })
 
   describe('When shouldLogInfo remote config is true', () => {
     beforeAll(() => {

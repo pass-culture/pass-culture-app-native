@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { api } from 'api/api'
 import { ApiError } from 'api/ApiError'
-import { isAPIExceptionNotCaptured } from 'api/apiHelpers'
+import { shouldIgnoreApiError } from 'api/apiHelpers'
 import { PlaylistRequestBody, PlaylistRequestQuery } from 'api/gen'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { eventMonitoring } from 'libs/monitoring/services'
@@ -34,11 +34,7 @@ export const useHomeRecommendedIdsQuery = (parameters: Parameters) => {
           latitude ?? undefined
         )
       } catch (err) {
-        const shouldApiErrorNotCaptured =
-          Boolean(err instanceof ApiError && isAPIExceptionNotCaptured(err.statusCode)) ||
-          Boolean(err instanceof Error && err.message === 'Network request failed')
-
-        if (!shouldApiErrorNotCaptured) {
+        if (!shouldIgnoreApiError(err)) {
           logError(err, parameters)
         }
 

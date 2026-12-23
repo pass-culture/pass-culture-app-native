@@ -13,13 +13,9 @@ import { getErrorMessage } from 'shared/getErrorMessage/getErrorMessage'
 
 import { ApiError } from './ApiError'
 import { DefaultApi } from './gen'
+import { HttpError } from './HttpError'
 import { refreshAccessToken } from './refreshAccessToken'
-import {
-  FAILED_TO_GET_REFRESH_TOKEN_ERROR,
-  LIMITED_CONNECTIVITY_WHILE_REFRESHING_ACCESS_TOKEN,
-  REFRESH_TOKEN_IS_EXPIRED_ERROR,
-  UNKNOWN_ERROR_WHILE_REFRESHING_ACCESS_TOKEN,
-} from './types'
+import { UNKNOWN_ERROR_WHILE_REFRESHING_ACCESS_TOKEN } from './types'
 
 function navigateToLoginMethods(params?: Record<string, unknown>) {
   navigateFromRef('LoginMethods', params)
@@ -45,74 +41,77 @@ const NeedsAuthenticationStatus = {
 export const createNeedsAuthenticationResponse = (url: string) =>
   new Response(url, NeedsAuthenticationStatus)
 
+const withAppHeaders = async (options: RequestInit): Promise<RequestInit> => ({
+  ...options,
+  headers: {
+    ...options.headers,
+    'app-version': getAppVersion(),
+    ...(env.COMMIT_HASH ? { 'commit-hash': env.COMMIT_HASH } : {}),
+    'device-id': await getDeviceId(),
+    platform: Platform.OS,
+    'request-id': uuidv4(),
+  },
+})
+
+const isAccessTokenToRefresh = (options: RequestInit): boolean => {
+  const authorizationHeader: string = options.headers?.['Authorization'] || ''
+  const accessTokenStatus = getTokenStatus(authorizationHeader.replace('Bearer ', ''))
+  return accessTokenStatus === 'expired' || accessTokenStatus === 'unknown'
+}
+
 /**
- * For each http calls to the api, retrieves the access token and fetchs.
- * Ignores native/v1/refresh_access_token.
- *
- * First decodes the local access token:
- * on success: continue to the call
- * on error (401): try to refresh the access token
- * on error (other): propagates error
+ * Returns undefined when the access token cannot be refreshed: the user has to log in again.
+ */
+const getRefreshedAccessToken = async (
+  url: string,
+  api: DefaultApi
+): Promise<string | undefined> => {
+  try {
+    const { result: newAccessToken, error } = await refreshAccessToken(api)
+    if (error === UNKNOWN_ERROR_WHILE_REFRESHING_ACCESS_TOKEN) throw new Error(error)
+    return newAccessToken
+  } catch (error) {
+    const errorMessage = getErrorMessage(error)
+    eventMonitoring.captureException(new Error(`safeFetch ${errorMessage}`, { cause: error }), {
+      extra: { url, error },
+    })
+    return undefined
+  }
+}
+
+const fetchOrThrowHttpError = async (url: string, options: RequestInit): Promise<Response> => {
+  try {
+    return await fetch(url, options)
+  } catch (error) {
+    // fetch rejects with a TypeError when the request does not reach the server (network error)
+    if (error instanceof TypeError) throw new HttpError(error.message, { cause: error })
+    throw error
+  }
+}
+
+/**
+ * Calls the API with the app headers.
+ * For an authenticated call, refreshes the access token first when it is expired or unknown.
+ * Throws an HttpError on network error.
  */
 export const safeFetch = async (
   url: string,
   options: RequestInit,
   api: DefaultApi
 ): Promise<Response> => {
-  let runtimeOptions: RequestInit = {
-    ...options,
-    headers: {
-      ...options.headers,
-      'app-version': getAppVersion(),
-      ...(env.COMMIT_HASH ? { 'commit-hash': env.COMMIT_HASH } : {}),
-      'device-id': await getDeviceId(),
-      platform: Platform.OS,
-      'request-id': uuidv4(),
-    },
+  const runtimeOptions = await withAppHeaders(options)
+
+  if (options.credentials === 'omit' || !isAccessTokenToRefresh(options)) {
+    return fetchOrThrowHttpError(url, runtimeOptions)
   }
 
-  if (options.credentials === 'omit') {
-    return fetch(url, runtimeOptions)
-  }
+  const newAccessToken = await getRefreshedAccessToken(url, api)
+  if (!newAccessToken) return createNeedsAuthenticationResponse(url)
 
-  const authorizationHeader: string = options.headers?.['Authorization'] || ''
-  const token = authorizationHeader.replace('Bearer ', '')
-  const accessTokenStatus = getTokenStatus(token)
-
-  // If the token is expired or unknown, we refresh it before calling the backend
-  if (accessTokenStatus === 'expired' || accessTokenStatus === 'unknown') {
-    try {
-      const { result: newAccessToken, error } = await refreshAccessToken(api)
-
-      switch (error) {
-        case REFRESH_TOKEN_IS_EXPIRED_ERROR:
-        case FAILED_TO_GET_REFRESH_TOKEN_ERROR:
-        case LIMITED_CONNECTIVITY_WHILE_REFRESHING_ACCESS_TOKEN:
-          return createNeedsAuthenticationResponse(url)
-        case UNKNOWN_ERROR_WHILE_REFRESHING_ACCESS_TOKEN:
-          throw new Error(UNKNOWN_ERROR_WHILE_REFRESHING_ACCESS_TOKEN)
-        case undefined: // When no error
-          runtimeOptions = {
-            ...runtimeOptions,
-            headers: {
-              ...runtimeOptions.headers,
-              Authorization: `Bearer ${newAccessToken}`,
-            },
-          }
-      }
-    } catch (error) {
-      const errorMessage = getErrorMessage(error)
-      // Here we are supposed to be logged-in (calling an authenticated endpoint)
-      // But the access token is expired and cannot be refreshed.
-      // In this case, we cleared the access token and we need to login again
-      eventMonitoring.captureException(new Error(`safeFetch ${errorMessage}`, { cause: error }), {
-        extra: { url, error },
-      })
-      return createNeedsAuthenticationResponse(url)
-    }
-  }
-
-  return fetch(url, runtimeOptions)
+  return fetchOrThrowHttpError(url, {
+    ...runtimeOptions,
+    headers: { ...runtimeOptions.headers, Authorization: `Bearer ${newAccessToken}` },
+  })
 }
 
 const extractResponseBody = async (response: Response): Promise<string> => {
@@ -200,4 +199,11 @@ const notCapturedStatusCodes = new Set([500, 502, 503, 504])
 
 export function isAPIExceptionNotCaptured(statusCode: number) {
   return notCapturedStatusCodes.has(statusCode)
+}
+
+export function shouldIgnoreApiError(error: unknown) {
+  return (
+    error instanceof HttpError ||
+    (error instanceof ApiError && isAPIExceptionNotCaptured(error.statusCode))
+  )
 }

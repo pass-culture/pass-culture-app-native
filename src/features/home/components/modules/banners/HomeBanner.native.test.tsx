@@ -1,6 +1,8 @@
 import React from 'react'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import { navigate } from '__mocks__/@react-navigation/native'
+import { ApiError } from 'api/ApiError'
 import {
   BannerName,
   BannerResponse,
@@ -9,8 +11,10 @@ import {
   SubscriptionStatus,
   SubscriptionStepperResponseV3,
 } from 'api/gen'
+import { HttpError } from 'api/HttpError'
 import { UserEligibilityType } from 'features/auth/helpers/getEligibilityType'
 import { UserStatusType } from 'features/auth/helpers/getStatusType'
+import { AsyncErrorBoundaryWithoutNavigation } from 'features/errors/pages/AsyncErrorBoundaryWithoutNavigation'
 import { HomeBanner } from 'features/home/components/modules/banners/HomeBanner'
 import { subscriptionStepperFixture } from 'features/identityCheck/fixtures/subscriptionStepperFixture'
 import { beneficiaryUser, eligibleUser, underageBeneficiaryUser } from 'fixtures/user'
@@ -19,10 +23,11 @@ import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { GeolocPermissionState } from 'libs/location/location'
 import { defaultLocationState, locationActions, useLocation } from 'libs/location/location.store'
 import { eventMonitoring } from 'libs/monitoring/services'
+import { QueryKeys } from 'libs/queryKeys'
 import { useGetDepositAmountsByAge } from 'shared/user/useGetDepositAmountsByAge'
 import { mockAuthContextWithUser } from 'tests/AuthContextUtils'
 import { mockServer } from 'tests/mswServer'
-import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
+import { queryCache, reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent, waitFor } from 'tests/utils'
 
 jest.mock('libs/network/NetInfoWrapper')
@@ -275,19 +280,69 @@ describe('<HomeBanner/>', () => {
       expect(screen.getByTestId('BirthdayCake')).toBeOnTheScreen()
     })
 
-    it('should notify errors when query fails', async () => {
+    it('should report a bad request from the banner API', async () => {
       mockSubscriptionStepper()
       mockServer.getApi<BannerResponse>('/v1/banner', {
         responseOptions: {
-          statusCode: 'network-error',
+          statusCode: 400,
+          data: {},
         },
       })
 
       renderHomeBanner({})
 
       await waitFor(() =>
-        expect(eventMonitoring.captureException).toHaveBeenCalledWith(expect.any(TypeError))
+        expect(eventMonitoring.captureException).toHaveBeenCalledWith(expect.any(ApiError))
       )
+    })
+
+    it('should not report a network failure when the banner handles the error', async () => {
+      mockSubscriptionStepper()
+      mockServer.getApi<BannerResponse>('/v1/banner', {
+        responseOptions: { statusCode: 'network-error' },
+      })
+
+      renderHomeBanner({})
+
+      await waitFor(() =>
+        expect(
+          queryCache.find({ queryKey: [QueryKeys.HOME_BANNER], exact: false })?.state.error
+        ).toBeInstanceOf(HttpError)
+      )
+
+      // React Query schedules the notification to the banner after updating its cache.
+      await act(async () => {
+        await jest.runOnlyPendingTimersAsync()
+      })
+
+      expect(eventMonitoring.captureException).not.toHaveBeenCalled()
+    })
+
+    it('should show the error page without reporting a network failure when the query throws', async () => {
+      mockSubscriptionStepper()
+      mockServer.getApi<BannerResponse>('/v1/banner', {
+        responseOptions: { statusCode: 'network-error' },
+      })
+      const consoleError = jest.spyOn(console, 'error').mockImplementationOnce(() => undefined)
+
+      try {
+        render(
+          <ErrorBoundary FallbackComponent={AsyncErrorBoundaryWithoutNavigation}>
+            <HomeBanner isLoggedIn />
+          </ErrorBoundary>,
+          {
+            wrapper: ({ children }) =>
+              reactQueryProviderHOC(children, (client) =>
+                client.setQueryDefaults([QueryKeys.HOME_BANNER], { throwOnError: true })
+              ),
+          }
+        )
+
+        expect(await screen.findByText('Réessayer')).toBeOnTheScreen()
+        expect(eventMonitoring.captureException).not.toHaveBeenCalled()
+      } finally {
+        consoleError.mockRestore()
+      }
     })
 
     it('should show bonification banner if user is eligible', async () => {

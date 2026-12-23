@@ -18,6 +18,7 @@ import {
   safeFetch,
 } from './apiHelpers'
 import { Configuration, DefaultApi, RefreshResponseV2 } from './gen'
+import { HttpError } from './HttpError'
 import { removeRefreshedAccessToken } from './refreshAccessToken'
 
 jest.spyOn(PackageJson, 'getAppVersion').mockReturnValue('1.10.5')
@@ -286,6 +287,37 @@ describe('[api] helpers', () => {
       expect(eventMonitoring.captureException).toHaveBeenCalledWith(new Error('safeFetch Error'), {
         extra: { url: '/native/v1/me', error },
       })
+    })
+
+    it('should throw an HttpError when fetch fails because of the network', async () => {
+      mockGetTokenStatus.mockReturnValueOnce('valid')
+      const networkError = new TypeError('Network request failed')
+      mockFetch.mockRejectedValueOnce(networkError)
+
+      const response = safeFetch(apiUrl, optionsWithAccessToken, api)
+
+      await expect(response).rejects.toThrow(HttpError)
+      await expect(response).rejects.toMatchObject({
+        message: 'Network request failed',
+        cause: networkError,
+      })
+    })
+
+    it('should throw an HttpError when fetch fails because of the network on a not authenticated route', async () => {
+      mockFetch.mockRejectedValueOnce(new TypeError('Network request failed'))
+
+      await expect(safeFetch(apiUrl, optionsForNotAuthenticatedRoute, api)).rejects.toThrow(
+        HttpError
+      )
+    })
+
+    it('should throw the original error when fetch fails for another reason', async () => {
+      mockGetTokenStatus.mockReturnValueOnce('valid')
+      const abortError = new Error('Aborted')
+      abortError.name = 'AbortError'
+      mockFetch.mockRejectedValueOnce(abortError)
+
+      await expect(safeFetch(apiUrl, optionsWithAccessToken, api)).rejects.toBe(abortError)
     })
 
     it('retries to regenerate the access token when the access token is expired and the first try to regenerate fails', async () => {

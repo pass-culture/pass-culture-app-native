@@ -5,7 +5,6 @@ import { useForm, useWatch } from 'react-hook-form'
 import { Keyboard } from 'react-native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
-import { IdentityCheckError } from 'features/identityCheck/pages/profile/errors'
 import { addressActions, useAddress } from 'features/identityCheck/pages/profile/store/addressStore'
 import { cityActions, useCity } from 'features/identityCheck/pages/profile/store/cityStore'
 import { PersonalDataTypes } from 'features/navigation/navigators/ProfileStackNavigator/enums'
@@ -13,7 +12,6 @@ import { getProfileHookConfig } from 'features/navigation/navigators/ProfileStac
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { getSubscriptionPropConfig } from 'features/navigation/navigators/SubscriptionStackNavigator/getSubscriptionPropConfig'
 import { analytics } from 'libs/analytics/provider'
-import { eventMonitoring } from 'libs/monitoring/services'
 import { useAddressesQuery } from 'libs/place/queries/useAddressesQuery'
 import { usePatchProfileMutation } from 'queries/profile/usePatchProfileMutation'
 import { useIdCheckAddressAutocompletion } from 'queries/settings/useSettings'
@@ -23,7 +21,6 @@ import { useEnterKeyAction } from 'ui/hooks/useEnterKeyAction'
 
 const snackbarMessage =
   'Nous avons eu un problème pour trouver l’adresse associée à ton code postal. Réessaie plus tard.'
-const exception = 'Failed to fetch data from API: https://data.geopf.fr/geocodage/search'
 
 type AddressForm = {
   address: string
@@ -88,7 +85,6 @@ export const useSubmitChangeAddress = () => {
   useEffect(() => {
     if (isError) {
       showErrorSnackBar(snackbarMessage)
-      eventMonitoring.captureException(new IdentityCheckError(exception))
     }
   }, [isError])
 
