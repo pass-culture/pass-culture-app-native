@@ -27,10 +27,10 @@ import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { env } from 'libs/environment/env'
 import { storage } from 'libs/storage'
 import { getErrorMessage } from 'shared/getErrorMessage/getErrorMessage'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { SearchInput } from 'ui/designSystem/SearchInput/SearchInput'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { TextInput } from 'ui/designSystem/TextInput/TextInput'
 import { Typo } from 'ui/theme'
 
@@ -203,7 +203,7 @@ const ConversationalSearch = (): React.JSX.Element => {
 
         {exchanges.map((exchange, index) => (
           <React.Fragment key={exchange.id}>
-            {index > 0 ? <Separator.Horizontal /> : null}
+            {index > 0 ? <Separator /> : null}
             <ConversationalSearchExchange exchange={exchange} />
           </React.Fragment>
         ))}

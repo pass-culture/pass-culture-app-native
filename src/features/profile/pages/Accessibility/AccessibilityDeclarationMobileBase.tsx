@@ -9,11 +9,11 @@ import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { Blockquote } from 'ui/components/accessibility/Blockquote'
 import { BulletListItem } from 'ui/components/BulletListItem'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { VerticalUl } from 'ui/components/Ul'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Link } from 'ui/designSystem/Link/Link'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { Spacer, Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -71,7 +71,7 @@ export function AccessibilityDeclarationMobileBase({
               &nbsp;version&nbsp;{appVersion} du pass Culture.
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>État de conformité</TitleText>
             <Typo.Body>
@@ -82,7 +82,7 @@ export function AccessibilityDeclarationMobileBase({
               «&nbsp;Résultats des tests&nbsp;».
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Résultats des tests</TitleText>
             <Typo.Body>
@@ -96,7 +96,7 @@ export function AccessibilityDeclarationMobileBase({
               norme européenne EN 301 549 v.3.2.1.
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Contenus inaccessibles</TitleText>
             <Typo.Body>
@@ -142,11 +142,11 @@ export function AccessibilityDeclarationMobileBase({
               />
             </VerticalUl>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <AccessibilityFeatures />
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Établissement de cette déclaration d’accessibilité</TitleText>
             <Typo.BodyItalic>
@@ -193,7 +193,7 @@ export function AccessibilityDeclarationMobileBase({
               version {osVersion}
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <SubtitleText>
               Pages du site ayant fait l’objet de la vérification de conformité
@@ -293,7 +293,7 @@ export function AccessibilityDeclarationMobileBase({
               />
             </VerticalUl>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Retour d’information et contact</TitleText>
             <Typo.Body>
@@ -329,7 +329,7 @@ export function AccessibilityDeclarationMobileBase({
               />
             </Typo.Body>
 
-            <Separator.Horizontal />
+            <Separator />
 
             <TitleText>Voie de recours</TitleText>
             <Typo.Body>

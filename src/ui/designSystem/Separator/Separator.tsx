@@ -6,6 +6,7 @@
 import React, { FunctionComponent } from 'react'
 import styled from 'styled-components/native'
 
+import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { hiddenFromScreenReader } from 'shared/accessibility/helpers/hiddenFromScreenReader'
 import { Button } from 'ui/designSystem/Button/Button'
 import { Typo } from 'ui/theme'
@@ -20,11 +21,13 @@ export const Separator: FunctionComponent<SeparatorProps> = ({
   testID,
 }) => {
   if (text === undefined && button === undefined) {
-    return <FullLine weight={weight} role="separator" testID={testID} />
+    return (
+      <FullLine weight={weight} accessibilityRole={AccessibilityRole.SEPARATOR} testID={testID} />
+    )
   }
 
   return (
-    <Container role="presentation" testID={testID}>
+    <Container accessibilityRole={AccessibilityRole.PRESENTATION} testID={testID}>
       <Segment weight={weight} testID="separator-segment" {...hiddenFromScreenReader()} />
       {text === undefined ? null : <Label {...setTextSemantic('span')}>{text}</Label>}
       {button ? <Button {...button} /> : null}

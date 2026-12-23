@@ -542,13 +542,22 @@ exports[`<PriceModal/> should render modal correctly after animation and with en
               <View
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
-                    "height": 1,
                     "marginVertical": 24,
-                    "width": "100%",
                   }
                 }
-              />
+              >
+                <View
+                  accessibilityRole="none"
+                  style={
+                    {
+                      "backgroundColor": "#90949d",
+                      "height": 1,
+                      "width": "100%",
+                    }
+                  }
+                  weight="thin"
+                />
+              </View>
               <View
                 inverseLayout={false}
                 style={
@@ -708,13 +717,22 @@ exports[`<PriceModal/> should render modal correctly after animation and with en
               <View
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
-                    "height": 1,
                     "marginVertical": 24,
-                    "width": "100%",
                   }
                 }
-              />
+              >
+                <View
+                  accessibilityRole="none"
+                  style={
+                    {
+                      "backgroundColor": "#90949d",
+                      "height": 1,
+                      "width": "100%",
+                    }
+                  }
+                  weight="thin"
+                />
+              </View>
               <View
                 style={
                   {

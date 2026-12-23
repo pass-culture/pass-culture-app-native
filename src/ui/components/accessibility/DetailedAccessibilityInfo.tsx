@@ -7,9 +7,9 @@ import { analytics } from 'libs/analytics/provider'
 import { getDetailedAccessibilityInfo } from 'shared/accessibility/helpers/getDetailedAccessibilityInfo'
 import { AccessibilityFrame } from 'ui/components/accessibility/AccessibilityFrame'
 import { Accordion } from 'ui/components/Accordion'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Banner } from 'ui/designSystem/Banner/Banner'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 type Props = {
@@ -56,9 +56,7 @@ export const DetailedAccessibilityInfo: FC<Props> = ({ url, accessibilities, acc
                 ))}
               </ViewGap>
             </StyledAccordionItem>
-            {index === details.length - 1 ? null : (
-              <Separator.Horizontal testID="horizontal-separator" />
-            )}
+            {index === details.length - 1 ? null : <Separator testID="horizontal-separator" />}
           </React.Fragment>
         ))}
       </FlexContainer>

@@ -10,8 +10,8 @@ import { clearRefreshToken } from 'libs/keychain/keychain'
 import { BatchUser } from 'libs/react-native-batch'
 import { storage } from 'libs/storage'
 import { getErrorMessage } from 'shared/getErrorMessage/getErrorMessage'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { Typo } from 'ui/theme'
 
@@ -107,7 +107,7 @@ export const CheatcodesScreenDebugInformations: FunctionComponent = function () 
           <Typo.Body>User email: {userEmail ?? 'unknown'}</Typo.Body>
           <Typo.Body>Batch installation ID: {batchInstallationId}</Typo.Body>
           <Typo.Body>User ID: {userId}</Typo.Body>
-          <Separator.Horizontal />
+          <Separator />
           <Typo.Title4>HOT UPDATER</Typo.Title4>
           <Typo.Body>Bundle ID: {bundleId ?? 'unknown'}</Typo.Body>
           <Typo.Body>Channel: {HotUpdater.getChannel()}</Typo.Body>

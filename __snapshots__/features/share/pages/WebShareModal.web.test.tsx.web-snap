@@ -227,8 +227,13 @@ exports[`<WebShareModal/> should render correctly when shown 1`] = `
                         class="css-view-g5y9jx r-alignItems-1awozwy"
                       >
                         <div
-                          class="css-view-g5y9jx r-backgroundColor-14a9t8x r-height-109y4c4 r-marginBottom-1ifxtd0 r-marginTop-1wzrnnt r-width-13qz1uu"
-                        />
+                          class="css-view-g5y9jx r-marginBottom-1ifxtd0 r-marginTop-1wzrnnt r-width-13qz1uu"
+                        >
+                          <div
+                            class="css-view-g5y9jx r-backgroundColor-1c6vf7j r-height-109y4c4 r-width-13qz1uu"
+                            role="separator"
+                          />
+                        </div>
                         <div
                           class="css-view-g5y9jx r-flexBasis-1mlwlqe r-flexDirection-18u37iz r-flexGrow-16y2uox r-flexShrink-1wbh5a2 r-width-13qz1uu"
                         >
@@ -307,8 +312,13 @@ exports[`<WebShareModal/> should render correctly when shown 1`] = `
                           </div>
                         </div>
                         <div
-                          class="css-view-g5y9jx r-backgroundColor-14a9t8x r-height-109y4c4 r-marginBottom-1peese0 r-marginTop-1wzrnnt r-width-13qz1uu"
-                        />
+                          class="css-view-g5y9jx r-marginBottom-1peese0 r-marginTop-1wzrnnt r-width-13qz1uu"
+                        >
+                          <div
+                            class="css-view-g5y9jx r-backgroundColor-1c6vf7j r-height-109y4c4 r-width-13qz1uu"
+                            role="separator"
+                          />
+                        </div>
                         <ul
                           class="css-view-g5y9jx r-display-6413gk r-flexDirection-18u37iz r-gap-fulv98 r-gridTemplateColumns-1yfggyn r-marginBottom-zd98yo r-overflow-1dqxon3 r-paddingLeft-gy4na3 r-width-13qz1uu"
                           role="list"

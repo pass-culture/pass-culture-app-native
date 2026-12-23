@@ -16,8 +16,8 @@ import { SeeItineraryButton } from 'libs/itinerary/components/SeeItineraryButton
 import { getGoogleMapsItineraryUrl } from 'libs/itinerary/openGoogleMapsItinerary'
 import { useUserLocation, usePlace, useLocationMode } from 'libs/location/location.store'
 import { CopyToClipboardButton } from 'shared/CopyToClipboardButton/CopyToClipboardButton'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { GroupTags } from 'ui/GroupTags/GroupTags'
 import { Typo, getSpacing } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -102,7 +102,7 @@ export const VenueTopComponentBase: React.FunctionComponent<Props> = ({
                     <Typo.BodyAccentXs>Adresse</Typo.BodyAccentXs>
                     <Typo.Body>{venueAddress}</Typo.Body>
                   </View>
-                  <Separator.Horizontal />
+                  <Separator />
                   <CopyToClipboardButton
                     wording="Copier l’adresse"
                     textToCopy={`${venueName}, ${venueAddress}`}

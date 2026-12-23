@@ -13,9 +13,9 @@ import { accessibilityRoleInternalNavigation } from 'shared/accessibility/helper
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
 import { Offer } from 'shared/offer/types'
 import { ColorsType } from 'theme/types'
-import { Separator } from 'ui/components/Separator'
 import { HorizontalOfferTile } from 'ui/components/tiles/HorizontalOfferTile'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Play } from 'ui/svg/icons/Play'
 import { getSpacing, Typo } from 'ui/theme'
 import { videoModuleColorsMapping } from 'ui/theme/videoModuleColorsMapping'
@@ -50,7 +50,9 @@ export const VideoModuleDesktop: FunctionComponent<VideoModuleProps> = (props) =
           <React.Fragment key={offer.objectID}>
             <StyledHorizontalOfferTile offer={offer} analyticsParams={props.analyticsParams} />
             {index < nbOfSeparators ? (
-              <StyledSeparator hasOnlyTwoOffers={hasOnlyTwoOffers} />
+              <SeparatorContainer hasOnlyTwoOffers={hasOnlyTwoOffers}>
+                <Separator />
+              </SeparatorContainer>
             ) : null}
           </React.Fragment>
         ))}
@@ -226,10 +228,9 @@ const StyledMultiOfferList = styled(View)<{
   height: '100%',
 }))
 
-const StyledSeparator = styled(Separator.Horizontal)<{
+const SeparatorContainer = styled.View<{
   hasOnlyTwoOffers: boolean
 }>(({ hasOnlyTwoOffers, theme }) => ({
-  height: 2,
   marginVertical: hasOnlyTwoOffers ? theme.designSystem.size.spacing.xl : 0,
 }))
 

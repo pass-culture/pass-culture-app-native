@@ -729,13 +729,15 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
       </View>
     </View>
     <View
+      accessibilityRole="none"
       style={
         {
-          "backgroundColor": "#f1f1f4",
+          "backgroundColor": "#90949d",
           "height": 1,
           "width": "100%",
         }
       }
+      weight="thin"
     />
     <View
       style={
@@ -1083,13 +1085,15 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
       </View>
     </View>
     <View
+      accessibilityRole="none"
       style={
         {
-          "backgroundColor": "#f1f1f4",
+          "backgroundColor": "#90949d",
           "height": 1,
           "width": "100%",
         }
       }
+      weight="thin"
     />
     <View
       style={
@@ -1437,13 +1441,15 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
       </View>
     </View>
     <View
+      accessibilityRole="none"
       style={
         {
-          "backgroundColor": "#f1f1f4",
+          "backgroundColor": "#90949d",
           "height": 1,
           "width": "100%",
         }
       }
+      weight="thin"
     />
     <View
       onLayout={[Function]}
@@ -1750,13 +1756,15 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
         </View>
       </View>
       <View
+        accessibilityRole="none"
         style={
           {
-            "backgroundColor": "#f1f1f4",
+            "backgroundColor": "#90949d",
             "height": 1,
             "width": "100%",
           }
         }
+        weight="thin"
       />
     </View>
     <View
@@ -2114,13 +2122,15 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
       </Text>
     </View>
     <View
+      accessibilityRole="none"
       style={
         {
-          "backgroundColor": "#f1f1f4",
+          "backgroundColor": "#90949d",
           "height": 1,
           "width": "100%",
         }
       }
+      weight="thin"
     />
   </View>
   <View

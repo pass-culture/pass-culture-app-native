@@ -14,8 +14,8 @@ import { getSubscriptionHookConfig } from 'features/navigation/navigators/Subscr
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
 import { AccessibleUnorderedList } from 'ui/components/accessibility/AccessibleUnorderedList'
 import { HeroButtonListWithOnPress } from 'ui/components/buttons/HeroButtonListWithOnPress'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { IdCard as InitialIdCard } from 'ui/svg/icons/IdCard'
 import { LostId as InitialLostId } from 'ui/svg/icons/LostId'
@@ -83,7 +83,7 @@ export const SelectIDStatus: FunctionComponent = () => {
               Icon={<IdCard />}
               onPress={onPress}
             />
-            <SeparatorWithText label="ou" />
+            <Separator text="ou" />
             <AccessibleUnorderedList
               items={[FirstOtherOption, SecondOtherOption]}
               Separator={buttonListSeparator}
@@ -135,10 +135,10 @@ const SecondOtherOption = (
   />
 )
 
-const Separator = styled.View(({ theme }) => ({
+const ListItemSpacer = styled.View(({ theme }) => ({
   height: theme.designSystem.size.spacing.xl,
 }))
-const buttonListSeparator = <Separator />
+const buttonListSeparator = <ListItemSpacer />
 
 const Container = styled.View(({ theme }) => ({
   marginHorizontal: theme.designSystem.size.spacing.xs,

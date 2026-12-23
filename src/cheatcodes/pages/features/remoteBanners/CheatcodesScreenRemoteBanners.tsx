@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import styled from 'styled-components/native'
 
 import { CheatcodesTemplateScreen } from 'cheatcodes/components/CheatcodesTemplateScreen'
 import { ActivationDisabledBanner } from 'features/remoteBanners/banners/ActivationDisabledBanner'
@@ -6,10 +7,10 @@ import { RemoteGenericBanner } from 'features/remoteBanners/banners/RemoteGeneri
 import { remoteBannerSchema } from 'features/remoteBanners/utils/remoteBannerSchema'
 import { useFeatureFlagOptionsQuery } from 'libs/firebase/firestore/featureFlags/queries/useFeatureFlagOptionsQuery'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { BannerType } from 'ui/designSystem/Banner/enums'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export const CheatcodesScreenRemoteBanners = () => {
@@ -57,7 +58,9 @@ export const CheatcodesScreenRemoteBanners = () => {
           />
         ) : null}
 
-        <Separator.HorizontalWithMargin />
+        <SeparatorContainer>
+          <Separator />
+        </SeparatorContainer>
 
         <Typo.Title3>RemoteActivationBanner</Typo.Title3>
         {disableActivationOptions ? (
@@ -76,3 +79,7 @@ export const CheatcodesScreenRemoteBanners = () => {
     </CheatcodesTemplateScreen>
   )
 }
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  marginVertical: theme.designSystem.size.spacing.l,
+}))

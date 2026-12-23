@@ -348,13 +348,15 @@ exports[`<SignupConfirmationEmailSentPage /> should render correctly 1`] = `
                   L’e-mail peut prendre quelques minutes pour arriver.
                 </Text>
                 <View
+                  accessibilityRole="none"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
                 <Text
                   accessibilityLevel="p"
