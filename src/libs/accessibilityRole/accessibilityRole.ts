@@ -27,7 +27,6 @@ export enum AccessibilityRole {
   PROGRESSBAR = 'progressbar',
   RADIO = 'radio',
   RADIOGROUP = 'radiogroup',
-  SEPARATOR = 'none',
   STATUS = 'none',
   SWITCH = 'switch',
   TAB = 'tab',

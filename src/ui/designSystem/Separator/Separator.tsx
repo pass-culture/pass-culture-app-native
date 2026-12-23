@@ -21,9 +21,7 @@ export const Separator: FunctionComponent<SeparatorProps> = ({
   testID,
 }) => {
   if (text === undefined && button === undefined) {
-    return (
-      <FullLine weight={weight} accessibilityRole={AccessibilityRole.SEPARATOR} testID={testID} />
-    )
+    return <FullLine weight={weight} testID={testID} {...hiddenFromScreenReader()} />
   }
 
   return (

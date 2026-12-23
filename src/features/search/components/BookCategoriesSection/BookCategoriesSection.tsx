@@ -1,4 +1,5 @@
 import React from 'react'
+import { View } from 'react-native'
 import styled from 'styled-components/native'
 
 import { GenreType, SearchGroupNameEnumv2 } from 'api/gen'
@@ -41,45 +42,51 @@ export function BookCategoriesSection<
   )
 
   return (
-    <VerticalUl>
-      <ListItem>
-        <RadioButton
-          label={allLabel}
-          value={value === allValue ? allLabel : ''}
-          setValue={() => onSelect(allValue)}
-          variant="default"
-          disabled={false}
-          error={false}
-        />
-      </ListItem>
+    <View>
+      <VerticalUl>
+        <ListItem>
+          <RadioButton
+            label={allLabel}
+            value={value === allValue ? allLabel : ''}
+            setValue={() => onSelect(allValue)}
+            variant="default"
+            disabled={false}
+            error={false}
+          />
+        </ListItem>
+      </VerticalUl>
       <Title>{'Livres papier'}</Title>
-      {bookCategoriesWithGenre.map(([k, item]) => (
-        <CategoriesSectionItem
-          key={k}
-          value={value}
-          k={k}
-          item={item}
-          descriptionContext={descriptionContext}
-          handleSelect={onSelect}
-          handleGetIcon={handleGetIcon}
-        />
-      ))}
+      <VerticalUl>
+        {bookCategoriesWithGenre.map(([k, item]) => (
+          <CategoriesSectionItem
+            key={k}
+            value={value}
+            k={k}
+            item={item}
+            descriptionContext={descriptionContext}
+            handleSelect={onSelect}
+            handleGetIcon={handleGetIcon}
+          />
+        ))}
+      </VerticalUl>
       <SeparatorContainer>
         <Separator />
       </SeparatorContainer>
       <Title>{'Autres'}</Title>
-      {otherBookCategories.map(([k, item]) => (
-        <CategoriesSectionItem
-          key={k}
-          value={value}
-          k={k}
-          item={item}
-          descriptionContext={descriptionContext}
-          handleSelect={onSelect}
-          handleGetIcon={handleGetIcon}
-        />
-      ))}
-    </VerticalUl>
+      <VerticalUl>
+        {otherBookCategories.map(([k, item]) => (
+          <CategoriesSectionItem
+            key={k}
+            value={value}
+            k={k}
+            item={item}
+            descriptionContext={descriptionContext}
+            handleSelect={onSelect}
+            handleGetIcon={handleGetIcon}
+          />
+        ))}
+      </VerticalUl>
+    </View>
   )
 }
 

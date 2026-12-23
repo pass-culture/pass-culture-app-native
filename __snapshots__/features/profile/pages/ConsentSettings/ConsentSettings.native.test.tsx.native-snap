@@ -802,7 +802,9 @@ exports[`<ConsentSettings/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              accessibilityRole="none"
+              accessibilityElementsHidden={true}
+              accessible={false}
+              importantForAccessibility="no"
               style={
                 {
                   "backgroundColor": "#90949d",
@@ -1158,7 +1160,9 @@ exports[`<ConsentSettings/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              accessibilityRole="none"
+              accessibilityElementsHidden={true}
+              accessible={false}
+              importantForAccessibility="no"
               style={
                 {
                   "backgroundColor": "#90949d",
@@ -1514,7 +1518,9 @@ exports[`<ConsentSettings/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              accessibilityRole="none"
+              accessibilityElementsHidden={true}
+              accessible={false}
+              importantForAccessibility="no"
               style={
                 {
                   "backgroundColor": "#90949d",
@@ -1829,7 +1835,9 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
                 </View>
               </View>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -2195,7 +2203,9 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
               </Text>
             </View>
             <View
-              accessibilityRole="none"
+              accessibilityElementsHidden={true}
+              accessible={false}
+              importantForAccessibility="no"
               style={
                 {
                   "backgroundColor": "#90949d",

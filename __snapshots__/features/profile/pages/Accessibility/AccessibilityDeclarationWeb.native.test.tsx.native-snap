@@ -313,7 +313,9 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 .
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -517,7 +519,9 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 </Text>
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -1265,7 +1269,9 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 Pas d’exemption identifiée
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -1450,7 +1456,9 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -2796,7 +2804,9 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -2900,7 +2910,9 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 afin qu’une assistance puisse être apportée (alternative accessible, information et contenu donnés sous une autre forme).
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",

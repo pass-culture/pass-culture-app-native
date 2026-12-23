@@ -694,7 +694,9 @@ exports[`<VerticalPlaylistOffersView /> should render correctly 1`] = `
           }
         >
           <View
-            accessibilityRole="none"
+            accessibilityElementsHidden={true}
+            accessible={false}
+            importantForAccessibility="no"
             style={
               {
                 "backgroundColor": "#90949d",
@@ -938,7 +940,9 @@ exports[`<VerticalPlaylistOffersView /> should render correctly 1`] = `
           }
         >
           <View
-            accessibilityRole="none"
+            accessibilityElementsHidden={true}
+            accessible={false}
+            importantForAccessibility="no"
             style={
               {
                 "backgroundColor": "#90949d",

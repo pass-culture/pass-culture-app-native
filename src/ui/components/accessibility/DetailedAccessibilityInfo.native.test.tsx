@@ -112,7 +112,9 @@ describe('DetailedAccessibilityInfo', () => {
       />
     )
 
-    expect(screen.queryAllByTestId('horizontal-separator')).toHaveLength(3)
+    expect(
+      screen.queryAllByTestId('horizontal-separator', { includeHiddenElements: true })
+    ).toHaveLength(3)
   })
 
   it('should log analytics when accordion toggle', async () => {

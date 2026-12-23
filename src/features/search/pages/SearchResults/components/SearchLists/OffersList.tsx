@@ -37,7 +37,6 @@ import { Offer } from 'shared/offer/types'
 import { useOpacityTransition } from 'ui/animations/helpers/useOpacityTransition'
 import { AccessibleFlashList } from 'ui/components/AccessibleFlashList/AccessibleFlashList'
 import { ScrollToTopButton } from 'ui/components/ScrollToTopButton'
-import { Ul } from 'ui/components/Ul'
 import { Separator } from 'ui/designSystem/Separator/Separator'
 import { useCustomSafeInsets } from 'ui/theme/useCustomSafeInsets'
 
@@ -228,9 +227,8 @@ export const OffersList: FC<PropsWithChildren<Props>> = ({
   )
 }
 
-const Container = styled(Ul).attrs({ accessibilityRole: AccessibilityRole.NONE })({
+const Container = styled.View({
   flex: 1,
-  flexDirection: 'column',
 })
 
 const FloatingButtonsWrapper = styled(Animated.View)<{ tabBarHeight: number }>(

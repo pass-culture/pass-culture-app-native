@@ -2536,7 +2536,9 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -2830,7 +2832,9 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -2978,7 +2982,9 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -3126,7 +3132,9 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -3274,7 +3282,9 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -3423,7 +3433,9 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",

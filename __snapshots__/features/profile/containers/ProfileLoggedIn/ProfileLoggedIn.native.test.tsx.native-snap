@@ -276,7 +276,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
           </View>
         </View>
         <View
-          accessibilityRole="none"
+          accessibilityElementsHidden={true}
+          accessible={false}
+          importantForAccessibility="no"
           style={
             {
               "backgroundColor": "#90949d",
@@ -435,7 +437,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
         }
       >
         <View
-          accessibilityRole="none"
+          accessibilityElementsHidden={true}
+          accessible={false}
+          importantForAccessibility="no"
           style={
             {
               "backgroundColor": "#90949d",
@@ -729,7 +733,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
         }
       >
         <View
-          accessibilityRole="none"
+          accessibilityElementsHidden={true}
+          accessible={false}
+          importantForAccessibility="no"
           style={
             {
               "backgroundColor": "#90949d",
@@ -1024,7 +1030,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
         }
       >
         <View
-          accessibilityRole="none"
+          accessibilityElementsHidden={true}
+          accessible={false}
+          importantForAccessibility="no"
           style={
             {
               "backgroundColor": "#90949d",
@@ -1305,7 +1313,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
         }
       >
         <View
-          accessibilityRole="none"
+          accessibilityElementsHidden={true}
+          accessible={false}
+          importantForAccessibility="no"
           style={
             {
               "backgroundColor": "#90949d",
@@ -1841,7 +1851,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
         }
       >
         <View
-          accessibilityRole="none"
+          accessibilityElementsHidden={true}
+          accessible={false}
+          importantForAccessibility="no"
           style={
             {
               "backgroundColor": "#90949d",
@@ -2075,7 +2087,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
         }
       >
         <View
-          accessibilityRole="none"
+          accessibilityElementsHidden={true}
+          accessible={false}
+          importantForAccessibility="no"
           style={
             {
               "backgroundColor": "#90949d",
@@ -2521,7 +2535,9 @@ exports[`<ProfileLoggedIn /> should match snapshot 1`] = `
     </View>
   </View>
   <View
-    accessibilityRole="none"
+    accessibilityElementsHidden={true}
+    accessible={false}
+    importantForAccessibility="no"
     style={
       {
         "backgroundColor": "#90949d",

@@ -757,7 +757,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -1306,7 +1308,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -1855,7 +1859,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -2404,7 +2410,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -2953,7 +2961,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -3502,7 +3512,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -4051,7 +4063,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -4600,7 +4614,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -5149,7 +5165,9 @@ exports[`<Favorites/> should render correctly 1`] = `
               }
             >
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",

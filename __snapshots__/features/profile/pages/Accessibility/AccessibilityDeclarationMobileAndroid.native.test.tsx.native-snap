@@ -315,7 +315,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                  du pass Culture.
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -371,7 +373,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                  avec la norme européenne EN 301 549 v.3.2.1, la norme de référence en vigueur en France et en Europe, en raison des non-conformités énumérées dans la section « Résultats des tests ».
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -471,7 +475,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                  à la norme européenne EN 301 549 v.3.2.1.
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -1003,7 +1009,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -1188,7 +1196,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -1640,7 +1650,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                 15
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -2589,7 +2601,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                 </View>
               </View>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
@@ -2690,7 +2704,9 @@ exports[`AccessibilityDeclarationMobileAndroid should render correctly 1`] = `
                 </Text>
               </Text>
               <View
-                accessibilityRole="none"
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
                     "backgroundColor": "#90949d",
