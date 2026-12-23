@@ -1,5 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import React, { PropsWithChildren } from 'react'
+import { Platform } from 'react-native'
 import styled from 'styled-components/native'
 
 import { SearchGroupNameEnumv2 } from 'api/gen'
@@ -12,9 +13,13 @@ import { useSearch } from 'features/search/context/SearchWrapper'
 import { useFilterCount } from 'features/search/helpers/useFilterCount/useFilterCount'
 import { CreateHistoryItem } from 'features/search/types'
 import Animated, { FadeIn, FadeOut } from 'libs/react-native-reanimated'
+import { hiddenAccessibleStyle } from 'ui/components/HiddenAccessibleText'
 import { Button } from 'ui/designSystem/Button/Button'
 import { ArrowPrevious } from 'ui/svg/icons/ArrowPrevious'
-import { Spacer } from 'ui/theme'
+import { Spacer, Typo } from 'ui/theme'
+
+const DEFAULT_TITLE = 'Rechercher'
+const SEARCH_IN_CATALOG_TITLE = 'Rechercher dans le catalogue'
 
 type Props = {
   suggestionsId?: string
@@ -37,7 +42,7 @@ export const SearchHeader = ({
   searchInHistory,
   shouldDisplaySubtitle = false,
   withArrow = false,
-  title = 'Rechercher',
+  title = DEFAULT_TITLE,
   offerCategories,
   withFilterButton = false,
   shouldDisplayHeader = true,
@@ -49,6 +54,8 @@ export const SearchHeader = ({
   const { dispatch, searchState } = useSearch()
 
   const activeFiltersCount = useFilterCount(searchState)
+  const hiddenTitle =
+    title === DEFAULT_TITLE ? SEARCH_IN_CATALOG_TITLE : `${SEARCH_IN_CATALOG_TITLE} pour "${title}"`
 
   const onGoBack = () => {
     dispatch({
@@ -78,7 +85,10 @@ export const SearchHeader = ({
             ) : null}
             <SearchTitleAndWidget shouldDisplaySubtitle={shouldDisplaySubtitle} title={title} />
           </RowContainer>
-        ) : null}
+        ) : (
+          // Keeps the page title for screen readers while the suggestions replace the header
+          <HiddenTitle>{hiddenTitle}</HiddenTitle>
+        )}
         {quickAccess ? (
           <QuickAccessContainer>
             <SearchQuickAccess targetId={quickAccess.targetId} title={quickAccess.title} />
@@ -142,6 +152,10 @@ const Container = styled.View(({ theme }) => ({
   gap: theme.designSystem.size.spacing.s,
   width: '100%',
 }))
+
+const HiddenTitle = styled(Typo.Title1)(
+  Platform.OS === 'web' ? hiddenAccessibleStyle : { display: 'none' }
+)
 
 const SearchBoxContainer = styled.View({
   flex: 1,

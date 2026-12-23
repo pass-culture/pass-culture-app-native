@@ -7,6 +7,7 @@ import {
   StyleProp,
   TextProps,
   View,
+  ViewProps,
   ViewStyle,
 } from 'react-native'
 import styled from 'styled-components/native'
@@ -37,6 +38,7 @@ interface AccordionProps {
   onOpenOnce?: () => void
   onOpen?: () => void
   accessibilityLabel?: string
+  headingLevel?: 'h2' | 'h3' | 'h4'
 }
 
 const isWeb = Platform.OS === 'web'
@@ -53,6 +55,7 @@ export const Accordion = ({
   onOpenOnce,
   onOpen,
   accessibilityLabel,
+  headingLevel,
 }: AccordionProps) => {
   const focusProps = useHandleFocus()
   const [open, setOpen] = useState(defaultOpen)
@@ -124,8 +127,11 @@ export const Accordion = ({
         'Accordéon',
         accordionStateDescription
       )
-
-  const titleTextProps = setTextSemantic(isWeb ? 'span' : 'h3')
+  // On native, only the button is focusable: the heading role stays on its title text
+  const titleTextProps = setTextSemantic(isWeb ? 'span' : (headingLevel ?? 'h3'))
+  // On web, the accordion is a heading only when a level is given
+  const headingProps: ViewProps & { 'aria-level'?: number } =
+    isWeb && headingLevel ? { role: 'heading', 'aria-level': Number(headingLevel.slice(1)) } : {}
 
   const AccordionButton = (
     <StyledTouchableOpacity
@@ -154,7 +160,11 @@ export const Accordion = ({
         {leftComponent ? (
           <LeftComponentView style={titleStyle}>{leftComponent}</LeftComponentView>
         ) : null}
-        {AccordionButton}
+        {isWeb ? (
+          <HeadingWrapper {...headingProps}>{AccordionButton}</HeadingWrapper>
+        ) : (
+          AccordionButton
+        )}
       </SwitchContainer>
       <StyledAnimatedView style={{ height: bodyHeight }} testID="accordionBody">
         <StyledView
@@ -226,3 +236,11 @@ const ArrowNext = styled(DefaultArrowNext).attrs(({ theme }) => ({
 const LeftComponentView = styled(StyledTitleContainer)(({ theme }) => ({
   marginRight: theme.designSystem.size.spacing.s,
 }))
+
+const HeadingWrapper = styled.View({
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+  margin: 0,
+  padding: 0,
+})

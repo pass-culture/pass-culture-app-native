@@ -28,6 +28,7 @@ import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { Map } from 'ui/svg/icons/Map'
 import { LENGTH_XS, LENGTH_XXS, Typo } from 'ui/theme'
+import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
 export const VENUE_ITEM_HEIGHT = LENGTH_XXS
 export const VENUE_ITEM_WIDTH = LENGTH_XS
@@ -154,7 +155,9 @@ export const VenuePlaylist: React.FC<Props> = ({
         <HeaderPlaylistContainer withMargins={withMargins}>
           <SeeAllButtonContainer gap={3} withMargins={withMargins}>
             <TitleContainer>
-              <Typo.Title3 numberOfLines={isWeb ? 1 : undefined}>{venuePlaylistTitle}</Typo.Title3>
+              <Typo.Title3 {...setTextSemantic('h2')} numberOfLines={isWeb ? 1 : undefined}>
+                {venuePlaylistTitle}
+              </Typo.Title3>
             </TitleContainer>
             {venues.length > 1 ? (
               <View>

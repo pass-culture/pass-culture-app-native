@@ -57,6 +57,7 @@ export const BookPricesChoice = ({ stocks, isDuo }: Props) => {
       <RadioButtonGroup
         label={radioGroupLabel}
         labelVariant="title3"
+        labelHeadingLevel="h2"
         options={options}
         value={bookingState.stockId?.toString() ?? ''}
         onChange={handleChange}

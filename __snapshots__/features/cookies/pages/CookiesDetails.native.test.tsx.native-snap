@@ -95,7 +95,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
           }
         >
           <Text
-            accessibilityLevel="h3"
+            accessibilityLevel="h2"
             accessibilityRole="header"
             style={
               {
@@ -264,6 +264,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
         <Text
           accessibilityLevel="p"
           accessibilityRole="text"
+          aria-hidden={true}
           htmlFor="testUuidV4"
           id="testUuidV4"
           style={
@@ -572,7 +573,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
           }
         >
           <Text
-            accessibilityLevel="h3"
+            accessibilityLevel="h4"
             accessibilityRole="header"
             style={
               {
@@ -926,7 +927,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
           }
         >
           <Text
-            accessibilityLevel="h3"
+            accessibilityLevel="h4"
             accessibilityRole="header"
             style={
               {
@@ -1280,7 +1281,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
           }
         >
           <Text
-            accessibilityLevel="h3"
+            accessibilityLevel="h4"
             accessibilityRole="header"
             style={
               {
@@ -1637,7 +1638,7 @@ exports[`<CookiesDetails/> should render correctly 1`] = `
             }
           >
             <Text
-              accessibilityLevel="h3"
+              accessibilityLevel="h4"
               accessibilityRole="header"
               style={
                 {
@@ -1957,7 +1958,7 @@ Ils permettent à YouTube d’assurer le bon fonctionnement de la lecture, de co
           }
         >
           <Text
-            accessibilityLevel="h3"
+            accessibilityLevel="h4"
             accessibilityRole="header"
             style={
               {

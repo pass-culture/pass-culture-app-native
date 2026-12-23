@@ -30,6 +30,7 @@ export const DetailedAccessibilityInfo: FC<Props> = ({ url, accessibilities, acc
               accessibilityLabel={`${detail.category}: ${detail.isAccessible ? 'Accessible' : 'Non accessible'}`}
               title={detail.category}
               titleComponent={Typo.BodyAccentXs}
+              headingLevel="h3"
               onOpen={() => analytics.logHasOpenedAccessibilityAccordion(detail.category)}
               leftComponent={
                 <AccessibilityFrame Icon={detail.icon} isAccessible={!!detail.isAccessible} />

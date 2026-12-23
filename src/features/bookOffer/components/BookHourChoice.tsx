@@ -101,6 +101,7 @@ export const BookHourChoice = () => {
       <RadioButtonGroup
         label={radioGroupLabel}
         labelVariant="title3"
+        labelHeadingLevel="h2"
         options={options}
         value={selectedOptionKey}
         onChange={handleChange}
@@ -110,7 +111,7 @@ export const BookHourChoice = () => {
     </View>
   ) : (
     <ViewGap gap={4}>
-      <Typo.Title3 {...setTextSemantic('h3')}>{radioGroupLabel}</Typo.Title3>
+      <Typo.Title3 {...setTextSemantic('h2')}>{radioGroupLabel}</Typo.Title3>
       <TouchableOpacity onPress={changeHour}>
         <Typo.Button>{buttonTitle}</Typo.Button>
       </TouchableOpacity>

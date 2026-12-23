@@ -27,7 +27,7 @@ export const MonthHeader: React.FC<Props> = ({ date, addMonth }) => {
         color="neutral"
       />
 
-      <Typo.Body {...setTextSemantic('h2')} accessibilityLiveRegion="polite">
+      <Typo.Body {...setTextSemantic('h3')} accessibilityLiveRegion="polite">
         {month}
       </Typo.Body>
 

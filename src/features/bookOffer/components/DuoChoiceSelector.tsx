@@ -10,6 +10,7 @@ import { formatCurrencyFromCents } from 'shared/currency/formatCurrencyFromCents
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
 import { RadioButtonGroup } from 'ui/designSystem/RadioButtonGroup/RadioButtonGroup'
 import { LabelVariant, RadioButtonGroupOption } from 'ui/designSystem/RadioButtonGroup/types'
+import { TextSemanticLevel } from 'ui/theme/typographyAttrs/types'
 
 const QUANTITY_BY_KEY = { solo: 1, duo: 2 } as const
 
@@ -20,11 +21,13 @@ const KEY_BY_QUANTITY: Readonly<Record<number, string>> = { 1: 'solo', 2: 'duo' 
 type DuoChoiceSelectorProps = {
   label?: string
   labelVariant?: LabelVariant
+  labelHeadingLevel?: TextSemanticLevel
 }
 
 export const DuoChoiceSelector: React.FC<DuoChoiceSelectorProps> = ({
   label = 'Nombre de places',
   labelVariant = 'body',
+  labelHeadingLevel,
 }) => {
   const { bookingState, dispatch } = useBookingContext()
   const { isDuo } = useBookingOfferQuery() ?? {}
@@ -68,6 +71,7 @@ export const DuoChoiceSelector: React.FC<DuoChoiceSelectorProps> = ({
       <RadioButtonGroup
         label={label}
         labelVariant={labelVariant}
+        labelHeadingLevel={labelHeadingLevel}
         options={[...options]}
         value={currentValue}
         onChange={handleChange}

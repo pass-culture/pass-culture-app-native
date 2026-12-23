@@ -16,6 +16,7 @@ import { SelectableSizing } from 'ui/designSystem/types'
 import { useRadioButtonGroupNavigation } from 'ui/hooks/useRadioButtonGroupNavigation'
 import { ErrorFilled } from 'ui/svg/icons/ErrorFilled'
 import { Typo } from 'ui/theme'
+import { TextSemanticLevel } from 'ui/theme/typographyAttrs/types'
 
 import { LabelVariant, renderRadioGroupLabel } from './labelUtils'
 
@@ -35,6 +36,7 @@ type Props = {
   label: string
   description?: string
   labelVariant?: LabelVariant
+  labelHeadingLevel?: TextSemanticLevel
   options: Array<RadioButtonGroupOption>
   errorText?: string
   error?: boolean
@@ -76,6 +78,7 @@ export const RadioButtonGroup: FunctionComponent<Props> = ({
   disabled = false,
   display = 'vertical',
   labelVariant = 'body',
+  labelHeadingLevel,
   value,
   onChange,
   flatListProps,
@@ -186,7 +189,7 @@ export const RadioButtonGroup: FunctionComponent<Props> = ({
       accessibilityLabel={isWeb ? undefined : label}
       accessibilityLabelledBy={isWeb ? labelId : undefined}>
       <TitleContainer>
-        {renderRadioGroupLabel(label, labelVariant, isWeb ? labelId : undefined)}
+        {renderRadioGroupLabel(label, labelVariant, isWeb ? labelId : undefined, labelHeadingLevel)}
         {renderDescription(description, labelVariant)}
         {error && errorText ? (
           <ErrorContainer>
