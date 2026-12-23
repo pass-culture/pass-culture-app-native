@@ -103,7 +103,7 @@ exports[`Stepper navigation should render correctly 1`] = `
           style={
             {
               "flexDirection": "column",
-              "gap": 0,
+              "gap": 2,
               "paddingLeft": 0,
             }
           }
@@ -119,91 +119,89 @@ exports[`Stepper navigation should render correctly 1`] = `
               style={
                 {
                   "flexDirection": "row",
-                  "flexGrow": 1,
+                  "gap": 24,
                 }
               }
             >
-              <View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "gap": 4,
+                    "paddingTop": 2,
+                    "width": 16,
+                  }
+                }
+              >
                 <View
+                  accessibilityLabel="Étape 1 sur 3, en cours"
+                  accessible={true}
                   style={
                     {
                       "alignItems": "center",
+                      "height": 16,
+                      "justifyContent": "center",
+                      "width": 16,
+                    }
+                  }
+                  testID="timeline-node"
+                >
+                  <View
+                    color="#6123df"
+                    style={
+                      {
+                        "borderBottomLeftRadius": 13,
+                        "borderBottomRightRadius": 13,
+                        "borderColor": "#6123df",
+                        "borderTopLeftRadius": 13,
+                        "borderTopRightRadius": 13,
+                        "borderWidth": 2,
+                        "height": 26,
+                        "left": -5,
+                        "position": "absolute",
+                        "top": -5,
+                        "width": 26,
+                      }
+                    }
+                    testID="timeline-node-halo"
+                  />
+                  <View
+                    color="#6123df"
+                    isFuture={false}
+                    style={
+                      {
+                        "backgroundColor": "#6123df",
+                        "borderBottomLeftRadius": 6,
+                        "borderBottomRightRadius": 6,
+                        "borderTopLeftRadius": 6,
+                        "borderTopRightRadius": 6,
+                        "height": 12,
+                        "width": 12,
+                      }
+                    }
+                    testID="timeline-node-dot"
+                  />
+                </View>
+                <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  color="#6123df"
+                  importantForAccessibility="no"
+                  style={
+                    {
+                      "backgroundColor": "#6123df",
+                      "borderBottomLeftRadius": 1,
+                      "borderBottomRightRadius": 1,
+                      "borderTopLeftRadius": 1,
+                      "borderTopRightRadius": 1,
                       "flexBasis": 0,
                       "flexGrow": 1,
                       "flexShrink": 1,
-                      "minWidth": 32,
-                      "overflow": "hidden",
+                      "width": 2,
                     }
                   }
-                  testID="vertical-stepper-in_progress"
-                >
-                  <View
-                    isFirst={true}
-                    isLast={false}
-                    style={
-                      {
-                        "backgroundColor": "#90949d",
-                        "borderBottomLeftRadius": 4,
-                        "borderBottomRightRadius": 4,
-                        "borderTopLeftRadius": 2,
-                        "borderTopRightRadius": 2,
-                        "flexBasis": 0,
-                        "flexGrow": 1,
-                        "flexShrink": 1,
-                        "width": 2,
-                      }
-                    }
-                    testID="top-line"
-                  />
-                  <View
-                    addMoreSpacingToIcons={false}
-                    shouldHaveNoSpacing={false}
-                    style={
-                      {
-                        "marginVertical": 2,
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        {
-                          "backgroundColor": "#161617",
-                          "borderBottomLeftRadius": 6,
-                          "borderBottomRightRadius": 6,
-                          "borderColor": "#ffffff",
-                          "borderTopLeftRadius": 6,
-                          "borderTopRightRadius": 6,
-                          "borderWidth": 2,
-                          "height": 12,
-                          "marginHorizontal": 4,
-                          "width": 12,
-                        }
-                      }
-                      testID="icon"
-                    />
-                  </View>
-                  <View
-                    onLayout={[Function]}
-                    style={
-                      {
-                        "flexBasis": 0,
-                        "flexGrow": 1,
-                        "flexShrink": 1,
-                        "height": 0,
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        {
-                          "flexGrow": 1,
-                          "justifyContent": "space-between",
-                        }
-                      }
-                      testID="bottom-line"
-                    />
-                  </View>
-                </View>
+                  testID="timeline-connector-solid"
+                />
               </View>
               <View
                 style={
@@ -211,160 +209,162 @@ exports[`Stepper navigation should render correctly 1`] = `
                     "flexBasis": 0,
                     "flexGrow": 1,
                     "flexShrink": 1,
-                    "marginHorizontal": 8,
+                    "justifyContent": "center",
+                    "paddingBottom": 16,
                   }
                 }
               >
                 <View
-                  accessibilityLabel="Identification - non complété"
-                  accessibilityRole="button"
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": false,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  focusable={true}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
                   style={
-                    [
-                      [
-                        {
-                          "userSelect": "auto",
-                        },
-                        {},
-                        {
-                          "borderBottomLeftRadius": 8,
-                          "borderBottomRightRadius": 8,
-                          "borderTopLeftRadius": 8,
-                          "borderTopRightRadius": 8,
-                          "flexDirection": "row",
-                          "justifyContent": "center",
-                          "width": "100%",
-                        },
-                      ],
-                      {
-                        "opacity": 1,
-                      },
-                    ]
+                    {
+                      "alignItems": "center",
+                    }
                   }
-                  testID="Identification - non complété"
                 >
                   <View
+                    accessibilityLabel="Identification - non complété"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": false,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
+                    accessible={true}
+                    focusable={true}
+                    onClick={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
                     style={
                       [
+                        [
+                          {
+                            "userSelect": "auto",
+                          },
+                          {},
+                          {
+                            "borderBottomLeftRadius": 8,
+                            "borderBottomRightRadius": 8,
+                            "borderTopLeftRadius": 8,
+                            "borderTopRightRadius": 8,
+                            "flexDirection": "row",
+                            "justifyContent": "center",
+                            "width": "100%",
+                          },
+                        ],
                         {
-                          "alignItems": "center",
-                          "borderColor": "#90949d",
-                          "borderRadius": 8,
-                          "borderStyle": "solid",
-                          "borderWidth": 1,
-                          "flexDirection": "row",
-                          "padding": 16,
-                          "width": "100%",
-                        },
-                        {
-                          "borderColor": "#90949d",
-                          "minHeight": 92,
+                          "opacity": 1,
                         },
                       ]
                     }
+                    testID="Identification - non complété"
                   >
                     <View
                       style={
-                        {
-                          "alignContent": "center",
-                          "marginRight": 16,
-                        }
+                        [
+                          {
+                            "alignItems": "center",
+                            "borderColor": "#90949d",
+                            "borderRadius": 8,
+                            "borderStyle": "solid",
+                            "borderWidth": 1,
+                            "flexDirection": "row",
+                            "padding": 16,
+                            "width": "100%",
+                          },
+                          {
+                            "borderColor": "#90949d",
+                            "minHeight": 92,
+                          },
+                        ]
                       }
                     >
                       <View
-                        height={32}
-                        width={32}
+                        style={
+                          {
+                            "alignContent": "center",
+                            "marginRight": 16,
+                          }
+                        }
                       >
-                        <Text>
-                          undefined-SVG-Mock
+                        <View
+                          height={32}
+                          width={32}
+                        >
+                          <Text>
+                            undefined-SVG-Mock
+                          </Text>
+                        </View>
+                      </View>
+                      <View
+                        style={
+                          {
+                            "flexGrow": 1,
+                            "flexShrink": 1,
+                            "marginRight": 16,
+                            "textAlign": "start",
+                          }
+                        }
+                      >
+                        <Text
+                          accessibilityLevel="p"
+                          accessibilityRole="text"
+                          stepState="current"
+                          style={
+                            {
+                              "color": "#161617",
+                              "fontFamily": "Montserrat-SemiBold",
+                              "fontSize": 16,
+                              "lineHeight": 25.6,
+                            }
+                          }
+                        >
+                          Identification
+                        </Text>
+                        <Text
+                          accessibilityLevel="p"
+                          accessibilityRole="text"
+                          stepState="current"
+                          style={
+                            {
+                              "color": "#696a6f",
+                              "fontFamily": "Montserrat-SemiBold",
+                              "fontSize": 12,
+                              "lineHeight": 19.2,
+                            }
+                          }
+                        >
+                          Confirme tes informations
                         </Text>
                       </View>
-                    </View>
-                    <View
-                      style={
-                        {
-                          "flexGrow": 1,
-                          "flexShrink": 1,
-                          "marginRight": 16,
-                          "textAlign": "start",
-                        }
-                      }
-                    >
-                      <Text
-                        accessibilityLevel="p"
-                        accessibilityRole="text"
-                        stepState="current"
-                        style={
-                          {
-                            "color": "#161617",
-                            "fontFamily": "Montserrat-SemiBold",
-                            "fontSize": 16,
-                            "lineHeight": 25.6,
-                          }
-                        }
-                      >
-                        Identification
-                      </Text>
-                      <Text
-                        accessibilityLevel="p"
-                        accessibilityRole="text"
-                        stepState="current"
-                        style={
-                          {
-                            "color": "#696a6f",
-                            "fontFamily": "Montserrat-SemiBold",
-                            "fontSize": 12,
-                            "lineHeight": 19.2,
-                          }
-                        }
-                      >
-                        Confirme tes informations
-                      </Text>
-                    </View>
-                    <View>
-                      <View
-                        height={24}
-                        width={24}
-                      >
-                        <Text>
-                          undefined-SVG-Mock
-                        </Text>
+                      <View>
+                        <View
+                          height={24}
+                          width={24}
+                        >
+                          <Text>
+                            undefined-SVG-Mock
+                          </Text>
+                        </View>
                       </View>
                     </View>
                   </View>
                 </View>
-                <View
-                  style={
-                    {
-                      "height": 8,
-                    }
-                  }
-                />
               </View>
             </View>
           </View>
@@ -379,94 +379,66 @@ exports[`Stepper navigation should render correctly 1`] = `
               style={
                 {
                   "flexDirection": "row",
-                  "flexGrow": 1,
+                  "gap": 24,
                 }
               }
             >
-              <View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "gap": 4,
+                    "paddingTop": 2,
+                    "width": 16,
+                  }
+                }
+              >
                 <View
+                  accessibilityLabel="Étape 2 sur 3, à venir"
+                  accessible={true}
                   style={
                     {
                       "alignItems": "center",
+                      "height": 16,
+                      "justifyContent": "center",
+                      "width": 16,
+                    }
+                  }
+                  testID="timeline-node"
+                >
+                  <View
+                    color="#696a6f"
+                    isFuture={true}
+                    style={
+                      {
+                        "borderBottomLeftRadius": 6,
+                        "borderBottomRightRadius": 6,
+                        "borderColor": "#cbcdd2",
+                        "borderTopLeftRadius": 6,
+                        "borderTopRightRadius": 6,
+                        "borderWidth": 1,
+                        "height": 12,
+                        "width": 12,
+                      }
+                    }
+                    testID="timeline-node-dot"
+                  />
+                </View>
+                <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
+                  onLayout={[Function]}
+                  style={
+                    {
                       "flexBasis": 0,
                       "flexGrow": 1,
                       "flexShrink": 1,
-                      "minWidth": 32,
-                      "overflow": "hidden",
+                      "width": 2,
                     }
                   }
-                  testID="vertical-stepper-future"
-                >
-                  <View
-                    onLayout={[Function]}
-                    style={
-                      {
-                        "flexBasis": 0,
-                        "flexGrow": 1,
-                        "flexShrink": 1,
-                        "height": 0,
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        {
-                          "flexGrow": 1,
-                          "justifyContent": "space-between",
-                        }
-                      }
-                      testID="top-line"
-                    />
-                  </View>
-                  <View
-                    addMoreSpacingToIcons={false}
-                    shouldHaveNoSpacing={false}
-                    style={
-                      {
-                        "marginVertical": 2,
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        {
-                          "backgroundColor": "#90949d",
-                          "borderBottomLeftRadius": 6,
-                          "borderBottomRightRadius": 6,
-                          "borderColor": "#ffffff",
-                          "borderTopLeftRadius": 6,
-                          "borderTopRightRadius": 6,
-                          "borderWidth": 2,
-                          "height": 12,
-                          "marginHorizontal": 4,
-                          "width": 12,
-                        }
-                      }
-                      testID="icon"
-                    />
-                  </View>
-                  <View
-                    onLayout={[Function]}
-                    style={
-                      {
-                        "flexBasis": 0,
-                        "flexGrow": 1,
-                        "flexShrink": 1,
-                        "height": 0,
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        {
-                          "flexGrow": 1,
-                          "justifyContent": "space-between",
-                        }
-                      }
-                      testID="bottom-line"
-                    />
-                  </View>
-                </View>
+                  testID="timeline-connector-dashed"
+                />
               </View>
               <View
                 style={
@@ -474,139 +446,141 @@ exports[`Stepper navigation should render correctly 1`] = `
                     "flexBasis": 0,
                     "flexGrow": 1,
                     "flexShrink": 1,
-                    "marginHorizontal": 8,
+                    "justifyContent": "center",
+                    "paddingBottom": 16,
                   }
                 }
               >
                 <View
-                  accessibilityLabel="Profil - indisponible tant que l‘étape précédente n‘est pas complétée"
-                  accessibilityRole="button"
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": true,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  focusable={false}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
                   style={
-                    [
-                      [
-                        {
-                          "userSelect": "auto",
-                        },
-                        {
-                          "borderBottomLeftRadius": 8,
-                          "borderBottomRightRadius": 8,
-                          "borderTopLeftRadius": 8,
-                          "borderTopRightRadius": 8,
-                          "flexDirection": "row",
-                          "justifyContent": "center",
-                          "width": "100%",
-                        },
-                      ],
-                      {
-                        "opacity": 1,
-                      },
-                    ]
+                    {
+                      "alignItems": "center",
+                    }
                   }
-                  testID="Profil - indisponible tant que l‘étape précédente n‘est pas complétée"
                 >
                   <View
+                    accessibilityLabel="Profil - indisponible tant que l‘étape précédente n‘est pas complétée"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": true,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
+                    accessible={true}
+                    focusable={false}
+                    onClick={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
                     style={
                       [
+                        [
+                          {
+                            "userSelect": "auto",
+                          },
+                          {
+                            "borderBottomLeftRadius": 8,
+                            "borderBottomRightRadius": 8,
+                            "borderTopLeftRadius": 8,
+                            "borderTopRightRadius": 8,
+                            "flexDirection": "row",
+                            "justifyContent": "center",
+                            "width": "100%",
+                          },
+                        ],
                         {
-                          "alignItems": "center",
-                          "backgroundColor": "#ffffff",
-                          "borderBottomLeftRadius": 8,
-                          "borderBottomRightRadius": 8,
-                          "borderTopLeftRadius": 8,
-                          "borderTopRightRadius": 8,
-                          "borderWidth": 1,
-                          "flexDirection": "row",
-                          "marginTop": 8,
-                        },
-                        {
-                          "borderColor": "#cbcdd2",
-                          "minHeight": 88,
-                          "paddingRight": 16,
-                          "paddingVertical": 16,
-                          "width": "98%",
+                          "opacity": 1,
                         },
                       ]
                     }
+                    testID="Profil - indisponible tant que l‘étape précédente n‘est pas complétée"
                   >
                     <View
                       style={
-                        {
-                          "paddingBottom": 16,
-                          "paddingLeft": 16,
-                          "paddingRight": 16,
-                          "paddingTop": 16,
-                        }
+                        [
+                          {
+                            "alignItems": "center",
+                            "backgroundColor": "#ffffff",
+                            "borderBottomLeftRadius": 8,
+                            "borderBottomRightRadius": 8,
+                            "borderTopLeftRadius": 8,
+                            "borderTopRightRadius": 8,
+                            "borderWidth": 1,
+                            "flexDirection": "row",
+                            "marginTop": 8,
+                          },
+                          {
+                            "borderColor": "#cbcdd2",
+                            "minHeight": 88,
+                            "paddingRight": 16,
+                            "paddingVertical": 16,
+                            "width": "98%",
+                          },
+                        ]
                       }
                     >
                       <View
-                        height={32}
-                        testID="BicolorProfile"
-                        width={32}
-                      >
-                        <Text>
-                          BicolorProfile-SVG-Mock
-                        </Text>
-                      </View>
-                    </View>
-                    <View
-                      style={
-                        {
-                          "flexDirection": "column",
-                          "paddingRight": 16,
-                        }
-                      }
-                    >
-                      <Text
-                        accessibilityLevel="p"
-                        accessibilityRole="text"
-                        stepState="disabled"
                         style={
                           {
-                            "color": "#696a6f",
-                            "fontFamily": "Montserrat-SemiBold",
-                            "fontSize": 16,
-                            "lineHeight": 25.6,
+                            "paddingBottom": 16,
+                            "paddingLeft": 16,
+                            "paddingRight": 16,
+                            "paddingTop": 16,
                           }
                         }
                       >
-                        Profil
-                      </Text>
+                        <View
+                          height={32}
+                          testID="BicolorProfile"
+                          width={32}
+                        >
+                          <Text>
+                            BicolorProfile-SVG-Mock
+                          </Text>
+                        </View>
+                      </View>
+                      <View
+                        style={
+                          {
+                            "flexDirection": "column",
+                            "paddingRight": 16,
+                          }
+                        }
+                      >
+                        <Text
+                          accessibilityLevel="p"
+                          accessibilityRole="text"
+                          stepState="disabled"
+                          style={
+                            {
+                              "color": "#696a6f",
+                              "fontFamily": "Montserrat-SemiBold",
+                              "fontSize": 16,
+                              "lineHeight": 25.6,
+                            }
+                          }
+                        >
+                          Profil
+                        </Text>
+                      </View>
                     </View>
                   </View>
                 </View>
-                <View
-                  style={
-                    {
-                      "height": 8,
-                    }
-                  }
-                />
               </View>
             </View>
           </View>
@@ -621,88 +595,49 @@ exports[`Stepper navigation should render correctly 1`] = `
               style={
                 {
                   "flexDirection": "row",
-                  "flexGrow": 1,
+                  "gap": 24,
                 }
               }
             >
-              <View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "gap": 4,
+                    "paddingTop": 2,
+                    "width": 16,
+                  }
+                }
+              >
                 <View
+                  accessibilityLabel="Étape 3 sur 3, à venir"
+                  accessible={true}
                   style={
                     {
                       "alignItems": "center",
-                      "flexBasis": 0,
-                      "flexGrow": 1,
-                      "flexShrink": 1,
-                      "minWidth": 32,
-                      "overflow": "hidden",
+                      "height": 16,
+                      "justifyContent": "center",
+                      "width": 16,
                     }
                   }
-                  testID="vertical-stepper-future"
+                  testID="timeline-node"
                 >
                   <View
-                    onLayout={[Function]}
+                    color="#696a6f"
+                    isFuture={true}
                     style={
                       {
-                        "flexBasis": 0,
-                        "flexGrow": 1,
-                        "flexShrink": 1,
-                        "height": 0,
+                        "borderBottomLeftRadius": 6,
+                        "borderBottomRightRadius": 6,
+                        "borderColor": "#cbcdd2",
+                        "borderTopLeftRadius": 6,
+                        "borderTopRightRadius": 6,
+                        "borderWidth": 1,
+                        "height": 12,
+                        "width": 12,
                       }
                     }
-                  >
-                    <View
-                      style={
-                        {
-                          "flexGrow": 1,
-                          "justifyContent": "space-between",
-                        }
-                      }
-                      testID="top-line"
-                    />
-                  </View>
-                  <View
-                    addMoreSpacingToIcons={false}
-                    shouldHaveNoSpacing={false}
-                    style={
-                      {
-                        "marginVertical": 2,
-                      }
-                    }
-                  >
-                    <View
-                      style={
-                        {
-                          "backgroundColor": "#90949d",
-                          "borderBottomLeftRadius": 6,
-                          "borderBottomRightRadius": 6,
-                          "borderColor": "#ffffff",
-                          "borderTopLeftRadius": 6,
-                          "borderTopRightRadius": 6,
-                          "borderWidth": 2,
-                          "height": 12,
-                          "marginHorizontal": 4,
-                          "width": 12,
-                        }
-                      }
-                      testID="icon"
-                    />
-                  </View>
-                  <View
-                    isLast={true}
-                    style={
-                      {
-                        "backgroundColor": "#90949d",
-                        "borderBottomLeftRadius": 4,
-                        "borderBottomRightRadius": 4,
-                        "borderTopLeftRadius": 4,
-                        "borderTopRightRadius": 4,
-                        "flexBasis": 0,
-                        "flexGrow": 1,
-                        "flexShrink": 1,
-                        "opacity": 0,
-                        "width": 2,
-                      }
-                    }
+                    testID="timeline-node-dot"
                   />
                 </View>
               </View>
@@ -712,129 +647,138 @@ exports[`Stepper navigation should render correctly 1`] = `
                     "flexBasis": 0,
                     "flexGrow": 1,
                     "flexShrink": 1,
-                    "marginHorizontal": 8,
+                    "justifyContent": "center",
+                    "paddingBottom": 16,
                   }
                 }
               >
                 <View
-                  accessibilityLabel="Confirmation - indisponible tant que l‘étape précédente n‘est pas complétée"
-                  accessibilityRole="button"
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": true,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  focusable={false}
-                  onClick={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
                   style={
-                    [
-                      [
-                        {
-                          "userSelect": "auto",
-                        },
-                        {
-                          "borderBottomLeftRadius": 8,
-                          "borderBottomRightRadius": 8,
-                          "borderTopLeftRadius": 8,
-                          "borderTopRightRadius": 8,
-                          "flexDirection": "row",
-                          "justifyContent": "center",
-                          "width": "100%",
-                        },
-                      ],
-                      {
-                        "opacity": 1,
-                      },
-                    ]
+                    {
+                      "alignItems": "center",
+                    }
                   }
-                  testID="Confirmation - indisponible tant que l‘étape précédente n‘est pas complétée"
                 >
                   <View
+                    accessibilityLabel="Confirmation - indisponible tant que l‘étape précédente n‘est pas complétée"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": true,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
+                    accessible={true}
+                    focusable={false}
+                    onClick={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
                     style={
                       [
+                        [
+                          {
+                            "userSelect": "auto",
+                          },
+                          {
+                            "borderBottomLeftRadius": 8,
+                            "borderBottomRightRadius": 8,
+                            "borderTopLeftRadius": 8,
+                            "borderTopRightRadius": 8,
+                            "flexDirection": "row",
+                            "justifyContent": "center",
+                            "width": "100%",
+                          },
+                        ],
                         {
-                          "alignItems": "center",
-                          "backgroundColor": "#ffffff",
-                          "borderBottomLeftRadius": 8,
-                          "borderBottomRightRadius": 8,
-                          "borderTopLeftRadius": 8,
-                          "borderTopRightRadius": 8,
-                          "borderWidth": 1,
-                          "flexDirection": "row",
-                          "marginTop": 8,
-                        },
-                        {
-                          "borderColor": "#cbcdd2",
-                          "minHeight": 88,
-                          "paddingRight": 16,
-                          "paddingVertical": 16,
-                          "width": "98%",
+                          "opacity": 1,
                         },
                       ]
                     }
+                    testID="Confirmation - indisponible tant que l‘étape précédente n‘est pas complétée"
                   >
                     <View
                       style={
-                        {
-                          "paddingBottom": 16,
-                          "paddingLeft": 16,
-                          "paddingRight": 16,
-                          "paddingTop": 16,
-                        }
+                        [
+                          {
+                            "alignItems": "center",
+                            "backgroundColor": "#ffffff",
+                            "borderBottomLeftRadius": 8,
+                            "borderBottomRightRadius": 8,
+                            "borderTopLeftRadius": 8,
+                            "borderTopRightRadius": 8,
+                            "borderWidth": 1,
+                            "flexDirection": "row",
+                            "marginTop": 8,
+                          },
+                          {
+                            "borderColor": "#cbcdd2",
+                            "minHeight": 88,
+                            "paddingRight": 16,
+                            "paddingVertical": 16,
+                            "width": "98%",
+                          },
+                        ]
                       }
                     >
                       <View
-                        height={32}
-                        testID="BicolorProfile"
-                        width={32}
-                      >
-                        <Text>
-                          BicolorProfile-SVG-Mock
-                        </Text>
-                      </View>
-                    </View>
-                    <View
-                      style={
-                        {
-                          "flexDirection": "column",
-                          "paddingRight": 16,
-                        }
-                      }
-                    >
-                      <Text
-                        accessibilityLevel="p"
-                        accessibilityRole="text"
-                        stepState="disabled"
                         style={
                           {
-                            "color": "#696a6f",
-                            "fontFamily": "Montserrat-SemiBold",
-                            "fontSize": 16,
-                            "lineHeight": 25.6,
+                            "paddingBottom": 16,
+                            "paddingLeft": 16,
+                            "paddingRight": 16,
+                            "paddingTop": 16,
                           }
                         }
                       >
-                        Confirmation
-                      </Text>
+                        <View
+                          height={32}
+                          testID="BicolorProfile"
+                          width={32}
+                        >
+                          <Text>
+                            BicolorProfile-SVG-Mock
+                          </Text>
+                        </View>
+                      </View>
+                      <View
+                        style={
+                          {
+                            "flexDirection": "column",
+                            "paddingRight": 16,
+                          }
+                        }
+                      >
+                        <Text
+                          accessibilityLevel="p"
+                          accessibilityRole="text"
+                          stepState="disabled"
+                          style={
+                            {
+                              "color": "#696a6f",
+                              "fontFamily": "Montserrat-SemiBold",
+                              "fontSize": 16,
+                              "lineHeight": 25.6,
+                            }
+                          }
+                        >
+                          Confirmation
+                        </Text>
+                      </View>
                     </View>
                   </View>
                 </View>
