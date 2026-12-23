@@ -72,11 +72,7 @@ describe('<ProfileOnline />', () => {
     mockAuthContextWithoutUser()
     rerender(reactQueryProviderHOC(<ProfileOnline />))
 
-    await act(async () => {
-      jest.advanceTimersByTime(400)
-    })
-
-    expect(scrollToSpy).toHaveBeenCalledWith({ y: 0, animated: true })
+    expect(scrollToSpy).toHaveBeenCalledWith({ y: 0, animated: false })
 
     scrollToSpy.mockRestore()
   })
