@@ -303,7 +303,9 @@ exports[`<ChangeEmail/> should render correctly 1`] = `
                     Tu ne peux modifier ton adresse e-mail qu’une fois par jour.
                   </Text>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",

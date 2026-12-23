@@ -547,7 +547,9 @@ exports[`<PriceModal/> should render modal correctly after animation and with en
                 }
               >
                 <View
-                  accessibilityRole="none"
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
                       "backgroundColor": "#90949d",
@@ -722,7 +724,9 @@ exports[`<PriceModal/> should render modal correctly after animation and with en
                 }
               >
                 <View
-                  accessibilityRole="none"
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
                       "backgroundColor": "#90949d",

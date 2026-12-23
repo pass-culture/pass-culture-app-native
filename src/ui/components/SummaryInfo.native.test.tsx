@@ -38,6 +38,6 @@ describe('<SummaryInfo />', () => {
   it('should display bottom separator', () => {
     render(<SummaryInfo Icon={<CalendarS size={theme.designSystem.size.icon.m} />} title="Date" />)
 
-    expect(screen.getByTestId('bottomSeparator')).toBeOnTheScreen()
+    expect(screen.getByTestId('bottomSeparator', { includeHiddenElements: true })).toBeOnTheScreen()
   })
 })

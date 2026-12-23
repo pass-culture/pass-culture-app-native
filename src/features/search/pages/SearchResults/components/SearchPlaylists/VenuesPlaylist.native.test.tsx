@@ -248,7 +248,9 @@ describe('<VenuePlaylist />', () => {
         />
       )
 
-      expect(screen.getByTestId('venue-playlist-separator')).toBeOnTheScreen()
+      expect(
+        screen.getByTestId('venue-playlist-separator', { includeHiddenElements: true })
+      ).toBeOnTheScreen()
     })
 
     it('should not display Separator when shouldDisplaySeparator is false', () => {
@@ -263,7 +265,9 @@ describe('<VenuePlaylist />', () => {
         />
       )
 
-      expect(screen.queryByTestId('venue-playlist-separator')).not.toBeOnTheScreen()
+      expect(
+        screen.queryByTestId('venue-playlist-separator', { includeHiddenElements: true })
+      ).not.toBeOnTheScreen()
     })
   })
 })

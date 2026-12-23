@@ -267,7 +267,9 @@ exports[`<Venue /> should match snapshot 1`] = `
                   </Text>
                 </View>
                 <View
-                  accessibilityRole="none"
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
                       "backgroundColor": "#90949d",
@@ -3644,7 +3646,9 @@ exports[`<Venue /> should match snapshot with headline offer 1`] = `
                   </Text>
                 </View>
                 <View
-                  accessibilityRole="none"
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
                       "backgroundColor": "#90949d",
@@ -7021,7 +7025,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                   </Text>
                 </View>
                 <View
-                  accessibilityRole="none"
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
                       "backgroundColor": "#90949d",
@@ -7558,7 +7564,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -7606,7 +7614,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </Text>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -7960,7 +7970,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </View>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",
@@ -8273,7 +8285,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                           </View>
                         </View>
                         <View
-                          accessibilityRole="none"
+                          accessibilityElementsHidden={true}
+                          accessible={false}
+                          importantForAccessibility="no"
                           style={
                             {
                               "backgroundColor": "#90949d",
@@ -8544,7 +8558,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                           </View>
                         </View>
                         <View
-                          accessibilityRole="none"
+                          accessibilityElementsHidden={true}
+                          accessible={false}
+                          importantForAccessibility="no"
                           style={
                             {
                               "backgroundColor": "#90949d",
@@ -8941,7 +8957,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                           </View>
                         </View>
                         <View
-                          accessibilityRole="none"
+                          accessibilityElementsHidden={true}
+                          accessible={false}
+                          importantForAccessibility="no"
                           style={
                             {
                               "backgroundColor": "#90949d",
@@ -9408,7 +9426,9 @@ exports[`<Venue /> should match snapshot with practical information 1`] = `
                     </View>
                   </View>
                   <View
-                    accessibilityRole="none"
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
                         "backgroundColor": "#90949d",

@@ -10,10 +10,11 @@ import { render, screen } from 'tests/utils/web'
 import { Separator } from 'ui/designSystem/Separator/Separator'
 
 describe('<Separator />', () => {
-  it('should expose separator role without content', () => {
-    render(<Separator />)
+  it('should not expose any role without content', () => {
+    render(<Separator testID="separator" />)
 
-    expect(screen.getByRole('separator')).toBeInTheDocument()
+    expect(screen.queryByRole('separator')).not.toBeInTheDocument()
+    expect(screen.getByTestId('separator')).not.toHaveAttribute('role')
   })
 
   it('should render text in a span inside a presentation container', () => {
@@ -25,11 +26,11 @@ describe('<Separator />', () => {
   })
 
   it('should not be focusable without content', async () => {
-    render(<Separator />)
+    render(<Separator testID="separator" />)
 
     await userEvent.tab()
 
-    expect(screen.getByRole('separator')).not.toHaveFocus()
+    expect(screen.getByTestId('separator')).not.toHaveFocus()
     expect(document.body).toHaveFocus()
   })
 
