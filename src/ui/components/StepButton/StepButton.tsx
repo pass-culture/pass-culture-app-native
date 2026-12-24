@@ -2,6 +2,7 @@ import React, { FunctionComponent } from 'react'
 import { Platform, StyleProp, View, ViewStyle } from 'react-native'
 import styled from 'styled-components/native'
 
+import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { useHandleFocus } from 'libs/hooks/useHandleFocus'
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
 import { ColorsType } from 'theme/types'
@@ -51,31 +52,62 @@ export const StepButton = ({ step, navigateTo, onPress }: Props) => {
 
   const accessibilityLabel = getComputedAccessibilityLabel(label, iconLabel)
 
-  const isDisabled =
-    stepState === StepButtonState.DISABLED ||
-    stepState === StepButtonState.COMPLETED ||
-    (!navigateTo && !onPress)
-
   const isCurrent = stepState === StepButtonState.CURRENT
-  const shouldRenderLink = navigateTo && !isDisabled
 
-  return shouldRenderLink ? (
+  if (stepState === StepButtonState.DISABLED) {
+    return (
+      <DisabledStepLink
+        {...focusProps}
+        accessible
+        accessibilityRole={AccessibilityRole.LINK}
+        accessibilityState={{ disabled: true }}
+        accessibilityLabel={accessibilityLabel}
+        aria-disabled
+        aria-current={isCurrent ? 'step' : undefined}
+        tabIndex={isWeb ? 0 : undefined}>
+        <ButtonContent
+          stepState={stepState}
+          label={label}
+          subtitle={subtitle}
+          Icon={Icon}
+          withRightIcon={false}
+        />
+      </DisabledStepLink>
+    )
+  }
+
+  if (stepState === StepButtonState.COMPLETED || (!navigateTo && !onPress)) {
+    return (
+      <DisabledStepLink
+        isFocus={false}
+        accessible
+        accessibilityRole={isWeb ? AccessibilityRole.GROUP : AccessibilityRole.TEXT}
+        accessibilityLabel={getComputedAccessibilityLabel(label, subtitle, iconLabel)}
+        aria-current={isCurrent ? 'step' : undefined}>
+        <ButtonContent
+          stepState={stepState}
+          label={label}
+          subtitle={subtitle}
+          Icon={Icon}
+          withRightIcon={false}
+        />
+      </DisabledStepLink>
+    )
+  }
+
+  return navigateTo ? (
     <StyledInternalTouchableLink
       {...focusProps}
       navigateTo={navigateTo}
       onBeforeNavigate={onPress}
-      disabled={isDisabled}
       accessibilityLabel={accessibilityLabel}
-      aria-disabled={isDisabled}
       aria-current={isCurrent ? 'step' : undefined}>
       <ButtonContent stepState={stepState} label={label} subtitle={subtitle} Icon={Icon} />
     </StyledInternalTouchableLink>
   ) : (
     <StyledTouchableOpacity
-      onPress={isDisabled ? undefined : onPress}
-      disabled={isDisabled}
+      onPress={onPress}
       accessibilityLabel={accessibilityLabel}
-      aria-disabled={isDisabled}
       aria-current={isCurrent ? 'step' : undefined}>
       <ButtonContent
         stepState={stepState}
@@ -172,6 +204,14 @@ const styleContainer: Record<StepButtonState, React.ElementType> = {
 }
 
 const IconContainer = styled.View(({ theme }) => ({ padding: theme.designSystem.size.spacing.l }))
+
+const DisabledStepLink = styled.View<{ isFocus: boolean }>(({ theme, isFocus }) => ({
+  width: '100%',
+  justifyContent: 'center',
+  flexDirection: 'row',
+  borderRadius: theme.designSystem.size.borderRadius.m,
+  ...customFocusOutline({ theme, isFocus }),
+}))
 
 const ChildrenContainer = styled.View(({ theme }) => ({
   flexDirection: 'column',

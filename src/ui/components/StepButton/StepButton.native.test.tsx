@@ -3,7 +3,7 @@ import React from 'react'
 import { IconStepDone } from 'features/identityCheck/components/IconStepDone'
 import { IconStepRetry } from 'features/identityCheck/components/IconStepRetry'
 import { getSubscriptionPropConfig } from 'features/navigation/navigators/SubscriptionStackNavigator/getSubscriptionPropConfig'
-import { render, screen } from 'tests/utils'
+import { render, screen, userEvent } from 'tests/utils'
 import { theme } from 'theme'
 import { StepButton } from 'ui/components/StepButton/StepButton'
 import { StepButtonState, StepDetails } from 'ui/components/StepButton/types'
@@ -12,10 +12,12 @@ import { IdCard } from 'ui/svg/icons/IdCard'
 import { AccessibleIcon } from 'ui/svg/icons/types'
 
 describe('StepButton', () => {
-  it('should disable the StepButton for COMPLETED state', () => {
+  it('should announce a completed step as non-interactive text', () => {
     renderStepButton(StepButtonState.COMPLETED)
 
-    expect(screen.getByTestId('Identification - complété')).toBeDisabled()
+    expect(screen.getByRole('text', { name: 'Identification - complété' })).toBeOnTheScreen()
+    expect(screen.queryByRole('link')).not.toBeOnTheScreen()
+    expect(screen.queryByText('complété')).not.toBeOnTheScreen()
   })
 
   it('should enable the StepButton for CURRENT state', () => {
@@ -24,20 +26,35 @@ describe('StepButton', () => {
     expect(screen.getByTestId('Identification - non complété')).toBeEnabled()
   })
 
-  it('should disable StepButton for DISABLED state', () => {
-    renderStepButton(StepButtonState.DISABLED)
+  it('should announce the DISABLED state as a disabled link without displaying its label or triggering its action', async () => {
+    const onPress = jest.fn()
+    renderStepButton(StepButtonState.DISABLED, {
+      navigateTo: getSubscriptionPropConfig('IdentificationFork'),
+      onPress,
+    })
 
+    const step = screen.getByRole('link', {
+      name: 'Identification - indisponible tant que l‘étape précédente n‘est pas complétée',
+    })
+
+    expect(step).toHaveProp('accessible', true)
+    expect(step).toBeDisabled()
     expect(
-      screen.getByTestId(
-        'Identification - indisponible tant que l‘étape précédente n‘est pas complétée'
-      )
-    ).toBeDisabled()
+      screen.queryByText('indisponible tant que l‘étape précédente n‘est pas complétée')
+    ).not.toBeOnTheScreen()
+
+    await userEvent.setup().press(step)
+
+    expect(onPress).not.toHaveBeenCalled()
   })
 
-  it('should disable the StepButton for CURRENT state when it has no behavior on press', () => {
-    renderStepButton(StepButtonState.CURRENT, {})
+  it('should announce the current step and its instruction as text when it has no action', () => {
+    renderStepButton(StepButtonState.CURRENT, {}, 'Depuis ton e-mail')
 
-    expect(screen.getByTestId('Identification - non complété')).toBeDisabled()
+    expect(
+      screen.getByRole('text', { name: 'Identification - Depuis ton e-mail - non complété' })
+    ).toBeOnTheScreen()
+    expect(screen.queryByRole('link')).not.toBeOnTheScreen()
   })
 
   it('should enable StepButton for RETRY state', () => {
@@ -49,7 +66,7 @@ describe('StepButton', () => {
   it('should show the right StepButton for COMPLETED state', () => {
     renderStepButton(StepButtonState.COMPLETED)
 
-    expect(screen.getByTestId('Identification - complété')).toBeOnTheScreen()
+    expect(screen.getByLabelText('Identification - complété')).toBeOnTheScreen()
   })
 
   it('should show the right StepButton for CURRENT state', () => {
@@ -62,7 +79,7 @@ describe('StepButton', () => {
     renderStepButton(StepButtonState.DISABLED)
 
     expect(
-      screen.getByTestId(
+      screen.getByLabelText(
         'Identification - indisponible tant que l‘étape précédente n‘est pas complétée'
       )
     ).toBeOnTheScreen()
@@ -83,11 +100,13 @@ function renderStepButton(
   stepState: StepButtonState,
   additionalProps: { navigateTo?: InternalNavigationProps['navigateTo']; onPress?: () => void } = {
     navigateTo: getSubscriptionPropConfig('IdentificationFork'),
-  }
+  },
+  subtitle?: string
 ) {
   const identificationStep: StepDetails = {
     stepState,
     title: 'Identification',
+    subtitle,
     icon: {
       disabled: DisabledIdCardIcon,
       current: IdCard,
