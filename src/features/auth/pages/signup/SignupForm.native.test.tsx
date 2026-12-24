@@ -6,13 +6,14 @@ import { api } from 'api/api'
 import { ApiError } from 'api/ApiError'
 import { EmailValidationRemainingResendsResponse } from 'api/gen'
 import { PreValidationSignupStep } from 'features/auth/enums'
-import { CURRENT_DATE, ELIGIBLE_AGE_DATE } from 'features/auth/fixtures/fixtures'
+import { CURRENT_DATE, EIGHTEEN_AGE_DATE, ELIGIBLE_AGE_DATE } from 'features/auth/fixtures/fixtures'
 import * as LoginAndRedirectAPI from 'features/auth/pages/signup/helpers/useLoginAndRedirect'
 import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome'
 import { StepperOrigin } from 'features/navigation/navigators/RootNavigator/types'
 import * as useGoBack from 'features/navigation/useGoBack'
 import { analytics } from 'libs/analytics/provider'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { deviceInfoStoreActions } from 'shared/store/deviceInfoStore'
 import { mockServer } from 'tests/mswServer'
@@ -86,6 +87,14 @@ const gotoStep4 = async () => {
   await screen.findByLabelText('Étape 4 sur 5')
 }
 
+const submitBirthdate = async (birthdate: Date) => {
+  const datePicker = await screen.findByTestId('date-picker-spinner-native')
+  await act(async () =>
+    fireEvent(datePicker, 'onChange', { nativeEvent: { timestamp: birthdate } })
+  )
+  await user.press(screen.getByText('Continuer'))
+}
+
 describe('Signup Form', () => {
   beforeAll(() => jest.useFakeTimers({ legacyFakeTimers: true }))
 
@@ -102,6 +111,62 @@ describe('Signup Form', () => {
       deviceId: 'ad7b7b5a169641e27cadbdb35adad9c4ca23099a',
       source: 'iPhone 13',
       os: 'iOS',
+    })
+  })
+
+  describe('City step', () => {
+    const twentyYearOldBirthdate = new Date('2000-12-01T00:00:00.000Z')
+
+    describe('when FF ENABLE_POSTAL_CODE_IN_SIGN_UP is off', () => {
+      it('skips the city step for a 20-year-old when the feature flag is disabled', async () => {
+        setFeatureFlags([])
+        await renderSignupForm()
+        await gotoStep2()
+        await gotoStep3()
+        await submitBirthdate(twentyYearOldBirthdate)
+
+        expect(
+          await screen.findByText(/J’ai lu et j’accepte les conditions générales/)
+        ).toBeOnTheScreen()
+        expect(screen.queryByText('Renseigne ton code postal')).not.toBeOnTheScreen()
+      })
+    })
+
+    describe('when FF ENABLE_POSTAL_CODE_IN_SIGN_UP is on', () => {
+      beforeEach(() => {
+        setFeatureFlags([RemoteStoreFeatureFlags.ENABLE_POSTAL_CODE_IN_SIGN_UP])
+      })
+
+      it('shows the city step for a 20-year-old when the feature flag is enabled', async () => {
+        await renderSignupForm()
+        await gotoStep2()
+        await gotoStep3()
+        await submitBirthdate(twentyYearOldBirthdate)
+
+        expect(await screen.findByText('Renseigne ton code postal')).toBeOnTheScreen()
+      })
+
+      it('skips the city step for an 18-year-old when the feature flag is enabled', async () => {
+        await renderSignupForm()
+        await gotoStep2()
+        await gotoStep3()
+        await submitBirthdate(EIGHTEEN_AGE_DATE)
+
+        expect(
+          await screen.findByText(/J’ai lu et j’accepte les conditions générales/)
+        ).toBeOnTheScreen()
+        expect(screen.queryByText('Renseigne ton code postal')).not.toBeOnTheScreen()
+      })
+
+      it('shows the city step for a 20-year-old using SSO when the feature flag is enabled', async () => {
+        useRoute.mockReturnValueOnce({
+          params: { from: StepperOrigin.HOME, accountCreationToken: 'token' },
+        })
+        await renderSignupForm()
+        await submitBirthdate(twentyYearOldBirthdate)
+
+        expect(await screen.findByText('Renseigne ton code postal')).toBeOnTheScreen()
+      })
     })
   })
 
