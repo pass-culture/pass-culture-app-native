@@ -5,14 +5,13 @@ import { Keyboard, Platform } from 'react-native'
 import styled from 'styled-components/native'
 
 import { useAuthContext } from 'features/auth/context/AuthContext'
-import { AddressOption } from 'features/identityCheck/components/AddressOption'
+import { AddressSuggestions } from 'features/identityCheck/components/AddressSuggestions'
 import { ProfileTypes } from 'features/identityCheck/pages/profile/enums'
 import { IdentityCheckError } from 'features/identityCheck/pages/profile/errors'
 import { addressActions, useAddress } from 'features/identityCheck/pages/profile/store/addressStore'
 import { useCity } from 'features/identityCheck/pages/profile/store/cityStore'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { getSubscriptionHookConfig } from 'features/navigation/navigators/SubscriptionStackNavigator/getSubscriptionHookConfig'
-import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { useAddressesQuery } from 'libs/place/queries/useAddressesQuery'
 import { useIdCheckAddressAutocompletion } from 'queries/settings/useSettings'
@@ -24,6 +23,7 @@ import { Button } from 'ui/designSystem/Button/Button'
 import { SearchInput } from 'ui/designSystem/SearchInput/SearchInput'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { useEnterKeyAction } from 'ui/hooks/useEnterKeyAction'
+import { useSuggestionsCombobox } from 'ui/hooks/useSuggestionsCombobox'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -67,6 +67,7 @@ export const SetAddress = () => {
     data: addresses = [],
     isLoading,
     isError,
+    isSuccess,
   } = useAddressesQuery({
     query: debouncedQuery,
     cityCode: storedCity?.code ?? '',
@@ -75,13 +76,17 @@ export const SetAddress = () => {
     limit: 10,
   })
 
-  useEffect(() => {
-    if (!isError) return
-    showErrorSnackBar(snackbarMessage)
-    eventMonitoring.captureException(new IdentityCheckError(exception))
-  }, [isError])
+  useEffect(
+    function reportAddressSearchErrors() {
+      if (!isError) return
+      showErrorSnackBar(snackbarMessage)
+      eventMonitoring.captureException(new IdentityCheckError(exception))
+    },
+    [isError]
+  )
 
   const onChangeAddress = (value: string) => {
+    combobox.onQueryChange()
     setSelectedAddress(null)
     setQuery(value)
     debouncedSetQuery(value)
@@ -91,14 +96,30 @@ export const SetAddress = () => {
     setSelectedAddress(address)
     setQuery(address)
     debouncedSetQuery(address)
-    Keyboard.dismiss()
+    if (Platform.OS !== 'web') Keyboard.dismiss()
   }
 
   const resetSearch = () => {
     setSelectedAddress(null)
     setQuery('')
     debouncedSetQuery('')
+    combobox.close()
   }
+
+  const combobox = useSuggestionsCombobox({
+    keys: addresses,
+    query,
+    ready: isSuccess && !isLoading && query === debouncedQuery && query.trim().length > 0,
+    enabled: !!idCheckAddressAutocompletion,
+    onSelect: onAddressSelection,
+  })
+
+  useEffect(
+    function cancelPendingAddressSearch() {
+      return () => debouncedSetQuery.cancel()
+    },
+    [debouncedSetQuery]
+  )
 
   const isValidAddress = selectedAddress !== null || isAddressValid(query)
 
@@ -127,7 +148,7 @@ export const SetAddress = () => {
   const errorMessage =
     'Ton adresse ne doit pas contenir de caractères spéciaux ou n’être composée que d’espaces.'
 
-  useEnterKeyAction(enabled ? submitAddress : undefined)
+  useEnterKeyAction(enabled && !combobox.isOpen ? submitAddress : undefined)
 
   return (
     <PageWithHeader
@@ -139,6 +160,7 @@ export const SetAddress = () => {
             <Typo.Title3 {...setTextSemantic('h2')}>{pageConfigByType[type].title}</Typo.Title3>
             <Container>
               <SearchInput
+                {...combobox.inputProps}
                 onChangeText={onChangeAddress}
                 value={query}
                 label={label}
@@ -153,18 +175,21 @@ export const SetAddress = () => {
             </Container>
           </Form.MaxWidth>
           {isLoading ? <Spinner /> : null}
-          <AdressesContainer accessibilityRole={AccessibilityRole.RADIOGROUP}>
-            {addresses.map((address, index) => (
-              <AddressOption
-                label={address}
-                selected={address === selectedAddress}
-                onPressOption={onAddressSelection}
-                optionKey={address}
-                key={address}
-                accessibilityLabel={`Proposition d’adresse ${index + 1}\u00a0: ${address}`}
-              />
-            ))}
-          </AdressesContainer>
+          <AddressSuggestions
+            category="Adresses"
+            options={addresses.map((address) => ({
+              key: address,
+              label: address,
+              selected: address === selectedAddress,
+            }))}
+            isOpen={combobox.isOpen}
+            listboxId={combobox.listboxId}
+            activeKey={combobox.activeKey}
+            getOptionId={combobox.getOptionId}
+            onSelect={combobox.select}
+            announcement={combobox.announcement}
+            query={query}
+          />
         </React.Fragment>
       }
       fixedBottomChildren={
@@ -179,12 +204,6 @@ export const SetAddress = () => {
     />
   )
 }
-
-const AdressesContainer = styled.View({
-  flexGrow: 1,
-  overflowY: 'scroll',
-  ...(Platform.OS === 'web' ? { boxSizing: 'content-box' } : {}),
-})
 
 const Container = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.xl,

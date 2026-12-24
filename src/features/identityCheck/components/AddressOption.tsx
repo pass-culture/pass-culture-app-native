@@ -1,11 +1,14 @@
 import React from 'react'
+import { Platform } from 'react-native'
 import styled from 'styled-components/native'
 
+import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { accessibleRadioProps } from 'shared/accessibilityProps/accessibleRadioProps'
 import { Separator } from 'ui/components/Separator'
 import { TouchableOpacity } from 'ui/components/TouchableOpacity'
 import { Validate as DefaultValidate } from 'ui/svg/icons/Validate'
 import { getSpacing, Typo } from 'ui/theme'
+import { customFocusOutline } from 'ui/theme/customFocusOutline/customFocusOutline'
 
 interface Props {
   onPressOption: (optionKey: string) => void
@@ -13,6 +16,8 @@ interface Props {
   label: string
   selected: boolean
   accessibilityLabel: string
+  suggestionId?: string
+  active?: boolean
 }
 
 export const AddressOption = ({
@@ -21,11 +26,25 @@ export const AddressOption = ({
   onPressOption,
   selected,
   accessibilityLabel,
+  suggestionId,
+  active = false,
 }: Props) => {
   return (
     <Container>
       <StyledTouchableOpacity
-        {...accessibleRadioProps({ checked: selected, label: accessibilityLabel })}
+        {...(suggestionId
+          ? {
+              nativeID: suggestionId,
+              accessibilityRole:
+                Platform.OS === 'web' ? AccessibilityRole.OPTION : AccessibilityRole.BUTTON,
+              accessibilityLabel,
+              accessibilityState: { selected },
+              'aria-selected': selected,
+              tabIndex: Platform.OS === 'web' ? (-1 as const) : undefined,
+            }
+          : accessibleRadioProps({ checked: selected, label: accessibilityLabel }))}
+        onMouseDown={suggestionId ? (event) => event.preventDefault() : undefined}
+        active={active}
         onPress={() => onPressOption(optionKey)}>
         <TextContainer>
           <StyledBody selected={selected}>{label}</StyledBody>
@@ -47,10 +66,14 @@ const Container = styled.View(({ theme }) => ({
   paddingHorizontal: theme.designSystem.size.spacing.l,
 }))
 
-const StyledTouchableOpacity = styled(TouchableOpacity)(({ theme }) => ({
+const StyledTouchableOpacity = styled(TouchableOpacity)<{
+  active: boolean
+  onMouseDown?: (event: React.MouseEvent) => void
+}>(({ theme, active }) => ({
   flexDirection: 'column',
   justifyContent: 'flex-start',
   paddingVertical: theme.designSystem.size.spacing.m,
+  ...(active ? customFocusOutline({ theme, isFocus: true }) : {}),
 }))
 
 const TextContainer = styled.View({

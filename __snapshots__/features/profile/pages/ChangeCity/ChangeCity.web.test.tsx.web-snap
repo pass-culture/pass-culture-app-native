@@ -264,6 +264,8 @@ exports[`ChangeCity should render correctly 1`] = `
                         </div>
                       </div>
                       <input
+                        aria-autocomplete="list"
+                        aria-expanded="false"
                         aria-label="Champs de texte - Indique ton code postal et choisis ta ville - Exemple : 75017"
                         aria-required="false"
                         autocapitalize="sentences"
@@ -276,6 +278,7 @@ exports[`ChangeCity should render correctly 1`] = `
                         id="Entrée pour la ville"
                         inputmode="numeric"
                         placeholder=""
+                        role="combobox"
                         rows="1"
                         spellcheck="true"
                         style="--placeholderTextColor: #696a6f;"
@@ -287,17 +290,21 @@ exports[`ChangeCity should render correctly 1`] = `
                   <div
                     role="alert"
                   />
+                  <div
+                    aria-live="polite"
+                    class="css-text-146c3p1 r-clipPath-129q975 r-height-109y4c4 r-overflow-1udh08x r-width-92ng3h"
+                    dir="ltr"
+                    id="_r_0_"
+                  />
                 </div>
               </form>
-              <div
-                class="css-view-g5y9jx r-boxSizing-1tjplnt r-flexGrow-16y2uox r-overflowY-17y9yhz"
-                role="radiogroup"
-              >
-                <ul
-                  class="css-view-g5y9jx r-flexDirection-eqz5dr r-gap-1jnkns4 r-overflow-1dqxon3 r-paddingLeft-gy4na3"
-                  role="list"
-                />
-              </div>
+              <p
+                aria-atomic="true"
+                aria-live="polite"
+                class="c6"
+                role="status"
+                style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);"
+              />
               <div
                 class="css-view-g5y9jx r-height-3da1kt"
               />

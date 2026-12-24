@@ -392,6 +392,7 @@ exports[`<SetAddress/> should render correctly 1`] = `
                     <TextInput
                       accessibilityLabel="Champs de texte - Recherche et sélectionne ton adresse - Exemple : 34 avenue de l’Opéra - Ton adresse ne doit pas contenir de caractères spéciaux ou n’être composée que d’espaces."
                       accessibilityRequired={false}
+                      aria-expanded={false}
                       autoComplete="street-address"
                       editable={true}
                       isEmpty={true}
@@ -403,6 +404,7 @@ exports[`<SetAddress/> should render correctly 1`] = `
                       placeholder=""
                       placeholderTextColor="#696a6f"
                       returnKeyType="next"
+                      role="combobox"
                       style={
                         {
                           "color": "#161617",
@@ -428,15 +430,6 @@ exports[`<SetAddress/> should render correctly 1`] = `
                 </View>
               </View>
             </View>
-            <View
-              accessibilityRole="radiogroup"
-              style={
-                {
-                  "flexGrow": 1,
-                  "overflowY": "scroll",
-                }
-              }
-            />
             <View
               customHeight={8}
               enable={true}

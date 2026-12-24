@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { AccessibilityInfo, Platform } from 'react-native'
 
 import { CitySearchInput } from 'features/profile/components/CitySearchInput/CitySearchInput'
 import { mockedSuggestedCities } from 'libs/place/fixtures/mockedSuggestedCities'
 import { CITIES_API_URL } from 'libs/place/queries/constants'
-import { CitiesResponse } from 'libs/place/types'
+import { CitiesResponse, SuggestedCity } from 'libs/place/types'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { setSettingsMock } from 'tests/settings/mockSettings'
@@ -72,6 +73,9 @@ describe('<CitySearchInput />', () => {
 
     expect(await screen.findByText(mockedSuggestedCities[0].nom)).toBeOnTheScreen()
     expect(await screen.findByText(mockedSuggestedCities[1].nom)).toBeOnTheScreen()
+    expect(
+      screen.getByRole('button', { name: `Villes - ${mockedSuggestedCities[0].nom}` })
+    ).toBeOnTheScreen()
   })
 
   it('should reset the search input when pressing the reset icon', async () => {
@@ -88,7 +92,70 @@ describe('<CitySearchInput />', () => {
 
     expect(input.props.value).toBe('')
   })
+
+  it('keeps the selected city accessible until the postal code is cleared', async () => {
+    mockServer.universalGet<CitiesResponse>(CITIES_API_URL, mockedSuggestedCities)
+    render(reactQueryProviderHOC(<ControlledCitySearchInput />))
+
+    const input = screen.getByTestId('Entrée pour la ville')
+    await user.type(input, POSTAL_CODE)
+    await user.press(await screen.findByRole('button', { name: 'Villes - City 1' }))
+
+    expect(screen.getByRole('button', { name: 'Villes - City 1' })).toHaveAccessibilityState({
+      selected: true,
+    })
+    expect(screen.getByRole('button', { name: 'Villes - City 2' })).toHaveAccessibilityState({
+      selected: false,
+    })
+    expect(input.props.accessibilityLabel).toContain('Ville sélectionnée\u00a0: City 1')
+
+    await user.press(screen.getByRole('button', { name: 'Villes - City 2' }))
+
+    expect(screen.getByRole('button', { name: 'Villes - City 2' })).toHaveAccessibilityState({
+      selected: true,
+    })
+
+    await user.press(screen.getByTestId('Réinitialiser la recherche'))
+
+    expect(screen.queryByRole('button', { name: 'Villes - City 2' })).not.toBeOnTheScreen()
+    expect(input.props.accessibilityLabel).not.toContain('Ville sélectionnée\u00a0: City 2')
+  })
+
+  it('displays a prefilled city as a selected option', () => {
+    mockServer.universalGet<CitiesResponse>(CITIES_API_URL, mockedSuggestedCities)
+    const city = { name: 'Paris', code: '', postalCode: '75001', departementCode: '75' }
+    render(reactQueryProviderHOC(<ControlledCitySearchInput initialCity={city} />))
+
+    expect(screen.getByRole('button', { name: 'Villes - Paris' })).toHaveAccessibilityState({
+      selected: true,
+    })
+    expect(screen.getByTestId('Entrée pour la ville').props.accessibilityLabel).toContain(
+      'Ville sélectionnée\u00a0: Paris'
+    )
+  })
+
+  it('announces the selected city on iOS', async () => {
+    const platform = jest.replaceProperty(Platform, 'OS', 'ios')
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility')
+    try {
+      mockServer.universalGet<CitiesResponse>(CITIES_API_URL, mockedSuggestedCities)
+      render(reactQueryProviderHOC(<ControlledCitySearchInput />))
+
+      await user.type(screen.getByTestId('Entrée pour la ville'), POSTAL_CODE)
+      await user.press(await screen.findByRole('button', { name: 'Villes - City 1' }))
+
+      expect(announce).toHaveBeenCalledWith('Ville sélectionnée\u00a0: City 1')
+    } finally {
+      announce.mockRestore()
+      platform.restore()
+    }
+  })
 })
+
+function ControlledCitySearchInput({ initialCity }: { initialCity?: SuggestedCity }) {
+  const [city, setCity] = useState(initialCity)
+  return <CitySearchInput city={city} onCitySelected={setCity} />
+}
 
 const waitForScreenToBeLoaded = () => {
   return screen.findByText('Indique ton code postal et choisis ta ville', { hidden: true })

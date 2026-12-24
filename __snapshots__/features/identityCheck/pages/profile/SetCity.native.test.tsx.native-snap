@@ -399,6 +399,7 @@ exports[`<SetCity/> should render correctly 1`] = `
                       <TextInput
                         accessibilityLabel="Champs de texte - Indique ton code postal et choisis ta ville - Exemple : 75017"
                         accessibilityRequired={false}
+                        aria-expanded={false}
                         autoComplete="postal-code"
                         editable={true}
                         isEmpty={true}
@@ -411,6 +412,7 @@ exports[`<SetCity/> should render correctly 1`] = `
                         placeholder=""
                         placeholderTextColor="#696a6f"
                         returnKeyType="search"
+                        role="combobox"
                         style={
                           {
                             "color": "#161617",
@@ -435,26 +437,6 @@ exports[`<SetCity/> should render correctly 1`] = `
                     </View>
                   </View>
                 </View>
-              </View>
-              <View
-                accessibilityRole="radiogroup"
-                style={
-                  {
-                    "flexGrow": 1,
-                    "overflowY": "scroll",
-                  }
-                }
-              >
-                <View
-                  accessibilityRole="list"
-                  style={
-                    {
-                      "flexDirection": "column",
-                      "gap": 0,
-                      "paddingLeft": 0,
-                    }
-                  }
-                />
               </View>
             </View>
             <View

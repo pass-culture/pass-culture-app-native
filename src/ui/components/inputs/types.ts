@@ -126,14 +126,14 @@ export function getRNTextInputProps(props: TextInputNativeProps): RNTextInputPro
   return {
     ...(Platform.OS === 'web'
       ? {
-          role: props.role,
           'aria-describedby': props['aria-describedby'],
           'aria-activedescendant': props['aria-activedescendant'],
           'aria-autocomplete': props['aria-autocomplete'],
           'aria-controls': props['aria-controls'],
-          'aria-expanded': props['aria-expanded'],
         }
       : {}),
+    role: props.role,
+    'aria-expanded': props['aria-expanded'],
     accessibilityLabel: props.accessibilityLabel,
     autoCapitalize: props.autoCapitalize,
     autoComplete: props.autoComplete,
