@@ -61,7 +61,7 @@ describe('<Stepper/>', () => {
         screen.queryByText('indisponible tant que l‘étape précédente n‘est pas complétée')
       ).not.toBeInTheDocument()
 
-      for (const name of ['Identification', 'Confirmation']) {
+      for (const name of ['Identification - Confirme tes informations', 'Confirmation']) {
         const stepLink = screen.getByRole('link', {
           name: `${name} - indisponible tant que l‘étape précédente n‘est pas complétée`,
         })
@@ -115,7 +115,9 @@ describe('<Stepper/>', () => {
       expect(completedStep).not.toHaveAttribute('aria-disabled')
       expect(completedStep).not.toHaveAttribute('tabindex')
       expect(screen.queryByRole('link', { name: /Profil/ })).not.toBeInTheDocument()
-      expect(screen.getByRole('link', { name: 'Identification' })).toBeInTheDocument()
+      expect(
+        screen.getByRole('link', { name: 'Identification - Confirme tes informations' })
+      ).toBeInTheDocument()
       expect(await checkAccessibilityFor(container)).toHaveNoViolations()
     })
 

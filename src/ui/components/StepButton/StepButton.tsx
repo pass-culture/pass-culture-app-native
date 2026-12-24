@@ -50,7 +50,7 @@ export const StepButton = ({ step, navigateTo, onPress }: Props) => {
       break
   }
 
-  const accessibilityLabel = getComputedAccessibilityLabel(label, iconLabel)
+  const accessibilityLabel = getComputedAccessibilityLabel(label, subtitle, iconLabel)
 
   const isCurrent = stepState === StepButtonState.CURRENT
 
@@ -82,7 +82,7 @@ export const StepButton = ({ step, navigateTo, onPress }: Props) => {
         isFocus={false}
         accessible
         accessibilityRole={isWeb ? AccessibilityRole.GROUP : AccessibilityRole.TEXT}
-        accessibilityLabel={getComputedAccessibilityLabel(label, subtitle, iconLabel)}
+        accessibilityLabel={accessibilityLabel}
         aria-current={isCurrent ? 'step' : undefined}>
         <ButtonContent
           stepState={stepState}
@@ -139,17 +139,38 @@ const ButtonContent: FunctionComponent<ButtonContentProps> = ({
 
   return (
     <StyleContainer LeftIcon={<Icon />} RightIcon={withRightIcon ? undefined : () => null}>
-      <StyledButtonText {...setTextSemantic('span')} stepState={stepState}>
-        {label}
-      </StyledButtonText>
+      <LineClamp lines={2}>
+        <StyledButtonText
+          {...setTextSemantic('span')}
+          $stepState={stepState}
+          numberOfLines={isWeb ? undefined : 2}>
+          {label}
+        </StyledButtonText>
+      </LineClamp>
       {subtitle ? (
-        <StepSubtitle {...setTextSemantic('span')} stepState={stepState}>
-          {subtitle}
-        </StepSubtitle>
+        <LineClamp lines={1}>
+          <StepSubtitle
+            {...setTextSemantic('span')}
+            $stepState={stepState}
+            numberOfLines={isWeb ? undefined : 1}>
+            {subtitle}
+          </StepSubtitle>
+        </LineClamp>
       ) : null}
     </StyleContainer>
   )
 }
+
+const lineClampStyle = (lines: number): React.CSSProperties => ({
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: lines,
+  overflow: 'hidden',
+  textAlign: 'center',
+})
+
+const LineClamp = ({ children, lines }: { children: React.ReactNode; lines: number }) =>
+  isWeb ? <span style={lineClampStyle(lines)}>{children}</span> : children
 
 const BaseStyleComponent = styled(View)(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.s,
@@ -174,21 +195,26 @@ const BaseContainer: FunctionComponent<BaseContainerProps> = ({ LeftIcon, style,
 )
 
 const CurrentContainer = styled(GenericBanner)(({ theme }) => ({
-  minHeight: getSpacing(23),
+  height: getSpacing(23),
+  paddingVertical: theme.designSystem.size.spacing.s,
+  overflow: 'hidden',
   borderColor: theme.designSystem.color.border.default,
 }))
 
 const RetryContainer = styled(GenericBanner)(({ theme }) => ({
-  minHeight: getSpacing(23),
+  height: getSpacing(23),
+  paddingVertical: theme.designSystem.size.spacing.s,
+  overflow: 'hidden',
   borderColor: theme.designSystem.color.border.default,
 }))
 
 const DisabledContainer = styled(BaseContainer)(({ theme }) => ({
-  minHeight: getSpacing(22),
+  height: getSpacing(22),
   width: '98%',
   borderColor: theme.designSystem.color.border.disabled,
-  paddingVertical: theme.designSystem.size.spacing.l,
+  paddingVertical: theme.designSystem.size.spacing.s,
   paddingRight: theme.designSystem.size.spacing.l,
+  overflow: 'hidden',
 }))
 
 const CompletedContainer = styled(DisabledContainer)(({ theme }) => ({
@@ -215,6 +241,8 @@ const DisabledStepLink = styled.View<{ isFocus: boolean }>(({ theme, isFocus }) 
 
 const ChildrenContainer = styled.View(({ theme }) => ({
   flexDirection: 'column',
+  flexShrink: 1,
+  flexGrow: 1,
   paddingRight: theme.designSystem.size.spacing.l,
 }))
 
@@ -238,19 +266,21 @@ const StyledTouchableOpacity = styledButton(Touchable)(({ theme }) => ({
   ...customFocusOutline({ theme }),
 }))
 
-const StyledButtonText = styled(Typo.BodyAccent)<{ stepState: StepButtonState }>(
-  ({ stepState, theme }) => ({
+const StyledButtonText = styled(Typo.BodyAccent)<{ $stepState: StepButtonState }>(
+  ({ $stepState, theme }) => ({
+    textAlign: 'center',
     color:
-      stepState === StepButtonState.CURRENT || stepState === StepButtonState.RETRY
+      $stepState === StepButtonState.CURRENT || $stepState === StepButtonState.RETRY
         ? theme.designSystem.color.text.default
         : theme.designSystem.color.text.disabled,
   })
 )
 
-const StepSubtitle = styled(Typo.BodyAccentXs)<{ stepState: StepButtonState }>(
-  ({ stepState, theme }) => ({
+const StepSubtitle = styled(Typo.BodyAccentXs)<{ $stepState: StepButtonState }>(
+  ({ $stepState, theme }) => ({
+    textAlign: 'center',
     color:
-      stepState === StepButtonState.CURRENT || stepState === StepButtonState.RETRY
+      $stepState === StepButtonState.CURRENT || $stepState === StepButtonState.RETRY
         ? theme.designSystem.color.text.subtle
         : theme.designSystem.color.text.disabled,
   })

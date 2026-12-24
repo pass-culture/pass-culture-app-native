@@ -57,6 +57,16 @@ describe('StepButton', () => {
     expect(screen.queryByRole('link')).not.toBeOnTheScreen()
   })
 
+  it('keeps the complete title and subtitle accessible when their display is truncated', () => {
+    const title = 'Choisis ta nouvelle adresse e-mail pour ton compte'
+    const subtitle = 'Renseigne ton adresse e-mail pour continuer'
+    renderStepButton(StepButtonState.CURRENT, { onPress: jest.fn() }, subtitle, title)
+
+    expect(screen.getByText(title)).toHaveProp('numberOfLines', 2)
+    expect(screen.getByText(subtitle)).toHaveProp('numberOfLines', 1)
+    expect(screen.getByLabelText(`${title} - ${subtitle} - non complété`)).toBeOnTheScreen()
+  })
+
   it('should enable StepButton for RETRY state', () => {
     renderStepButton(StepButtonState.RETRY)
 
@@ -101,11 +111,12 @@ function renderStepButton(
   additionalProps: { navigateTo?: InternalNavigationProps['navigateTo']; onPress?: () => void } = {
     navigateTo: getSubscriptionPropConfig('IdentificationFork'),
   },
-  subtitle?: string
+  subtitle?: string,
+  title = 'Identification'
 ) {
   const identificationStep: StepDetails = {
     stepState,
-    title: 'Identification',
+    title,
     subtitle,
     icon: {
       disabled: DisabledIdCardIcon,

@@ -40,11 +40,32 @@ const variantConfig: Variants<typeof StepButton> = [
     },
   },
   {
+    label: 'StepButton long text',
+    props: {
+      step: {
+        stepState: StepButtonState.CURRENT,
+        title: 'Choisis ta nouvelle adresse e-mail pour ton compte',
+        subtitle: 'Renseigne ton adresse e-mail pour continuer',
+        icon,
+      },
+    },
+  },
+  {
     label: 'StepButton disabled step',
     props: {
       step: {
         stepState: StepButtonState.DISABLED,
         title: 'Identification',
+        icon,
+      },
+    },
+  },
+  {
+    label: 'StepButton disabled with long text',
+    props: {
+      step: {
+        stepState: StepButtonState.DISABLED,
+        title: 'Choisis ta nouvelle adresse e-mail pour ton compte',
         icon,
       },
     },
