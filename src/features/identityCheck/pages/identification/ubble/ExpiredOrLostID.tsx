@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { BatchEvent, BatchProfile } from 'libs/react-native-batch'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { IdCardError } from 'ui/svg/icons/IdCardError'
@@ -27,7 +26,7 @@ export const ExpiredOrLostID = (): React.JSX.Element => {
       withGoBack
       illustration={IdCardError}
       remoteIllustration={{
-        url: remoteIllustrationUrls.questioningKnightLarge,
+        name: 'questioningKnightLarge',
         backgroundColor: 'information03',
       }}
       title="Ta pièce d’identité expirée ou perdue"

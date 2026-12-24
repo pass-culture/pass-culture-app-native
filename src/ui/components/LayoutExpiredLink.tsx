@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { ExternalNavigationProps } from 'ui/components/touchableLink/types'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -55,7 +54,7 @@ export function LayoutExpiredLink({ primaryButtonInformations, urlFAQ, customSub
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.cubistGuyWarningSignLarge,
+              name: 'cubistGuyWarningSignLarge',
               backgroundColor: 'pending01',
             }
           : undefined

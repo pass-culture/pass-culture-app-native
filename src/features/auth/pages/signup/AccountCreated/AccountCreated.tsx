@@ -6,7 +6,6 @@ import { ShareAppModalType } from 'features/share/types'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { BatchEvent, BatchProfile } from 'libs/react-native-batch'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import QpiThanks from 'ui/animations/qpi_thanks.json'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 
@@ -32,7 +31,7 @@ export function AccountCreated() {
       animationTargetLayerNames={['étoile', 'cadre']}
       remoteIllustration={
         enableNewVisionUi
-          ? { url: remoteIllustrationUrls.thumbUpKnightLarge, backgroundColor: 'positive01' }
+          ? { name: 'thumbUpKnightLarge', backgroundColor: 'positive01' }
           : undefined
       }
       title="Ton compte a été activé&nbsp;!"

@@ -6,7 +6,6 @@ import { useNavigateToHomeWithReset } from 'features/navigation/helpers/useNavig
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { SadFace } from 'ui/svg/icons/SadFace'
 import { Typo } from 'ui/theme'
@@ -44,7 +43,7 @@ export const SetProfileBookingError = () => {
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.disconnectedCableStickManLarge,
+              name: 'disconnectedCableStickManLarge',
               backgroundColor: 'negative01',
             }
           : undefined

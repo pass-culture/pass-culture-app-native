@@ -12,7 +12,6 @@ import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { CategoryButton } from 'shared/categoryButton/CategoryButton'
 import { NewCategoryButton } from 'shared/categoryButton/NewCategoryButton'
-import { categoryButtonIllustrationUrls } from 'shared/illustrations/categoryButtonIllustrations'
 import { getSpacing } from 'ui/theme'
 import { colorMapping } from 'ui/theme/colorMapping'
 
@@ -108,11 +107,7 @@ export const CategoryListModule = ({
                 },
               }}
               labelParts={item.titleParts ?? getCategoryLabelParts(item.title)}
-              illustrationUrl={
-                item.illustrationCategoryBlock
-                  ? categoryButtonIllustrationUrls[item.illustrationCategoryBlock]
-                  : undefined
-              }
+              illustrationName={item.illustrationCategoryBlock}
             />
           ) : (
             <StyledCategoryButton

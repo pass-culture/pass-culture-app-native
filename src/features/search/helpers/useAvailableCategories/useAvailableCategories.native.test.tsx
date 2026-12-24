@@ -1,5 +1,4 @@
 import { SearchGroupNameEnumv2 } from 'api/gen'
-import { categoryIllustrationUrls } from 'features/search/constants/categoryIllustrationUrls'
 import { SearchCategoriesIllustrations } from 'features/search/enums'
 import { useAvailableCategories } from 'features/search/helpers/useAvailableCategories/useAvailableCategories'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
@@ -203,14 +202,14 @@ describe('useAvailableCategories', () => {
       expect.arrayContaining([
         expect.objectContaining({
           icon: categoriesIcons.Conference,
-          illustrationUrl: categoryIllustrationUrls[SearchGroupNameEnumv2.CONCERTS_FESTIVALS],
+          illustrationName: 'Mic',
           facetFilter: SearchGroupNameEnumv2.CONCERTS_FESTIVALS,
           borderColor: 'decorative01',
           fillColor: 'pending01',
         }),
         expect.objectContaining({
           icon: categoriesIcons.Book,
-          illustrationUrl: categoryIllustrationUrls[SearchGroupNameEnumv2.LIVRES],
+          illustrationName: 'Book',
           facetFilter: SearchGroupNameEnumv2.LIVRES,
           borderColor: 'decorative05',
           fillColor: 'negative01',
@@ -223,8 +222,7 @@ describe('useAvailableCategories', () => {
         }),
         expect.objectContaining({
           icon: categoriesIcons.Museum,
-          illustrationUrl:
-            categoryIllustrationUrls[SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES],
+          illustrationName: 'Vase',
           facetFilter: SearchGroupNameEnumv2.MUSEES_VISITES_CULTURELLES,
           borderColor: 'decorative01',
           fillColor: 'pending01',

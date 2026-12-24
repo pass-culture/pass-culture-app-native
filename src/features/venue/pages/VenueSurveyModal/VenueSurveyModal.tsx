@@ -5,7 +5,6 @@ import { Linking } from 'react-native'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
 import { getSurveyConfigFromActivity } from 'features/venue/helpers/getSurveyConfigFromActivity'
 import { markVenueSurveyAccess } from 'features/venue/helpers/venueSurveyAccessStorage'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { ModalSimple } from 'ui/designSystem/ModalSimple/ModalSimple'
 import { ExternalSiteFilled } from 'ui/svg/icons/ExternalSiteFilled'
 
@@ -48,7 +47,7 @@ export const VenueSurveyModal: FC = () => {
       onClose={handleOnClose}
       title="Avant de partir..."
       description={`Aide-nous à améliorer ton expérience ${surveyConfig?.descriptionEnd} en répondant à ce court questionnaire (temps estimé\u00a0: 2\u00a0min).`}
-      illustration={{ backgroundColor: 'positive01', url: remoteIllustrationUrls.oldMegaphone }}
+      illustration={{ backgroundColor: 'positive01', name: 'oldMegaphone' }}
       primaryButton={{
         wording: 'Donner mon avis',
         accessibilityLabel: 'Donner mon avis',

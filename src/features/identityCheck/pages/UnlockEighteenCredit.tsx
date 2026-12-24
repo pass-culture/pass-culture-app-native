@@ -7,7 +7,6 @@ import { getSubscriptionPropConfig } from 'features/navigation/navigators/Subscr
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { storage } from 'libs/storage'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { useDepositAmountsByAge } from 'shared/user/useDepositAmountsByAge'
 import BirthdayCake from 'ui/animations/onboarding_birthday_cake.json'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
@@ -56,7 +55,7 @@ export function UnlockEighteenCredit() {
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.birthdayCake,
+              name: 'birthdayCake',
               backgroundColor: 'information02',
             }
           : undefined

@@ -63,6 +63,7 @@ export enum RemoteStoreFeatureFlags {
   SHOW_TECHNICAL_PROBLEM_BANNER = 'showTechnicalProblemBanner',
   WIP_ARTIST_CATEGORY_PLAYLISTS = 'wipArtistCategoryPlaylists',
   WIP_ARTISTS_SUGGESTIONS_IN_SEARCH = 'wipArtistsSuggestionsInSearch',
+  WIP_BUNDLED_ILLUSTRATIONS = 'wipBundledIllustrations',
   WIP_DISABLE_STORE_REVIEW = 'wipDisabledStoreReview',
   WIP_ENABLE_APPLE_SSO = 'wipEnableAppleSSO',
   WIP_ENABLE_SIMILAR_ARTISTS = 'wipEnableSimilarArtists',

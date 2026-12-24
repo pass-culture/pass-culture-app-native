@@ -1,7 +1,6 @@
 import React from 'react'
 import styled from 'styled-components/native'
 
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AppModalWithIllustration } from 'ui/components/modals/AppModalWithIllustration'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -21,7 +20,7 @@ export const OnboardingSubscriptionModal = ({ visible, dismissModal }: Props) =>
       visible={visible}
       title="Suis tes thèmes préférés"
       remoteIllustration={{
-        url: remoteIllustrationUrls.ringingBellSmall,
+        name: 'ringingBellSmall',
         backgroundColor: 'information04',
       }}
       Illustration={StyledIcon}
