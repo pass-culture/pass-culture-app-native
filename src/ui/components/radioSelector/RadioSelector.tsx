@@ -1,4 +1,5 @@
 import React from 'react'
+import { ViewProps } from 'react-native'
 import styled from 'styled-components/native'
 
 import { SelectableListItem } from 'features/offer/components/SelectableListItem/SelectableListItem'
@@ -23,6 +24,8 @@ interface BaseRadioSelectorProps {
   disabled?: boolean
   testID?: string
   accessibilityLabel?: string
+  id?: string
+  tabIndex?: ViewProps['tabIndex']
 }
 
 type RadioSelectorProps = BaseRadioSelectorProps & RightContentProps
@@ -38,6 +41,8 @@ export const RadioSelector = ({
   testID,
   accessibilityLabel,
   radioGroupLabel,
+  id,
+  tabIndex,
 }: RadioSelectorProps) => {
   const { onFocus, onBlur, isFocus } = useHandleFocus()
 
@@ -49,15 +54,19 @@ export const RadioSelector = ({
   useSpaceBarAction(isFocus ? handlePress : undefined)
 
   const checkedStatus = checked ? 'sélectionné' : 'non sélectionné'
-  const computedAccessibilityLabel = accessibilityLabel
-    ? `${radioGroupLabel} - ${accessibilityLabel} - ${checkedStatus}`
-    : description
-      ? `${radioGroupLabel} - ${label} - ${description} - ${checkedStatus}`
-      : `${radioGroupLabel} - ${label} - ${checkedStatus}`
+  const defaultAccessibilityLabel = description
+    ? `${radioGroupLabel} - ${label} - ${description} - ${checkedStatus}`
+    : `${radioGroupLabel} - ${label} - ${checkedStatus}`
+  const computedAccessibilityLabel = accessibilityLabel || defaultAccessibilityLabel
+  const descriptionId = id && description ? `${id}-description` : undefined
 
   return (
     <SelectableListItem
       {...accessibleRadioProps({ label: computedAccessibilityLabel, checked })}
+      accessibilityHint={accessibilityLabel ? (description ?? undefined) : undefined}
+      aria-describedby={descriptionId}
+      id={id}
+      tabIndex={tabIndex}
       onSelect={handlePress}
       render={({ isHover }) => (
         <Container gap={4}>
@@ -71,7 +80,7 @@ export const RadioSelector = ({
             </Label>
             {
               description ? (
-                <Description {...setTextSemantic('span')} disabled={disabled}>
+                <Description id={descriptionId} {...setTextSemantic('span')} disabled={disabled}>
                   {description}
                 </Description>
               ) : null /* conditionally render description since it applies a margin even when nothing is displayed */

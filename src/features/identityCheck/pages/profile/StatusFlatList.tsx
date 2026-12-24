@@ -1,6 +1,13 @@
-import React, { useMemo, useRef, useState } from 'react'
-import { Control, Controller, UseFormHandleSubmit } from 'react-hook-form'
-import { View, FlatList, LayoutChangeEvent, ListRenderItem, ViewStyle } from 'react-native'
+import React, { useId, useMemo, useRef, useState } from 'react'
+import { Control, useController, UseFormHandleSubmit } from 'react-hook-form'
+import {
+  View,
+  FlatList,
+  LayoutChangeEvent,
+  ListRenderItem,
+  Platform,
+  ViewStyle,
+} from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { ActivityIdEnum, ActivityResponseModel } from 'api/gen'
@@ -9,10 +16,10 @@ import { useOnViewableItemsChanged } from 'features/subscription/helpers/useOnVi
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { AnimatedViewRefType } from 'libs/react-native-animatable'
 import { Gradient } from 'ui/components/Gradient'
-import { Li } from 'ui/components/Li'
 import { RadioSelector } from 'ui/components/radioSelector/RadioSelector'
 import { Spinner } from 'ui/components/Spinner'
 import { Button } from 'ui/designSystem/Button/Button'
+import { useRadioButtonGroupNavigation } from 'ui/hooks/useRadioButtonGroupNavigation'
 import { Page } from 'ui/pages/Page'
 import { Spacer, Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -45,6 +52,23 @@ export function StatusFlatList({
   formIsValid,
 }: Props) {
   const { activities } = useActivityTypes()
+  const { field } = useController({ control, name: 'selectedStatus' })
+  const containerRef = useRef<View>(null)
+  const listRef = useRef<FlatList<ActivityResponseModel>>(null)
+  const id = useId()
+  const options = useMemo(
+    () => activities?.map((activity) => ({ key: activity.id, label: activity.label })) ?? [],
+    [activities]
+  )
+  const { getRadioProps, onScrollToIndexFailed } = useRadioButtonGroupNavigation({
+    containerRef,
+    listRef,
+    options,
+    value: field.value,
+    disabled: false,
+    onChange: field.onChange,
+    id,
+  })
 
   const gradientRef = useRef<AnimatedViewRefType>(null)
 
@@ -70,34 +94,31 @@ export function StatusFlatList({
   )
 
   const renderItem: ListRenderItem<ActivityResponseModel> = ({ item }) => (
-    <Li
-      key={item.label}
-      accessibilityRole={AccessibilityRole.RADIOGROUP}
-      accessibilityLabelledBy={titleID}>
-      <ControllerWrapper>
-        <Controller
-          control={control}
-          name="selectedStatus"
-          render={({ field: { value, onChange } }) => (
-            <RadioSelector
-              radioGroupLabel="Statut"
-              label={item.label}
-              checked={item.id === value}
-              description={item.description}
-              onPress={() => onChange(item.id)}
-            />
-          )}
-        />
-      </ControllerWrapper>
-    </Li>
+    <ControllerWrapper>
+      <RadioSelector
+        {...getRadioProps(item.id)}
+        radioGroupLabel="Statut"
+        accessibilityLabel={item.label}
+        label={item.label}
+        checked={item.id === field.value}
+        description={item.description}
+        onPress={() => field.onChange(item.id)}
+      />
+    </ControllerWrapper>
   )
 
   return (
     <Page>
       {activities ? (
-        <FlatListContainer>
+        <FlatListContainer
+          ref={containerRef}
+          accessible={false}
+          accessibilityRole={AccessibilityRole.RADIOGROUP}
+          accessibilityLabelledBy={Platform.OS === 'web' ? titleID : undefined}
+          accessibilityLabel={Platform.OS === 'web' ? undefined : 'Sélectionne ton statut'}>
           <FlatList
-            listAs="ul"
+            ref={listRef}
+            onScrollToIndexFailed={onScrollToIndexFailed}
             scrollIndicatorInsets={{ right: 1 }} // Corrects scrollbar in the middle
             contentContainerStyle={flatListStyles}
             onViewableItemsChanged={onViewableItemsChanged}
@@ -108,7 +129,9 @@ export function StatusFlatList({
               <React.Fragment>
                 <HeaderHeightSpacer headerHeight={headerHeight} />
                 <Container>
-                  <Typo.Title3 {...setTextSemantic('h2')}>Sélectionne ton statut</Typo.Title3>
+                  <Typo.Title3 id={titleID} {...setTextSemantic('h2')}>
+                    Sélectionne ton statut
+                  </Typo.Title3>
                 </Container>
               </React.Fragment>
             }

@@ -9,6 +9,7 @@ import { SetStatus } from 'features/identityCheck/pages/profile/SetStatus'
 import { useAddress } from 'features/identityCheck/pages/profile/store/addressStore'
 import { useCity } from 'features/identityCheck/pages/profile/store/cityStore'
 import { useName } from 'features/identityCheck/pages/profile/store/nameStore'
+import { statusActions } from 'features/identityCheck/pages/profile/store/statusStore'
 import * as UnderageUserAPI from 'features/profile/helpers/useIsUserUnderage'
 import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { storage } from 'libs/storage'
@@ -110,6 +111,29 @@ describe('<SetStatus/>', () => {
     renderSetStatus()
 
     expect(await screen.findByText('Profil')).toBeTruthy()
+  })
+
+  it('should expose status labels and checked states without repeating the group or selection in the label', async () => {
+    statusActions.resetStatus()
+    renderSetStatus()
+
+    const highSchoolStatus = await screen.findByRole('radio', { name: 'Lycéen' })
+
+    expect(highSchoolStatus).toHaveAccessibilityState({ checked: false })
+    expect(screen.getByText('Sélectionne ton statut')).toBeOnTheScreen()
+    expect(screen.getByRole('radio', { name: 'Volontaire' })).toHaveProp(
+      'accessibilityHint',
+      'En service civique'
+    )
+
+    await user.press(highSchoolStatus)
+
+    expect(screen.getByRole('radio', { name: 'Lycéen' })).toHaveAccessibilityState({
+      checked: true,
+    })
+    expect(screen.getByRole('radio', { name: 'Collégien' })).toHaveAccessibilityState({
+      checked: false,
+    })
   })
 
   it('should display correct infos in booking free offer 15/16 years', async () => {

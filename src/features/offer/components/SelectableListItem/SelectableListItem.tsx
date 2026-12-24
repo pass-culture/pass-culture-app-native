@@ -1,5 +1,5 @@
 import React, { CSSProperties, ReactNode } from 'react'
-import { TouchableOpacityProps } from 'react-native'
+import { TouchableOpacityProps, ViewProps } from 'react-native'
 import styled, { DefaultTheme } from 'styled-components/native'
 
 import { useHandleFocus } from 'libs/hooks/useHandleFocus'
@@ -14,6 +14,7 @@ interface ChildrenProps {
 }
 
 interface SelectableListItemProps extends Omit<TouchableOpacityProps, 'children'> {
+  tabIndex?: ViewProps['tabIndex']
   isSelected?: boolean
   onSelect: VoidFunction
   render: (props: ChildrenProps) => ReactNode
