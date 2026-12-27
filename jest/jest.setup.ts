@@ -30,6 +30,14 @@ jest.unmock('react-native-modal')
 // A common problem with some React Native libraries not properly packaged for Node.
 jest.mock('react-native-orientation-locker')
 
+jest.mock('react-native-vision-camera', () => ({
+  useCameraDevice: () => ({ id: 'back' }),
+}))
+
+jest.mock('react-native-vision-camera-barcode-scanner', () => ({
+  CodeScanner: () => null,
+}))
+
 // useGetFontScale is used in AppButton, so it impacts all buttons like ButtonPrimary, ButtonSecondary, etc.
 jest.mock('shared/accessibility/helpers/zoomHelpers', () => ({
   useMobileFontScale: () => ({ mobileFontScale: 1 }),

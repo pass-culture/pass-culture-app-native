@@ -12,6 +12,7 @@ import { CheatcodesNavigationBonification } from 'cheatcodes/pages/features/boni
 import { CheatcodesNavigationBookings } from 'cheatcodes/pages/features/bookings/CheatcodesNavigationBookings'
 import { CheatcodesScreenBookingNotFound } from 'cheatcodes/pages/features/bookings/CheatcodesScreenBookingNotFound'
 import { CheatcodesNavigationBookOffer } from 'cheatcodes/pages/features/bookOffer/CheatcodesNavigationBookOffer'
+import { CheatcodesScreenBookThematicSearch } from 'cheatcodes/pages/features/bookThematicSearch/CheatcodesScreenBookThematicSearch'
 import { CheatcodesScreenConversationalSearch } from 'cheatcodes/pages/features/conversationalSearch/CheatcodesScreenConversationalSearch'
 import { CheatcodesNavigationCulturalSurvey } from 'cheatcodes/pages/features/culturalSurvey/CheatcodesNavigationCulturalSurvey'
 import { CheatcodesNavigationForceUpdate } from 'cheatcodes/pages/features/forceUpdate/CheatcodesNavigationForceUpdate'
@@ -166,6 +167,11 @@ const cheatcodesStackNavigatorPathDefinition = {
       screen: CheatcodesScreenBookingNotFound,
       linking: { path: 'cheatcodes/bookings/booking-not-found' },
       options: { title: 'Cheatcodes - Réservation introuvable' },
+    },
+    CheatcodesScreenBookThematicSearch: {
+      screen: CheatcodesScreenBookThematicSearch,
+      linking: { path: 'cheatcodes/book-thematic-search' },
+      options: { title: 'Cheatcodes - Livres' },
     },
     CheatcodesScreenCategoryThematicHomeHeader: {
       screen: CheatcodesScreenCategoryThematicHomeHeader,

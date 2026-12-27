@@ -22,6 +22,7 @@ export type CheatcodesStackParamList = {
   CheatcodesNavigationTrustedDevice: undefined
   CheatcodesNavigationTutorial: undefined
   CheatcodesScreenBookingNotFound: undefined
+  CheatcodesScreenBookThematicSearch: undefined
   CheatcodesScreenCategoryThematicHomeHeader: undefined
   CheatcodesScreenCinemaScreeningCardList: undefined
   CheatcodesScreenConversationalSearch: { agentId?: string } | undefined
