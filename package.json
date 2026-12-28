@@ -292,7 +292,7 @@
     "eslint-plugin-typescript-sort-keys": "^2.3.0",
     "eslint-plugin-unused-imports": "^4.2.0",
     "firebase-admin": "^13.4.0",
-    "firebase-tools": "^15.34.0",
+    "firebase-tools": "^16.0.1",
     "globals": "^16.0.0",
     "hot-updater": "^0.36.21",
     "husky": "^9.1.7",
