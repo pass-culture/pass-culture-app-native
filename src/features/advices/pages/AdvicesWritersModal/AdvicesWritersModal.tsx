@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AppModal } from 'ui/components/modals/AppModal'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -43,7 +42,7 @@ export const AdvicesWritersModal: FunctionComponent<Props> = ({
         {enableNewVisionUi ? (
           <IllustrationContainer>
             <RemoteIllustration
-              url={remoteIllustrationUrls.questioningKnightSmall}
+              name="questioningKnightSmall"
               backgroundColor="information03"
               size="s"
             />

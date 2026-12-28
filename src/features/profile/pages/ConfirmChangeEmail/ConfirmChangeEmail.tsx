@@ -12,7 +12,6 @@ import { isTimestampExpired } from 'libs/dates'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { eventMonitoring } from 'libs/monitoring/services'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { Invalidate } from 'ui/svg/icons/Invalidate'
@@ -92,7 +91,7 @@ export function ConfirmChangeEmail() {
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.phoneHourglass,
+              name: 'phoneHourglass',
               backgroundColor: 'pending01',
             }
           : undefined

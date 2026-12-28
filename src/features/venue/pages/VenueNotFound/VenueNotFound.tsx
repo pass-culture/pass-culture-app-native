@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react'
 
 import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome'
 import { ScreenErrorProps } from 'libs/monitoring/errors'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { WebMetaHeader } from 'shared/WebMetaHeader/WebMetaHeader'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { NoOffer } from 'ui/svg/icons/NoOffer'
@@ -31,7 +30,7 @@ export const VenueNotFound = ({ resetErrorBoundary }: ScreenErrorProps) => {
       <GenericInfoPage
         illustration={NoOffer}
         remoteIllustration={{
-          url: remoteIllustrationUrls.emptyDigitalWindowLarge,
+          name: 'emptyDigitalWindowLarge',
           backgroundColor: 'pending01',
         }}
         title="Lieu introuvable&nbsp;!"

@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import { useAuthContext } from 'features/auth/context/AuthContext'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -26,10 +25,7 @@ export const OfflinePage = () => {
       <Content>
         <Spacer.TopScreen />
         {enableNewVisionUi ? (
-          <RemoteIllustration
-            backgroundColor="negative01"
-            url={remoteIllustrationUrls.disconnectedCableStickManLarge}
-          />
+          <RemoteIllustration backgroundColor="negative01" name="disconnectedCableStickManLarge" />
         ) : (
           <BrokenConnection />
         )}

@@ -3,7 +3,6 @@ import styled from 'styled-components/native'
 
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Typo } from 'ui/theme'
@@ -16,7 +15,7 @@ export function ExpiredOrExhaustedCreditModalContent() {
     <ModalChildrenContainer gap={6}>
       {enableNewVisionUi ? (
         <RemoteIllustration
-          url={remoteIllustrationUrls.questioningKnightSmall}
+          name="questioningKnightSmall"
           backgroundColor="information03"
           size="s"
         />

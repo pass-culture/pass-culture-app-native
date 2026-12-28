@@ -779,51 +779,60 @@ exports[`ThematicHome should render correctly 1`] = `
           }
         >
           <View
+            collapsable={false}
             style={
               [
                 {
-                  "overflow": "hidden",
-                },
-                [
-                  {
-                    "aspectRatio": 1.5,
-                    "position": "absolute",
-                    "right": 0,
-                    "top": 0,
-                    "width": 320,
-                  },
-                  {
-                    "transform": [
-                      {
-                        "translateY": 0,
-                      },
-                    ],
-                  },
-                ],
-              ]
-            }
-          >
-            <FastImageView
-              accessible={false}
-              collapsable={false}
-              defaultSource={null}
-              resizeMode="contain"
-              source={
-                {
-                  "uri": "url.com/image",
-                }
-              }
-              style={
-                {
-                  "bottom": 0,
-                  "left": 0,
+                  "aspectRatio": 1.5,
                   "position": "absolute",
                   "right": 0,
                   "top": 0,
-                }
+                  "width": 320,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "overflow": "hidden",
+                  },
+                  {
+                    "height": "100%",
+                    "width": "100%",
+                  },
+                ]
               }
-              testID="categoryHeaderIllustration"
-            />
+            >
+              <FastImageView
+                accessible={false}
+                defaultSource={null}
+                resizeMode="contain"
+                source={
+                  {
+                    "uri": "url.com/image",
+                  }
+                }
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+                testID="categoryHeaderIllustration"
+              />
+            </View>
           </View>
           <View
             collapsable={false}

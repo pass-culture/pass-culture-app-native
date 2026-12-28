@@ -17,7 +17,6 @@ import {
 } from 'queries/settings/useSettings'
 import { formatCurrencyFromCents } from 'shared/currency/formatCurrencyFromCents'
 import { useGetCurrencyToDisplay } from 'shared/currency/useGetCurrencyToDisplay'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { Form } from 'ui/components/Form'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
@@ -70,11 +69,7 @@ export const BonificationExplanations = () => {
           <ViewGap gap={4}>
             <Container>
               {enableNewVisionUi ? (
-                <RemoteIllustration
-                  url={remoteIllustrationUrls.oldMegaphone}
-                  backgroundColor="positive01"
-                  size="s"
-                />
+                <RemoteIllustration name="oldMegaphone" backgroundColor="positive01" size="s" />
               ) : (
                 <StyledSpeaker />
               )}

@@ -10,7 +10,6 @@ import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { env } from 'libs/environment/env'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { BulletListItem } from 'ui/components/BulletListItem'
 import { Form } from 'ui/components/Form'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
@@ -60,7 +59,7 @@ export const BonificationRequiredInformation = () => {
             <Container>
               {enableNewVisionUi ? (
                 <RemoteIllustration
-                  url={remoteIllustrationUrls.sculptureMagnifyingGlassPaperSmall}
+                  name="sculptureMagnifyingGlassPaperSmall"
                   backgroundColor="information02"
                   size="s"
                 />

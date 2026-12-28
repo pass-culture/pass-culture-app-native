@@ -3,7 +3,6 @@ import React, { FunctionComponent } from 'react'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useNetInfoContext } from 'libs/network/NetInfoWrapper'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { NoResultsView } from 'ui/components/NoResultsView'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { NoBookings } from 'ui/svg/icons/NoBookings'
@@ -30,7 +29,7 @@ export function NoBookingsView({ ...props }) {
       remoteIllustration={
         enableNewVisionUi ? (
           <RemoteIllustration
-            url={remoteIllustrationUrls.emptyWalletLarge}
+            name="emptyWalletLarge"
             backgroundColor="information03"
             testID="remote-illustration"
           />
@@ -46,7 +45,7 @@ export function NoBookingsView({ ...props }) {
       remoteIllustration={
         enableNewVisionUi ? (
           <RemoteIllustration
-            url={remoteIllustrationUrls.emptyWalletSmall}
+            name="emptyWalletSmall"
             backgroundColor="information03"
             testID="remote-illustration"
           />

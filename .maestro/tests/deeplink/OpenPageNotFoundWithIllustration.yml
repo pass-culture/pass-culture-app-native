@@ -1,0 +1,26 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - deeplink
+  - FF
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+---
+# The illustration of PageNotFound is displayed only when WIP_NEW_VISION_UI is active.
+# With WIP_BUNDLED_ILLUSTRATIONS active too, it comes from the app bundle instead of the illustrations bucket.
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"wipNewVisionUi": true, "wipBundledIllustrations": true}'
+- runFlow:
+    file: ../common/deeplinks/OpenDeeplink.yml
+    env:
+      LINK: ${output.links.staging.pageNotFound}
+- waitForAnimationToEnd
+- runFlow: ../common/cookies/AcceptCookies.yml
+- extendedWaitUntil:
+    visible: 'Page introuvable.*'
+    timeout: 30000
+- assertVisible:
+    id: 'remote-illustration'
+
+- runFlow: ../common/lifecycle/StopApp.yml

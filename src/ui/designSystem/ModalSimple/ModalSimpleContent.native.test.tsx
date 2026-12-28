@@ -5,7 +5,6 @@
 
 import React from 'react'
 
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { render, screen } from 'tests/utils'
 import { RemoteIllustration, RemoteIllustrationProps } from 'ui/components/RemoteIllustration'
 import { ModalSimpleContent } from 'ui/designSystem/ModalSimple/ModalSimpleContent'
@@ -34,7 +33,7 @@ describe('ModalSimpleContent', () => {
   it('should render the illustration with size "s" when provided', () => {
     const mockIllustration: RemoteIllustrationProps = {
       backgroundColor: 'positive02',
-      url: remoteIllustrationUrls.validStampMosaïcLarge,
+      name: 'validStampMosaïcLarge',
     }
 
     render(<ModalSimpleContent {...defaultProps} illustration={mockIllustration} />)

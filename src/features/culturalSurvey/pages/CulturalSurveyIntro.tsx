@@ -9,7 +9,6 @@ import { useGoBack } from 'features/navigation/useGoBack'
 import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { PhonePending } from 'ui/svg/icons/PhonePending'
 import { PlainArrowPrevious } from 'ui/svg/icons/PlainArrowPrevious'
@@ -42,7 +41,7 @@ export const CulturalSurveyIntro = (): React.JSX.Element => {
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.phoneHourglass,
+              name: 'phoneHourglass',
               backgroundColor: 'pending01',
             }
           : undefined

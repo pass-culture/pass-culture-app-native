@@ -4,7 +4,6 @@ import styled from 'styled-components/native'
 import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { AppInformationModal } from 'ui/components/modals/AppInformationModal'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -33,11 +32,7 @@ export const PushNotificationsModal: React.FC<Props> = ({
       testIdSuffix="notifications-permission-modal">
       <React.Fragment>
         {enableNewVisionUi ? (
-          <RemoteIllustration
-            url={remoteIllustrationUrls.ringingBellSmall}
-            backgroundColor="information04"
-            size="s"
-          />
+          <RemoteIllustration name="ringingBellSmall" backgroundColor="information04" size="s" />
         ) : (
           <BicolorLocationPointer />
         )}

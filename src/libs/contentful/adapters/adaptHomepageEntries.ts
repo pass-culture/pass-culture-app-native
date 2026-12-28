@@ -13,7 +13,10 @@ import {
   isThematicCategoryInfo,
   isThematicHighlightInfo,
 } from 'libs/contentful/types'
-import { buildContentfulIllustrationUrl } from 'shared/illustrations/buildContentfulIllustrationUrl'
+import {
+  buildContentfulIllustrationUrl,
+  isContentfulIllustrationName,
+} from 'shared/illustrations/buildContentfulIllustrationUrl'
 
 const adaptThematicHeader = (homepageEntry: HomepageNatifEntry) => {
   const thematicHeader = homepageEntry.fields.thematicHeader
@@ -44,15 +47,20 @@ const adaptThematicHeader = (homepageEntry: HomepageNatifEntry) => {
       thematicHeaderFields.titleParts?.join(' ') ??
       thematicHeaderFields.displayedTitle ??
       thematicHeaderFields.title
+    const { illustrationFilename } = thematicHeaderFields
 
     const categoryThematicHeader: CategoryThematicHeader = {
       type: ThematicHeaderType.Category,
       title,
       titleParts: thematicHeaderFields.titleParts,
       subtitle: thematicHeaderFields.displayedSubtitle,
-      imageUrl: thematicHeaderFields.illustrationFilename
-        ? buildContentfulIllustrationUrl(thematicHeaderFields.illustrationFilename)
+      imageUrl: illustrationFilename
+        ? buildContentfulIllustrationUrl(illustrationFilename)
         : undefined,
+      illustrationName:
+        illustrationFilename && isContentfulIllustrationName(illustrationFilename)
+          ? illustrationFilename
+          : undefined,
       color: thematicHeaderFields.color,
     }
     return categoryThematicHeader

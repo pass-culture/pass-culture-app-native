@@ -56,7 +56,7 @@ describe('<GenericInfoPage />', () => {
       <GenericInfoPage
         illustration={MaintenanceCone}
         remoteIllustration={{
-          url: 'https://example.com/illustration.png',
+          name: 'hourglass',
           backgroundColor: 'positive01',
         }}
         title="Title"
@@ -77,7 +77,7 @@ describe('<GenericInfoPage />', () => {
       <GenericInfoPage
         illustration={MaintenanceCone}
         remoteIllustration={{
-          url: 'https://example.com/illustration.png',
+          name: 'hourglass',
           backgroundColor: 'positive01',
         }}
         title="Title"
@@ -98,7 +98,7 @@ describe('<GenericInfoPage />', () => {
         animationColoringMode="targeted"
         animationTargetShapeNames={['Fond 1', 'Gradient Fill 1']}
         remoteIllustration={{
-          url: 'https://example.com/illustration.png',
+          name: 'hourglass',
           backgroundColor: 'positive01',
         }}
         title="Title"

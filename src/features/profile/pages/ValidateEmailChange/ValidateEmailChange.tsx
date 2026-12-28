@@ -19,7 +19,6 @@ import { useEmailUpdateStatusQuery } from 'features/profile/queries/useEmailUpda
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { eventMonitoring } from 'libs/monitoring/services'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { Separator } from 'ui/components/Separator'
 import { showErrorSnackBar, showSuccessSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
@@ -125,7 +124,7 @@ export function ValidateEmailChange({ route: { params }, navigation }: ValidateE
       remoteIllustration={
         enableNewVisionUi
           ? {
-              url: remoteIllustrationUrls.phoneHourglass,
+              name: 'phoneHourglass',
               backgroundColor: 'pending01',
             }
           : undefined

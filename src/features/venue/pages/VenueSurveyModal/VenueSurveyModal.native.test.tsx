@@ -10,6 +10,7 @@ import {
 } from '__mocks__/@react-navigation/native'
 import { Activity } from 'api/gen'
 import * as venueSurveyAccessStorage from 'features/venue/helpers/venueSurveyAccessStorage'
+import { setFeatureFlags } from 'libs/firebase/firestore/featureFlags/tests/setFeatureFlags'
 import { render, screen, userEvent } from 'tests/utils'
 
 import { VenueSurveyModal } from './VenueSurveyModal'
@@ -23,6 +24,7 @@ jest.useFakeTimers()
 
 describe('VenueSurveyModal', () => {
   beforeEach(() => {
+    setFeatureFlags()
     getState.mockReturnValue({
       routes: [{ key: 'Offer' }, { key: 'Venue' }, { key: 'VenueSurveyModal' }],
     })

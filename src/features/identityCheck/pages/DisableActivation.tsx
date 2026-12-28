@@ -7,7 +7,6 @@ import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { useFeatureFlagOptionsQuery } from 'libs/firebase/firestore/featureFlags/queries/useFeatureFlagOptionsQuery'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { Hourglass } from 'ui/svg/icons/Hourglass'
 import { LINE_BREAK } from 'ui/theme/constants'
@@ -30,7 +29,7 @@ export const DisableActivation = () => {
       illustration={Hourglass}
       remoteIllustration={{
         backgroundColor: 'pending01',
-        url: remoteIllustrationUrls.workedInPrgressSignSculptureLarge,
+        name: 'workedInPrgressSignSculptureLarge',
       }}
       title={title}
       buttonPrimary={{

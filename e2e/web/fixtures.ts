@@ -7,6 +7,7 @@ import { FavoritesPage } from './pages/FavoritesPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NavigationBar } from './pages/NavigationBar'
+import { NotFoundPage } from './pages/NotFoundPage'
 import { OfferPage } from './pages/OfferPage'
 import { SearchPage } from './pages/SearchPage'
 import { SignupPage } from './pages/SignupPage'
@@ -30,6 +31,7 @@ type Fixtures = {
   signupPage: SignupPage
   offerPage: OfferPage
   bookingPage: BookingPage
+  notFoundPage: NotFoundPage
   beneficiaryUser: BeneficiaryUser
   authenticatedPage: Page
   cinemaOffer: CinemaOffer
@@ -62,6 +64,9 @@ export const test = base.extend<Fixtures>({
   },
   bookingPage: async ({ page }, use) => {
     await use(new BookingPage(page))
+  },
+  notFoundPage: async ({ page }, use) => {
+    await use(new NotFoundPage(page))
   },
 
   beneficiaryUser: async ({ request }, use) => {

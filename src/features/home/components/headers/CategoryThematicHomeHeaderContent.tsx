@@ -1,5 +1,3 @@
-// eslint-disable-next-line no-restricted-imports
-import FastImage from '@d11/react-native-fast-image'
 import React, { FunctionComponent } from 'react'
 import { Animated } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
@@ -7,6 +5,8 @@ import styled, { useTheme } from 'styled-components/native'
 import { getCategoryHeaderBackgroundColor } from 'features/home/helpers/getCategoryColor'
 import { CategoryThematicHeader } from 'features/home/types'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
+import { contentfulIllustrationSources } from 'shared/illustrations/buildContentfulIllustrationUrl'
+import { IllustrationImage } from 'shared/illustrations/IllustrationImage'
 import { getSpacing, Typo } from 'ui/theme'
 
 export const CATEGORY_HEADER_HEIGHT = 53
@@ -21,6 +21,7 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
   titleParts,
   subtitle,
   imageUrl,
+  illustrationName,
   color,
   imageAnimatedHeight,
 }) => {
@@ -40,13 +41,18 @@ export const CategoryThematicHomeHeaderContent: FunctionComponent<Props> = ({
     <Container testID="CategoryThematicHomeHeaderV2">
       <AnimatedBackground backgroundColor={backgroundColor} style={{ height: backgroundHeight }}>
         {imageUrl && !shouldUseAccessibleLayout ? (
-          <AnimatedIllustration
-            accessible={false}
-            source={{ uri: imageUrl }}
-            resizeMode="contain"
-            style={{ transform: [{ translateY: illustrationTranslation }] }}
-            testID="categoryHeaderIllustration"
-          />
+          <AnimatedIllustrationContainer
+            style={{ transform: [{ translateY: illustrationTranslation }] }}>
+            <Illustration
+              accessible={false}
+              bundledSource={
+                illustrationName ? contentfulIllustrationSources[illustrationName] : undefined
+              }
+              url={imageUrl}
+              resizeMode="contain"
+              testID="categoryHeaderIllustration"
+            />
+          </AnimatedIllustrationContainer>
         ) : null}
         <AnimatedContent>
           <TextContainer>
@@ -83,7 +89,7 @@ const Background = styled.View<{ backgroundColor: string }>(({ backgroundColor, 
 
 const AnimatedBackground = Animated.createAnimatedComponent(Background)
 
-const Illustration = styled(FastImage)({
+const IllustrationContainer = styled.View({
   position: 'absolute',
   top: 0,
   right: 0,
@@ -91,7 +97,12 @@ const Illustration = styled(FastImage)({
   aspectRatio: CATEGORY_HEADER_ILLUSTRATION_ASPECT_RATIO,
 })
 
-const AnimatedIllustration = Animated.createAnimatedComponent(Illustration)
+const AnimatedIllustrationContainer = Animated.createAnimatedComponent(IllustrationContainer)
+
+const Illustration = styled(IllustrationImage)({
+  width: '100%',
+  height: '100%',
+})
 
 const AnimatedContent = styled(Animated.View)(({ theme }) => ({
   position: 'absolute',

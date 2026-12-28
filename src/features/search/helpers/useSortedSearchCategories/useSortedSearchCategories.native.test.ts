@@ -37,13 +37,13 @@ describe('useSortedSearchCategories', () => {
     expect(result.current[0]?.label).toEqual('Concerts et festivals')
   })
 
-  it('should expose remote illustration URLs when new category blocks FF is activated', () => {
+  it('should expose illustration names when new category blocks FF is activated', () => {
     setFeatureFlags([RemoteStoreFeatureFlags.WIP_NEW_CATEGORY_BLOCKS])
 
     const { result } = renderHook(useSortedSearchCategories)
     const booksCategory = result.current.find((category) => category.label === 'Livres')
 
-    expect(booksCategory?.illustrationUrl).toEqual(`${env.ILLUSTRATIONS_BASE_URL}/book%403x.png`)
+    expect(booksCategory?.illustrationName).toEqual('Book')
   })
 
   it('should sort search group names by the key position', () => {

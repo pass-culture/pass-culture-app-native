@@ -5,7 +5,6 @@ import styled from 'styled-components/native'
 import { SecondButtonList } from 'features/identityCheck/components/SecondButtonList'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { HeroButtonList } from 'ui/components/buttons/HeroButtonList'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { SeparatorWithText } from 'ui/components/SeparatorWithText'
@@ -33,7 +32,7 @@ const SelectIDOriginContent: FunctionComponent = () => {
       <StyledIconContainer>
         {enableNewVisionUi ? (
           <RemoteIllustration
-            url={remoteIllustrationUrls.sculptureMagnifyingGlassPaperSmall}
+            name="sculptureMagnifyingGlassPaperSmall"
             backgroundColor="information02"
             size="s"
           />

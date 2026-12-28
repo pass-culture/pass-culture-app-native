@@ -4,7 +4,6 @@ import React, { FC } from 'react'
 import { getProfileHookConfig } from 'features/navigation/navigators/ProfileStackNavigator/getProfileHookConfig'
 import { UseNavigationType } from 'features/navigation/navigators/RootNavigator/types'
 import { getTabHookConfig } from 'features/navigation/TabBar/getTabHookConfig'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Banner } from 'ui/designSystem/Banner/Banner'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
@@ -26,7 +25,7 @@ export const SuspendProfileAccountHacked: FC = () => {
       withGoBack
       illustration={UserBlocked}
       remoteIllustration={{
-        url: remoteIllustrationUrls.blockedPaintingLarge,
+        name: 'blockedPaintingLarge',
         backgroundColor: 'information03',
       }}
       title="Sécurise ton compte"

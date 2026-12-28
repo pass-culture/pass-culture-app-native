@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react'
 
 import { navigateToHomeConfig } from 'features/navigation/helpers/navigateToHome'
 import { ScreenErrorProps } from 'libs/monitoring/errors'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { WebMetaHeader } from 'shared/WebMetaHeader/WebMetaHeader'
 import { GenericInfoPage } from 'ui/pages/GenericInfoPage'
 import { NoBookings } from 'ui/svg/icons/NoBookings'
@@ -30,7 +29,7 @@ export const BookingNotFound = ({ resetErrorBoundary }: ScreenErrorProps) => {
       <GenericInfoPage
         illustration={NoBookings}
         remoteIllustration={{
-          url: remoteIllustrationUrls.emptyWalletLarge,
+          name: 'emptyWalletLarge',
           backgroundColor: 'information03',
         }}
         title="Réservation introuvable&nbsp;!"

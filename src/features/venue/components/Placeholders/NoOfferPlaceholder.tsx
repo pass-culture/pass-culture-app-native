@@ -3,7 +3,6 @@ import styled from 'styled-components/native'
 
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
-import { remoteIllustrationUrls } from 'shared/illustrations/remoteIllustrations'
 import { RemoteIllustration } from 'ui/components/RemoteIllustration'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { NoOffer } from 'ui/svg/icons/NoOffer'
@@ -21,11 +20,7 @@ export const NoOfferPlaceholder = ({ isOpenToPublic }: Props) => {
     <Container gap={2}>
       {enableNewVisionUi ? (
         <IllustrationContainer>
-          <RemoteIllustration
-            url={remoteIllustrationUrls.emptyDigitalWindowLarge}
-            backgroundColor="pending01"
-            size="s"
-          />
+          <RemoteIllustration name="emptyDigitalWindowLarge" backgroundColor="pending01" size="s" />
         </IllustrationContainer>
       ) : (
         <NoOfferIllustration />
