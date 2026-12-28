@@ -3364,6 +3364,27 @@ export interface NotificationSubscriptions {
 }
 /**
  * @export
+ * @interface NotificationSubscriptionsRequest
+ */
+export interface NotificationSubscriptionsRequest {
+  /**
+   * @type {boolean}
+   * @memberof NotificationSubscriptionsRequest
+   */
+  marketingEmail: boolean
+  /**
+   * @type {boolean}
+   * @memberof NotificationSubscriptionsRequest
+   */
+  marketingPush: boolean
+  /**
+   * @type {Array<SubscribedTheme>}
+   * @memberof NotificationSubscriptionsRequest
+   */
+  subscribedThemes?: Array<SubscribedTheme>
+}
+/**
+ * @export
  * @interface OauthStateResponseV2
  */
 export interface OauthStateResponseV2 {
@@ -5739,6 +5760,19 @@ export interface SubcategoryResponseModelv2 {
   searchGroupName: SearchGroupNameEnumv2
 }
 /**
+ * 
+ * @export
+ * @enum {string}
+ */
+export enum SubscribedTheme {
+  'cinema' = 'cinema',
+  'lecture' = 'lecture',
+  'musique' = 'musique',
+  'spectacles' = 'spectacles',
+  'activites_creatives' = 'activites_creatives',
+  'visites' = 'visites',
+}
+/**
  * @export
  * @interface SubscriptionMessageV2
  */
@@ -6147,10 +6181,10 @@ export interface UserProfilePatchRequest {
    */
   postalCode?: string | null
   /**
-   * @type {NotificationSubscriptions}
+   * @type {NotificationSubscriptionsRequest}
    * @memberof UserProfilePatchRequest
    */
-  subscriptions?: NotificationSubscriptions | null
+  subscriptions?: NotificationSubscriptionsRequest | null
 }
 /**
  * @export

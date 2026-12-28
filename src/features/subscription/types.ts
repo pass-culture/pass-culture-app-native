@@ -1,11 +1,14 @@
-export enum SubscriptionTheme {
-  CINEMA = 'cinema',
-  LECTURE = 'lecture',
-  MUSIQUE = 'musique',
-  SPECTACLES = 'spectacles',
-  ACTIVITES = 'activites_creatives',
-  VISITES = 'visites',
-}
+import { SubscribedTheme } from 'api/gen'
+
+export const SubscriptionTheme = {
+  CINEMA: SubscribedTheme.cinema,
+  LECTURE: SubscribedTheme.lecture,
+  MUSIQUE: SubscribedTheme.musique,
+  SPECTACLES: SubscribedTheme.spectacles,
+  ACTIVITES: SubscribedTheme.activites_creatives,
+  VISITES: SubscribedTheme.visites,
+} as const
+export type SubscriptionTheme = (typeof SubscriptionTheme)[keyof typeof SubscriptionTheme]
 
 export const SUSBCRIPTION_THEMES = Object.values(SubscriptionTheme)
 export const TOTAL_NUMBER_OF_THEME = SUSBCRIPTION_THEMES.length

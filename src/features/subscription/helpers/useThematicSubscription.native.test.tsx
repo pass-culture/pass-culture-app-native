@@ -280,6 +280,87 @@ describe('useThematicSubscription', () => {
     })
   })
 
+  describe('when the stored themes contain an unknown value', () => {
+    const userWithUnknownStoredTheme: UserProfile = {
+      ...beneficiaryUser,
+      subscriptions: {
+        marketingEmail: true,
+        marketingPush: true,
+        subscribedThemes: [SubscriptionTheme.CINEMA, 'unknown_theme'],
+      },
+    }
+
+    it('should only send known themes when the user subscribes from a venue', async () => {
+      mockServer.patchApi('/v1/profile', {})
+      const { result } = renderUseThematicSubscription({
+        user: userWithUnknownStoredTheme,
+        thematic: SubscriptionTheme.MUSIQUE,
+        venueId: 'venueId',
+        onUpdateSubscriptionSuccess: jest.fn(),
+      })
+
+      await act(async () => {
+        result.current.updateSubscription()
+      })
+
+      expect(patchProfileSpy).toHaveBeenCalledWith({
+        subscriptions: {
+          marketingEmail: true,
+          marketingPush: true,
+          subscribedThemes: [SubscriptionTheme.CINEMA, SubscriptionTheme.MUSIQUE],
+        },
+        origin: 'Venue',
+      })
+      expect(mockOpenSnackBar).not.toHaveBeenCalled()
+    })
+
+    it('should only send known themes when the user unsubscribes from a thematic home', async () => {
+      mockServer.patchApi('/v1/profile', {})
+      const { result } = renderUseThematicSubscription({
+        user: userWithUnknownStoredTheme,
+        thematic: SubscriptionTheme.CINEMA,
+        homeId,
+        onUpdateSubscriptionSuccess: jest.fn(),
+      })
+
+      await act(async () => {
+        result.current.updateSubscription()
+      })
+
+      expect(patchProfileSpy).toHaveBeenCalledWith({
+        subscriptions: {
+          marketingEmail: true,
+          marketingPush: true,
+          subscribedThemes: [],
+        },
+        origin: 'ThematicHome',
+      })
+    })
+
+    it('should only send known themes when the user updates their settings', async () => {
+      mockServer.patchApi('/v1/profile', {})
+      const { result } = renderUseThematicSubscription({
+        user: userWithUnknownStoredTheme,
+        thematic: SubscriptionTheme.MUSIQUE,
+        homeId,
+        onUpdateSubscriptionSuccess: jest.fn(),
+      })
+
+      await act(async () => {
+        result.current.updateSettings({ allowEmails: true, allowPush: false })
+      })
+
+      expect(patchProfileSpy).toHaveBeenCalledWith({
+        subscriptions: {
+          marketingEmail: true,
+          marketingPush: false,
+          subscribedThemes: [SubscriptionTheme.CINEMA, SubscriptionTheme.MUSIQUE],
+        },
+        origin: 'Profile',
+      })
+    })
+  })
+
   describe('API calls', () => {
     it('should show a snackbar when settings update fails', async () => {
       mockServer.patchApi('/v1/profile', {

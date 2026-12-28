@@ -3,6 +3,7 @@ import { Platform } from 'react-native'
 
 import { usePushPermission } from 'features/profile/pages/NotificationSettings/usePushPermission'
 import { UserProfile } from 'features/share/types'
+import { getValidSubscriptionThemes } from 'features/subscription/helpers/getValidSubscriptionThemes'
 import { SubscriptionAnalyticsParams, SubscriptionTheme } from 'features/subscription/types'
 import { analytics } from 'libs/analytics/provider'
 import { usePatchProfileMutation } from 'queries/profile/usePatchProfileMutation'
@@ -40,8 +41,7 @@ export const useThematicSubscription = ({
   const initialState = {
     allowEmails: user?.subscriptions?.marketingEmail,
     allowPush: user?.subscriptions?.marketingPush,
-    themePreferences:
-      (user?.subscriptions?.subscribedThemes as unknown as SubscriptionTheme[]) || [],
+    themePreferences: getValidSubscriptionThemes(user?.subscriptions?.subscribedThemes),
   }
 
   const [state, setState] = useState(initialState)
