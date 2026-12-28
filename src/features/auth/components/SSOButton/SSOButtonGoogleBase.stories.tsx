@@ -13,7 +13,6 @@ const meta: Meta<typeof SSOButtonGoogleBase> = {
   component: SSOButtonGoogleBase,
   decorators: [
     (Story) => (
-      // @ts-expect-error - type incompatibility with React 19
       <GoogleOAuthProvider clientId={env.GOOGLE_CLIENT_ID}>
         <Story />
       </GoogleOAuthProvider>
