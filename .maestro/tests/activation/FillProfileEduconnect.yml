@@ -25,7 +25,11 @@ onFlowStart:
 
 - tapOn: 'Mes codes ÉduConnect'
 
-- assertVisible: 'Un compte unique pour les services numériques des écoles et des établissements'
+- assertVisible: 'ÉduConnect'
+
+- assertVisible: # TODO(PC-45216): Contenu de la webview ÉduConnect, non bloquant car le site n'est pas joignable depuis Maestro Cloud
+    text: 'Un compte unique pour les services numériques des écoles et des établissements'
+    optional: true
 
 - runFlow:
     file: ../common/navigation/TapOnBack.yml
