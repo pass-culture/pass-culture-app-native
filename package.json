@@ -343,6 +343,7 @@
     "brace-expansion@>= 3.0.0, < 5.0.7": "^5.0.7",
     "color-name": "1.1.*",
     "cross-spawn": "^7.0.6",
+    "css-what": "^8.1.0",
     "decode-uri-component@<= 0.5.0": "^0.5.1",
     "domutils": "^4.1.2",
     "esbuild@>= 0.27.3, < 0.28.1": "^0.28.1",
