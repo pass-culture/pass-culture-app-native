@@ -4,6 +4,7 @@ import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { whiteListEnv } from './whiteListEnv'
 import { execFileSync } from 'child_process'
 import { analyzer } from 'vite-bundle-analyzer'
+import { fontPreloads } from '@pass-culture/design-system/lib/global/font-preloads'
 
 // Avoid tsc errors, will be corrected after upgrading typescript to 5.6
 const react = require('@vitejs/plugin-react').default
@@ -32,6 +33,40 @@ const getGitInfo = (args) => {
 }
 
 const commitHash = getGitInfo(['rev-parse', '--short', 'HEAD'])
+
+// Inject the design system font files in the index.html preloads, so that they are downloaded
+// in parallel with the JS bundle instead of when the first text is rendered
+const preloadDesignSystemFonts = () => {
+  let base = '/'
+  return {
+    apply: 'build', // No bundle in dev mode, so no font file URL to preload
+    name: 'preload-design-system-fonts',
+    configResolved(config) {
+      base = config.base
+    },
+    transformIndexHtml: {
+      // Run after the bundle is generated, to know the hashed URLs of the font files
+      order: 'post',
+      handler(html, ctx) {
+        const bundle = ctx.bundle
+        if (!bundle) return html
+        // Match the emitted asset by its original file name: a prefix match on the
+        // hashed file name would also match the italic variant of the font
+        const getFontUrl = (fontFile) => {
+          const asset = Object.values(bundle).find(
+            (output) => output.type === 'asset' && output.names.includes(fontFile)
+          )
+          if (!asset) {
+            throw new Error(`Design system font file ${fontFile} was not found in the bundle`)
+          }
+          return `${base}${asset.fileName}`
+        }
+        // No placeholder comment in index.html: vite-plugin-html removes the HTML comments before this hook
+        return html.replace('</head>', () => `${fontPreloads(getFontUrl)}</head>`)
+      },
+    },
+  }
+}
 
 export default ({ mode }) => {
   const isDevMode = mode === 'development'
@@ -95,6 +130,7 @@ export default ({ mode }) => {
           },
         },
       }),
+      preloadDesignSystemFonts(),
       // Put the Sentry vite plugin after all other plugins as specified in plugin's documentation
       sentryVitePlugin({
         org: 'pass-culture',
