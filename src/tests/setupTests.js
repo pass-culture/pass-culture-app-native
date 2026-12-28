@@ -1,7 +1,6 @@
 /* eslint-disable no-restricted-imports */
 import { TextEncoder } from 'util'
 
-import '@testing-library/jest-native/extend-expect'
 import '@testing-library/react-native'
 import { setUpTests } from 'react-native-reanimated'
 

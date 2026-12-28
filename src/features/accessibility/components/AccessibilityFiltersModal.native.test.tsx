@@ -41,7 +41,7 @@ describe('<AccessibilityFiltersModal />', () => {
     const openModalButton = await screen.findByText('Show modal')
     await user.press(openModalButton)
 
-    expect(audioCheckbox).toHaveAccessibilityState({ checked: true })
+    expect(audioCheckbox).toBeChecked()
   })
 
   it('should apply default disabilities when reset button is pressed', async () => {
@@ -64,7 +64,7 @@ describe('<AccessibilityFiltersModal />', () => {
 
     await user.press(openModalButton)
 
-    expect(audioCheckbox).toHaveAccessibilityState({ checked: false })
+    expect(audioCheckbox).not.toBeChecked()
   })
 
   it('should not save modified disabilities when pressing close button', async () => {
@@ -79,7 +79,7 @@ describe('<AccessibilityFiltersModal />', () => {
     const openModalButton = await screen.findByText('Show modal')
     await user.press(openModalButton)
 
-    expect(audioCheckbox).toHaveAccessibilityState({ checked: false })
+    expect(audioCheckbox).not.toBeChecked()
   })
 })
 

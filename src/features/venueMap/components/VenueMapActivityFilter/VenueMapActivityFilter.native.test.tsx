@@ -132,7 +132,7 @@ describe('VenueMapActivityFilter', () => {
 
     const showAllCheckbox = screen.getByRole('checkbox', { name: 'Tout sélectionner' })
 
-    expect(showAllCheckbox).toHaveAccessibilityState({ checked: true })
+    expect(showAllCheckbox).toBeChecked()
   })
 
   it('should toggle venue type checkbox when it is included in venue filters', () => {
@@ -153,7 +153,7 @@ describe('VenueMapActivityFilter', () => {
       name: 'Salle de spectacle',
     })
 
-    expect(concertHallCheckbox).toHaveAccessibilityState({ checked: true })
+    expect(concertHallCheckbox).toBeChecked()
   })
 
   it('should reset venue types filters when pressing show all checkbox (checked) and venue type filter is empty without the current venue type group', async () => {

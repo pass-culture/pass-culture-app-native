@@ -38,7 +38,7 @@ describe('<CookiesSettings/>', () => {
     )
 
     expect(essentialToggle).toBeDisabled()
-    expect(essentialToggle).toHaveAccessibilityState({ checked: true })
+    expect(essentialToggle).toBeChecked()
   })
 
   it('should log accordion toggle', async () => {
