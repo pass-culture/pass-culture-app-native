@@ -142,9 +142,7 @@ describe('VenueMapLocationModal', () => {
 
     await user.press(geolocPositionButton)
 
-    expect(screen.getByLabelText(/Utiliser ma position actuelle/)).toHaveAccessibilityState({
-      checked: true,
-    })
+    expect(screen.getByLabelText(/Utiliser ma position actuelle/)).toBeChecked()
   })
 
   it('should hide "Géolocalisation désactivée" if geolocation is enabled', async () => {
@@ -366,9 +364,7 @@ describe('VenueMapLocationModal', () => {
 
       await user.press(geolocPositionButton)
 
-      expect(screen.getByLabelText(/Utiliser ma position actuelle/)).toHaveAccessibilityState({
-        checked: true,
-      })
+      expect(screen.getByLabelText(/Utiliser ma position actuelle/)).toBeChecked()
 
       expect(screen.getByText(radiusWithKm(DEFAULT_RADIUS))).toBeOnTheScreen()
     })

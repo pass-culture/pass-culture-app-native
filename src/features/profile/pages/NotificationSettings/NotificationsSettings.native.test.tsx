@@ -113,9 +113,9 @@ describe('NotificationsSettings', () => {
     })
     render(reactQueryProviderHOC(<NotificationsSettings />))
 
-    expect(screen.getByTestId(EMAIL_SWITCH)).toHaveAccessibilityState({ checked: true })
-    expect(screen.getByTestId(NOTIFICATIONS_SWITCH)).toHaveAccessibilityState({ checked: true })
-    expect(screen.getByTestId(MUSIC_SWTICH)).toHaveAccessibilityState({ checked: true })
+    expect(screen.getByTestId(EMAIL_SWITCH)).toBeChecked()
+    expect(screen.getByTestId(NOTIFICATIONS_SWITCH)).toBeChecked()
+    expect(screen.getByTestId(MUSIC_SWTICH)).toBeChecked()
   })
 
   it('should switch on all thematic toggles when the "Suivre tous les thèmes" toggle is pressed', async () => {
@@ -127,14 +127,12 @@ describe('NotificationsSettings', () => {
     const toggleSwitch = screen.getByTestId(ALL_THEMES_SWITCH)
     await user.press(toggleSwitch)
 
-    expect(screen.getByTestId(CINEMA_SWITCH)).toHaveAccessibilityState({ checked: true })
-    expect(screen.getByTestId(READING_SWITCH)).toHaveAccessibilityState({ checked: true })
-    expect(screen.getByTestId(MUSIC_SWTICH)).toHaveAccessibilityState({ checked: true })
-    expect(screen.getByTestId(SHOW_SWITCH)).toHaveAccessibilityState({ checked: true })
-    expect(screen.getByTestId(VISIT_SWITCH)).toHaveAccessibilityState({ checked: true })
-    expect(screen.getByTestId(CREATIVE_ACTIVITIES_SWITCH)).toHaveAccessibilityState({
-      checked: true,
-    })
+    expect(screen.getByTestId(CINEMA_SWITCH)).toBeChecked()
+    expect(screen.getByTestId(READING_SWITCH)).toBeChecked()
+    expect(screen.getByTestId(MUSIC_SWTICH)).toBeChecked()
+    expect(screen.getByTestId(SHOW_SWITCH)).toBeChecked()
+    expect(screen.getByTestId(VISIT_SWITCH)).toBeChecked()
+    expect(screen.getByTestId(CREATIVE_ACTIVITIES_SWITCH)).toBeChecked()
   })
 
   it('should switch off all thematic toggles when the "Suivre tous les thèmes" toggle is pressed when active', async () => {
@@ -147,14 +145,12 @@ describe('NotificationsSettings', () => {
     await user.press(toggleSwitch)
     await user.press(toggleSwitch)
 
-    expect(screen.getByTestId(CINEMA_SWITCH)).toHaveAccessibilityState({ checked: false })
-    expect(screen.getByTestId(READING_SWITCH)).toHaveAccessibilityState({ checked: false })
-    expect(screen.getByTestId(MUSIC_SWTICH)).toHaveAccessibilityState({ checked: false })
-    expect(screen.getByTestId(SHOW_SWITCH)).toHaveAccessibilityState({ checked: false })
-    expect(screen.getByTestId(VISIT_SWITCH)).toHaveAccessibilityState({ checked: false })
-    expect(screen.getByTestId(CREATIVE_ACTIVITIES_SWITCH)).toHaveAccessibilityState({
-      checked: false,
-    })
+    expect(screen.getByTestId(CINEMA_SWITCH)).not.toBeChecked()
+    expect(screen.getByTestId(READING_SWITCH)).not.toBeChecked()
+    expect(screen.getByTestId(MUSIC_SWTICH)).not.toBeChecked()
+    expect(screen.getByTestId(SHOW_SWITCH)).not.toBeChecked()
+    expect(screen.getByTestId(VISIT_SWITCH)).not.toBeChecked()
+    expect(screen.getByTestId(CREATIVE_ACTIVITIES_SWITCH)).not.toBeChecked()
   })
 
   it('should toggle on specific theme when its toggle is pressed', async () => {
@@ -166,7 +162,7 @@ describe('NotificationsSettings', () => {
     const toggleSwitch = screen.getByTestId(CINEMA_SWITCH)
     await user.press(toggleSwitch)
 
-    expect(screen.getByTestId(CINEMA_SWITCH)).toHaveAccessibilityState({ checked: true })
+    expect(screen.getByTestId(CINEMA_SWITCH)).toBeChecked()
   })
 
   it('should disabled all thematic toggles when email toggle and push toggle are inactive', () => {
@@ -189,7 +185,7 @@ describe('NotificationsSettings', () => {
     await user.press(toggleSwitch)
     await user.press(toggleEmail)
 
-    expect(screen.getByTestId(CINEMA_SWITCH)).toHaveAccessibilityState({ checked: false })
+    expect(screen.getByTestId(CINEMA_SWITCH)).not.toBeChecked()
   })
 
   it('should display help message when the email toggle is inactive and user is logged in', () => {
@@ -306,7 +302,7 @@ describe('NotificationsSettings', () => {
       const saveButton = screen.getByText('Enregistrer')
       await user.press(saveButton)
 
-      expect(toggleEmail).toHaveAccessibilityState({ checked: false })
+      expect(toggleEmail).not.toBeChecked()
     })
   })
 
@@ -350,7 +346,7 @@ describe('NotificationsSettings', () => {
       const toggleSwitch = screen.getByTestId(NOTIFICATIONS_SWITCH)
       await user.press(toggleSwitch)
 
-      expect(toggleSwitch).toHaveAccessibilityState({ checked: true })
+      expect(toggleSwitch).toBeChecked()
     })
 
     it('should toggle push switch off without opening the permission modal', async () => {
@@ -371,7 +367,7 @@ describe('NotificationsSettings', () => {
       const toggleSwitch = screen.getByTestId(NOTIFICATIONS_SWITCH)
       await user.press(toggleSwitch)
 
-      expect(toggleSwitch).toHaveAccessibilityState({ checked: false })
+      expect(toggleSwitch).not.toBeChecked()
       expect(screen.queryByText('Paramètres de notifications')).not.toBeOnTheScreen()
     })
   })

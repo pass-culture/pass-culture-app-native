@@ -72,9 +72,7 @@ describe('OnboardingSubscription', () => {
 
     expect(
       await screen.findByLabelText('Choisis des thèmes à suivre - Activités créatives')
-    ).toHaveAccessibilityState({
-      checked: true,
-    })
+    ).toBeChecked()
   })
 
   it('should precheck themes when user has already subscribed to some', async () => {
@@ -88,9 +86,7 @@ describe('OnboardingSubscription', () => {
     })
     render(reactQueryProviderHOC(<OnboardingSubscription />))
 
-    expect(
-      await screen.findByLabelText('Choisis des thèmes à suivre - Musique')
-    ).toHaveAccessibilityState({ checked: true })
+    expect(await screen.findByLabelText('Choisis des thèmes à suivre - Musique')).toBeChecked()
   })
 
   it('should disable validate button when no theme is selected', async () => {

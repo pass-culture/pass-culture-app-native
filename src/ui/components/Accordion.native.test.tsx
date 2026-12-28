@@ -41,16 +41,14 @@ describe('Accordion', () => {
 
     expect(
       screen.getByTestId('accordion title - Accordéon - Développer l’accordéon')
-    ).toHaveAccessibilityState({ expanded: false })
+    ).toBeCollapsed()
 
     await user.press(screen.getByText(/accordion title/))
     act(() => {
       jest.runAllTimers()
     })
 
-    expect(
-      screen.getByTestId('accordion title - Accordéon - Réduire l’accordéon')
-    ).toHaveAccessibilityState({ expanded: true })
+    expect(screen.getByTestId('accordion title - Accordéon - Réduire l’accordéon')).toBeExpanded()
   })
 
   it('should update accessibility state immediately after pressing the title', async () => {
@@ -58,9 +56,7 @@ describe('Accordion', () => {
 
     await user.press(screen.getByText(/accordion title/))
 
-    expect(
-      screen.getByTestId('accordion title - Accordéon - Réduire l’accordéon')
-    ).toHaveAccessibilityState({ expanded: true })
+    expect(screen.getByTestId('accordion title - Accordéon - Réduire l’accordéon')).toBeExpanded()
   })
 })
 

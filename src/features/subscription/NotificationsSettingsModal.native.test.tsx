@@ -56,7 +56,7 @@ describe('<NotificationsSettingsModal />', () => {
     const dismissModalButton = screen.getByTestId('rightIcon')
     await user.press(dismissModalButton)
 
-    expect(toggleSwitch).toHaveAccessibilityState({ checked: false })
+    expect(toggleSwitch).not.toBeChecked()
   })
 
   it('should dismiss modal on press "Tout refuser..."', async () => {
@@ -78,7 +78,7 @@ describe('<NotificationsSettingsModal />', () => {
     const declineButton = screen.getByText('Tout refuser et ne pas recevoir d’actus')
     await user.press(declineButton)
 
-    expect(toggleSwitch).toHaveAccessibilityState({ checked: false })
+    expect(toggleSwitch).not.toBeChecked()
   })
 
   it('should dismiss modal when saving changes', async () => {
