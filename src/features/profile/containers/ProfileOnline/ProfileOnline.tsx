@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { NativeScrollEvent, ScrollView } from 'react-native'
 import styled from 'styled-components/native'
 
@@ -20,7 +20,6 @@ import { Separator } from 'ui/components/Separator'
 import { Spacer } from 'ui/components/spacer/Spacer'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { ButtonContainerFlexStart } from 'ui/designSystem/Button/ButtonContainerFlexStart'
-import { useDebounce } from 'ui/hooks/useDebounce'
 import { useVersion } from 'ui/hooks/useVersion'
 import { Page } from 'ui/pages/Page'
 
@@ -32,13 +31,15 @@ export const ProfileOnline = () => {
   const commitHash = env.COMMIT_HASH
 
   const scrollRef = useRef<ScrollView | null>(null)
-  const scrollToTop = useCallback(() => scrollRef.current?.scrollTo({ y: 0, animated: true }), [])
-  const debouncedScrollToTop = useDebounce(scrollToTop, 400)
 
-  useEffect(() => {
-    if (!isLoggedIn) debouncedScrollToTop()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoggedIn])
+  useEffect(
+    function scrollToTopOnLogout() {
+      // The logged out content is shorter: without this, iOS keeps the scroll position and the page stays at the bottom.
+      // Not animated, so the content change of the logout cannot interrupt it.
+      if (!isLoggedIn) scrollRef.current?.scrollTo({ y: 0, animated: false })
+    },
+    [isLoggedIn]
+  )
 
   const featureFlags = {
     disableActivation: useFeatureFlag(RemoteStoreFeatureFlags.DISABLE_ACTIVATION),

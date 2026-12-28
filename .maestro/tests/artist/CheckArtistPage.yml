@@ -51,6 +51,9 @@ onFlowStart:
       text: '.*- Auteur.*'
 - tapOn: '.*- Auteur.*'
 - assertVisible: 'Ses oeuvres populaires'
-- assertVisible: '.*Voir tout.*'
+# "Voir tout" is only displayed with at least 2 offers
+- assertVisible:
+    id: 'OfferTile'
+    below: 'Ses oeuvres populaires'
 
 - runFlow: ../common/lifecycle/StopApp.yml
