@@ -65,6 +65,7 @@
     "test:lint:cleancode": "ESLINT_SCOPE=cleancode eslint . --ext .js,.ts,.tsx,.mjs --cache",
     "test:lint:sonar": "ESLINT_SCOPE=sonar eslint . --ext .js,.ts,.tsx,.mjs --cache",
     "test:lint:changed": "./scripts/lint_changed.sh",
+    "test:lint:workflows": "python3 -B scripts/lint_workflow_naming.py",
     "test:storybook": "TZ=UTC vitest run",
     "test:types": "tsc",
     "test:unit": "TZ=UTC JEST=true node --no-compilation-cache --expose-gc ./node_modules/.bin/jest --forceExit --logHeapUsage",
