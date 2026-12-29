@@ -1,4 +1,5 @@
 import React from 'react'
+import { AccessibilityInfo } from 'react-native'
 
 import { useRoute } from '__mocks__/@react-navigation/native'
 import { useOneTimePassword } from 'features/auth/pages/login/LoginWithOneTimePassword/helpers/useOneTimePassword'
@@ -146,6 +147,19 @@ describe('LoginWithOneTimePassword', () => {
       expect(
         screen.getByText(UNEXPECTED_ERROR_MESSAGE, { includeHiddenElements: true })
       ).toBeOnTheScreen()
+    })
+
+    it('should announce the error message to screen readers', async () => {
+      const announceSpy = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
+      mockHandleSendOtpResponse.mockImplementationOnce(() => {
+        const [, setErrorMessage] = mockUseOneTimePassword.mock.lastCall ?? []
+        setErrorMessage?.(UNEXPECTED_ERROR_MESSAGE)
+      })
+      renderLoginWithOneTimePassword()
+
+      await submitCode()
+
+      expect(announceSpy).toHaveBeenCalledWith(UNEXPECTED_ERROR_MESSAGE, { queue: true })
     })
 
     it('should clear the error message when a new code is requested', async () => {

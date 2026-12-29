@@ -1,6 +1,6 @@
 import Clipboard from '@react-native-clipboard/clipboard'
 import React, { useState } from 'react'
-import { Platform } from 'react-native'
+import { AccessibilityInfo, Platform } from 'react-native'
 
 import { fireEvent, render, screen, userEvent, waitFor } from 'tests/utils'
 
@@ -364,6 +364,32 @@ describe('OneTimePasswordInput', () => {
 
       expect(screen.getByText(INVALID_CHARACTER_MESSAGE)).toBeOnTheScreen()
       expect(screen.queryByText('Le code renseigné est incorrect')).not.toBeOnTheScreen()
+    })
+
+    describe('screen reader announcement', () => {
+      const announceSpy = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
+
+      it('should announce the given error message', () => {
+        renderOneTimePasswordInput({ errorMessage: 'Le code renseigné est incorrect' })
+
+        expect(announceSpy).toHaveBeenCalledWith('Le code renseigné est incorrect', {
+          queue: true,
+        })
+      })
+
+      it('should announce the non-digit error', async () => {
+        renderOneTimePasswordInput()
+
+        await user.type(getInput(1), 'a')
+
+        expect(announceSpy).toHaveBeenCalledWith(INVALID_CHARACTER_MESSAGE, { queue: true })
+      })
+
+      it('should not announce anything without error', () => {
+        renderOneTimePasswordInput()
+
+        expect(announceSpy).not.toHaveBeenCalled()
+      })
     })
   })
 

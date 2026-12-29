@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Platform } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { AccessibilityInfo, Platform } from 'react-native'
 import styled from 'styled-components/native'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -19,6 +19,7 @@ import {
 import { RequiredIndicator } from 'ui/components/inputs/types'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Typo } from 'ui/theme'
+import { ErrorMessage } from 'ui/web/errors/ErrorMessage'
 
 const hiddenFromScreenReaderMobile = Platform.OS === 'web' ? {} : hiddenFromScreenReader()
 const FORMAT_EXAMPLE_BASE = '538299'
@@ -83,6 +84,16 @@ export const OneTimePasswordInput = ({
 
   const displayedErrorMessage = hasInvalidCharacter ? INVALID_CHARACTER_MESSAGE : errorMessage
 
+  useEffect(
+    function announceErrorMessage() {
+      // On web, ErrorMessage has role="alert" which already announces the message
+      if (Platform.OS === 'web' || !displayedErrorMessage) return
+      // queue avoids the announcement being interrupted by a focus change on iOS
+      AccessibilityInfo.announceForAccessibilityWithOptions(displayedErrorMessage, { queue: true })
+    },
+    [displayedErrorMessage]
+  )
+
   return (
     <Container>
       <FlexInputLabel htmlFor={`${inputId}-0`}>
@@ -107,7 +118,9 @@ export const OneTimePasswordInput = ({
           />
         ))}
       </InputsContainer>
-      {displayedErrorMessage ? <StyledFieldErrorMessage message={displayedErrorMessage} /> : null}
+      <ErrorMessage>
+        {displayedErrorMessage ? <StyledFieldErrorMessage message={displayedErrorMessage} /> : null}
+      </ErrorMessage>
     </Container>
   )
 }

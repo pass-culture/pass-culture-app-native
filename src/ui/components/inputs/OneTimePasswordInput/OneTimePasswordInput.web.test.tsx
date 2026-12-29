@@ -11,7 +11,7 @@ const LABEL = 'Saisis le code de vérification'
 const getInput = (position: number) =>
   screen.getByLabelText(`${LABEL} - caractère ${position} sur 6`)
 
-const renderOneTimePasswordInput = (initialCode: string[] = []) => {
+const renderOneTimePasswordInput = (initialCode: string[] = [], errorMessage?: string) => {
   const onCodeChange = jest.fn()
 
   const OneTimePasswordInputWithState = () => {
@@ -20,7 +20,14 @@ const renderOneTimePasswordInput = (initialCode: string[] = []) => {
       setCode(nextCode)
       onCodeChange(nextCode)
     }
-    return <OneTimePasswordInput label={LABEL} code={code} onCodeChange={handleCodeChange} />
+    return (
+      <OneTimePasswordInput
+        label={LABEL}
+        code={code}
+        onCodeChange={handleCodeChange}
+        errorMessage={errorMessage}
+      />
+    )
   }
 
   render(<OneTimePasswordInputWithState />)
@@ -61,6 +68,12 @@ describe('OneTimePasswordInput - web', () => {
     expect(getInput(2)).toHaveValue("'")
     expect(getInput(3)).toHaveFocus()
     expect(screen.getByText('Le code ne doit contenir que des chiffres')).toBeInTheDocument()
+  })
+
+  it('should render the error message in an alert so that screen readers announce it', () => {
+    renderOneTimePasswordInput([], 'Le code renseigné est incorrect')
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Le code renseigné est incorrect')
   })
 
   it('should go back to the first input and replace its digit when typing after the last one', async () => {
