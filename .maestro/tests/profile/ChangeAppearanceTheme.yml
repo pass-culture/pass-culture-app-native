@@ -23,4 +23,9 @@ onFlowStart:
 - assertVisible:
     id: 'appearance-applied-theme-dark'
 
+- tapOn: 'Thème - Liste - Élément 3 sur 3 - Réglages appareil - Automatique selon les réglages de ton appareil - non sélectionné'
+- assertVisible: 'Thème - Liste - Élément 3 sur 3 - Réglages appareil - Automatique selon les réglages de ton appareil - sélectionné'
+- assertVisible:
+    id: 'appearance-applied-theme-light'
+
 - runFlow: ../common/lifecycle/StopApp.yml
