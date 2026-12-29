@@ -89,6 +89,7 @@ export const LoginWithOneTimePassword = () => {
     if (isPending || !hasRequestedFirstOtp.current) return
 
     setDisplayNewCodeBanner(false)
+    setCodeError(undefined)
     handleRequestOtpChallenge(() => {
       setDisplayNewCodeBanner(true)
     })

@@ -11,6 +11,10 @@ import {
 } from 'features/navigation/navigators/RootNavigator/types'
 import { useGoBack } from 'features/navigation/useGoBack'
 
+const NETWORK_ERROR_MESSAGE = 'Erreur réseau. Tu peux réessayer une fois la connexion réétablie'
+const TOO_MANY_REQUESTS_MESSAGE = 'Nombre de tentatives dépassé. Réessaye dans 1 minute'
+const UNEXPECTED_ERROR_MESSAGE = 'Un problème est survenu, réessaie plus tard.'
+
 export const useOneTimePassword = (
   params: RootStackParamList['LoginWithOneTimePassword'],
   setErrorMessage?: (message: string) => void
@@ -32,6 +36,31 @@ export const useOneTimePassword = (
 
   const onSignInSuccess = useSigninSuccess(params, 'fromLogin', setErrorMessage)
 
+  const handleOtpError = useCallback(
+    (error: unknown) => {
+      if (!isApiError(error)) {
+        setErrorMessage?.(NETWORK_ERROR_MESSAGE)
+        return
+      }
+      if (error.statusCode === 401 || error.statusCode === 422) {
+        goBack()
+        return
+      }
+      if (error.statusCode === 403 && error.content?.banExpiration) {
+        replace('OneTimePasswordLimit', {
+          banExpirationTimestamp: error.content.banExpiration,
+        })
+        return
+      }
+      if (error.statusCode === 429) {
+        setErrorMessage?.(TOO_MANY_REQUESTS_MESSAGE)
+        return
+      }
+      setErrorMessage?.(UNEXPECTED_ERROR_MESSAGE)
+    },
+    [goBack, replace, setErrorMessage]
+  )
+
   const handleRequestOtpChallenge = useCallback(
     (handleNewChallengeSent?: () => void) => {
       if (isPending) return
@@ -48,24 +77,11 @@ export const useOneTimePassword = (
               handleNewChallengeSent?.()
             }
           },
-          onError(error) {
-            if (isApiError(error)) {
-              if (error.statusCode === 401 || error.statusCode === 422) {
-                goBack()
-                return
-              }
-              if (error.statusCode === 403 && error.content.banExpiration) {
-                replace('OneTimePasswordLimit', {
-                  banExpirationTimestamp: error.content.banExpiration,
-                })
-                return
-              }
-            }
-          },
+          onError: handleOtpError,
         }
       )
     },
-    [goBack, isPending, mfaToken, replace, requestOtpChallenge]
+    [handleOtpError, isPending, mfaToken, requestOtpChallenge]
   )
 
   const handleSendOtpResponse = useCallback(
@@ -86,24 +102,11 @@ export const useOneTimePassword = (
               handleInvalidResponse()
             }
           },
-          onError(error) {
-            if (isApiError(error)) {
-              if (error.statusCode === 401 || error.statusCode === 422) {
-                goBack()
-                return
-              }
-              if (error.statusCode === 403 && error.content.banExpiration) {
-                replace('OneTimePasswordLimit', {
-                  banExpirationTimestamp: error.content.banExpiration,
-                })
-                return
-              }
-            }
-          },
+          onError: handleOtpError,
         }
       )
     },
-    [goBack, isPending, mfaToken, onSignInSuccess, replace, sendOtpResponse]
+    [handleOtpError, isPending, mfaToken, onSignInSuccess, sendOtpResponse]
   )
 
   return {

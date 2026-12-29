@@ -131,6 +131,39 @@ describe('LoginWithOneTimePassword', () => {
     })
   })
 
+  describe('unhandled errors', () => {
+    const UNEXPECTED_ERROR_MESSAGE = 'Un problème est survenu, réessaie plus tard.'
+
+    it('should display the error message given when the code cannot be sent', async () => {
+      mockHandleSendOtpResponse.mockImplementationOnce(() => {
+        const [, setErrorMessage] = mockUseOneTimePassword.mock.lastCall ?? []
+        setErrorMessage?.(UNEXPECTED_ERROR_MESSAGE)
+      })
+      renderLoginWithOneTimePassword()
+
+      await submitCode()
+
+      expect(
+        screen.getByText(UNEXPECTED_ERROR_MESSAGE, { includeHiddenElements: true })
+      ).toBeOnTheScreen()
+    })
+
+    it('should clear the error message when a new code is requested', async () => {
+      mockHandleSendOtpResponse.mockImplementationOnce(() => {
+        const [, setErrorMessage] = mockUseOneTimePassword.mock.lastCall ?? []
+        setErrorMessage?.(UNEXPECTED_ERROR_MESSAGE)
+      })
+      renderLoginWithOneTimePassword()
+
+      await submitCode()
+      await user.press(screen.getByRole('button', { name: 'Renvoyer l’email' }))
+
+      expect(
+        screen.queryByText(UNEXPECTED_ERROR_MESSAGE, { includeHiddenElements: true })
+      ).not.toBeOnTheScreen()
+    })
+  })
+
   it('should display the last attempt banner when only one attempt remains', () => {
     renderLoginWithOneTimePassword({ remainingAttempts: 1 })
 
