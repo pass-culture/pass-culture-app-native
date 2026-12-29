@@ -1,4 +1,5 @@
-import React, { FC } from 'react'
+import React, { FC, useEffect } from 'react'
+import { AccessibilityInfo, Platform } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { ErrorPlain } from 'ui/svg/icons/ErrorPlain'
@@ -22,6 +23,19 @@ export const InputError: FC<Props> = ({
   accessibilityElementsHidden = true,
 }) => {
   const theme = useTheme()
+
+  // On web, ErrorMessage has role="alert" which already announces the message
+  const shouldAnnounce =
+    Platform.OS !== 'web' && visible && !!messageId && !accessibilityElementsHidden
+  useEffect(
+    function announceErrorMessage() {
+      if (!shouldAnnounce || !messageId) return
+      // queue avoids the announcement being interrupted by a focus change on iOS
+      AccessibilityInfo.announceForAccessibilityWithOptions(messageId, { queue: true })
+    },
+    [shouldAnnounce, messageId]
+  )
+
   return (
     <ErrorMessage>
       {visible && messageId ? (

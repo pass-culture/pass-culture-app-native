@@ -1,4 +1,5 @@
 import React from 'react'
+import { AccessibilityInfo } from 'react-native'
 
 import { render, screen } from 'tests/utils'
 
@@ -35,5 +36,29 @@ describe('InputError Component', () => {
     const caption = screen.getByLabelText('message', { hidden: true })
 
     expect(caption).toHaveStyle({ textAlign: 'center' })
+  })
+
+  describe('screen reader announcement', () => {
+    const announceSpy = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
+
+    it('should announce the message when it is accessible to screen readers', () => {
+      render(<InputError visible errorMessage="message" accessibilityElementsHidden={false} />)
+
+      expect(announceSpy).toHaveBeenCalledWith('message', { queue: true })
+    })
+
+    it('should not announce the message when it is hidden from screen readers', () => {
+      render(<InputError visible errorMessage="message" />)
+
+      expect(announceSpy).not.toHaveBeenCalled()
+    })
+
+    it('should not announce the message when it is not visible', () => {
+      render(
+        <InputError visible={false} errorMessage="message" accessibilityElementsHidden={false} />
+      )
+
+      expect(announceSpy).not.toHaveBeenCalled()
+    })
   })
 })
