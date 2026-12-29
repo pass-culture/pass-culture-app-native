@@ -1,4 +1,5 @@
 import React, { FunctionComponent } from 'react'
+import { Platform } from 'react-native'
 import styled, { useTheme } from 'styled-components/native'
 
 import { ColorsType, TextColorKey } from 'theme/types'
@@ -44,9 +45,12 @@ export const InputRule: FunctionComponent<Props> = ({
   const iconTestID = `rule-icon-${testIdSuffix ?? ''}`
 
   if (centered) {
-    // The icon is inside the text so it stays right before the first word when the centered text wraps
+    // The icon is inside the text so it stays right before the first word when the centered text wraps.
+    // On mobile, the explicit label makes screen readers read only the message, once, without the inline icon.
+    const centeredAccessibilityLabel =
+      Platform.OS === 'web' ? accessibilityLabel : (accessibilityLabel ?? title)
     return (
-      <CenteredCaption color={color} accessibilityLabel={accessibilityLabel}>
+      <CenteredCaption color={color} accessibilityLabel={centeredAccessibilityLabel}>
         <InlineIconContainer>
           <Icon testID={iconTestID} />
         </InlineIconContainer>

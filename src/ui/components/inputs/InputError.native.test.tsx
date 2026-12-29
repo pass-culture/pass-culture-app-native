@@ -32,7 +32,7 @@ describe('InputError Component', () => {
   it('should center the message when centered', () => {
     render(<InputError visible errorMessage="message" centered />)
 
-    const [caption] = screen.getAllByRole('text', { hidden: true })
+    const caption = screen.getByLabelText('message', { hidden: true })
 
     expect(caption).toHaveStyle({ textAlign: 'center' })
   })
