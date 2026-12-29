@@ -10,6 +10,7 @@ import { getOtpRemainingSecond } from 'features/auth/helpers/getAndFormatOtpRema
 import { useOneTimePasswordCode } from 'features/auth/helpers/useOneTimePasswordCode'
 import { useOneTimePassword } from 'features/auth/pages/login/LoginWithOneTimePassword/helpers/useOneTimePassword'
 import { UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
+import { analytics } from 'libs/analytics/provider'
 import { Form } from 'ui/components/Form'
 import { OneTimePasswordInput } from 'ui/components/inputs/OneTimePasswordInput/OneTimePasswordInput'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -88,6 +89,7 @@ export const LoginWithOneTimePassword = () => {
   const handleResendEmailWithBannerReset = () => {
     if (isPending || !hasRequestedFirstOtp.current) return
 
+    void analytics.logResendOneTimePasswordEmail()
     setDisplayNewCodeBanner(false)
     setCodeError(undefined)
     handleRequestOtpChallenge(() => {

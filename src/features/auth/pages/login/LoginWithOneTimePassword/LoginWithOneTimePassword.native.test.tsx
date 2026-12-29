@@ -4,6 +4,7 @@ import { AccessibilityInfo } from 'react-native'
 import { useRoute } from '__mocks__/@react-navigation/native'
 import { api } from 'api/api'
 import { OtpChallengeResponseV3, OtpResponseV3 } from 'api/gen'
+import { analytics } from 'libs/analytics/provider'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, render, screen, userEvent, waitFor } from 'tests/utils'
@@ -241,6 +242,22 @@ describe('LoginWithOneTimePassword', () => {
 
       expect(await screen.findByText('Un nouveau code t’a été envoyé.')).toBeOnTheScreen()
       expect(postOtpChallengeSpy).toHaveBeenCalledTimes(2)
+    })
+
+    it('should log the resend email click', async () => {
+      mockOtpChallenge()
+      await renderLoginWithOneTimePassword()
+
+      await pressResendButton()
+
+      expect(analytics.logResendOneTimePasswordEmail).toHaveBeenCalledTimes(1)
+    })
+
+    it('should not log a resend email click for the first code request', async () => {
+      mockOtpChallenge()
+      await renderLoginWithOneTimePassword()
+
+      expect(analytics.logResendOneTimePasswordEmail).not.toHaveBeenCalled()
     })
 
     it('should be disabled with a countdown until a new code can be requested', async () => {

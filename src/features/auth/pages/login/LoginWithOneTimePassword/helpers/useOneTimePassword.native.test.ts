@@ -1,6 +1,7 @@
 import { replace } from '__mocks__/@react-navigation/native'
 import { api } from 'api/api'
 import { OtpChallengeResponseV3, OtpResponseV3, UserAuthenticatedV3 } from 'api/gen'
+import { analytics } from 'libs/analytics/provider'
 import { mockServer } from 'tests/mswServer'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { act, renderHook, waitFor } from 'tests/utils'
@@ -151,6 +152,94 @@ describe('useOneTimePassword', () => {
       expect(mockOnSignInSuccess).not.toHaveBeenCalled()
       expect(result.current.remainingAttempts).toBe(INVALID_CODE_RESPONSE.retryLeft)
       expect(result.current.canRequestOtpChallengeAt).toBe(INVALID_CODE_RESPONSE.nextEmailAt)
+    })
+  })
+
+  describe('connexion funnel analytics', () => {
+    it('should log a successful code entry when the code is valid', async () => {
+      mockServer.postApi<OtpResponseV3>('/v3/otp/response', {
+        ...INVALID_CODE_RESPONSE,
+        sessionTokens: SESSION_TOKENS,
+      })
+      const { result } = renderUseOneTimePassword()
+
+      act(() => result.current.handleSendOtpResponse('123456', jest.fn()))
+
+      await waitFor(() =>
+        expect(analytics.logConnexionFunnel).toHaveBeenCalledWith({
+          step: '2fa_code_entry',
+          attempt: 1,
+          status: 'success',
+        })
+      )
+    })
+
+    it('should log a failed code entry with an incremented attempt for each invalid code', async () => {
+      mockServer.postApi<OtpResponseV3>('/v3/otp/response', INVALID_CODE_RESPONSE)
+      const handleInvalidResponse = jest.fn()
+      const { result } = renderUseOneTimePassword()
+
+      act(() => result.current.handleSendOtpResponse('123456', handleInvalidResponse))
+      await waitFor(() => expect(handleInvalidResponse).toHaveBeenCalledTimes(1))
+      act(() => result.current.handleSendOtpResponse('654321', handleInvalidResponse))
+      await waitFor(() => expect(handleInvalidResponse).toHaveBeenCalledTimes(2))
+
+      expect(analytics.logConnexionFunnel).toHaveBeenNthCalledWith(1, {
+        step: '2fa_code_entry',
+        attempt: 1,
+        status: 'error',
+      })
+      expect(analytics.logConnexionFunnel).toHaveBeenNthCalledWith(2, {
+        step: '2fa_code_entry',
+        attempt: 2,
+        status: 'error',
+      })
+    })
+
+    it('should log a failed code entry then the suspension when the last invalid code bans the account', async () => {
+      mockServer.postApi('/v3/otp/response', {
+        responseOptions: { statusCode: 403, data: { banExpiration: BAN_EXPIRATION } },
+      })
+      const { result } = renderUseOneTimePassword()
+
+      act(() => result.current.handleSendOtpResponse('123456', jest.fn()))
+
+      await waitFor(() => expect(replace).toHaveBeenCalledTimes(1))
+
+      expect(analytics.logConnexionFunnel).toHaveBeenNthCalledWith(1, {
+        step: '2fa_code_entry',
+        attempt: 1,
+        status: 'error',
+      })
+      expect(analytics.logConnexionFunnel).toHaveBeenNthCalledWith(2, {
+        step: 'suspension',
+        attempt: 1,
+      })
+    })
+
+    it('should only log the suspension when requesting a code on a banned account', async () => {
+      mockServer.postApi('/v3/otp/challenge', {
+        responseOptions: { statusCode: 403, data: { banExpiration: BAN_EXPIRATION } },
+      })
+      const { result } = renderUseOneTimePassword()
+
+      act(() => result.current.handleRequestOtpChallenge())
+
+      await waitFor(() => expect(replace).toHaveBeenCalledTimes(1))
+
+      expect(analytics.logConnexionFunnel).toHaveBeenCalledTimes(1)
+      expect(analytics.logConnexionFunnel).toHaveBeenCalledWith({ step: 'suspension', attempt: 1 })
+    })
+
+    it('should not log the funnel when the session has expired', async () => {
+      mockServer.postApi('/v3/otp/response', { responseOptions: { statusCode: 401, data: {} } })
+      const { result } = renderUseOneTimePassword()
+
+      act(() => result.current.handleSendOtpResponse('123456', jest.fn()))
+
+      await waitFor(() => expect(mockGoBack).toHaveBeenCalledTimes(1))
+
+      expect(analytics.logConnexionFunnel).not.toHaveBeenCalled()
     })
   })
 

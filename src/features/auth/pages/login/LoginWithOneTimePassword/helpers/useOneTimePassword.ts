@@ -1,5 +1,5 @@
 import { useNavigation } from '@react-navigation/native'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { isApiError } from 'api/apiHelpers'
 import { useSigninSuccess } from 'features/auth/helpers/useSigninSuccess'
@@ -10,6 +10,7 @@ import {
   UseNavigationType,
 } from 'features/navigation/navigators/RootNavigator/types'
 import { useGoBack } from 'features/navigation/useGoBack'
+import { analytics } from 'libs/analytics/provider'
 
 const NETWORK_ERROR_MESSAGE = 'Erreur réseau. Tu peux réessayer une fois la connexion réétablie'
 const TOO_MANY_REQUESTS_MESSAGE = 'Nombre de tentatives dépassé. Réessaye dans 1 minute'
@@ -26,6 +27,7 @@ export const useOneTimePassword = (
   const [canRequestOtpChallengeAt, setCanRequestOtpChallengeAt] = useState<number>()
   const [remainingAttempts, setRemainingAttempts] = useState<number>()
   const [otpLength, setOtpLength] = useState<number>(6)
+  const codeAttempt = useRef(0)
 
   const { mutate: requestOtpChallenge, isPending: isOtpChallengePending } =
     useOtpChallengeMutation()
@@ -36,7 +38,16 @@ export const useOneTimePassword = (
 
   const onSignInSuccess = useSigninSuccess(params, 'fromLogin', setErrorMessage)
 
-  const handleOtpError = (error: unknown) => {
+  const logCodeEntry = (status: 'error' | 'success') => {
+    codeAttempt.current += 1
+    void analytics.logConnexionFunnel({
+      step: '2fa_code_entry',
+      attempt: codeAttempt.current,
+      status,
+    })
+  }
+
+  const handleOtpError = (error: unknown, onBan?: () => void) => {
     if (!isApiError(error)) {
       setErrorMessage?.(NETWORK_ERROR_MESSAGE)
       return
@@ -46,6 +57,8 @@ export const useOneTimePassword = (
       return
     }
     if (error.statusCode === 403 && error.content?.banExpiration) {
+      onBan?.()
+      void analytics.logConnexionFunnel({ step: 'suspension', attempt: 1 })
       replace('OneTimePasswordLimit', {
         banExpirationTimestamp: error.content.banExpiration,
       })
@@ -73,7 +86,7 @@ export const useOneTimePassword = (
             handleNewChallengeSent?.()
           }
         },
-        onError: handleOtpError,
+        onError: (error) => handleOtpError(error),
       }
     )
   }
@@ -86,16 +99,18 @@ export const useOneTimePassword = (
       {
         async onSuccess(data) {
           if (data.sessionTokens) {
+            logCodeEntry('success')
             await onSignInSuccess(data.sessionTokens)
           } else {
             if (data.mfaToken) setMfaToken(data.mfaToken) // mfaToken is present in this else
             setCanRequestOtpChallengeAt(data.nextEmailAt)
             setRemainingAttempts(data.retryLeft)
             setOtpLength(data.charCount)
+            logCodeEntry('error')
             handleInvalidResponse()
           }
         },
-        onError: handleOtpError,
+        onError: (error) => handleOtpError(error, () => logCodeEntry('error')),
       }
     )
   }

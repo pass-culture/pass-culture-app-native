@@ -1,5 +1,6 @@
 import { useNavigation } from '@react-navigation/native'
 import { useMutation } from '@tanstack/react-query'
+import { useRef } from 'react'
 
 import { api } from 'api/api'
 import { isApiError } from 'api/apiHelpers'
@@ -9,6 +10,7 @@ import {
   RootStackParamList,
   UseNavigationType,
 } from 'features/navigation/navigators/RootNavigator/types'
+import { analytics } from 'libs/analytics/provider'
 import { deviceInfoStoreSelectors } from 'shared/store/deviceInfoStore'
 
 export const useSignInV3Mutation = ({
@@ -20,6 +22,12 @@ export const useSignInV3Mutation = ({
   onFailure: (error: SignInResponseFailure) => void
 }) => {
   const { navigate } = useNavigation<UseNavigationType>()
+  const attempt = useRef(0)
+
+  const logConnexionStep = (status: 'error' | 'success') => {
+    attempt.current += 1
+    void analytics.logConnexionFunnel({ step: 'connexion', attempt: attempt.current, status })
+  }
 
   return useMutation({
     mutationFn: (body: Omit<SigninRequestV3, 'deviceInfo'>) => {
@@ -31,6 +39,8 @@ export const useSignInV3Mutation = ({
       const firstMfa = response.availableMfas[0]
       if (!firstMfa) throw new Error('No MFA available')
 
+      logConnexionStep('success')
+
       navigate('LoginWithOneTimePassword', {
         ...params,
         mfaToken: firstMfa.mfaToken,
@@ -38,6 +48,7 @@ export const useSignInV3Mutation = ({
     },
 
     onError: (error) => {
+      logConnexionStep('error')
       const errorResponse: SignInResponseFailure = {}
 
       if (isApiError(error)) {
