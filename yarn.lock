@@ -19,41 +19,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ai-sdk/gateway@npm:3.0.120":
-  version: 3.0.120
-  resolution: "@ai-sdk/gateway@npm:3.0.120"
-  dependencies:
-    "@ai-sdk/provider": "npm:3.0.10"
-    "@ai-sdk/provider-utils": "npm:4.0.27"
-    "@vercel/oidc": "npm:3.2.0"
-  peerDependencies:
-    zod: ^3.25.76 || ^4.1.8
-  checksum: 10/b917b87da89fbbd67f304cd2e1731b5af0f3c408ca43391686ed847b7678437f49ff38477a8b22598a4ebb6577e6f45b82b63ff6416afb22a349c71dc9506164
-  languageName: node
-  linkType: hard
-
-"@ai-sdk/provider-utils@npm:4.0.27":
-  version: 4.0.27
-  resolution: "@ai-sdk/provider-utils@npm:4.0.27"
-  dependencies:
-    "@ai-sdk/provider": "npm:3.0.10"
-    "@standard-schema/spec": "npm:^1.1.0"
-    eventsource-parser: "npm:^3.0.8"
-  peerDependencies:
-    zod: ^3.25.76 || ^4.1.8
-  checksum: 10/5c13b222269f70a92ced605135f5ce82bdd3fa86c8d54be20ecd62e7cea993928ddb59782ce86379bc05a14017a6fa7a93a6587e249f28092177c0b49a591c25
-  languageName: node
-  linkType: hard
-
-"@ai-sdk/provider@npm:3.0.10":
-  version: 3.0.10
-  resolution: "@ai-sdk/provider@npm:3.0.10"
-  dependencies:
-    json-schema: "npm:^0.4.0"
-  checksum: 10/45c4a08cbc45419ae958c749ea4589cbbf5895dfabbf850da20e0a7423ace8ba8f0421f9f258701c3cf9bf9280b0b17053e53d633a77673a3e24d41b5cde0554
-  languageName: node
-  linkType: hard
-
 "@algolia/abtesting@npm:1.11.0":
   version: 1.11.0
   resolution: "@algolia/abtesting@npm:1.11.0"
@@ -3710,7 +3675,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.1.2, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.15.4, @babel/runtime@npm:^7.16.3, @babel/runtime@npm:^7.18.6, @babel/runtime@npm:^7.25.0, @babel/runtime@npm:^7.8.4":
+"@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.15.4, @babel/runtime@npm:^7.16.3, @babel/runtime@npm:^7.18.6, @babel/runtime@npm:^7.25.0, @babel/runtime@npm:^7.8.4":
   version: 7.26.10
   resolution: "@babel/runtime@npm:7.26.10"
   dependencies:
@@ -3720,9 +3685,9 @@ __metadata:
   linkType: hard
 
 "@babel/runtime@npm:^7.27.6":
-  version: 7.28.4
-  resolution: "@babel/runtime@npm:7.28.4"
-  checksum: 10/6c9a70452322ea80b3c9b2a412bcf60771819213a67576c8cec41e88a95bb7bf01fc983754cda35dc19603eef52df22203ccbf7777b9d6316932f9fb77c25163
+  version: 7.29.20
+  resolution: "@babel/runtime@npm:7.29.20"
+  checksum: 10/d9156a877b0abf1f50271f635e594c097849abb8b437f8b2d4549d1459e45da75aa5ee049c156529efc3161c7276b13e76777e3f5918cfe7cec2c47fe6c73b5d
   languageName: node
   linkType: hard
 
@@ -9563,13 +9528,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@standard-schema/spec@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@standard-schema/spec@npm:1.1.0"
-  checksum: 10/a209615c9e8b2ea535d7db0a5f6aa0f962fd4ab73ee86a46c100fb78116964af1f55a27c1794d4801e534a196794223daa25ff5135021e03c7828aa3d95e1763
-  languageName: node
-  linkType: hard
-
 "@storybook/addon-a11y@npm:^11.0.0":
   version: 11.0.2
   resolution: "@storybook/addon-a11y@npm:11.0.2"
@@ -11096,13 +11054,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vercel/oidc@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@vercel/oidc@npm:3.2.0"
-  checksum: 10/2a64ee806217d8e1cff79cc9d2925d6381883d24fa7b76ef07c9c1178534b624dc8da4d00d39f42e2a3be8c0ef35ab12bec2164dd978913db639c442fb93ccae
-  languageName: node
-  linkType: hard
-
 "@vitejs/plugin-react@npm:^5.2.0":
   version: 5.2.0
   resolution: "@vitejs/plugin-react@npm:5.2.0"
@@ -11419,7 +11370,7 @@ __metadata:
     highlight-words-core: "npm:^1.2.2"
     hot-updater: "npm:^0.36.21"
     husky: "npm:^9.1.7"
-    instantsearch.js: "npm:^4.74.2"
+    instantsearch.js: "npm:^4.87.1"
     intl: "npm:^1.2.5"
     jest: "npm:^30.0.5"
     jest-axe: "npm:^9.0.0"
@@ -11449,7 +11400,7 @@ __metadata:
     react-error-boundary: "npm:^3.1.0"
     react-helmet: "npm:^6.1.0"
     react-hook-form: "npm:^7.35.0"
-    react-instantsearch-core: "npm:^7.20.0"
+    react-instantsearch-core: "npm:^7.23.1"
     react-mobile-picker: "npm:^0.2.1"
     react-native: "npm:0.85.3"
     react-native-adjust: "npm:^5.5.0"
@@ -11629,20 +11580,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ai@npm:6.0.191":
-  version: 6.0.191
-  resolution: "ai@npm:6.0.191"
-  dependencies:
-    "@ai-sdk/gateway": "npm:3.0.120"
-    "@ai-sdk/provider": "npm:3.0.10"
-    "@ai-sdk/provider-utils": "npm:4.0.27"
-    "@opentelemetry/api": "npm:^1.9.0"
-  peerDependencies:
-    zod: ^3.25.76 || ^4.1.8
-  checksum: 10/d16ce40a620837c8c9045edb80ff538bf18ba4710f7ca8cfa92238bb31ef3953259afd7e306543a7b300a2f2b3e4c0042be4dc4d43ac5015df84cd30c63c1c20
-  languageName: node
-  linkType: hard
-
 "ajv-formats@npm:3.0.1, ajv-formats@npm:^3.0.1":
   version: 3.0.1
   resolution: "ajv-formats@npm:3.0.1"
@@ -11728,25 +11665,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"algoliasearch-helper@npm:3.22.5":
-  version: 3.22.5
-  resolution: "algoliasearch-helper@npm:3.22.5"
+"algoliasearch-helper@npm:3.27.0":
+  version: 3.27.0
+  resolution: "algoliasearch-helper@npm:3.27.0"
   dependencies:
     "@algolia/events": "npm:^4.0.1"
   peerDependencies:
     algoliasearch: ">= 3.1 < 6"
-  checksum: 10/51cccc627fc67398d58f6b961704c8e21fe03bea9429e41a9bc3f9f96deab9910e94e1ebac698c0db579a5aeb823fc22ba8b58b885ca78e2bda3f13d5ebd4e6d
-  languageName: node
-  linkType: hard
-
-"algoliasearch-helper@npm:3.26.1":
-  version: 3.26.1
-  resolution: "algoliasearch-helper@npm:3.26.1"
-  dependencies:
-    "@algolia/events": "npm:^4.0.1"
-  peerDependencies:
-    algoliasearch: ">= 3.1 < 6"
-  checksum: 10/0ab44bf873452183b888543aa61cf62fc2c22f73a576a0407361ce40ebb5241e8b760da2f7f452326264f0bae6c75ff48770ae367b2cf15551f0424fe8a5d2c5
+  checksum: 10/46ee2f2a2349898c29d54e4228534789103967ce2681aa0f6e05a968d6ca6d7524855a0b09909c7d313c9ad24c455b9243117015d32a79a900d0b6320229bee6
   languageName: node
   linkType: hard
 
@@ -15775,13 +15701,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eventsource-parser@npm:^3.0.8":
-  version: 3.0.8
-  resolution: "eventsource-parser@npm:3.0.8"
-  checksum: 10/286a84a7005e3e669e94dce0bb48f00acfda0d3973671ae2790e48a93f7b27a85b1828df8f3876c70afe4d577b6a7e4f8794cb596072585b584b4f207bc35c15
-  languageName: node
-  linkType: hard
-
 "eventsource@npm:^3.0.2":
   version: 3.0.7
   resolution: "eventsource@npm:3.0.7"
@@ -17945,73 +17864,40 @@ __metadata:
   languageName: node
   linkType: hard
 
-"instantsearch-ui-components@npm:0.15.1":
-  version: 0.15.1
-  resolution: "instantsearch-ui-components@npm:0.15.1"
+"instantsearch-ui-components@npm:0.17.1":
+  version: 0.17.1
+  resolution: "instantsearch-ui-components@npm:0.17.1"
   dependencies:
     "@babel/runtime": "npm:^7.27.6"
-    ai: "npm:^5.0.18"
     markdown-to-jsx: "npm:^7.7.15"
     zod: "npm:^3.25.76 || ^4"
     zod-to-json-schema: "npm:3.24.6"
-  checksum: 10/e57dff57bb8ea3299bc170a1eaa08320c426e8fae566bbcaa2e60c66cf68714ae7eac1a5e84d39ce1d721ed7983ec2f3e0cba146a72985a94d9b98dcc9f080b2
+  checksum: 10/a30ffbb3eb9ffd954b2d1cad990a904e38fb833cbf7a1d48efe682a3b7479451f853f0ea9be3eff190bd10b311d4c1f6d208f217c2dcd1370a877dcf1f344b9a
   languageName: node
   linkType: hard
 
-"instantsearch-ui-components@npm:0.9.0":
-  version: 0.9.0
-  resolution: "instantsearch-ui-components@npm:0.9.0"
-  dependencies:
-    "@babel/runtime": "npm:^7.1.2"
-  checksum: 10/a488c18d59a6883cb9ecbef5464aeb718f6c68beabc8d5ec21c361cec2dae264de1976018a2f30c53c7cd9086c94cb05c6882e6aeb976e4a06251512f5afe0b0
-  languageName: node
-  linkType: hard
-
-"instantsearch.js@npm:4.85.0":
-  version: 4.85.0
-  resolution: "instantsearch.js@npm:4.85.0"
+"instantsearch.js@npm:4.87.1, instantsearch.js@npm:^4.87.1":
+  version: 4.87.1
+  resolution: "instantsearch.js@npm:4.87.1"
   dependencies:
     "@algolia/events": "npm:^4.0.1"
     "@types/dom-speech-recognition": "npm:^0.0.1"
     "@types/google.maps": "npm:^3.55.12"
     "@types/hogan.js": "npm:^3.0.0"
     "@types/qs": "npm:^6.5.3"
-    ai: "npm:^5.0.18"
-    algoliasearch-helper: "npm:3.26.1"
+    algoliasearch-helper: "npm:3.27.0"
     hogan.js: "npm:^3.0.2"
     htm: "npm:^3.0.0"
-    instantsearch-ui-components: "npm:0.15.1"
+    instantsearch-ui-components: "npm:0.17.1"
     preact: "npm:^10.10.0"
-    qs: "npm:^6.5.1 < 6.10"
+    qs: "npm:^6.5.1"
     react: "npm:>= 0.14.0"
     search-insights: "npm:^2.17.2"
     zod: "npm:^3.25.76 || ^4"
     zod-to-json-schema: "npm:3.24.6"
   peerDependencies:
     algoliasearch: ">= 3.1 < 6"
-  checksum: 10/9efab7afa89a60f266f65ecbde2332817d66568428b9a9ae44455ecc7f5dd80d43aa79adcc421666f3c62e3ca0bcbf99c1fba32aab078d542452f3fb0596f4a2
-  languageName: node
-  linkType: hard
-
-"instantsearch.js@npm:^4.74.2":
-  version: 4.75.1
-  resolution: "instantsearch.js@npm:4.75.1"
-  dependencies:
-    "@algolia/events": "npm:^4.0.1"
-    "@types/dom-speech-recognition": "npm:^0.0.1"
-    "@types/google.maps": "npm:^3.55.12"
-    "@types/hogan.js": "npm:^3.0.0"
-    "@types/qs": "npm:^6.5.3"
-    algoliasearch-helper: "npm:3.22.5"
-    hogan.js: "npm:^3.0.2"
-    htm: "npm:^3.0.0"
-    instantsearch-ui-components: "npm:0.9.0"
-    preact: "npm:^10.10.0"
-    qs: "npm:^6.5.1 < 6.10"
-    search-insights: "npm:^2.15.0"
-  peerDependencies:
-    algoliasearch: ">= 3.1 < 6"
-  checksum: 10/db3885640407bceda6648e0681bd5d139d866f2450c799e3926fc200c74bfc6f0ae4204c624d69f9e956e5226de704c8dc25e15b36bb0004ae12ef93204e549a
+  checksum: 10/a4096b7681f90622507d651ea93666d4946499a31b10f25c8009dbdffb8f4fcefb2d93776fcadcb78803dd466e43414b00b28aa0f205f7e0194db2fec88f5024
   languageName: node
   linkType: hard
 
@@ -23244,10 +23130,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qs@npm:^6.5.1 < 6.10":
-  version: 6.9.9
-  resolution: "qs@npm:6.9.9"
-  checksum: 10/33fb4ce38c3c6e7b2cedb25b7730fab952a335506399e30ac60fa84df9411ebeb3ab9819ecf145a61e0180d040903a3dbebb09da94b1f07af86b3bc1e25900da
+"qs@npm:^6.5.1":
+  version: 6.17.2
+  resolution: "qs@npm:6.17.2"
+  dependencies:
+    es-define-property: "npm:^1.0.1"
+    side-channel: "npm:^1.1.1"
+  checksum: 10/69c1d895da8c85e7463fd49df2ab23f98a2f4efda19d91949d47e88e1b99be92336fcd1d268d1f771387ea7ce7a824767192519a2e9a486fdb69d7c58ea761c0
   languageName: node
   linkType: hard
 
@@ -23512,21 +23401,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-instantsearch-core@npm:^7.20.0":
-  version: 7.20.1
-  resolution: "react-instantsearch-core@npm:7.20.1"
+"react-instantsearch-core@npm:^7.23.1":
+  version: 7.23.1
+  resolution: "react-instantsearch-core@npm:7.23.1"
   dependencies:
     "@babel/runtime": "npm:^7.27.6"
-    ai: "npm:^5.0.18"
-    algoliasearch-helper: "npm:3.26.1"
-    instantsearch.js: "npm:4.85.0"
+    algoliasearch-helper: "npm:3.27.0"
+    instantsearch.js: "npm:4.87.1"
     use-sync-external-store: "npm:^1.0.0"
     zod: "npm:^3.25.76 || ^4"
     zod-to-json-schema: "npm:3.24.6"
   peerDependencies:
     algoliasearch: ">= 3.1 < 6"
     react: ">= 16.8.0 < 20"
-  checksum: 10/814d16bed2b3023ea49e96ee1fb55404535711c016416637a74eb556eae51c65af0558f81ad8024540b54205553759572b12c3b7dfb5070056bd79e9464d28c6
+  checksum: 10/2f020256b1538c4ffc8870ea9d4628f7e93838ab72903224157834f2b87f75e7b535af8361625ad28fe1b3bc48b5e3134a99d00059becb76cc60bd222a1e231d
   languageName: node
   linkType: hard
 
@@ -25014,7 +24902,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"search-insights@npm:^2.13.0, search-insights@npm:^2.15.0":
+"search-insights@npm:^2.13.0":
   version: 2.17.2
   resolution: "search-insights@npm:2.17.2"
   checksum: 10/ceb21f638322c27bd49512c49f08b6bbce29415c76f79737aac76786095a66d87bf82ec43866c0aee9c55a6180bdfd7fb41478489cd107685cc7c0b91c8da6f8
@@ -28044,14 +27932,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^3.22.4 || ^4.0.0, zod@npm:^3.25.0 || ^4.0.0, zod@npm:^3.25.76 || ^4, zod@npm:^4.1.11, zod@npm:^4.4.3":
+"zod@npm:^3.22.4 || ^4.0.0, zod@npm:^3.25.0 || ^4.0.0, zod@npm:^4.1.11, zod@npm:^4.4.3":
   version: 4.6.6
   resolution: "zod@npm:4.6.6"
   checksum: 10/ce628fb33400b531f48b63ad1bd9b5ab95ec3ac60d4e8025892d90af9ca5d03b168aaaf74071928345ad1b1bcd735a7d5cf33230ece7de885240bb0f2b7bb492
   languageName: node
   linkType: hard
 
-"zod@npm:^3.25 || ^4.0, zod@npm:^4.0.0":
+"zod@npm:^3.25 || ^4.0, zod@npm:^3.25.76 || ^4, zod@npm:^4.0.0":
   version: 4.6.7
   resolution: "zod@npm:4.6.7"
   checksum: 10/3ca8b8d6bb401538e59504c543db629ea7beaa775e504c3f22269b406fdffbf1431c856d59a597bf66d8487e4d2be12b03a55d76fc2c63d9f046eae1ca173bca

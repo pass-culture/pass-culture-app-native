@@ -43,7 +43,6 @@ export const ImagesCarousel: FunctionComponent<Props> = ({
   return (
     <Container>
       <PageHeaderWithoutPlaceholder title={title} onGoBack={goBack} />
-      {/* @ts-expect-error - type incompatibility with React 19 */}
       <Carousel
         vertical={false}
         height={screenHeight}
