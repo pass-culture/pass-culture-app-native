@@ -96,7 +96,7 @@ export const LoginWithOneTimePassword = () => {
   }
 
   const isLastAttempt = remainingAttempts === 1
-  const hasBanner = displayNewCodeBanner || isLastAttempt
+  const hasInformation = displayNewCodeBanner || resendEmailRemainingSec > 0 || isLastAttempt
 
   return (
     <PageWithHeader
@@ -115,11 +115,14 @@ export const LoginWithOneTimePassword = () => {
               numberOfInputs={otpLength}
               errorMessage={codeError}
             />
-            {hasBanner ? (
-              <BannerContainer gap={4}>
+            {hasInformation ? (
+              <InformationContainer gap={4}>
                 {displayNewCodeBanner ? <OtpNewCodeSentBanner /> : null}
+                {resendEmailRemainingSec > 0 ? (
+                  <ResendCodeRemainingSec resendRemainingSec={resendEmailRemainingSec} />
+                ) : null}
                 {isLastAttempt ? <OtpLastAttemptBanner /> : null}
-              </BannerContainer>
+              </InformationContainer>
             ) : null}
             <ButtonContainer gap={4}>
               {displayRemainingAttempts && !!remainingAttempts && remainingAttempts > 1 ? (
@@ -139,9 +142,6 @@ export const LoginWithOneTimePassword = () => {
                 disabled={!!resendEmailRemainingSec || isPending}
                 onPress={handleResendEmailWithBannerReset}
               />
-              {resendEmailRemainingSec > 0 ? (
-                <ResendCodeRemainingSec resendRemainingSec={resendEmailRemainingSec} />
-              ) : null}
             </ButtonContainer>
           </Form.MaxWidth>
         </React.Fragment>
@@ -154,7 +154,7 @@ const TitleContainer = styled.View(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xl,
 }))
 
-const BannerContainer = styled(ViewGap)(({ theme }) => ({
+const InformationContainer = styled(ViewGap)(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.l,
 }))
 

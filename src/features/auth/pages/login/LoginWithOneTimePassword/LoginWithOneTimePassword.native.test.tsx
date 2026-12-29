@@ -46,6 +46,14 @@ const rejectSubmittedCode = () =>
     handleInvalidResponse()
   )
 
+const sortByRenderOrder = (texts: string[]) => {
+  const renderedTree = JSON.stringify(screen.toJSON())
+
+  return texts
+    .filter((text) => renderedTree.includes(text))
+    .sort((a, b) => renderedTree.indexOf(a) - renderedTree.indexOf(b))
+}
+
 jest.useFakeTimers()
 const user = userEvent.setup()
 
@@ -210,6 +218,54 @@ describe('LoginWithOneTimePassword', () => {
 
       expect(screen.getByRole('button', { name: 'Renvoyer l’email' })).toBeEnabled()
       expect(screen.queryByText(/Tu pourras effectuer une nouvelle demande/)).not.toBeOnTheScreen()
+    })
+  })
+
+  describe('information above the buttons', () => {
+    it('should display the countdown above the buttons', () => {
+      renderLoginWithOneTimePassword({ canRequestOtpChallengeAt: nowInSeconds() + 30 })
+
+      const texts = ['Tu pourras effectuer une nouvelle demande', 'Continuer']
+
+      expect(sortByRenderOrder(texts)).toEqual(texts)
+    })
+
+    it('should display the new code banner, the countdown and the last attempt banner in this order', async () => {
+      const { rerender } = renderLoginWithOneTimePassword({ remainingAttempts: 1 })
+      await user.press(screen.getByRole('button', { name: 'Renvoyer l’email' }))
+
+      mockUseOneTimePassword.mockReturnValueOnce({
+        ...mockUseOneTimePassword.mock.results.at(-1)?.value,
+        canRequestOtpChallengeAt: nowInSeconds() + 30,
+      })
+      rerender(<LoginWithOneTimePassword />)
+
+      const texts = [
+        'Un nouveau code t’a été envoyé.',
+        'Tu pourras effectuer une nouvelle demande',
+        'Attention, il ne te reste qu’un essai.',
+        'Continuer',
+      ]
+
+      expect(sortByRenderOrder(texts)).toEqual(texts)
+    })
+
+    it('should display the remaining attempts above the buttons, below the information', async () => {
+      rejectSubmittedCode()
+      renderLoginWithOneTimePassword({
+        remainingAttempts: 2,
+        canRequestOtpChallengeAt: nowInSeconds() + 30,
+      })
+
+      await submitCode()
+
+      const texts = [
+        'Tu pourras effectuer une nouvelle demande',
+        'Attention, il te reste',
+        'Continuer',
+      ]
+
+      expect(sortByRenderOrder(texts)).toEqual(texts)
     })
   })
 })
