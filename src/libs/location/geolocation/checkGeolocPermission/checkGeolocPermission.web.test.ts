@@ -3,6 +3,10 @@ import { GeolocPermissionState } from 'libs/location/geolocation/enums'
 import { checkGeolocPermission } from './checkGeolocPermission'
 
 let mockQuery = jest.mocked(navigator.permissions.query)
+const NOT_SUPPORTED_ERROR = new DOMException(
+  'Permissions::query does not support this API',
+  'NotSupportedError'
+)
 const initialNavigatorPermissions = { ...navigator.permissions }
 function resetNavigatorPermissions() {
   // @ts-expect-error : `permissions` is a read-only property
@@ -34,4 +38,21 @@ describe('checkGeolocPermission()', () => {
       expect(state).toEqual(expectedState)
     }
   )
+
+  it('should return DENIED when the permission query is not supported', async () => {
+    mockQuery.mockRejectedValueOnce(NOT_SUPPORTED_ERROR)
+
+    const state = await checkGeolocPermission()
+
+    expect(state).toEqual(GeolocPermissionState.DENIED)
+  })
+
+  it('should return DENIED when the Permissions API is undefined', async () => {
+    // @ts-expect-error : `permissions` is a read-only property
+    global.navigator.permissions = undefined
+
+    const state = await checkGeolocPermission()
+
+    expect(state).toEqual(GeolocPermissionState.DENIED)
+  })
 })

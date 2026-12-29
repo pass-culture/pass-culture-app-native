@@ -1,8 +1,10 @@
+import { queryWebGeolocPermissionState } from 'libs/location/geolocation/queryWebGeolocPermissionState'
+
 import { AskGeolocPermission } from '../../types'
 import { GeolocPermissionState } from '../enums'
 
 export const requestGeolocPermission: AskGeolocPermission = async () => {
-  const { state } = await navigator.permissions.query({ name: 'geolocation' })
+  const state = await queryWebGeolocPermissionState()
 
   // the dialog has been ignored 3 times, the brower won't display it again
   if (state === 'denied') return GeolocPermissionState.NEVER_ASK_AGAIN

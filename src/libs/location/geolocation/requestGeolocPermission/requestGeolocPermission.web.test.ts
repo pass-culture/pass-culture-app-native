@@ -30,6 +30,16 @@ describe('requestGeolocPermission()', () => {
     expect(mockQuery).toHaveBeenCalledTimes(1)
     expect(state).toEqual(GeolocPermissionState.DENIED)
   })
+
+  it('should ask for the position directly when the permission query is not supported', async () => {
+    mockQuery.mockRejectedValueOnce(
+      new DOMException('Permissions::query does not support this API', 'NotSupportedError')
+    )
+    const state = await requestGeolocPermission()
+
+    expect(mockGetCurrentPosition).toHaveBeenCalledTimes(1)
+    expect(state).toEqual(GeolocPermissionState.GRANTED)
+  })
 })
 
 function mockGetCurrentPositionError() {
