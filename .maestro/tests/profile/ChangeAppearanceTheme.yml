@@ -18,4 +18,9 @@ onFlowStart:
 - assertVisible:
     id: 'appearance-applied-theme-light'
 
+- tapOn: 'Thème - Liste - Élément 2 sur 3 - Mode sombre - Réduit la fatigue visuelle - non sélectionné'
+- assertVisible: 'Thème - Liste - Élément 2 sur 3 - Mode sombre - Réduit la fatigue visuelle - sélectionné'
+- assertVisible:
+    id: 'appearance-applied-theme-dark'
+
 - runFlow: ../common/lifecycle/StopApp.yml
