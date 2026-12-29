@@ -2,6 +2,7 @@ import React, { FunctionComponent } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
 import { ColorsType, TextColorKey } from 'theme/types'
+import { FirstLineIconContainer } from 'ui/components/inputs/FirstLineIconContainer'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { AccessibleIcon } from 'ui/svg/icons/types'
 import { Typo } from 'ui/theme'
@@ -47,21 +48,17 @@ export const InputRule: FunctionComponent<Props> = ({
         accessibilityLabel={accessibilityLabel}>
         {title}
       </StyledCaption>
-      <IconContainer>
+      <FirstLineIconContainer typography="bodyAccentXs">
         <Icon testID={`rule-icon-${testIdSuffix ?? ''}`} />
-      </IconContainer>
+      </FirstLineIconContainer>
     </StyledView>
   )
 }
 
-const IconContainer = styled.View({
-  flexShrink: 0,
-})
-
 const StyledView = styled(ViewGap)<{ noFullWidth?: boolean }>(({ noFullWidth, theme }) => ({
   flexDirection: 'row-reverse', // For accessibility purposes, we switch the title and the icon in the DOM so the VoiceOver restitution makes sense.
   maxWidth: theme.forms.maxWidth,
-  alignItems: 'center',
+  alignItems: 'flex-start',
   justifyContent: 'flex-end',
   ...(noFullWidth ? {} : { width: '100%' }),
 }))

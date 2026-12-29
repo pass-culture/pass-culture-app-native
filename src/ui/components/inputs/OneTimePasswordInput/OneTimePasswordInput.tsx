@@ -6,6 +6,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { hiddenFromScreenReader } from 'shared/accessibility/helpers/hiddenFromScreenReader'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { FlexInputLabel } from 'ui/components/InputLabel/FlexInputLabel'
+import { FieldErrorMessage } from 'ui/components/inputs/FieldErrorMessage'
 import { LabelContainer } from 'ui/components/inputs/LabelContainer'
 import {
   OneTimePasswordDigitInput,
@@ -17,7 +18,6 @@ import {
 } from 'ui/components/inputs/OneTimePasswordInput/useOneTimePasswordInput'
 import { RequiredIndicator } from 'ui/components/inputs/types'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
-import { ErrorFilled } from 'ui/svg/icons/ErrorFilled'
 import { Typo } from 'ui/theme'
 
 const hiddenFromScreenReaderMobile = Platform.OS === 'web' ? {} : hiddenFromScreenReader()
@@ -107,12 +107,7 @@ export const OneTimePasswordInput = ({
           />
         ))}
       </InputsContainer>
-      {displayedErrorMessage ? (
-        <ErrorContainer>
-          <ErrorIcon />
-          <ErrorText>{displayedErrorMessage}</ErrorText>
-        </ErrorContainer>
-      ) : null}
+      {displayedErrorMessage ? <StyledFieldErrorMessage message={displayedErrorMessage} /> : null}
     </Container>
   )
 }
@@ -144,18 +139,6 @@ const LabelTextContainer = styled.View({
   minWidth: 0,
 })
 
-const ErrorContainer = styled.View(({ theme }) => ({
-  flexDirection: 'row',
-  alignItems: 'center',
+const StyledFieldErrorMessage = styled(FieldErrorMessage)(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.xs,
 }))
-
-const ErrorText = styled(Typo.BodyAccentS)(({ theme }) => ({
-  color: theme.designSystem.color.text.error,
-  marginLeft: theme.designSystem.size.spacing.xs,
-}))
-
-const ErrorIcon = styled(ErrorFilled).attrs(({ theme }) => ({
-  color: theme.designSystem.color.icon.error,
-  size: theme.designSystem.size.icon.s,
-}))({ flexShrink: 0 })

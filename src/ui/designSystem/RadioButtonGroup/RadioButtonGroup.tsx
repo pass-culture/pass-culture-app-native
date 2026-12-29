@@ -9,12 +9,12 @@ import styled, { DefaultTheme } from 'styled-components/native'
 
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { getComputedAccessibilityLabel } from 'shared/accessibility/helpers/getComputedAccessibilityLabel'
+import { FieldErrorMessage } from 'ui/components/inputs/FieldErrorMessage'
 import { RadioButton } from 'ui/designSystem/RadioButton/RadioButton'
 import { Variant } from 'ui/designSystem/RadioButton/types'
 import { RadioButtonGroupOption } from 'ui/designSystem/RadioButtonGroup/types'
 import { SelectableSizing } from 'ui/designSystem/types'
 import { useRadioButtonGroupNavigation } from 'ui/hooks/useRadioButtonGroupNavigation'
-import { ErrorFilled } from 'ui/svg/icons/ErrorFilled'
 import { Typo } from 'ui/theme'
 import { TextSemanticLevel } from 'ui/theme/typographyAttrs/types'
 
@@ -191,12 +191,7 @@ export const RadioButtonGroup: FunctionComponent<Props> = ({
       <TitleContainer>
         {renderRadioGroupLabel(label, labelVariant, isWeb ? labelId : undefined, labelHeadingLevel)}
         {renderDescription(description, labelVariant)}
-        {error && errorText ? (
-          <ErrorContainer>
-            <ErrorIcon />
-            <ErrorText>{errorText}</ErrorText>
-          </ErrorContainer>
-        ) : null}
+        {error && errorText ? <FieldErrorMessage message={errorText} typography="bodyXs" /> : null}
       </TitleContainer>
       {renderOptionsContent()}
     </RadioButtonGroupContainer>
@@ -239,13 +234,6 @@ const ItemSeparatorView = styled.View<{
   width: display === 'horizontal' ? computeGap({ variant, display, theme }) : undefined,
 }))
 
-const ErrorContainer = styled.View(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'row',
-  alignItems: 'center',
-  gap: theme.designSystem.size.spacing.xs,
-}))
-
 const TitleContainer = styled.View(({ theme }) => ({
   gap: theme.designSystem.size.spacing.xs,
 }))
@@ -280,12 +268,3 @@ const computeGap = ({
   if (variant === 'default') return theme.designSystem.size.spacing.xl
   return theme.designSystem.size.spacing.s
 }
-
-const ErrorText = styled(Typo.BodyXs)(({ theme }) => ({
-  color: theme.designSystem.color.text.error,
-}))
-
-const ErrorIcon = styled(ErrorFilled).attrs(({ theme }) => ({
-  size: theme.designSystem.size.icon.s,
-  color: theme.designSystem.color.icon.error,
-}))``
