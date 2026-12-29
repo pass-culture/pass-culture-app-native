@@ -20,4 +20,20 @@ describe('InputError Component', () => {
 
     expect(text).not.toBeOnTheScreen()
   })
+
+  it('should left-align the message by default', () => {
+    render(<InputError visible errorMessage="message" />)
+
+    const text = screen.getByText('message', { hidden: true })
+
+    expect(text).not.toHaveStyle({ textAlign: 'center' })
+  })
+
+  it('should center the message when centered', () => {
+    render(<InputError visible errorMessage="message" centered />)
+
+    const [caption] = screen.getAllByRole('text', { hidden: true })
+
+    expect(caption).toHaveStyle({ textAlign: 'center' })
+  })
 })

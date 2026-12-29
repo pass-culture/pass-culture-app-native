@@ -35,7 +35,7 @@ export const InputError: FC<Props> = ({
             icon={ErrorPlain}
             testIdSuffix="warn"
             iconSize={theme.designSystem.size.icon.s}
-            noFullWidth={centered}
+            centered={centered}
           />
         </Container>
       ) : null}
