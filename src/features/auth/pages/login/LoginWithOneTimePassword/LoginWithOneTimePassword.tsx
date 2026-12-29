@@ -95,6 +95,9 @@ export const LoginWithOneTimePassword = () => {
     })
   }
 
+  const isLastAttempt = remainingAttempts === 1
+  const hasBanner = displayNewCodeBanner || isLastAttempt
+
   return (
     <PageWithHeader
       shouldLimitWidth
@@ -112,8 +115,12 @@ export const LoginWithOneTimePassword = () => {
               numberOfInputs={otpLength}
               errorMessage={codeError}
             />
-            {displayNewCodeBanner ? <OtpNewCodeSentBanner /> : null}
-            {remainingAttempts === 1 ? <OtpLastAttemptBanner /> : null}
+            {hasBanner ? (
+              <BannerContainer gap={4}>
+                {displayNewCodeBanner ? <OtpNewCodeSentBanner /> : null}
+                {isLastAttempt ? <OtpLastAttemptBanner /> : null}
+              </BannerContainer>
+            ) : null}
             <ButtonContainer gap={4}>
               {displayRemainingAttempts && !!remainingAttempts && remainingAttempts > 1 ? (
                 <RemainingCodeAttempts remainingAttempts={remainingAttempts} />
@@ -145,6 +152,10 @@ export const LoginWithOneTimePassword = () => {
 
 const TitleContainer = styled.View(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xl,
+}))
+
+const BannerContainer = styled(ViewGap)(({ theme }) => ({
+  marginTop: theme.designSystem.size.spacing.l,
 }))
 
 const ButtonContainer = styled(ViewGap)(({ theme }) => ({
