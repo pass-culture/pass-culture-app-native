@@ -55,6 +55,8 @@ Lance `maestro check-syntax` (Maestro ≥ 2.13, fourni par le shell Nix) sur tou
 
 Pour un seul fichier : `maestro check-syntax .maestro/tests/auth/LoginWithOneTimePassword.yml`.
 
+En CI, ce check tourne sur les pull requests qui modifient `.maestro/tests/` (`ci_sub_maestro_lint.yml`, appelé par `ci_check_pr.yml`). La version de Maestro y est fixée par `MAESTRO_VERSION` : la garder alignée avec celle du `flake.nix`.
+
 ## Obtenir un binary ID
 
 Les tests cloud nécessitent un build de debug (`.apk` Android ou `.app` iOS) uploadé sur Maestro.

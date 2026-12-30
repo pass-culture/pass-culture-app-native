@@ -1,0 +1,27 @@
+name: 3 [CI] Maestro flows lint
+
+on:
+  workflow_call:
+
+permissions: {}
+
+env:
+  MAESTRO_VERSION: 2.13.0
+
+jobs:
+  maestro-lint:
+    name: Maestro flows syntax check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup-node-yarn
+      - name: Install Maestro CLI
+        run: |
+          curl -Ls --retry 3 --retry-all-errors "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - run: yarn test:e2e:lint
