@@ -1,0 +1,48 @@
+name: '1 [CD] Hard deploy testing'
+
+on:
+  push:
+    tags:
+      - 'testing/v*'
+
+permissions: {}
+
+jobs:
+  yarn-install:
+    name: Install yarn dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup-node-yarn
+  yarn-linter:
+    needs: yarn-install
+    permissions:
+      contents: read
+    uses: $/.github/workflows/ci_sub_lint.yml
+  yarn-tester:
+    needs: yarn-linter
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation) for Sonar
+    uses: $/.github/workflows/ci_sub_unit_tests.yml
+  hard-deploy-android-testing:
+    needs: yarn-tester
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
+    with:
+      ENV: testing
+  hard-deploy-ios-testing:
+    needs: yarn-tester
+    permissions:
+      contents: read
+      id-token: write # GCP authentication (Workload Identity Federation)
+    uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
+    with:
+      ENV: testing
