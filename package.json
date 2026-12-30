@@ -216,7 +216,7 @@
     "@react-native/metro-config": "0.85.3",
     "@react-native/typescript-config": "0.85.3",
     "@rollup/plugin-commonjs": "^29.0.2",
-    "@sentry/vite-plugin": "^5.1.1",
+    "@sentry/vite-plugin": "^11.11.0",
     "@storybook/addon-a11y": "^11.0.0",
     "@storybook/addon-docs": "^11.0.0",
     "@storybook/addon-links": "^11.0.0",
