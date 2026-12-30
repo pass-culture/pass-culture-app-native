@@ -45,6 +45,16 @@ L'environnement de référence est **staging**. L'environnement testing est trop
 
 Les tests se trouvent dans `.maestro/tests/`.
 
+## Vérifier la syntaxe des flows
+
+```bash
+yarn test:e2e:lint
+```
+
+Lance `maestro check-syntax` (Maestro ≥ 2.13, fourni par le shell Nix) sur tous les flows de `.maestro/tests/`. Le linter remonte chaque erreur avec fichier, ligne et colonne, et vérifie que les fichiers référencés par `runFlow`, `retry`, `runScript` et `addMedia` existent. Il ne vérifie ni le JavaScript dans `${...}`, ni la compatibilité des commandes avec une plateforme.
+
+Pour un seul fichier : `maestro check-syntax .maestro/tests/auth/LoginWithOneTimePassword.yml`.
+
 ## Obtenir un binary ID
 
 Les tests cloud nécessitent un build de debug (`.apk` Android ou `.app` iOS) uploadé sur Maestro.
