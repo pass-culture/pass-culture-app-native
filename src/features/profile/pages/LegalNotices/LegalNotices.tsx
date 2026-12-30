@@ -8,12 +8,12 @@ import { analytics } from 'libs/analytics/provider'
 import { env } from 'libs/environment/env'
 import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHelpers'
 import { Li } from 'ui/components/Li'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { VerticalUl } from 'ui/components/Ul'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { Link } from 'ui/designSystem/Link/Link'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { ExternalSiteFilled } from 'ui/svg/icons/ExternalSiteFilled'
 import { Typo } from 'ui/theme'
@@ -68,7 +68,7 @@ export function LegalNotices() {
             isExternal
             onBeforeNavigate={() => analytics.logHasClickedContactForm('LegalNotices')}
           />
-          <Separator.Horizontal />
+          <Separator />
           <LinksList gap={5}>
             <LinkItem>
               <ExternalTouchableLink

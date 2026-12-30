@@ -9,10 +9,10 @@ import {
 } from 'cheatcodes/queries/useCheatcodesFeatureFlagQuery'
 import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { env } from 'libs/environment/env'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { Link } from 'ui/designSystem/Link/Link'
 import { SearchInput } from 'ui/designSystem/SearchInput/SearchInput'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export const CheatcodesScreenFeatureFlags = () => {
@@ -99,7 +99,9 @@ export const CheatcodesScreenFeatureFlags = () => {
         <Typo.BodyItalicAccent>
           Nombre de feature flags&nbsp;: {totalFeatureFlags}
         </Typo.BodyItalicAccent>
-        <StyledSeparator />
+        <SeparatorContainer>
+          <Separator />
+        </SeparatorContainer>
         <SectionList
           sections={sections}
           keyExtractor={(item) => item.featureFlag}
@@ -116,7 +118,7 @@ export const CheatcodesScreenFeatureFlags = () => {
               </StyledTitle4>
             </StyledFeatureFlag>
           )}
-          ItemSeparatorComponent={ItemSeparator}
+          ItemSeparatorComponent={Separator}
         />
       </Container>
     </CheatcodesTemplateScreen>
@@ -142,15 +144,13 @@ const StyledTitle4 = styled(Typo.Title4)<{ active: boolean }>(({ theme, active }
   color: active ? theme.designSystem.color.text.success : theme.designSystem.color.text.error,
 }))
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.s,
 }))
 
 const Value = styled(Typo.Body)({
   flexShrink: 1,
 })
-
-const ItemSeparator = () => <StyledSeparator />
 
 const StyledSearchInput = styled(SearchInput).attrs(({ theme }) => ({
   containerStyle: {

@@ -7,7 +7,7 @@ import { LoggedInContent } from 'features/profile/containers/ProfileLoggedIn/Log
 import { LoggedInHeader } from 'features/profile/containers/ProfileLoggedIn/LoggedInHeader/LoggedInHeader'
 import { ProfileFeatureFlagsProps } from 'features/profile/types'
 import { UserProfile } from 'features/share/types'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 
 type Props = { user: UserProfile } & ProfileFeatureFlagsProps
 
@@ -17,7 +17,7 @@ export const ProfileLoggedIn: React.FC<Props> = ({ featureFlags, user }) => {
     <View testID="profile-logged-in">
       <LoggedInHeader user={user} featureFlags={featureFlags} />
       <LoggedInContent user={user} />
-      <Separator.Horizontal />
+      <Separator />
       <LoggedOutButton onPress={signOut} />
     </View>
   )

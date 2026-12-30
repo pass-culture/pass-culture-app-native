@@ -1,4 +1,5 @@
 import React from 'react'
+import { View } from 'react-native'
 import styled from 'styled-components/native'
 
 import { GenreType, SearchGroupNameEnumv2 } from 'api/gen'
@@ -7,9 +8,9 @@ import { CategoriesSectionItem } from 'features/search/components/CategoriesSect
 import { MappingTree } from 'features/search/helpers/categoriesHelpers/mapping-tree'
 import { CategoriesMapping } from 'features/search/helpers/categoriesSectionHelpers/categoriesSectionHelpers'
 import { Li } from 'ui/components/Li'
-import { Separator } from 'ui/components/Separator'
 import { VerticalUl } from 'ui/components/Ul'
 import { RadioButton } from 'ui/designSystem/RadioButton/RadioButton'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export function BookCategoriesSection<
@@ -41,43 +42,51 @@ export function BookCategoriesSection<
   )
 
   return (
-    <VerticalUl>
-      <ListItem>
-        <RadioButton
-          label={allLabel}
-          value={value === allValue ? allLabel : ''}
-          setValue={() => onSelect(allValue)}
-          variant="default"
-          disabled={false}
-          error={false}
-        />
-      </ListItem>
+    <View>
+      <VerticalUl>
+        <ListItem>
+          <RadioButton
+            label={allLabel}
+            value={value === allValue ? allLabel : ''}
+            setValue={() => onSelect(allValue)}
+            variant="default"
+            disabled={false}
+            error={false}
+          />
+        </ListItem>
+      </VerticalUl>
       <Title>{'Livres papier'}</Title>
-      {bookCategoriesWithGenre.map(([k, item]) => (
-        <CategoriesSectionItem
-          key={k}
-          value={value}
-          k={k}
-          item={item}
-          descriptionContext={descriptionContext}
-          handleSelect={onSelect}
-          handleGetIcon={handleGetIcon}
-        />
-      ))}
-      <StyledSeparator />
+      <VerticalUl>
+        {bookCategoriesWithGenre.map(([k, item]) => (
+          <CategoriesSectionItem
+            key={k}
+            value={value}
+            k={k}
+            item={item}
+            descriptionContext={descriptionContext}
+            handleSelect={onSelect}
+            handleGetIcon={handleGetIcon}
+          />
+        ))}
+      </VerticalUl>
+      <SeparatorContainer>
+        <Separator />
+      </SeparatorContainer>
       <Title>{'Autres'}</Title>
-      {otherBookCategories.map(([k, item]) => (
-        <CategoriesSectionItem
-          key={k}
-          value={value}
-          k={k}
-          item={item}
-          descriptionContext={descriptionContext}
-          handleSelect={onSelect}
-          handleGetIcon={handleGetIcon}
-        />
-      ))}
-    </VerticalUl>
+      <VerticalUl>
+        {otherBookCategories.map(([k, item]) => (
+          <CategoriesSectionItem
+            key={k}
+            value={value}
+            k={k}
+            item={item}
+            descriptionContext={descriptionContext}
+            handleSelect={onSelect}
+            handleGetIcon={handleGetIcon}
+          />
+        ))}
+      </VerticalUl>
+    </View>
   )
 }
 
@@ -89,6 +98,6 @@ const ListItem = styled(Li)({
   display: 'flex',
 })
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.m,
 }))

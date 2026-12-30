@@ -2,14 +2,14 @@ import React from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
 import { SearchLocationWidgetDesktop } from 'features/location/components/SearchLocationWidgetDesktop'
-import { Separator } from 'ui/components/Separator'
+import { VerticalSeparator } from 'ui/components/VerticalSeparator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 
 export const SearchLocationWidgetDesktopView = () => {
   const { designSystem } = useTheme()
   return (
     <StyledViewGap gap={4}>
-      <Separator.Vertical height={designSystem.size.spacing.xl} />
+      <VerticalSeparator height={designSystem.size.spacing.xl} />
       <SearchLocationWidgetDesktop />
     </StyledViewGap>
   )

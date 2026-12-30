@@ -4,8 +4,8 @@ import styled from 'styled-components/native'
 
 import { createProfileContent, SectionItem } from 'features/profile/helpers/createProfileContent'
 import { AccessibleUnorderedList } from 'ui/components/accessibility/AccessibleUnorderedList'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
@@ -27,7 +27,9 @@ export const ProfileContentLayout = ({ config, testID }: Props) => (
       return (
         <View key={section.section}>
           <CaptionNeutralInfo>{section.section}</CaptionNeutralInfo>
-          <StyledSeparator />
+          <SeparatorContainer>
+            <Separator />
+          </SeparatorContainer>
           <AccessibleUnorderedList items={items} />
         </View>
       )
@@ -43,6 +45,6 @@ const CaptionNeutralInfo = styled(Typo.BodyAccentXs).attrs(setTextSemantic('h2')
   color: theme.designSystem.color.text.subtle,
 }))
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.s,
 }))

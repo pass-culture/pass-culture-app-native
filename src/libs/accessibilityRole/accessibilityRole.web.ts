@@ -20,6 +20,7 @@ export enum AccessibilityRole {
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   NONE = 'none',
   OPTION = 'option',
+  PRESENTATION = 'presentation',
   PROGRESSBAR = 'progressbar',
   RADIO = 'radio',
   RADIOGROUP = 'radiogroup',

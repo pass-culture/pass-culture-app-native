@@ -28,10 +28,10 @@ import { Range } from 'libs/typesUtils/typeHelpers'
 import { getErrorMessage } from 'shared/getErrorMessage/getErrorMessage'
 import { Accordion } from 'ui/components/Accordion'
 import { Slider } from 'ui/components/inputs/Slider'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { RadioButtonGroup } from 'ui/designSystem/RadioButtonGroup/RadioButtonGroup'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { TextInput } from 'ui/designSystem/TextInput/TextInput'
 import { useEnterKeyAction } from 'ui/hooks/useEnterKeyAction'
@@ -241,7 +241,7 @@ export const DeeplinksGeneratorForm = ({ onCreate }: Props) => {
             <StyledCaption>{config.description}</StyledCaption>
           </PaddingContainer>
         ) : null}
-        <Separator.Horizontal />
+        <Separator />
       </TextInputContainer>
     )
   }

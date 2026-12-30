@@ -18,7 +18,7 @@ import {
   BookingHitPlaceholder,
   NumberOfBookingsPlaceholder,
 } from 'ui/components/placeholders/Placeholders'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { getSpacing } from 'ui/theme'
 import { TAB_BAR_COMP_HEIGHT_V2 } from 'ui/theme/constants'
@@ -145,7 +145,7 @@ const ItemSeparatorContainer = styled.View(({ theme }) => ({
 const ItemSeparatorComponent = () => {
   return (
     <ItemSeparatorContainer>
-      <Separator.Horizontal />
+      <Separator />
     </ItemSeparatorContainer>
   )
 }

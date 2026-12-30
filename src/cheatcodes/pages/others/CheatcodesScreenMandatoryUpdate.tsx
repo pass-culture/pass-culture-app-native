@@ -6,7 +6,7 @@ import { useAuthContext } from 'features/auth/context/AuthContext'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 export const CheatcodesScreenMandatoryUpdate = () => {
@@ -22,23 +22,23 @@ export const CheatcodesScreenMandatoryUpdate = () => {
       <Typo.Title3>User</Typo.Title3>
       <BoolText value={user} />
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Typo.Title3>isLoggedIn</Typo.Title3>
       <BoolText value={isLoggedIn} />
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Typo.Title3>hasProfileExpired</Typo.Title3>
       <BoolText value={user?.hasProfileExpired} />
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Typo.Title3>Feature flag</Typo.Title3>
       <Typo.BodyAccentXs>enableMandatoryUpdatePersonalData</Typo.BodyAccentXs>
       <BoolText value={enableMandatoryUpdatePersonalData} />
 
-      <StyledSeparator />
+      <SeparatorWithMarginVertical />
 
       <Typo.Title3>Remote Config</Typo.Title3>
       <Typo.BodyAccentXs>displayMandatoryUpdatePersonalData</Typo.BodyAccentXs>
@@ -64,6 +64,12 @@ const BoolText = ({ value }: { value: unknown }) => {
   )
 }
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorWithMarginVertical = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.s,
 }))

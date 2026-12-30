@@ -23,9 +23,9 @@ import { NumberOfItems } from 'shared/NumberOfItems/NumberOfItems'
 import { VerticalPlaylist } from 'shared/verticalPlaylist/enums'
 import { Playlist } from 'ui/components/Playlist'
 import { SeeAllButton } from 'ui/components/SeeAllButton/SeeAllButton'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Map } from 'ui/svg/icons/Map'
 import { LENGTH_XS, LENGTH_XXS, Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -204,7 +204,11 @@ export const VenuePlaylist: React.FC<Props> = ({
           withMargins={false}
         />
       </Container>
-      {shouldDisplaySeparator ? <StyledSeparator testID="venue-playlist-separator" /> : null}
+      {shouldDisplaySeparator ? (
+        <SeparatorContainer>
+          <Separator testID="venue-playlist-separator" />
+        </SeparatorContainer>
+      ) : null}
     </React.Fragment>
   )
 }
@@ -217,8 +221,7 @@ const HeaderPlaylistContainer = styled.View<{ withMargins: boolean }>(({ theme, 
   marginLeft: withMargins ? theme.designSystem.size.spacing.xl : 0,
 }))
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
-  width: 'auto',
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginLeft: theme.designSystem.size.spacing.xl,
   marginRight: theme.designSystem.size.spacing.xl,
   marginTop: theme.designSystem.size.spacing.m,

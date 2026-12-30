@@ -8,9 +8,9 @@ import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { env } from 'libs/environment/env'
 import { useRemoteConfigQuery } from 'libs/firebase/remoteConfig/queries/useRemoteConfigQuery'
 import { GenericRemoteConfig } from 'libs/firebase/remoteConfig/remoteConfig.types'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { Link } from 'ui/designSystem/Link/Link'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 const ConfigItem = ({ label, value }: { label: string; value: GenericRemoteConfig }) => (
@@ -97,15 +97,19 @@ export const CheatcodesScreenRemoteConfig = () => {
         data={sortedRemoteConfigEntries}
         keyExtractor={([label]) => label}
         renderItem={renderConfigItem}
-        ItemSeparatorComponent={ItemSeparator}
+        ItemSeparatorComponent={SeparatorWithMarginVertical}
         contentContainerStyle={{ marginTop: designSystem.size.spacing.xl }}
       />
     </CheatcodesTemplateScreen>
   )
 }
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.s,
 }))
 
-const ItemSeparator = () => <StyledSeparator />
+const SeparatorWithMarginVertical = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)

@@ -23,6 +23,7 @@ export enum AccessibilityRole {
   NAVIGATION = 'none',
   NONE = 'none',
   OPTION = 'none',
+  PRESENTATION = 'none',
   PROGRESSBAR = 'progressbar',
   RADIO = 'radio',
   RADIOGROUP = 'radiogroup',

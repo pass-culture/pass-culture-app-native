@@ -15,7 +15,7 @@ describe('<Separator />', () => {
   it('should render a thin full width line by default', () => {
     render(<Separator testID="separator" />)
 
-    expect(screen.getByTestId('separator')).toHaveStyle({
+    expect(screen.getByTestId('separator', { includeHiddenElements: true })).toHaveStyle({
       width: '100%',
       height: theme.designSystem.size.stroke.s,
       backgroundColor: theme.designSystem.separator.color.default,
@@ -25,16 +25,17 @@ describe('<Separator />', () => {
   it('should render a bold line', () => {
     render(<Separator weight="bold" testID="separator" />)
 
-    expect(screen.getByTestId('separator')).toHaveStyle({
+    expect(screen.getByTestId('separator', { includeHiddenElements: true })).toHaveStyle({
       height: theme.designSystem.size.stroke.xl,
       backgroundColor: theme.designSystem.separator.color.subtle,
     })
   })
 
-  it('should have separator role without content', () => {
+  it('should hide the line from screen reader without content', () => {
     render(<Separator testID="separator" />)
 
-    expect(screen.getByTestId('separator')).toHaveProp('role', 'separator')
+    expect(screen.queryByTestId('separator')).not.toBeOnTheScreen()
+    expect(screen.getByTestId('separator', { includeHiddenElements: true })).toBeOnTheScreen()
   })
 
   it('should not render segments without content', () => {
@@ -49,7 +50,7 @@ describe('<Separator />', () => {
     render(<Separator text="ou" testID="separator" />)
 
     expect(screen.getByText('ou')).toBeOnTheScreen()
-    expect(screen.getByTestId('separator')).toHaveProp('role', 'presentation')
+    expect(screen.getByTestId('separator')).toHaveProp('accessibilityRole', 'none')
 
     expect(screen.queryByTestId('separator-segment')).not.toBeOnTheScreen()
 
@@ -71,7 +72,7 @@ describe('<Separator />', () => {
     const onPress = jest.fn()
     render(<Separator button={{ wording: 'Voir plus', onPress }} testID="separator" />)
 
-    expect(screen.getByTestId('separator')).toHaveProp('role', 'presentation')
+    expect(screen.getByTestId('separator')).toHaveProp('accessibilityRole', 'none')
     expect(
       screen.getAllByTestId('separator-segment', { includeHiddenElements: true })
     ).toHaveLength(2)

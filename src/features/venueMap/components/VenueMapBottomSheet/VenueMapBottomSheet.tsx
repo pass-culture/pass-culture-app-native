@@ -19,7 +19,7 @@ import { getDistance } from 'libs/location/getDistance'
 import { useUserLocation, usePlace, useLocationMode } from 'libs/location/location.store'
 import { parseActivity } from 'libs/parsers/activity'
 import { Offer } from 'shared/offer/types'
-import { Separator } from 'ui/components/Separator'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { getSpacing } from 'ui/theme'
 
 interface VenueMapBottomSheetProps extends Omit<BottomSheetProps, 'children'> {
@@ -72,7 +72,9 @@ export const VenueMapBottomSheet = forwardRef<BottomSheetMethods, VenueMapBottom
       return (
         <Fragment>
           <StyledView>
-            <StyledSeparator />
+            <SeparatorContainer>
+              <Separator />
+            </SeparatorContainer>
           </StyledView>
           <IOScrollView>
             <VenueMapOfferPlaylist
@@ -148,7 +150,7 @@ const StyledBottomSheet = styled(BottomSheet).attrs<BottomSheetProps>(({ theme }
   backgroundStyle: { backgroundColor: theme.designSystem.color.background.default },
 }))``
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.l,
   marginBottom: theme.designSystem.size.spacing.m,
 }))

@@ -5,12 +5,12 @@ import styled from 'styled-components/native'
 import { OpenInboxButton } from 'features/auth/components/OpenInboxButton'
 import { useIsMailAppAvailable } from 'features/auth/helpers/useIsMailAppAvailable'
 import { RemoteIllustration, RemoteIllustrationProps } from 'ui/components/RemoteIllustration'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { ExternalTouchableLinkProps } from 'ui/components/touchableLink/types'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { ButtonContainerFlexStart } from 'ui/designSystem/Button/ButtonContainerFlexStart'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { EmailSent } from 'ui/svg/icons/EmailSent'
 import { ExternalSiteFilled } from 'ui/svg/icons/ExternalSiteFilled'
 import { Typo } from 'ui/theme'
@@ -50,7 +50,7 @@ export const EmailSentGeneric: FunctionComponent<Props> = ({
       <Typo.Body>Tu as reçu un lien à l’adresse&nbsp;:</Typo.Body>
       <Typo.Body>{email}</Typo.Body>
       <Typo.Body>L’e-mail peut prendre quelques minutes pour arriver.</Typo.Body>
-      <Separator.Horizontal />
+      <Separator />
       <Typo.Body>Tu n‘as pas reçu de lien&nbsp;? Tu peux&nbsp;:</Typo.Body>
       <ButtonContainerFlexStart>
         <ExternalTouchableLink

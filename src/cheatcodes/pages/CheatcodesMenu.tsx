@@ -28,8 +28,8 @@ import { cheatcodesNavigationSignUpButtons } from 'cheatcodes/pages/others/Cheat
 import { CheatcodeCategory } from 'cheatcodes/types'
 import { env } from 'libs/environment/env'
 import { eventMonitoring } from 'libs/monitoring/services'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { SearchInput } from 'ui/designSystem/SearchInput/SearchInput'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { showErrorSnackBar, showSuccessSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 
 const isMatching = (searchValue: string, str: string): boolean =>
@@ -233,7 +233,7 @@ export function CheatcodesMenu(): React.JSX.Element {
       {filteredFeaturesButtons.length ? (
         <React.Fragment>
           <StyledView>
-            <SeparatorWithText label="FEATURES" />
+            <Separator text="FEATURES" />
           </StyledView>
           <CheatcodesButtonList buttons={filteredFeaturesButtons} />
         </React.Fragment>
@@ -241,7 +241,7 @@ export function CheatcodesMenu(): React.JSX.Element {
       {filteredOtherButtons.length ? (
         <React.Fragment>
           <StyledView>
-            <SeparatorWithText label="AUTRES" />
+            <Separator text="AUTRES" />
           </StyledView>
           <CheatcodesButtonList buttons={filteredOtherButtons} />
         </React.Fragment>

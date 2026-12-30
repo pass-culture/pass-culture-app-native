@@ -25,8 +25,8 @@ import { getAvailableCredit } from 'shared/user/getAvailableCredit'
 import { Form } from 'ui/components/Form'
 import { useForHeightKeyboardEvents } from 'ui/components/keyboard/useKeyboardEvents'
 import { AppModal } from 'ui/components/modals/AppModal'
-import { Separator } from 'ui/components/Separator'
 import { Banner } from 'ui/designSystem/Banner/Banner'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Close } from 'ui/svg/icons/Close'
 import { Error } from 'ui/svg/icons/Error'
 
@@ -269,7 +269,9 @@ export const PriceModal: FunctionComponent<PriceModalProps> = ({
               />
             )}
           />
-          <StyledSeparator />
+          <SeparatorContainer>
+            <Separator />
+          </SeparatorContainer>
           {isLoggedInAndBeneficiary && creditTypeIsNotGrantFreeOrEmpty ? (
             <Controller
               control={control}
@@ -282,7 +284,9 @@ export const PriceModal: FunctionComponent<PriceModalProps> = ({
                     label="Limiter la recherche à mon crédit"
                     testID="limitCreditSearch"
                   />
-                  <StyledSeparator />
+                  <SeparatorContainer>
+                    <Separator />
+                  </SeparatorContainer>
                 </React.Fragment>
               )}
             />
@@ -309,7 +313,7 @@ export const PriceModal: FunctionComponent<PriceModalProps> = ({
   )
 }
 
-const StyledSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.xl,
 }))
 

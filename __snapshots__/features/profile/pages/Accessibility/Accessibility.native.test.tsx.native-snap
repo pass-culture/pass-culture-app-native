@@ -381,13 +381,17 @@ exports[`Accessibility should render correctly 1`] = `
                   </View>
                 </View>
                 <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
               </View>
               <View
@@ -499,13 +503,17 @@ exports[`Accessibility should render correctly 1`] = `
                   </View>
                 </View>
                 <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
               </View>
               <View
@@ -617,13 +625,17 @@ exports[`Accessibility should render correctly 1`] = `
                   </View>
                 </View>
                 <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
               </View>
               <View
@@ -735,13 +747,17 @@ exports[`Accessibility should render correctly 1`] = `
                   </View>
                 </View>
                 <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
               </View>
               <View
@@ -853,13 +869,17 @@ exports[`Accessibility should render correctly 1`] = `
                   </View>
                 </View>
                 <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
               </View>
               <View
@@ -974,13 +994,17 @@ exports[`Accessibility should render correctly 1`] = `
                   </View>
                 </View>
                 <View
+                  accessibilityElementsHidden={true}
+                  accessible={false}
+                  importantForAccessibility="no"
                   style={
                     {
-                      "backgroundColor": "#f1f1f4",
+                      "backgroundColor": "#90949d",
                       "height": 1,
                       "width": "100%",
                     }
                   }
+                  weight="thin"
                 />
               </View>
               <View

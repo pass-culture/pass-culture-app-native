@@ -8,13 +8,13 @@ import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { env } from 'libs/environment/env'
 import { accessibilityFooterActions } from 'shared/AccessibilityFooter/accessibilityFooter.store'
 import { Li } from 'ui/components/Li'
-import { Separator } from 'ui/components/Separator'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { Ul } from 'ui/components/Ul'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
 import { Button } from 'ui/designSystem/Button/Button'
 import { ButtonContainerFlexStart } from 'ui/designSystem/Button/ButtonContainerFlexStart'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { ExternalSiteFilled } from 'ui/svg/icons/ExternalSiteFilled'
 import { LogoPassCulture } from 'ui/svg/icons/LogoPassCulture'
 import { LogoFrenchRepublic } from 'ui/svg/LogoFrenchRepublic'
@@ -43,7 +43,7 @@ export const AccessibilityFooter = ({ withHorizontalMargin = false }: Accessibil
       testID="accessibility-footer-container"
       withHorizontalMargin={withHorizontalMargin}
       accessibilityRole={AccessibilityRole.FOOTER}>
-      <Separator.Horizontal />
+      <Separator />
       <Container gap={5}>
         <LogoContainer>
           <ColoredPassCultureLogo />

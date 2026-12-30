@@ -2536,13 +2536,17 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>
@@ -2828,13 +2832,17 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
                 <View
@@ -2974,13 +2982,17 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
                 <View
@@ -3120,13 +3132,17 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
                 <View
@@ -3266,13 +3282,17 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
                 <View
@@ -3413,13 +3433,17 @@ exports[`<DeeplinksGenerator /> should render DeeplinksGenerator 1`] = `
                     </Text>
                   </View>
                   <View
+                    accessibilityElementsHidden={true}
+                    accessible={false}
+                    importantForAccessibility="no"
                     style={
                       {
-                        "backgroundColor": "#f1f1f4",
+                        "backgroundColor": "#90949d",
                         "height": 1,
                         "width": "100%",
                       }
                     }
+                    weight="thin"
                   />
                 </View>
               </View>

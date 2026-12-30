@@ -9,10 +9,10 @@ import { analytics } from 'libs/analytics/provider'
 import { useGetHeaderHeight } from 'shared/header/useGetHeaderHeight'
 import { NumberOfItems } from 'shared/NumberOfItems/NumberOfItems'
 import { HorizontalArtistTile } from 'shared/verticalPlaylist/components/HorizontalArtistTile'
-import { LineSeparator } from 'shared/verticalPlaylist/components/LineSeparator'
 import { useGetArtistsFromPlaylist } from 'shared/verticalPlaylist/helpers/useGetArtistsFromPlaylist'
 import { useOpacityTransition } from 'ui/animations/helpers/useOpacityTransition'
 import { ContentHeader } from 'ui/components/headers/ContentHeader'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Page } from 'ui/pages/Page'
 import { Spacer, Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
@@ -43,7 +43,7 @@ export const VerticalPlaylistArtists = () => {
         data={items}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
-        ItemSeparatorComponent={LineSeparator}
+        ItemSeparatorComponent={ItemSeparator}
         ListHeaderComponent={
           <React.Fragment>
             <Placeholder height={headerHeight} />
@@ -78,4 +78,14 @@ const TitleContainer = styled.View({
 const Subtitle = styled(Typo.BodyAccentXs)(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.m,
   color: theme.designSystem.color.text.subtle,
+}))
+
+const ItemSeparator = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
+  marginVertical: theme.designSystem.size.spacing.l,
 }))

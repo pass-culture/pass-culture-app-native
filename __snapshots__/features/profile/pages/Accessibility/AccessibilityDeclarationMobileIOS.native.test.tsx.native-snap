@@ -315,13 +315,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                  du pass Culture.
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -369,13 +373,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                  avec la norme européenne EN 301 549 v.3.2.1, la norme de référence en vigueur en France et en Europe, en raison des non-conformités énumérées dans la section « Résultats des tests ».
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -467,13 +475,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                  à la norme européenne EN 301 549 v.3.2.1.
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -997,13 +1009,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                 </View>
               </View>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -1180,13 +1196,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                 </View>
               </View>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -1687,13 +1707,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                 18.5
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h3"
@@ -2634,13 +2658,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                 </View>
               </View>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -2733,13 +2761,17 @@ exports[`AccessibilityDeclarationMobileIOS should render correctly 1`] = `
                 </Text>
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"

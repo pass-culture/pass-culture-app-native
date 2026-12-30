@@ -8,8 +8,8 @@ import { VenueBlock } from 'features/offer/components/OfferVenueBlock/VenueBlock
 import { getAddress, getVenue } from 'features/offer/helpers/getVenueBlockProps'
 import { SeeItineraryButton } from 'libs/itinerary/components/SeeItineraryButton'
 import { getGoogleMapsItineraryUrl } from 'libs/itinerary/openGoogleMapsItinerary'
-import { Separator } from 'ui/components/Separator'
 import { Button } from 'ui/designSystem/Button/Button'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Duplicate } from 'ui/svg/icons/Duplicate'
 import { EditPen } from 'ui/svg/icons/EditPen'
 import { Typo } from 'ui/theme'
@@ -78,7 +78,9 @@ export function OfferVenueBlock({
 
       {isCinema ? null : (
         <Fragment>
-          <StyledHorizontalSeparator />
+          <SeparatorContainer>
+            <Separator />
+          </SeparatorContainer>
           <TertiaryButtonWrapper>
             <Button
               wording="Copier l’adresse"
@@ -118,7 +120,7 @@ const ItineraryContainer = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.xl,
 }))
 
-const StyledHorizontalSeparator = styled(Separator.Horizontal)(({ theme }) => ({
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.xl,
 }))
 

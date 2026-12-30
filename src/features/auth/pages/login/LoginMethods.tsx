@@ -17,7 +17,6 @@ import { analytics } from 'libs/analytics/provider'
 import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
 import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { Form } from 'ui/components/Form'
-import { SeparatorWithText } from 'ui/components/SeparatorWithText'
 import { ExternalTouchableLink } from 'ui/components/touchableLink/ExternalTouchableLink'
 import { InternalTouchableLink } from 'ui/components/touchableLink/InternalTouchableLink'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
@@ -27,7 +26,6 @@ import { showErrorSnackBar } from 'ui/designSystem/Snackbar/snackBar.store'
 import { PageWithHeader } from 'ui/pages/PageWithHeader'
 import { EmailFilled } from 'ui/svg/icons/EmailFilled'
 import { ExternalSiteFilled } from 'ui/svg/icons/ExternalSiteFilled'
-import { StepperValidate } from 'ui/svg/icons/StepperValidate'
 import { Typo } from 'ui/theme'
 import { setTextSemantic } from 'ui/theme/typographyAttrs/setTextSemantic'
 
@@ -99,7 +97,7 @@ export const LoginMethods = () => {
           <TitleContainer>
             <Typo.Title3 {...setTextSemantic('h2')}>Connecte-toi</Typo.Title3>
           </TitleContainer>
-          <SeparatorWithText label="Méthode recommandée" icon={StepperValidate} color="primary" />
+          <Separator text="Méthode recommandée" />
           <Form.MaxWidth>
             <StyledViewGap gap={4}>
               <SSOButtonGoogleBase type="login" onSuccess={signInGoogle} />

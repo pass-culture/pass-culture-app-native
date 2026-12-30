@@ -83,21 +83,7 @@ exports[`<Favorites/> should render correctly 1`] = `
       testID="FavoritesResultsPlaceHolder"
     >
       <RCTScrollView
-        ItemSeparatorComponent={
-          {
-            "$$typeof": Symbol(react.forward_ref),
-            "attrs": [],
-            "inlineStyle": le {
-              "rules": [
-                [Function],
-              ],
-            },
-            "render": [Function],
-            "shouldForwardProp": undefined,
-            "styledComponentId": true,
-            "target": [Function],
-          }
-        }
+        ItemSeparatorComponent={[Function]}
         ListHeaderComponent={
           <NumberOfResultsPlaceholder
             marginTop={0}
@@ -763,21 +749,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "0",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -1308,21 +1300,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "1",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -1853,21 +1851,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "2",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -2398,21 +2402,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "3",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -2943,21 +2953,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "4",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -3488,21 +3504,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "5",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -4033,21 +4055,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "6",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -4578,21 +4606,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "7",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}
@@ -5123,21 +5157,27 @@ exports[`<Favorites/> should render correctly 1`] = `
               </View>
             </View>
             <View
-              highlighted={false}
-              leadingItem={
-                {
-                  "key": "8",
-                }
-              }
               style={
                 {
-                  "backgroundColor": "#f1f1f4",
-                  "height": 2,
                   "marginHorizontal": 24,
                   "marginVertical": 16,
                 }
               }
-            />
+            >
+              <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
+                style={
+                  {
+                    "backgroundColor": "#90949d",
+                    "height": 1,
+                    "width": "100%",
+                  }
+                }
+                weight="thin"
+              />
+            </View>
           </View>
           <View
             onFocusCapture={[Function]}

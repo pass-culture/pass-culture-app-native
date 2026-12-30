@@ -1,4 +1,4 @@
-import { FlashList, FlashListRef } from '@shopify/flash-list'
+import { FlashListRef } from '@shopify/flash-list'
 import React, { FC } from 'react'
 import styled, { useTheme } from 'styled-components/native'
 
@@ -12,11 +12,13 @@ import { selectSearchArtistsWithQueryID } from 'features/search/queries/useSearc
 import { useSearchArtistsQuery } from 'features/search/queries/useSearchArtists/useSearchArtistsQuery'
 import { FetchSearchResultsArgs } from 'features/search/types'
 import { Artist } from 'features/venue/types'
+import { AccessibilityRole } from 'libs/accessibilityRole/accessibilityRole'
 import { asArtistId, asSearchId } from 'libs/analytics/helpers/logViewItem'
 import { analytics } from 'libs/analytics/provider'
 import { useIsFalseWithDelay } from 'libs/hooks/useIsFalseWithDelay'
 import { ObservedPlaylist } from 'shared/ObservedPlaylist/ObservedPlaylist'
-import { Ul } from 'ui/components/Ul'
+import { AccessibleFlashList } from 'ui/components/AccessibleFlashList/AccessibleFlashList'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 
 export const ArtistsList: FC<{ searchFilters: FetchSearchResultsArgs }> = ({ searchFilters }) => {
   const {
@@ -51,15 +53,16 @@ export const ArtistsList: FC<{ searchFilters: FetchSearchResultsArgs }> = ({ sea
           })
         }}>
         {({ listRef, handleViewableItemsChanged }) => (
-          <FlashList
+          <AccessibleFlashList
             ref={listRef}
             key="artists_search_results"
+            accessibilityRole={AccessibilityRole.LIST}
             data={artistsResponse}
             keyExtractor={(item: Artist) => item.id}
             ListHeaderComponent={
               <ListHeaderComponent title="Les artistes" nbItems={artistsResponse.length} />
             }
-            ItemSeparatorComponent={LineSeparator}
+            ItemSeparatorComponent={ItemSeparator}
             renderItem={({ item, index }) => (
               <SearchArtistItemWrapper item={item} position={index} queryID={queryID} />
             )}
@@ -78,12 +81,16 @@ export const ArtistsList: FC<{ searchFilters: FetchSearchResultsArgs }> = ({ sea
   )
 }
 
-const Container = styled(Ul)({
+const Container = styled.View({
   flex: 1,
 })
 
-const LineSeparator = styled.View(({ theme }) => ({
-  height: 2,
-  backgroundColor: theme.designSystem.color.background.subtle,
+const ItemSeparator = () => (
+  <SeparatorContainer>
+    <Separator />
+  </SeparatorContainer>
+)
+
+const SeparatorContainer = styled.View(({ theme }) => ({
   marginVertical: theme.designSystem.size.spacing.l,
 }))

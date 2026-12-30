@@ -313,13 +313,17 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 .
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -515,13 +519,17 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 </Text>
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -1261,13 +1269,17 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 Pas d’exemption identifiée
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -1444,13 +1456,17 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 </View>
               </View>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -2788,13 +2804,17 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 </View>
               </View>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"
@@ -2890,13 +2910,17 @@ exports[`AccessibilityDeclarationWeb should render correctly 1`] = `
                 afin qu’une assistance puisse être apportée (alternative accessible, information et contenu donnés sous une autre forme).
               </Text>
               <View
+                accessibilityElementsHidden={true}
+                accessible={false}
+                importantForAccessibility="no"
                 style={
                   {
-                    "backgroundColor": "#f1f1f4",
+                    "backgroundColor": "#90949d",
                     "height": 1,
                     "width": "100%",
                   }
                 }
+                weight="thin"
               />
               <Text
                 accessibilityLevel="h2"

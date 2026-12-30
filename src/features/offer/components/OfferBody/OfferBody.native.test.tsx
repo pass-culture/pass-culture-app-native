@@ -234,7 +234,9 @@ describe('<OfferBody />', () => {
 
       await screen.findAllByText(offer.name)
 
-      expect(screen.queryByTestId('topSeparator')).not.toBeOnTheScreen()
+      expect(
+        screen.queryByTestId('topSeparator', { includeHiddenElements: true })
+      ).not.toBeOnTheScreen()
     })
 
     it('should display top separator above summary info list when venue button is not displayed', async () => {
@@ -247,7 +249,9 @@ describe('<OfferBody />', () => {
       }
       renderOfferBody({ offer: offerWithoutPermanentVenue })
 
-      expect(await screen.findByTestId('topSeparator')).toBeOnTheScreen()
+      expect(
+        await screen.findByTestId('topSeparator', { includeHiddenElements: true })
+      ).toBeOnTheScreen()
     })
 
     it('should not display top separator when there are no summaryInfo items to display', async () => {
@@ -255,7 +259,9 @@ describe('<OfferBody />', () => {
 
       await screen.findByTestId('VenuePreviewImage')
 
-      expect(screen.queryByTestId('topSeparator')).not.toBeOnTheScreen()
+      expect(
+        screen.queryByTestId('topSeparator', { includeHiddenElements: true })
+      ).not.toBeOnTheScreen()
     })
 
     describe('Venue button section', () => {

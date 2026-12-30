@@ -3,8 +3,8 @@ import React, { type ComponentProps } from 'react'
 import styled from 'styled-components/native'
 
 import { BackgroundColorValue, TextColorValue } from 'theme/types'
-import { Separator } from 'ui/components/Separator'
 import { ViewGap } from 'ui/components/ViewGap/ViewGap'
+import { Separator } from 'ui/designSystem/Separator/Separator'
 import { Typo } from 'ui/theme'
 
 type Variant<Props extends Record<string, unknown>> = {
@@ -67,7 +67,7 @@ export const VariantsTemplate = <
             ) : null}
           </ComponentContainer>
 
-          {index < variants.length - 1 ? <Separator.Horizontal /> : null}
+          {index < variants.length - 1 ? <Separator /> : null}
         </React.Fragment>
       )
     })}
