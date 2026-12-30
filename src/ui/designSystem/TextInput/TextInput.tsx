@@ -15,6 +15,7 @@ import { useMobileFontScaleToDisplay } from 'shared/accessibility/helpers/zoomHe
 import { styledButton } from 'ui/components/buttons/styledButton'
 import { FlexInputLabel } from 'ui/components/InputLabel/FlexInputLabel'
 import { BaseTextInput } from 'ui/components/inputs/BaseTextInput'
+import { FieldErrorMessage } from 'ui/components/inputs/FieldErrorMessage'
 import { LabelContainer } from 'ui/components/inputs/LabelContainer'
 import {
   getCustomTextInputProps,
@@ -23,7 +24,6 @@ import {
 } from 'ui/components/inputs/types'
 import { Touchable } from 'ui/components/touchable/Touchable'
 import { TextInputContainer } from 'ui/designSystem/TextInput/TextInputContainer'
-import { ErrorFilled } from 'ui/svg/icons/ErrorFilled'
 import { getSpacing, Typo } from 'ui/theme'
 
 const WithRefTextInput: React.ForwardRefRenderFunction<RNTextInput, TextInputProps> = (
@@ -141,10 +141,10 @@ const WithRefTextInput: React.ForwardRefRenderFunction<RNTextInput, TextInputPro
       {customProps.errorMessage || customProps.characterCount ? (
         <FooterContainer>
           {customProps.errorMessage ? (
-            <ErrorContainer {...hiddenFromScreenReaderMobile}>
-              <ErrorIcon />
-              <ErrorText>{customProps.errorMessage}</ErrorText>
-            </ErrorContainer>
+            <StyledFieldErrorMessage
+              message={customProps.errorMessage}
+              {...hiddenFromScreenReaderMobile}
+            />
           ) : null}
           {customProps.characterCount ? (
             <CounterContainer>
@@ -192,23 +192,8 @@ const FooterContainer = styled.View(({ theme }) => ({
   marginTop: theme.designSystem.size.spacing.xs,
 }))
 
-const ErrorContainer = styled.View({
+const StyledFieldErrorMessage = styled(FieldErrorMessage)({
   flex: 1,
-  flexDirection: 'row',
-  alignItems: 'center',
-})
-
-const ErrorText = styled(Typo.BodyAccentS)(({ theme }) => ({
-  flex: 1,
-  color: theme.designSystem.color.text.error,
-  marginLeft: theme.designSystem.size.spacing.xs,
-}))
-
-const ErrorIcon = styled(ErrorFilled).attrs(({ theme }) => ({
-  color: theme.designSystem.color.icon.error,
-  size: theme.designSystem.size.icon.s,
-}))({
-  flexShrink: 0,
 })
 
 const CounterContainer = styled.View({

@@ -260,7 +260,7 @@ exports[`EndedBookings should render correctly 1`] = `
                       noFullWidth={true}
                       style={
                         {
-                          "alignItems": "center",
+                          "alignItems": "flex-start",
                           "flexDirection": "row-reverse",
                           "gap": 4,
                           "justifyContent": "flex-end",
@@ -272,7 +272,6 @@ exports[`EndedBookings should render correctly 1`] = `
                         accessibilityLevel="p"
                         accessibilityRole="text"
                         color="error"
-                        noFullWidth={true}
                         style={
                           {
                             "color": "#a20121",
@@ -281,7 +280,6 @@ exports[`EndedBookings should render correctly 1`] = `
                             "fontSize": 12,
                             "lineHeight": 19.2,
                             "paddingLeft": 4,
-                            "textAlign": "center",
                           }
                         }
                       >
@@ -291,8 +289,11 @@ exports[`EndedBookings should render correctly 1`] = `
                         style={
                           {
                             "flexShrink": 0,
+                            "height": 38.4,
+                            "justifyContent": "center",
                           }
                         }
+                        typography="bodyAccentXs"
                       >
                         <View
                           height={20}
