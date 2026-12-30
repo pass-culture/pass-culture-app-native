@@ -52,6 +52,12 @@ describe('Appearance', () => {
     })
   })
 
+  it('should expose the applied theme', () => {
+    render(<Appearance />, { theme: { colorScheme: ColorScheme.DARK } })
+
+    expect(screen.getByTestId('appearance-applied-theme-dark')).toBeOnTheScreen()
+  })
+
   it('should log theme update when user selects dark mode', async () => {
     useColorSchemeSpy.mockReturnValueOnce('dark')
     useColorSchemeSpy.mockReturnValueOnce('dark')
