@@ -5834,17 +5834,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@isaacs/nonrecursive-glob-match@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.0"
-  checksum: 10/ef0e63803b1621f67242e0947bbc316998fc67aabe902be2b7139a818f5350ebfd3a878d535615862acbf6fb0d7de30fdc258c64b910d58c97c7a486dad40dfd
-  languageName: node
-  linkType: hard
-
-"@isaacs/nonrecursive-glob-match@npm:^1.1.8":
-  version: 1.1.9
-  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.9"
-  checksum: 10/e1b9a02ee31c08e1ed8c2c0475d54ba86dff82f3039c6a75666f568210043c81772a43b1c6cb1872e167d79ba6c2f9158948ca2e1500e169bc800111d6fcd2f1
+"@isaacs/nonrecursive-glob-match@npm:^1.1.13":
+  version: 1.1.14
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.14"
+  checksum: 10/2b1fb09e8cfd78bf529dfe0b53bcfeac5a71b17b4d21d12ce06af5e0da0d7ca2b26b71644d5ed25e54c18cac3dc8290b8425c5e7c644fd52c07d5e7771460c5a
   languageName: node
   linkType: hard
 
@@ -12773,21 +12766,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:^5.0.12":
-  version: 5.1.2
-  resolution: "brace-expansion@npm:5.1.2"
-  dependencies:
-    balanced-match: "npm:^4.0.2"
-  checksum: 10/cd8109849fc4a8688a8f99fba0fe461f1f0f821bfb534ea7c74f6068b46521d1bd2bbdd10d59b1a23e2ce1e14def98498518e790efad2534c37e862d522dfd71
-  languageName: node
-  linkType: hard
-
 "brace-expansion@npm:^5.0.8":
   version: 5.0.12
   resolution: "brace-expansion@npm:5.0.12"
   dependencies:
     balanced-match: "npm:^4.0.2"
   checksum: 10/65b550f1836e3b43f512f12afbc3be96616eee5c353e16d70181b7dffec8c08beabffb51d69a3bbdb27d675840725cbab025fda9d10716b5cda7dd864dc7bc4a
+  languageName: node
+  linkType: hard
+
+"brace-expansion@npm:^5.1.6":
+  version: 5.1.6
+  resolution: "brace-expansion@npm:5.1.6"
+  dependencies:
+    balanced-match: "npm:^4.0.2"
+  checksum: 10/866be7cd4fb312524ff1da81d618c05c69b71c91971482584e9957a9c6b935c1426e68aba845e486b61654122ed8e4284eb8783c9623355840c8d506049997d6
   languageName: node
   linkType: hard
 
@@ -20944,23 +20937,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1":
-  version: 11.0.10
-  resolution: "minimatch@npm:11.0.10"
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.10, minimatch@npm:^11.0.8":
+  version: 11.0.25
+  resolution: "minimatch@npm:11.0.25"
   dependencies:
-    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
-    brace-expansion: "npm:^5.0.12"
-  checksum: 10/1729832b0d6d1b0b66949f994d69d129d12c90f695bab5470a6cd9127f9ee5bd88ed85b7dc00774c66c5926491eeaa4000f11b28ecf754ecffbb24cab0c0c81b
-  languageName: node
-  linkType: hard
-
-"minimatch@npm:^11.0.10, minimatch@npm:^11.0.8":
-  version: 11.0.20
-  resolution: "minimatch@npm:11.0.20"
-  dependencies:
-    "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
-    brace-expansion: "npm:^5.0.12"
-  checksum: 10/42fb7267c9838441fb40530222c62fba303ae0c704ced40ffa859d0ed5f4917eed18b159735428f96e6fe364a59d4a5a0a0018c47b55a4c38994d191f9e04042
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.13"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10/ae3728ad8d5895efa79cbf69e26861172f3279e2ce84f8c53471c64fcad3d2b668ed798f50b258dda244a0d1de23603e4ac83b854451d1d698714d655b7fe0b7
   languageName: node
   linkType: hard
 
@@ -25958,9 +25941,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.2, tar@npm:^8.1.2":
-  version: 8.1.12
-  resolution: "tar@npm:8.1.12"
-  checksum: 10/98b6e60addf6924ad5d52e2f6475dbf8a9439f43f0946b1470c4c8b88a7c72b51a7f0aca9af71ef284555f4c2424f62acf62488bde70a3bb5d11ba95a1558035
+  version: 8.2.1
+  resolution: "tar@npm:8.2.1"
+  checksum: 10/578e269d573883ce1d697734d5c29a7bfb76ccc3de1cfe3beea3116d72924236f557bfe6efa3c3d6b2ff3b88ab32d29ad173b14b56f29534ed1a56dd6bbf5b6a
   languageName: node
   linkType: hard
 
@@ -26525,16 +26508,20 @@ __metadata:
   linkType: hard
 
 "ua-parser-js@npm:^0.7.30":
-  version: 0.7.37
-  resolution: "ua-parser-js@npm:0.7.37"
-  checksum: 10/a50e8f7ee5618822670443b05e33ab184e3186d3f88c4761cdf65cf264219c626b74ee6cf96146091d9738c61412afe2788eeda75ef98f71a69a81495abe20ff
+  version: 0.7.42
+  resolution: "ua-parser-js@npm:0.7.42"
+  bin:
+    ua-parser-js: script/cli.js
+  checksum: 10/5a7b281af8de6ca8e904d8545f7ca80f1a06e6dc9ff20f0bb4f2d12fe162e2f6bca091970e9b2a6a74348fdee5d0e12bec4afd79943f583a485bfb9d1ac5a08a
   languageName: node
   linkType: hard
 
 "ua-parser-js@npm:^1.0.33":
-  version: 1.0.34
-  resolution: "ua-parser-js@npm:1.0.34"
-  checksum: 10/4df3927275ec0510555a5fc73cfdec1ab75de2c42d70906389a31ad5cc6a456f75e3f6dcfb3dcadeb21df6b96ad4f218abdd7c91d570593c25573b3d677724c4
+  version: 1.0.42
+  resolution: "ua-parser-js@npm:1.0.42"
+  bin:
+    ua-parser-js: script/cli.js
+  checksum: 10/ee3976bbc413ccdf010b628847f715c9e1da3009ae8f9f7d72dfe5a9fa0fbe50062ef49324229aa3fff2784b48964c4fb5d980116a430788cf64ccfcd0b66ab1
   languageName: node
   linkType: hard
 
