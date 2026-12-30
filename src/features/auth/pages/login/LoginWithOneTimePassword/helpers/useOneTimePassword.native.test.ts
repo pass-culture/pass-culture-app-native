@@ -194,37 +194,25 @@ describe('useOneTimePassword', () => {
       expect(mockGoBack).not.toHaveBeenCalled()
     })
 
-    it.each([
-      {
-        case: 'there is a network error',
-        statusCode: 'network-error' as const,
-        message: 'Erreur réseau. Tu peux réessayer une fois la connexion réétablie',
-      },
-      {
-        case: 'there are too many requests',
-        statusCode: 429,
-        message: 'Nombre de tentatives dépassé. Réessaye dans 1 minute',
-      },
-      {
-        case: 'the API returns a server error',
-        statusCode: 500,
-        message: 'Un problème est survenu, réessaie plus tard.',
-      },
-      {
-        case: 'the API returns a 403 without ban expiration',
-        statusCode: 403,
-        message: 'Un problème est survenu, réessaie plus tard.',
-      },
-    ])('should display an error message when $case', async ({ statusCode, message }) => {
-      mockServer.postApi(url, { responseOptions: { statusCode, data: {} } })
-      const { result } = renderUseOneTimePassword()
+    it.each`
+      statusCode         | message
+      ${'network-error'} | ${'Erreur réseau. Tu peux réessayer une fois la connexion réétablie'}
+      ${429}             | ${'Nombre de tentatives dépassé. Réessaye dans 1 minute'}
+      ${500}             | ${'Un problème est survenu, réessaie plus tard.'}
+      ${403}             | ${'Un problème est survenu, réessaie plus tard.'}
+    `(
+      'should display "$message" when the API returns $statusCode',
+      async ({ statusCode, message }) => {
+        mockServer.postApi(url, { responseOptions: { statusCode, data: {} } })
+        const { result } = renderUseOneTimePassword()
 
-      act(() => callHandler(result.current))
+        act(() => callHandler(result.current))
 
-      await waitFor(() => expect(mockSetErrorMessage).toHaveBeenCalledWith(message))
+        await waitFor(() => expect(mockSetErrorMessage).toHaveBeenCalledWith(message))
 
-      expect(mockGoBack).not.toHaveBeenCalled()
-      expect(replace).not.toHaveBeenCalled()
-    })
+        expect(mockGoBack).not.toHaveBeenCalled()
+        expect(replace).not.toHaveBeenCalled()
+      }
+    )
   })
 })
