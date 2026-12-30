@@ -441,7 +441,9 @@ exports[`Appearance should render correctly 1`] = `
                   }
                 }
               />
-              <View>
+              <View
+                testID="appearance-applied-theme-light"
+              >
                 <View
                   accessibilityLabel="Thème"
                   accessibilityRole="none"

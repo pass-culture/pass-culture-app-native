@@ -1,0 +1,31 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - profile
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+---
+- runFlow: ../common/lifecycle/LaunchApp.yml
+- runFlow: ../common/deeplinks/DeeplinkToProfile.yml
+
+- scrollUntilVisible:
+    element: 'Apparence'
+- tapOn: 'Apparence'
+- assertVisible: 'Thème'
+- assertVisible: 'Thème - Liste - Élément 3 sur 3 - Réglages appareil - Automatique selon les réglages de ton appareil - sélectionné'
+
+- tapOn: 'Thème - Liste - Élément 1 sur 3 - Mode clair - Affichage classique - non sélectionné'
+- assertVisible: 'Thème - Liste - Élément 1 sur 3 - Mode clair - Affichage classique - sélectionné'
+- assertVisible:
+    id: 'appearance-applied-theme-light'
+
+- tapOn: 'Thème - Liste - Élément 2 sur 3 - Mode sombre - Réduit la fatigue visuelle - non sélectionné'
+- assertVisible: 'Thème - Liste - Élément 2 sur 3 - Mode sombre - Réduit la fatigue visuelle - sélectionné'
+- assertVisible:
+    id: 'appearance-applied-theme-dark'
+
+- tapOn: 'Thème - Liste - Élément 3 sur 3 - Réglages appareil - Automatique selon les réglages de ton appareil - non sélectionné'
+- assertVisible: 'Thème - Liste - Élément 3 sur 3 - Réglages appareil - Automatique selon les réglages de ton appareil - sélectionné'
+- assertVisible:
+    id: 'appearance-applied-theme-light'
+
+- runFlow: ../common/lifecycle/StopApp.yml

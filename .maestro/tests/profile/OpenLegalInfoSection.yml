@@ -24,43 +24,39 @@ onFlowStart:
     text: 'Informations légales'
 
 - assertVisible: 'Informations légales'
-- tapOn:
-    id: 'Conditions Générales d’Utilisation - Lien externe'
-- waitForAnimationToEnd
+# Les `.` remplacent les espaces insécables du texte
+- assertVisible: 'ÉDITEUR SAS pass Culture'
+- assertVisible: 'Éditeur du site.:.https://passculture.app/accueil'
+- assertVisible: 'Société par actions simplifiée au capital de 1.000.000.€'
+- assertVisible: 'Siège social.: 35 Boulevard de Sébastopol – 75001 Paris - France'
+- assertVisible: 'Immatriculée au RCS de Paris sous le numéro.: 853.318.459'
+- assertVisible: 'N° TVA intracommunautaire.: FR65853318459'
+- assertVisible: 'Directrice de la publication.: Laurence Tison-Vuillaume'
+- assertVisible: 'Hébergeur.: Google Cloud Platform\n8 Rue de Londres - 75009 Paris - France'
+- assertVisible: 'Contacter le support - Lien externe'
 
 - runFlow:
-    when:
-      platform: Android
-    file: ../common/navigation/DoubleTapOnBack.yml
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - tapOn: 'Revenir à pass Culture S'
-      - tapOn: 'Revenir en arrière'
-      - scrollUntilVisible:
-          element: 'Partager le pass Culture'
+    file: ../common/navigation/OpenExternalLink.yml
+    env:
+      LINK: 'Conditions Générales d’Utilisation - Lien externe'
+      PAGE_TITLE: 'CGU utilisateurs'
+- assertVisible: 'Informations légales'
 
-- runFlow: # Fallback si problème de retour
-    when:
-      visible: 'Autres'
-    commands:
-      - tapOn:
-          text: 'Informations légales'
+- runFlow:
+    file: ../common/navigation/OpenExternalLink.yml
+    env:
+      LINK: 'Charte des données personnelles - Lien externe'
+      PAGE_TITLE: 'Données personnelles'
+- assertVisible: 'Informations légales'
 
-- tapOn: 'Charte des données personnelles - Lien externe'
-- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: 'Charte d’utilisation et de bonne conduite - Lien externe'
 - runFlow:
-    when:
-      platform: Android
-    file: ../common/navigation/DoubleTapOnBack.yml
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - tapOn: 'Revenir à pass Culture S'
-      - tapOn: 'Revenir en arrière'
-      - scrollUntilVisible:
-          element: 'Partager le pass Culture'
+    file: ../common/navigation/OpenExternalLink.yml
+    env:
+      LINK: 'Charte d’utilisation et de bonne conduite - Lien externe'
+      PAGE_TITLE: 'Charte d.utilisation et de bonne conduite'
+- assertVisible: 'Informations légales'
 
 - runFlow: ../common/lifecycle/StopApp.yml

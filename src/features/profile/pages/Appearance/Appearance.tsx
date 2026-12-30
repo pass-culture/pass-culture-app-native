@@ -1,6 +1,6 @@
 import React from 'react'
 import { Platform, View, useColorScheme as useSystemColorScheme } from 'react-native'
-import styled from 'styled-components/native'
+import styled, { useTheme } from 'styled-components/native'
 
 import { getTabHookConfig } from 'features/navigation/TabBar/getTabHookConfig'
 import { useGoBack } from 'features/navigation/useGoBack'
@@ -39,6 +39,7 @@ export const Appearance = () => {
 
   const selectedTheme = useStoredColorScheme()
   const systemScheme = useSystemColorScheme()
+  const { colorScheme: appliedColorScheme } = useTheme()
   const radioGroupLabel = 'Thème'
 
   const themeOptions: Array<
@@ -100,7 +101,8 @@ export const Appearance = () => {
             />
           )}
           {isWeb ? null : <GreySeparator />}
-          <View>
+          {/* Exposes the applied theme to E2E tests, which cannot read colors */}
+          <View testID={`appearance-applied-theme-${appliedColorScheme}`}>
             <RadioButtonGroup
               label={radioGroupLabel}
               options={themeOptions}
