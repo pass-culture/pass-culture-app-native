@@ -2,7 +2,7 @@ import React from 'react'
 
 import { useRoute, navigate } from '__mocks__/@react-navigation/native'
 import { ProfileTypes } from 'features/identityCheck/pages/profile/enums'
-import { SetCity } from 'features/identityCheck/pages/profile/SetCity'
+import { SetCityBeforeAddress } from 'features/identityCheck/pages/profile/SetCityBeforeAddress'
 import { mockedSuggestedCities } from 'libs/place/fixtures/mockedSuggestedCities'
 import { CITIES_API_URL } from 'libs/place/queries/constants'
 import { CitiesResponse } from 'libs/place/types'
@@ -28,21 +28,21 @@ const user = userEvent.setup()
 
 jest.useFakeTimers()
 
-describe('<SetCity/>', () => {
+describe('<SetCityBeforeAddress/>', () => {
   it('should render correctly', () => {
-    renderSetCity({ type: ProfileTypes.IDENTITY_CHECK })
+    renderSetCityBeforeAddress({ type: ProfileTypes.IDENTITY_CHECK })
 
     expect(screen).toMatchSnapshot()
   })
 
   it('should display correct infos in identity check', async () => {
-    renderSetCity({ type: ProfileTypes.IDENTITY_CHECK })
+    renderSetCityBeforeAddress({ type: ProfileTypes.IDENTITY_CHECK })
 
     expect(await screen.findByText('Profil')).toBeTruthy()
   })
 
   it('should display correct infos in booking free offer 15/16 years', async () => {
-    renderSetCity({ type: ProfileTypes.BOOKING_FREE_OFFER_15_16 })
+    renderSetCityBeforeAddress({ type: ProfileTypes.BOOKING_FREE_OFFER_15_16 })
 
     expect(await screen.findByText('Informations personnelles')).toBeTruthy()
   })
@@ -50,7 +50,7 @@ describe('<SetCity/>', () => {
   it('should navigate to SetAddress with identityCheck params when clicking on "Continuer"', async () => {
     const city = mockedSuggestedCities[0]
     mockServer.universalGet<CitiesResponse>(CITIES_API_URL, mockedSuggestedCities)
-    renderSetCity({ type: ProfileTypes.IDENTITY_CHECK })
+    renderSetCityBeforeAddress({ type: ProfileTypes.IDENTITY_CHECK })
 
     await act(async () => {
       const input = screen.getByTestId('Entrée pour la ville')
@@ -73,7 +73,7 @@ describe('<SetCity/>', () => {
   it('should navigate to SetAddress with booking params when clicking on "Continuer"', async () => {
     const city = mockedSuggestedCities[0]
     mockServer.universalGet<CitiesResponse>(CITIES_API_URL, mockedSuggestedCities)
-    renderSetCity({ type: ProfileTypes.BOOKING_FREE_OFFER_15_16 })
+    renderSetCityBeforeAddress({ type: ProfileTypes.BOOKING_FREE_OFFER_15_16 })
 
     await act(async () => {
       const input = screen.getByTestId('Entrée pour la ville')
@@ -96,7 +96,7 @@ describe('<SetCity/>', () => {
   it('should save city in storage when clicking on "Continuer"', async () => {
     const city = mockedSuggestedCities[0]
     mockServer.universalGet<CitiesResponse>(CITIES_API_URL, mockedSuggestedCities)
-    renderSetCity({ type: ProfileTypes.IDENTITY_CHECK })
+    renderSetCityBeforeAddress({ type: ProfileTypes.IDENTITY_CHECK })
 
     await act(async () => {
       const input = screen.getByTestId('Entrée pour la ville')
@@ -116,7 +116,7 @@ describe('<SetCity/>', () => {
   })
 })
 
-const renderSetCity = (navigationParams: { type: string }) => {
+const renderSetCityBeforeAddress = (navigationParams: { type: string }) => {
   useRoute.mockReturnValue({ params: navigationParams })
-  return render(reactQueryProviderHOC(<SetCity />))
+  return render(reactQueryProviderHOC(<SetCityBeforeAddress />))
 }

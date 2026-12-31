@@ -2,7 +2,7 @@ import React from 'react'
 
 import { useRoute } from '__mocks__/@react-navigation/native'
 import { ProfileTypes } from 'features/identityCheck/pages/profile/enums'
-import { SetCity } from 'features/identityCheck/pages/profile/SetCity'
+import { SetCityBeforeAddress } from 'features/identityCheck/pages/profile/SetCityBeforeAddress'
 import { reactQueryProviderHOC } from 'tests/reactQueryProviderHOC'
 import { checkAccessibilityFor, render } from 'tests/utils/web'
 
@@ -18,10 +18,10 @@ useRoute.mockReturnValue({
   params: { type: ProfileTypes.IDENTITY_CHECK },
 })
 
-describe('<SetCity/>', () => {
+describe('<SetCityBeforeAddress/>', () => {
   describe('Accessibility', () => {
     it('should not have basic accessibility issues', async () => {
-      const { container } = renderSetCity()
+      const { container } = renderSetCityBeforeAddress()
 
       const results = await checkAccessibilityFor(container)
 
@@ -30,6 +30,6 @@ describe('<SetCity/>', () => {
   })
 })
 
-const renderSetCity = () => {
-  return render(reactQueryProviderHOC(<SetCity />))
+const renderSetCityBeforeAddress = () => {
+  return render(reactQueryProviderHOC(<SetCityBeforeAddress />))
 }
