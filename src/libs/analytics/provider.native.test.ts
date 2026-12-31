@@ -68,6 +68,31 @@ describe('analyticsProvider - logEvent', () => {
     )
   })
 
+  describe('logConnexionFunnel', () => {
+    it('should log the step name, rank, attempt and status', async () => {
+      await analytics.logConnexionFunnel({ step: '2fa_code_entry', attempt: 2, status: 'error' })
+
+      expect(firebaseAnalytics.logEvent).toHaveBeenCalledWith(AnalyticsEvent.CONNEXION_FUNNEL, {
+        step_name: '2fa_code_entry',
+        step_rank: 2,
+        step_attempt: 2,
+        status: 'error',
+        locationType: 'undefined',
+      })
+    })
+
+    it('should log the suspension step without status', async () => {
+      await analytics.logConnexionFunnel({ step: 'suspension', attempt: 1 })
+
+      expect(firebaseAnalytics.logEvent).toHaveBeenCalledWith(AnalyticsEvent.CONNEXION_FUNNEL, {
+        step_name: 'suspension',
+        step_rank: 3,
+        step_attempt: 1,
+        locationType: 'undefined',
+      })
+    })
+  })
+
   describe('deduplication', () => {
     it('should not send the same event twice within the dedup window', async () => {
       await analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_OFFER }, EVENT_PARAMS)

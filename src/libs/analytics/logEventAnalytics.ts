@@ -87,6 +87,16 @@ export type LoginType = SSOType | EmailType
 
 type SSOProvider = Provider.APPLE | Provider.GOOGLE
 
+const CONNEXION_FUNNEL_STEP_RANK = {
+  '2fa_code_entry': 2,
+  connexion: 1,
+  suspension: 3,
+} as const
+
+export type ConnexionFunnelParams =
+  | { step: 'connexion' | '2fa_code_entry'; attempt: number; status: 'error' | 'success' }
+  | { step: 'suspension'; attempt: number }
+
 export function getSSOLoginMethod(
   provider: SSOProvider,
   kind: 'login' | 'signup'
@@ -268,6 +278,16 @@ export const logEventAnalytics = {
     analytics.logEvent({ firebase: AnalyticsEvent.CONFIRM_BOOKING_CANCELLATION }, { offerId }),
   logConnectionInfo: (params: { type: string; generation?: string | null }) =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONNECTION_INFO }, params),
+  logConnexionFunnel: ({ step, attempt, ...optionalStatus }: ConnexionFunnelParams) =>
+    analytics.logEvent(
+      { firebase: AnalyticsEvent.CONNEXION_FUNNEL },
+      {
+        step_attempt: attempt,
+        step_name: step,
+        step_rank: CONNEXION_FUNNEL_STEP_RANK[step],
+        ...optionalStatus,
+      }
+    ),
   logConsultAchievementModal: (params: { achievementName: string; state: 'unlocked' | 'locked' }) =>
     analytics.logEvent({ firebase: AnalyticsEvent.CONSULT_ACHIEVEMENT_MODAL }, params),
   logConsultAchievementsSuccessModal: (achievementName: AchievementEnum[]) =>
@@ -668,6 +688,8 @@ export const logEventAnalytics = {
     analytics.logEvent({ firebase: AnalyticsEvent.RESEND_EMAIL_SIGNUP_CONFIRMATION_EXPIRED_LINK }),
   logResendEmailValidation: () =>
     analytics.logEvent({ firebase: AnalyticsEvent.RESEND_EMAIL_VALIDATION }),
+  logResendOneTimePasswordEmail: () =>
+    analytics.logEvent({ firebase: AnalyticsEvent.RESEND_ONE_TIME_PASSWORD_EMAIL }),
   logSearchScrollToPage: (page: number, searchId?: string) =>
     analytics.logEvent({ firebase: AnalyticsEvent.SEARCH_SCROLL_TO_PAGE }, { page, searchId }),
   logSeeMyBooking: (offerId: number) =>

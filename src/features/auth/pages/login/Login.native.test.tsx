@@ -429,6 +429,15 @@ describe('<Login/>', () => {
     ).toBeOnTheScreen()
   })
 
+  it('should not log the connexion funnel when OTP login is disabled', async () => {
+    renderLogin()
+
+    await fillInputs()
+    await user.press(screen.getByText('Se connecter'))
+
+    expect(analytics.logConnexionFunnel).not.toHaveBeenCalled()
+  })
+
   it('should log analytics when displaying forced login help message', async () => {
     useRoute.mockReturnValueOnce({ params: { displayForcedLoginHelpMessage: true } })
     renderLogin()
@@ -828,6 +837,51 @@ describe('<Login/>', () => {
 
       expect(screen.getByText('E-mail ou mot de passe incorrect')).toBeOnTheScreen()
       expect(navigate).not.toHaveBeenCalledWith('LoginWithOneTimePassword', expect.anything())
+    })
+
+    describe('connexion funnel analytics', () => {
+      it('should log a successful connexion step when signin is successful', async () => {
+        renderLogin()
+
+        await fillInputs()
+        await user.press(screen.getByText('Se connecter'))
+
+        expect(analytics.logConnexionFunnel).toHaveBeenCalledWith({
+          step: 'connexion',
+          attempt: 1,
+          status: 'success',
+        })
+      })
+
+      it('should log a failed connexion step when signin fails', async () => {
+        simulateSigninV3Failure(400, { general: ['Identifiant ou Mot de passe incorrect'] })
+        renderLogin()
+
+        await fillInputs()
+        await user.press(screen.getByText('Se connecter'))
+
+        expect(analytics.logConnexionFunnel).toHaveBeenCalledWith({
+          step: 'connexion',
+          attempt: 1,
+          status: 'error',
+        })
+      })
+
+      it('should increment the attempt at each signin', async () => {
+        simulateSigninV3Failure(400, { general: ['Identifiant ou Mot de passe incorrect'] })
+        renderLogin()
+
+        await fillInputs()
+        await user.press(screen.getByText('Se connecter'))
+        simulateSigninV3Success()
+        await user.press(screen.getByText('Se connecter'))
+
+        expect(analytics.logConnexionFunnel).toHaveBeenNthCalledWith(2, {
+          step: 'connexion',
+          attempt: 2,
+          status: 'success',
+        })
+      })
     })
 
     it('should display remaining ban time when account is temporarily banned', async () => {
