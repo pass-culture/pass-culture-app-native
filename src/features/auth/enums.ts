@@ -6,5 +6,4 @@ export enum PreValidationSignupStep {
   ConfirmationEmailSent = 'ConfirmationEmailSent',
 }
 
-const SignupStep = PreValidationSignupStep
-export type SignupStep = (typeof SignupStep)[keyof typeof SignupStep]
+export type SignupStep = PreValidationSignupStep
