@@ -1,0 +1,54 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - auth
+  - toto
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+---
+- runFlow: ../common/helpers/SetMailAndPassword.yml
+
+- assertVisible: 'Renseigne ta date de naissance'
+
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe: # years
+          start: 67%, 59%
+          end: 67%, 100%
+      - tapOn: 'Continuer vers l’étape Ville de résidence'
+
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - swipe: # years
+          start: 67%, 59%
+          end: 67%, 100%
+      - tapOn: 'Continuer vers l’étape Ville de résidence'
+
+- tapOn: 'Je ne réside pas en France'
+
+- assertVisible: 'Conditions et confidentialité'
+
+- tapOn: 'Revenir en arrière'
+
+- tapOn: 'Champs de texte - Indique ton code postal et choisis ta ville - Exemple : 75017'
+
+- inputText:
+    text: '67000'
+
+- tapOn: 'Proposition de ville 1 : Strasbourg'
+
+- tapOn: 'Continuer vers l’étape CGU & Données'
+
+- assertVisible: 'Conditions et confidentialité'
+
+- tapOn: 'Conditions et confidentialité - J’ai lu et j’accepte les conditions générales d’utilisation - obligatoire'
+- tapOn: 'Conditions et confidentialité - J’ai lu les chartes des données personnelles - obligatoire'
+- tapOn: '.*S’inscrire et accepter les conditions générales d’utilisation et la politique de confidentialité.*'
+
+- assertVisible: 'Confirme ton adresse e-mail'
+- tapOn: 'Fermer'
+
+- runFlow: ../common/lifecycle/StopApp.yml

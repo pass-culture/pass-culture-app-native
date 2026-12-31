@@ -9,7 +9,11 @@ import { useLoginAndRedirect } from 'features/auth/pages/signup/helpers/useLogin
 import { QuitSignupModal } from 'features/auth/pages/signup/QuitSignupModal/QuitSignupModal'
 import { useAppSignupMutation } from 'features/auth/queries/signup/useAppSignupMutation'
 import { useSSOSignupMutation } from 'features/auth/queries/signup/useSSOSignupMutation'
-import { DEFAULT_STEP_CONFIG, SSO_STEP_CONFIG } from 'features/auth/stepConfig'
+import {
+  DEFAULT_STEP_CONFIG,
+  SSO_STEP_CONFIG,
+  getFilteredStepConfig,
+} from 'features/auth/stepConfig'
 import { SignupData } from 'features/auth/types'
 import { navigateToHome } from 'features/navigation/helpers/navigateToHome'
 import { UseNavigationType, UseRouteType } from 'features/navigation/navigators/RootNavigator/types'
@@ -17,7 +21,10 @@ import { getTabHookConfig } from 'features/navigation/TabBar/getTabHookConfig'
 import { useGoBack } from 'features/navigation/useGoBack'
 import { getSSOLoginMethod, CTAexitActivationFlow } from 'libs/analytics/logEventAnalytics'
 import { analytics } from 'libs/analytics/provider'
+import { dateDiffInFullYears } from 'libs/dates'
 import { firebaseAnalytics } from 'libs/firebase/analytics/analytics'
+import { useFeatureFlag } from 'libs/firebase/firestore/featureFlags/useFeatureFlag'
+import { RemoteStoreFeatureFlags } from 'libs/firebase/firestore/types'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { useGetHeaderHeight } from 'shared/header/useGetHeaderHeight'
 import { deviceInfoStoreSelectors } from 'shared/store/deviceInfoStore'
@@ -64,7 +71,22 @@ export const SignupForm: FunctionComponent<{ currentStep?: number }> = ({ curren
   }, [stepIndex, setParams])
 
   const [isSSOSubscription, setIsSSOSubscription] = React.useState(!!accountCreationToken)
-  const signupStepConfig = isSSOSubscription ? SSO_STEP_CONFIG : DEFAULT_STEP_CONFIG
+  const enablePostalCodeInSignUp = useFeatureFlag(
+    RemoteStoreFeatureFlags.ENABLE_POSTAL_CODE_IN_SIGN_UP
+  )
+  const [signupData, setSignupData] = useState<SignupData>({
+    email: '',
+    marketingEmailSubscription: false,
+    password: '',
+    birthdate: '',
+  })
+
+  const baseStepConfig = isSSOSubscription ? SSO_STEP_CONFIG : DEFAULT_STEP_CONFIG
+  const signupStepConfig = getFilteredStepConfig(
+    baseStepConfig,
+    signupData,
+    enablePostalCodeInSignUp
+  )
   const stepConfig = signupStepConfig[stepIndex]
   const numberOfSteps = signupStepConfig.length
   const isFirstStep = stepIndex === 0
@@ -73,9 +95,20 @@ export const SignupForm: FunctionComponent<{ currentStep?: number }> = ({ curren
     signupStepConfig[stepIndex]?.name === PreValidationSignupStep.ConfirmationEmailSent
   const pageTitle = `Étape ${stepIndex + 1} sur ${numberOfSteps} - Inscription`
   const nextStep = signupStepConfig[stepIndex + 1]
+  const isSetBirthdayStep = stepConfig?.name === PreValidationSignupStep.Birthday
+
   const accessibilityLabelForNextStep =
     stepIndex < numberOfSteps - 1 && nextStep?.accessibilityTitle
-      ? `Continuer vers l’étape ${nextStep.accessibilityTitle}`
+      ? (() => {
+          if (isSetBirthdayStep && signupData.birthdate) {
+            const birthDate = new Date(signupData.birthdate)
+            const userAge = dateDiffInFullYears(birthDate, new Date())
+            return userAge < 19
+              ? "Continuer vers l'étape CGU & Données"
+              : "Continuer vers l'étape Ville de résidence"
+          }
+          return `Continuer vers l’étape ${nextStep.accessibilityTitle}`
+        })()
       : undefined
 
   const { goBack: goBackAndLeaveSignup } = useGoBack(...getTabHookConfig('Profile'))
@@ -138,13 +171,6 @@ export const SignupForm: FunctionComponent<{ currentStep?: number }> = ({ curren
     Keyboard.dismiss()
     showFullPageModal()
   }
-
-  const [signupData, setSignupData] = useState<SignupData>({
-    email: '',
-    marketingEmailSubscription: false,
-    password: '',
-    birthdate: '',
-  })
 
   const { mutateAsync: ssoSignup } = useSSOSignupMutation(signupData.ssoProvider)
 
