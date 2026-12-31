@@ -7,10 +7,10 @@ gem "fastlane"
 gem 'cocoapods', '>= 1.13', '!= 1.15.0', '!= 1.15.1'
 gem 'activesupport', '>= 7.2.3.1'
 gem 'xcodeproj', '< 1.26.0'
-gem 'concurrent-ruby', '< 1.3.4'
 
 # Fixed versions for security
 gem 'addressable', '>= 2.10.0'
+gem 'concurrent-ruby', '>= 1.3.7'
 gem 'rexml', '>= 3.3.9'
 gem 'aws-sdk-s3', '>= 1.208.0'
 gem 'faraday', '>= 1.10.5'
