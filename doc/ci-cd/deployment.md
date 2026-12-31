@@ -29,7 +29,7 @@ If you modified native code, you need to hard deploy:
 - `yarn trigger:testing:deploy`
 
 This triggers the [`Create/Push ehp deploy tags`](../../.github/workflows/dev_on_dispatch_create_and_push_ehp_deploy_tags.yml) workflow with `versionType=patch` (requires the [GitHub CLI](https://cli.github.com/) authenticated with `gh auth login`). The CI bumps the patch number on `master`, creates a tag `testing/vX.X.X+1` and pushes it.
-The **CI** will detect the tag and launch the lanes [`hard-deploy-android-testing`](../../.github/workflows/dev_on_push_workflow_main.yml#L68) & [`hard-deploy-ios-testing`](../../.github/workflows/dev_on_push_workflow_main.yml#L77).
+The **CI** will detect the tag and launch the lanes [`hard-deploy-android-testing`](../../.github/workflows/cd_deploy_hard_testing.yml#L33) & [`hard-deploy-ios-testing`](../../.github/workflows/cd_deploy_hard_testing.yml#L41) in `1 [CD] Hard deploy testing`.
 
 ### Hard deploy
 

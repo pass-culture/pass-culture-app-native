@@ -2,7 +2,15 @@ name: '2 [pull/pr] Initiate workflow'
 
 on:
   push:
-    tags: '**'
+    tags:
+      - 'v*'
+      - 'patch/v*'
+      - 'hotfix-staging-v*'
+      - 'hotfix-staging-patch/v*'
+      - 'hotfix-production-v*'
+      - 'hotfix-production-patch/v*'
+      - 'prod-hard-deploy-v*'
+      - 'prod-hard-deploy-patch/v*'
 
 permissions: {}
 
@@ -65,24 +73,6 @@ jobs:
       base_sha: ${{ needs.check-proxy-version-production.outputs.proxy_base_tag }}
       folder: server/**
       fetch-tags: true
-  hard-deploy-android-testing:
-    needs: yarn-tester
-    if: startsWith(github.ref, 'refs/tags/testing')
-    permissions:
-      contents: read
-      id-token: write # GCP authentication (Workload Identity Federation)
-    uses: $/.github/workflows/dev_on_workflow_environment_android_deploy.yml
-    with:
-      ENV: testing
-  hard-deploy-ios-testing:
-    needs: yarn-tester
-    if: startsWith(github.ref, 'refs/tags/testing')
-    permissions:
-      contents: read
-      id-token: write # GCP authentication (Workload Identity Federation)
-    uses: $/.github/workflows/dev_on_workflow_environment_ios_deploy.yml
-    with:
-      ENV: testing
   hard-deploy-android-staging:
     needs: yarn-tester
     if: startsWith(github.ref, 'refs/tags/patch') || startsWith(github.ref, 'refs/tags/v')
