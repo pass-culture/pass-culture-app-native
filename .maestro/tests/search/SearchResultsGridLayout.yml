@@ -1,0 +1,46 @@
+appId: ${MAESTRO_APP_ID}
+tags:
+  - search
+onFlowStart:
+  - runScript: ../common/deeplinks/DeepLink.js
+---
+- runFlow:
+    file: ../common/lifecycle/LaunchApp.yml
+    env:
+      FEATURE_FLAGS: '{"enableOTP": false}'
+- runFlow: ../common/deeplinks/DeeplinkToHome.yml
+
+- runFlow: ../common/navigation/GoToSearchFromTabBar.yml
+
+- assertVisible: 'Rechercher'
+
+- runFlow: ../common/helpers/SetEverywhereFromSearch.yml
+
+- tapOn: 'Champs de texte - Rechercher dans le catalogue'
+
+- inputText: 'One piece'
+- pressKey: Enter
+
+- assertVisible: 'Les offres'
+- tapOn: 'Grille - non sélectionné'
+- assertVisible: 'Grille - sélectionné'
+
+- swipe:
+    from:
+      text: 'Les offres'
+    direction: UP
+
+- assertVisible:
+    id: 'OfferTile'
+# The tile accessibility label starts with the category, followed by the offer title
+- assertVisible: 'Livres - .*One Piece.*'
+
+# iOS merges the tile image into the tile link, so only Android exposes it
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: 'tileImage'
+
+- runFlow: ../common/lifecycle/StopApp.yml
