@@ -44,8 +44,10 @@ const INVALID_CODE_RESPONSE: OtpResponseV3 = {
 
 const SESSION_TOKENS = { accessToken: 'accessToken' } as unknown as UserAuthenticatedV3
 
+const mockSetErrorMessage = jest.fn()
+
 const renderUseOneTimePassword = () =>
-  renderHook(() => useOneTimePassword({ mfaToken: MFA_TOKEN }), {
+  renderHook(() => useOneTimePassword({ mfaToken: MFA_TOKEN }, mockSetErrorMessage), {
     wrapper: ({ children }) => reactQueryProviderHOC(children),
   })
 
@@ -191,5 +193,26 @@ describe('useOneTimePassword', () => {
 
       expect(mockGoBack).not.toHaveBeenCalled()
     })
+
+    it.each`
+      statusCode         | message
+      ${'network-error'} | ${'Erreur réseau. Tu peux réessayer une fois la connexion réétablie'}
+      ${429}             | ${'Nombre de tentatives dépassé. Réessaye dans 1 minute'}
+      ${500}             | ${'Un problème est survenu, réessaie plus tard.'}
+      ${403}             | ${'Un problème est survenu, réessaie plus tard.'}
+    `(
+      'should display "$message" when the API returns $statusCode',
+      async ({ statusCode, message }) => {
+        mockServer.postApi(url, { responseOptions: { statusCode, data: {} } })
+        const { result } = renderUseOneTimePassword()
+
+        act(() => callHandler(result.current))
+
+        await waitFor(() => expect(mockSetErrorMessage).toHaveBeenCalledWith(message))
+
+        expect(mockGoBack).not.toHaveBeenCalled()
+        expect(replace).not.toHaveBeenCalled()
+      }
+    )
   })
 })

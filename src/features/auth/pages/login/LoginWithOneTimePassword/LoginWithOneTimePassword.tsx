@@ -89,10 +89,14 @@ export const LoginWithOneTimePassword = () => {
     if (isPending || !hasRequestedFirstOtp.current) return
 
     setDisplayNewCodeBanner(false)
+    setCodeError(undefined)
     handleRequestOtpChallenge(() => {
       setDisplayNewCodeBanner(true)
     })
   }
+
+  const isLastAttempt = remainingAttempts === 1
+  const hasInformation = displayNewCodeBanner || resendEmailRemainingSec > 0 || isLastAttempt
 
   return (
     <PageWithHeader
@@ -111,8 +115,15 @@ export const LoginWithOneTimePassword = () => {
               numberOfInputs={otpLength}
               errorMessage={codeError}
             />
-            {displayNewCodeBanner ? <OtpNewCodeSentBanner /> : null}
-            {remainingAttempts === 1 ? <OtpLastAttemptBanner /> : null}
+            {hasInformation ? (
+              <InformationContainer gap={4}>
+                {displayNewCodeBanner ? <OtpNewCodeSentBanner /> : null}
+                {resendEmailRemainingSec > 0 ? (
+                  <ResendCodeRemainingSec resendRemainingSec={resendEmailRemainingSec} />
+                ) : null}
+                {isLastAttempt ? <OtpLastAttemptBanner /> : null}
+              </InformationContainer>
+            ) : null}
             <ButtonContainer gap={4}>
               {displayRemainingAttempts && !!remainingAttempts && remainingAttempts > 1 ? (
                 <RemainingCodeAttempts remainingAttempts={remainingAttempts} />
@@ -131,9 +142,6 @@ export const LoginWithOneTimePassword = () => {
                 disabled={!!resendEmailRemainingSec || isPending}
                 onPress={handleResendEmailWithBannerReset}
               />
-              {resendEmailRemainingSec > 0 ? (
-                <ResendCodeRemainingSec resendRemainingSec={resendEmailRemainingSec} />
-              ) : null}
             </ButtonContainer>
           </Form.MaxWidth>
         </React.Fragment>
@@ -144,6 +152,10 @@ export const LoginWithOneTimePassword = () => {
 
 const TitleContainer = styled.View(({ theme }) => ({
   marginBottom: theme.designSystem.size.spacing.xl,
+}))
+
+const InformationContainer = styled(ViewGap)(({ theme }) => ({
+  marginTop: theme.designSystem.size.spacing.l,
 }))
 
 const ButtonContainer = styled(ViewGap)(({ theme }) => ({
