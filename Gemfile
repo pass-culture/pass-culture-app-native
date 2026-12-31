@@ -10,7 +10,7 @@ gem 'xcodeproj', '< 1.26.0'
 gem 'concurrent-ruby', '< 1.3.4'
 
 # Fixed versions for security
-gem 'addressable', '>= 2.9.0'
+gem 'addressable', '>= 2.10.0'
 gem 'rexml', '>= 3.3.9'
 gem 'aws-sdk-s3', '>= 1.208.0'
 gem 'faraday', '>= 1.10.5'
