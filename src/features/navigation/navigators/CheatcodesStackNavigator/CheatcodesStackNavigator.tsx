@@ -59,6 +59,7 @@ import { CheatcodesScreenModalSimpleScrollable } from 'cheatcodes/pages/others/C
 import { CheatcodesScreenNewCaledonia } from 'cheatcodes/pages/others/CheatcodesScreenNewCaledonia'
 import { CheatcodesScreenOffline } from 'cheatcodes/pages/others/CheatcodesScreenOffline'
 import { CheatcodesScreenPageWithHeader } from 'cheatcodes/pages/others/CheatcodesScreenPageWithHeader'
+import { CheatcodesScreenPreviewBackend } from 'cheatcodes/pages/others/CheatcodesScreenPreviewBackend'
 import { CheatcodesScreenRemoteConfig } from 'cheatcodes/pages/others/CheatcodesScreenRemoteConfig'
 import { withAsyncErrorBoundary } from 'features/errors/hocs/withAsyncErrorBoundary'
 import { LoadingPage } from 'ui/pages/LoadingPage'
@@ -367,6 +368,11 @@ const cheatcodesStackNavigatorPathDefinition = {
       screen: CheatcodesScreenDirectIdAccess,
       linking: { path: 'cheatcodes/other/direct-id-access' },
       options: { title: 'Cheatcodes - Accès direct par ID' },
+    },
+    CheatcodesScreenPreviewBackend: {
+      screen: CheatcodesScreenPreviewBackend,
+      linking: { path: 'cheatcodes/other/preview-backend' },
+      options: { title: 'Cheatcodes - Environnement backend' },
     },
   },
 }

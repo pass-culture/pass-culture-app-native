@@ -59,6 +59,7 @@ export type CheatcodesStackParamList = {
   CheatcodesScreenOffline: undefined
   CheatcodesScreenPageHeaderWithoutPlaceholder: undefined
   CheatcodesScreenPageWithHeader: undefined
+  CheatcodesScreenPreviewBackend: undefined
   CheatcodesScreenRemoteConfig: undefined
 }
 

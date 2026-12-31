@@ -38,6 +38,7 @@ export type StorageKey =
   | 'profile-address'
   | 'profile-city'
   | 'profile-name'
+  | 'preview_backend_environment'
   | 'profile-status'
   | 'phone_validation_code_asked_at'
   | 'react_navigation_persistence'

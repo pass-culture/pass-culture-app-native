@@ -26,6 +26,7 @@ import { cheatcodesNavigationGenericPagesButtons } from 'cheatcodes/pages/others
 import { cheatcodesNavigationModals } from 'cheatcodes/pages/others/CheatcodesNavigationModals'
 import { cheatcodesNavigationSignUpButtons } from 'cheatcodes/pages/others/CheatcodesNavigationSignUp'
 import { CheatcodeCategory } from 'cheatcodes/types'
+import { isPreviewEnvironment } from 'features/preview/helpers/isPreviewEnvironment'
 import { env } from 'libs/environment/env'
 import { eventMonitoring } from 'libs/monitoring/services'
 import { SeparatorWithText } from 'ui/components/SeparatorWithText'
@@ -169,6 +170,16 @@ export function CheatcodesMenu(): React.JSX.Element {
       navigationTarget: { screen: 'CheatcodesScreenDebugInformations' },
       subscreens: [],
     },
+    ...(isPreviewEnvironment()
+      ? [
+          {
+            id: uuidv4(),
+            title: 'Environnement backend 🌍',
+            navigationTarget: { screen: 'CheatcodesScreenPreviewBackend' as const },
+            subscreens: [],
+          },
+        ]
+      : []),
     {
       id: uuidv4(),
       title: 'Accès direct par ID 🎯',
