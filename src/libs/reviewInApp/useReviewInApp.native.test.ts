@@ -194,6 +194,26 @@ describe('useReviewInApp', () => {
     expect(captureExceptionSpy).toHaveBeenCalledTimes(1)
   })
 
+  it('should allow a new prompt after iOS rejected the previous one for lack of active scene', async () => {
+    mockRequestInAppReview.mockRejectedValueOnce(
+      Object.assign(new Error("SCENE_DOESN'T_EXIST"), { code: '25' })
+    )
+    const { result } = renderHook(useReviewInApp)
+
+    await act(async () => {
+      await result.current.requestReview('booking_success', { delayMs: 3000 })
+    })
+    jest.advanceTimersByTime(3000)
+    await flushAsync()
+
+    await act(async () => {
+      await result.current.requestReview('booking_success', { delayMs: 3000 })
+    })
+    jest.advanceTimersByTime(3000)
+
+    expect(mockRequestInAppReview).toHaveBeenCalledTimes(2)
+  })
+
   it('ignores concurrent calls while a prompt is already pending', async () => {
     const { result } = renderHook(useReviewInApp)
 
