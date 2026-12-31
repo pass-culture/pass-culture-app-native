@@ -48,6 +48,7 @@ Ces workflows sont utilisés pour déployer le web sur les buckets GCP, et le pr
 | ci_sub_e2e_web.yml                         | Helper   | workflow_call |                                                                                                                          |
 | ci_sub_chromatic.yml                       | Helper   | workflow_call |                                                                                                                          |
 | ci_sub_check_folder_changes.yml            | Helper   | workflow_call |                                                                                                                          |
+| ci_sub_maestro_lint.yml                    | Helper   | workflow_call |                                                                                                                          |
 | dev_on_pull_request_title_checker.yml      | Helper   | Automatically |                                                                                                                          |
 | dev_on_push_workflow_main.yml              | Workflow | Push tags staging/prod | [runs](https://github.com/pass-culture/pass-culture-app-native/actions/workflows/dev_on_push_workflow_main.yml) |     |
 | dev_on_workflow_check_folder_change.yml    | Helper   | Automatically |                                                                                                                          |

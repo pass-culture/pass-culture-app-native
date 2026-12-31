@@ -58,6 +58,7 @@
     "test": "yarn test:lint && yarn test:types && yarn test:unit && yarn test:unit:web",
     "test:deadcode": "yarn knip --treat-config-hints-as-errors && NODE_ENV=production yarn knip --production",
     "test:e2e": "python3 -B scripts/run_e2e_tests.py",
+    "test:e2e:lint": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_DISABLE_UPDATE_CHECK=true env -u JAVA_TOOL_OPTIONS find .maestro/tests -name '*.y*ml' ! -name 'config.y*ml' -exec maestro check-syntax {} +",
     "test:e2e:web": "playwright test",
     "test:lint": "eslint . --ext .js,.ts,.tsx,.mjs --cache --cache-strategy content --quiet",
     "test:lint:count": "./scripts/eslint-warnings.sh",

@@ -55,3 +55,18 @@ jobs:
     if: needs.check-storybook-folder-changes.outputs.folder_changed == 'true'
     secrets:
       CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+  check-maestro-folder-changes:
+    name: Check Maestro folder changes
+    permissions:
+      contents: read
+    uses: $/.github/workflows/ci_sub_check_folder_changes.yml
+    with:
+      folder: |
+        .maestro/tests/**
+        .github/workflows/ci_sub_maestro_lint.yml
+  maestro-lint:
+    needs: [yarn-install, check-maestro-folder-changes]
+    permissions:
+      contents: read
+    uses: $/.github/workflows/ci_sub_maestro_lint.yml
+    if: needs.check-maestro-folder-changes.outputs.folder_changed == 'true'
